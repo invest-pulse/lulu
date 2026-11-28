@@ -8,7 +8,7 @@
 <title>المتداول الذكي TURNOVER — لوحة التحكم</title>
 <style>
 :root{
-  --bg:#05060b; --panel:#0a0b12; --line:rgba(240,194,87,.22);
+  --bg:#07060a; --panel:#0a0b12; --line:rgba(240,194,87,.22);
   --gold:#f0c257; --gold-deep:#c99a2e; --gold-soft:rgba(240,194,87,.10);
   --cyan:#38e1ff; --teal:#2fd6c9;
   --magenta:#f0c257;            /* titles/numerals follow the gold, not pink */
@@ -16,16 +16,24 @@
   --green:#39f5a1; --red:#ff5d6c; --muted:#93a0b5;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--bg);color:#e9e9ff;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
-body{padding:14px;min-height:100vh;background-image:
-  radial-gradient(circle at 15% 0%,rgba(56,225,255,.07),transparent 45%),
-  radial-gradient(circle at 85% 10%,rgba(240,194,87,.05),transparent 40%)}
+html,body{background:var(--bg);color:#f3ece0;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding:14px;min-height:100vh;background-color:var(--bg);background-image:
+  radial-gradient(ellipse at 50% -12%, rgba(240,194,87,.17), transparent 60%),
+  radial-gradient(ellipse at 10% 6%, rgba(56,225,255,.045), transparent 42%),
+  radial-gradient(ellipse at 92% 92%, rgba(201,154,46,.13), transparent 55%),
+  radial-gradient(ellipse at 50% 108%, rgba(240,194,87,.08), transparent 55%),
+  linear-gradient(180deg, #0c0a07 0%, #08070b 45%, #05050a 100%);
+  background-attachment:fixed}
+body::before{content:'';position:fixed;inset:-10%;pointer-events:none;z-index:-1;
+  background:radial-gradient(circle at 50% 42%, rgba(240,194,87,.11), transparent 62%);
+  animation:bgBreath 9s ease-in-out infinite}
+@keyframes bgBreath{0%,100%{opacity:.45}50%{opacity:1}}
 .wrap{max-width:1500px;margin:0 auto}
 .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 
-header{background:linear-gradient(180deg,rgba(10,10,20,.95),rgba(10,10,20,.6));
+header{background:linear-gradient(180deg,rgba(16,14,18,.96),rgba(9,9,13,.72));
   border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;
-  box-shadow:0 0 24px rgba(56,225,255,.10)}
+  box-shadow:0 0 26px rgba(240,194,87,.12), inset 0 0 18px rgba(240,194,87,.04)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
 .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--magenta));
