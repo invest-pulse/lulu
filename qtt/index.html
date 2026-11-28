@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<title>Quant Tree Turnover — لوحة التحكم</title>
+<title>المتداول الذكي TURNOVER — لوحة التحكم</title>
 <style>
 :root{
   --bg:#05050a; --panel:#0a0a14; --line:rgba(0,243,255,.28);
@@ -71,11 +71,22 @@ header{background:linear-gradient(180deg,rgba(10,10,20,.95),rgba(10,10,20,.6));
 .disk.two{width:112px;height:24px;filter:blur(2px);opacity:.6;animation-duration:3.5s;animation-direction:reverse}
 .disk.edge{width:156px;height:40px;background:none;border:1px solid rgba(160,245,255,.55);
   filter:blur(.4px);opacity:.55;animation-duration:9s}
-.horizon{position:relative;z-index:2;width:44px;height:44px;border-radius:50%;
-  background:radial-gradient(circle at 34% 28%, #fff3c4 0%, #ffcf4d 26%, #e6a411 56%, #9c6c09 82%, #4a3103 100%);
-  box-shadow:inset 0 0 10px rgba(60,38,0,.55);
+.horizon{position:relative;z-index:5;width:60px;height:60px;border-radius:50%;overflow:hidden;
+  background:
+    radial-gradient(circle at 28% 20%, rgba(255,252,232,.85) 0%, rgba(255,238,176,.30) 5%, rgba(240,200,90,.10) 12%, transparent 24%),
+    repeating-conic-gradient(from 0deg, rgba(226,172,58,.26) 0deg 6deg, rgba(112,72,6,.55) 6deg 12deg),
+    radial-gradient(circle at 50% 55%, #f0c257 0%, #cf9a1c 17%, #a97610 36%, #7d5408 56%, #513405 74%, #291b04 90%, #0e0902 100%);
   transform:rotateX(var(--tilt,54deg)) rotateY(var(--yaw,-26deg));
-  animation:horizonPulse 2.6s ease-in-out infinite}
+  animation:horizonPulse 2.9s ease-in-out infinite}
+.horizon::before{content:'';position:absolute;inset:-35%;pointer-events:none;
+  background:conic-gradient(from 0deg, transparent 0deg 38deg, rgba(255,240,186,.30) 50deg,
+    transparent 60deg 200deg, rgba(255,250,226,.13) 210deg, transparent 222deg 360deg);
+  opacity:.85;animation:goldSheen 8s linear infinite}
+.horizon::after{content:'';position:absolute;inset:0;border-radius:50%;pointer-events:none;
+  border:1.3px solid rgba(226,182,104,.75);
+  box-shadow:inset 0 0 11px rgba(198,132,22,.95), inset 0 0 3px rgba(255,238,190,.72),
+    0 3px 0 rgba(74,46,2,.95), 0 7px 14px rgba(0,0,0,.55)}
+@keyframes goldSheen{to{transform:rotate(360deg)}}
 /* ===== Car wheel: white dots rim that spins around its own axis ===== */
 .disk, .disk.two, .disk.edge{display:none}
 .wheel{position:absolute;left:50%;top:50%;width:0;height:0;z-index:3;
@@ -94,20 +105,26 @@ header{background:linear-gradient(180deg,rgba(10,10,20,.95),rgba(10,10,20,.6));
 .wheel i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);border-radius:50%;
   background:#fff;margin:calc(var(--s) / -2);
   transform:translate3d(var(--x),var(--y),var(--z,0px));
-  box-shadow:0 0 4px rgba(255,255,255,.85)}
+  box-shadow:0 0 3px rgba(255,255,255,.7)}
 @keyframes wheelSpin{
   from{transform:rotateX(var(--tilt,54deg)) rotateY(var(--yaw,-26deg)) rotateZ(0deg) scale(var(--k,1))}
   to{transform:rotateX(var(--tilt,54deg)) rotateY(var(--yaw,-26deg)) rotateZ(360deg) scale(var(--k,1))}}
 @media (max-width:520px){ .wheel{--k:.78} }
 @keyframes horizonPulse{
-  0%,100%{box-shadow:0 0 0 1.5px rgba(255,236,170,.95),
-    0 0 18px 3px rgba(255,196,60,.60),
-    0 0 55px 14px rgba(255,168,20,.26),
-    inset 0 0 14px rgba(90,60,0,.55)}
-  50%{box-shadow:0 0 0 2.6px rgba(255,246,205,1),
-    0 0 30px 9px rgba(255,201,70,.90),
-    0 0 90px 28px rgba(255,170,30,.42),
-    inset 0 0 16px rgba(120,80,0,.6)}
+  0%,100%{box-shadow:0 0 0 1.5px rgba(255,238,175,.9),
+    0 0 18px 3px rgba(214,150,32,.55),
+    0 0 55px 14px rgba(190,126,12,.26),
+    0 8px 22px rgba(0,0,0,.55),
+    inset -5px -7px 18px rgba(28,15,0,.95),
+    inset 4px 5px 12px rgba(255,246,205,.35),
+    inset 0 0 12px rgba(90,60,0,.6)}
+  50%{box-shadow:0 0 0 2.6px rgba(255,248,215,1),
+    0 0 30px 9px rgba(236,176,42,.85),
+    0 0 92px 30px rgba(198,132,16,.42),
+    0 10px 26px rgba(0,0,0,.6),
+    inset -6px -8px 20px rgba(22,12,0,.97),
+    inset 5px 6px 14px rgba(255,250,220,.45),
+    inset 0 0 14px rgba(110,74,0,.65)}
 }
 .wave{position:absolute;width:66px;height:66px;border-radius:50%;
   border:1.5px solid rgba(0,243,255,.75);pointer-events:none;z-index:1;
@@ -264,9 +281,9 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
   <header>
     <div class="top">
       <div class="brand">
-        <div class="logo">PS</div>
+        <div class="logo">ذك</div>
         <div>
-          <div class="title">QUANT TREE TURNOVER</div>
+          <div class="title">المتداول الذكي <span dir="ltr" style="letter-spacing:1px">TURNOVER</span></div>
           <div class="subtitle">POLYMARKET · UP / DOWN · 5M CRYPTO</div>
         </div>
       </div>
@@ -488,7 +505,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
   </div>
 
   <footer>
-    Quant Tree Turnover — نسخة تجريبية (Paper Trading). لا تُنفَّذ أي أوامر حقيقية ولا توجد ضمانات ربح.<br>
+    المتداول الذكي TURNOVER — نسخة تجريبية (Paper Trading). لا تُنفَّذ أي أوامر حقيقية ولا توجد ضمانات ربح.<br>
     النتائج تُقرأ من <span class="mono">data/paper_results.json</span> ويُحدَّث البوت كل 5 ثوانٍ.
   </footer>
 </div>
