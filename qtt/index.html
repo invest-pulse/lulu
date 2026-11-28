@@ -8,7 +8,7 @@
 <title>المتداول الذكي TURNOVER — لوحة التحكم</title>
 <style>
 :root{
-  --bg:#07060a; --panel:#0a0b12; --line:rgba(240,194,87,.22);
+  --bg:#120d18; --panel:#1a1422; --line:rgba(240,194,87,.22);
   --gold:#f0c257; --gold-deep:#c99a2e; --gold-soft:rgba(240,194,87,.10);
   --cyan:#38e1ff; --teal:#2fd6c9;
   --magenta:#f0c257;            /* titles/numerals follow the gold, not pink */
@@ -22,7 +22,7 @@ body{padding:14px;min-height:100vh;background-color:var(--bg);background-image:
   radial-gradient(ellipse at 10% 6%, rgba(56,225,255,.045), transparent 42%),
   radial-gradient(ellipse at 92% 92%, rgba(201,154,46,.13), transparent 55%),
   radial-gradient(ellipse at 50% 108%, rgba(240,194,87,.08), transparent 55%),
-  linear-gradient(180deg, #0c0a07 0%, #08070b 45%, #05050a 100%);
+  linear-gradient(180deg, #1a1220 0%, #150f1c 45%, #100b16 100%);
   background-attachment:fixed}
 body::before{content:'';position:fixed;inset:-10%;pointer-events:none;z-index:-1;
   background:radial-gradient(circle at 50% 42%, rgba(240,194,87,.11), transparent 62%);
@@ -31,7 +31,7 @@ body::before{content:'';position:fixed;inset:-10%;pointer-events:none;z-index:-1
 .wrap{max-width:1500px;margin:0 auto}
 .mono{font-family:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 
-header{background:linear-gradient(180deg,rgba(16,14,18,.96),rgba(9,9,13,.72));
+header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
   border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:14px;
   box-shadow:0 0 26px rgba(240,194,87,.12), inset 0 0 18px rgba(240,194,87,.04)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -46,7 +46,7 @@ header{background:linear-gradient(180deg,rgba(16,14,18,.96),rgba(9,9,13,.72));
 .wallet-btn.on{background:var(--green)}
 
 .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.metric{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(0,0,0,.25));
+.metric{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(38,29,48,.55));
   border:1px solid rgba(240,194,87,.16);border-radius:10px;padding:10px;text-align:center;
   box-shadow:0 0 14px rgba(240,194,87,.07), inset 0 0 12px rgba(240,194,87,.03)}
 .metric .k{font-size:.7rem;color:var(--muted);margin-bottom:5px}
@@ -60,7 +60,7 @@ header{background:linear-gradient(180deg,rgba(16,14,18,.96),rgba(9,9,13,.72));
 @media(max-width:1100px){.grid{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
 
-.panel{background:linear-gradient(180deg,rgba(14,14,20,.94),rgba(9,10,15,.72));
+.panel{background:linear-gradient(180deg,rgba(33,25,42,.95),rgba(20,15,28,.80));
   border:1px solid var(--line);border-radius:12px;padding:12px;overflow:hidden;
   box-shadow:0 0 18px rgba(240,194,87,.09), inset 0 0 22px rgba(240,194,87,.035);
   animation:panelGlow 7s ease-in-out infinite}
@@ -166,7 +166,7 @@ header{background:linear-gradient(180deg,rgba(16,14,18,.96),rgba(9,9,13,.72));
 @keyframes ripple{to{width:300px;height:300px;margin:-150px 0 0 -150px;opacity:0}}
 .orbit{position:absolute;inset:0;animation:spin 18s linear infinite;z-index:2}
 .node{position:absolute;transform:translate(-50%,-50%);font-size:.58rem;padding:2px 6px;border-radius:999px;
-  border:1px solid;background:rgba(0,0,0,.55);white-space:nowrap;transition:opacity .3s}
+  border:1px solid;background:rgba(34,25,44,.78);white-space:nowrap;transition:opacity .3s}
 .node.up{color:var(--green);border-color:rgba(0,255,136,.55)}
 .node.down{color:var(--red);border-color:rgba(255,77,94,.55)}
 .node .p{opacity:.75;margin-right:3px}
@@ -196,7 +196,7 @@ header{background:linear-gradient(180deg,rgba(16,14,18,.96),rgba(9,9,13,.72));
 .chart-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:4px}
 .side-nodes{position:absolute;inset:0;z-index:4;pointer-events:none}
 .side-node{position:absolute;transform:translate(-50%,-50%);font-size:.6rem;padding:3px 8px;border-radius:999px;
-  border:1px solid;background:rgba(4,8,14,.88);white-space:nowrap;box-shadow:0 0 12px rgba(0,0,0,.6),0 0 10px rgba(56,225,255,.18)}
+  border:1px solid;background:rgba(30,22,40,.90);white-space:nowrap;box-shadow:0 0 12px rgba(0,0,0,.6),0 0 10px rgba(56,225,255,.18)}
 .side-node.up{color:var(--green);border-color:rgba(0,255,136,.65)}
 .side-node.down{color:var(--red);border-color:rgba(255,77,94,.65)}
 .side-node.ghost{color:#7f8b99;border-color:rgba(127,139,153,.4);opacity:.75}
@@ -218,7 +218,7 @@ canvas{display:block;width:100%;height:100%}
 .fills i.g{background:var(--green)}
 
 .feed{height:190px;overflow-y:auto;font-size:.7rem;line-height:1.65;padding:8px;border-radius:8px;
-  background:rgba(0,0,0,.32);direction:ltr;text-align:left}
+  background:rgba(38,29,48,.42);direction:ltr;text-align:left}
 .feed::-webkit-scrollbar{width:4px}
 .feed::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:4px}
 .feed .t{color:var(--cyan)} .feed .up{color:var(--green)} .feed .down{color:var(--red)} .feed .m{color:var(--muted)}
@@ -230,7 +230,7 @@ canvas{display:block;width:100%;height:100%}
 .qbar .fill{height:100%;border-radius:99px;transition:width .6s}
 
 .small-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
-.small{background:rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:8px}
+.small{background:rgba(38,29,48,.42);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:8px}
 .small .k{font-size:.66rem;color:var(--muted)} .small .v{font-size:.9rem;font-weight:800;color:var(--cyan);margin-top:3px}
 
 .positions{margin-top:10px;font-size:.7rem;max-height:170px;overflow:auto}
@@ -242,7 +242,7 @@ canvas{display:block;width:100%;height:100%}
 
 footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;line-height:1.7}
 .risk-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:12px}
-.chip{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:7px 9px}
+.chip{background:rgba(38,29,48,.48);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:7px 9px}
 .chip span{display:block;font-size:.62rem;color:var(--muted)}
 .chip b{font-size:.88rem;color:var(--cyan);direction:ltr;display:block;margin-top:2px}
 .chip b.warn{color:var(--amber)} .chip b.bad{color:var(--red)} .chip b.good{color:var(--green)}
@@ -279,9 +279,9 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 
 /* wallet picker sheet */
 #wsheet{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center}
-#wsheet .wsheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
+#wsheet .wsheet-bg{position:absolute;inset:0;background:rgba(18,10,26,.66);backdrop-filter:blur(3px)}
 #wsheet .wsheet-card{position:relative;width:min(430px,94vw);margin:0 0 12px;padding:16px 16px 12px;border-radius:16px;
-  background:linear-gradient(180deg,#0d1420,#070a12);border:1px solid rgba(56,225,255,.28);
+  background:linear-gradient(180deg,#241a30,#160f20);border:1px solid rgba(56,225,255,.28);
   box-shadow:0 0 40px rgba(56,225,255,.14),0 0 90px rgba(255,180,40,.10);font-size:.9rem}
 #wsheet .wsheet-h{font-weight:800;color:#38e1ff;margin-bottom:4px}
 #wsheet .wsheet-s{font-size:.72rem;color:#8aa0b4;line-height:1.6;margin-bottom:12px}
