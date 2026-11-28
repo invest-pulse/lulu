@@ -36,8 +36,8 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
   box-shadow:0 0 26px rgba(240,194,87,.12), inset 0 0 18px rgba(240,194,87,.04)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px}
-.logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--magenta));
-  color:#000;font-weight:900;display:grid;place-items:center;font-size:12px}
+.logo{width:42px;height:42px;display:grid;place-items:center;flex:0 0 42px;
+  filter:drop-shadow(0 0 10px rgba(240,194,87,.55))}
 .title{font-size:1.05rem;font-weight:800;letter-spacing:.5px;color:var(--cyan)}
 .subtitle{font-size:.72rem;color:var(--muted);letter-spacing:.6px}
 .clock{font-size:.78rem;color:var(--cyan)}
@@ -301,7 +301,38 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
   <header>
     <div class="top">
       <div class="brand">
-        <div class="logo">ذك</div>
+        <div class="logo"><svg width="42" height="42" viewBox="0 0 96 96" aria-label="المتداول الذكي">
+          <defs>
+            <linearGradient id="lgGold" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffe9a8"/><stop offset="45%" stop-color="#f0c257"/>
+              <stop offset="100%" stop-color="#a8760f"/>
+            </linearGradient>
+            <radialGradient id="lgCore" cx="35%" cy="30%">
+              <stop offset="0%" stop-color="#fff6d6"/><stop offset="55%" stop-color="#e8b23c"/>
+              <stop offset="100%" stop-color="#8a5c07"/>
+            </radialGradient>
+          </defs>
+          <circle cx="48" cy="48" r="44" fill="url(#lgCore)"/>
+          <circle cx="48" cy="48" r="44" fill="none" stroke="rgba(255,240,190,.5)" stroke-width="1.2"/>
+          <g fill="#fffbe9">
+            <circle cx="86" cy="48" r="2.1"/><circle cx="82.5" cy="58.6" r="2.1"/><circle cx="74.6" cy="64.2" r="2.1"/>
+            <circle cx="73.1" cy="74.9" r="2.1"/><circle cx="63.3" cy="80.7" r="2.1"/><circle cx="57.7" cy="81.7" r="2.1"/>
+            <circle cx="48" cy="86" r="2.1"/><circle cx="38.3" cy="81.7" r="2.1"/><circle cx="32.7" cy="80.7" r="2.1"/>
+            <circle cx="22.9" cy="74.9" r="2.1"/><circle cx="21.4" cy="64.2" r="2.1"/><circle cx="13.5" cy="58.6" r="2.1"/>
+            <circle cx="10" cy="48" r="2.1"/><circle cx="13.5" cy="37.4" r="2.1"/><circle cx="21.4" cy="31.8" r="2.1"/>
+            <circle cx="22.9" cy="21.1" r="2.1"/><circle cx="32.7" cy="15.3" r="2.1"/><circle cx="38.3" cy="14.3" r="2.1"/>
+            <circle cx="48" cy="10" r="2.1"/><circle cx="57.7" cy="14.3" r="2.1"/><circle cx="63.3" cy="15.3" r="2.1"/>
+            <circle cx="73.1" cy="21.1" r="2.1"/>
+          </g>
+          <g stroke="#3a2606" stroke-width="3.4" stroke-linecap="round">
+            <line x1="36" y1="56" x2="36" y2="70"/><line x1="48" y1="46" x2="48" y2="62"/><line x1="60" y1="38" x2="60" y2="54"/>
+          </g>
+          <g stroke="url(#lgGold)" stroke-width="7" stroke-linecap="round">
+            <line x1="36" y1="60" x2="36" y2="66"/><line x1="48" y1="50" x2="48" y2="58"/><line x1="60" y1="42" x2="60" y2="50"/>
+          </g>
+          <path d="M30 62 L44 48 L54 54 L66 36" fill="none" stroke="#fffdf2" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="66" cy="36" r="3.4" fill="#fffdf2"/>
+        </svg></div>
         <div>
           <div class="title">المتداول الذكي <span dir="ltr" style="letter-spacing:1px">TURNOVER</span></div>
           <div class="subtitle">POLYMARKET · UP / DOWN · 5M CRYPTO</div>
