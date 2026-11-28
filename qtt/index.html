@@ -287,7 +287,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
           <div class="subtitle">POLYMARKET · UP / DOWN · 5M CRYPTO</div>
         </div>
       </div>
-      <div class="clock mono" id="utc-clock">--:--:-- UTC</div>
+      <div class="clock mono" id="utc-clock">--:--:-- باريس</div>
       <a href="https://app.hyperliquid.xyz/trade" target="_blank" style="text-decoration:none;border:1px solid rgba(0,243,255,.5);color:#00f3ff;padding:8px 12px;border-radius:9px;font-size:.78rem">Hyperliquid ↗</a>
       <button class="wallet-btn" id="wallet-btn">ربط المحفظة / Connect Wallet</button>
     </div>
@@ -511,10 +511,18 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 </div>
 
 <script>
+function parisHHMM(ts){
+  if(!ts) return '--:--';
+  var iso = String(ts).replace(' UTC','Z').replace(' ', 'T');
+  var d = new Date(iso);
+  if(isNaN(d)) return String(ts).substr(11, 5);
+  return d.toLocaleTimeString('fr-FR', {timeZone:'Europe/Paris', hour12:false, hour:'2-digit', minute:'2-digit'});
+}
+
 function tickClock(){
   var d = new Date();
   var el = document.getElementById('utc-clock');
-  if(el) el.textContent = d.toISOString().substr(11,8) + ' UTC';
+  if(el) el.textContent = d.toLocaleTimeString('fr-FR', {timeZone:'Europe/Paris', hour12:false}) + ' · باريس';
 }
 setInterval(tickClock, 1000); tickClock();
 
@@ -1341,7 +1349,7 @@ async function loadST() {
     var b = d.best || {};
 
     document.getElementById('st-meta').textContent =
-      (d.coin || '') + ' · ' + String(d.updated_at || '').substr(11, 8) + ' UTC';
+      (d.coin || '') + ' · ' + parisHHMM(d.updated_at) + ' باريس';
 
     document.getElementById('stStats').innerHTML = [
       ['Length', b.length], ['Mult', b.mult],
