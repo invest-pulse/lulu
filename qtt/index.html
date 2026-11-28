@@ -199,7 +199,9 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
 .chart-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:4px}
 .side-nodes{position:absolute;inset:0;z-index:4;pointer-events:none;
   transform-origin:50% 50%;animation:orbitSpin 46s linear infinite}
-.side-node{position:absolute;transform:translate(-50%,-50%);animation:nodeCounter 46s linear infinite;font-size:.6rem;padding:3px 8px;border-radius:999px;
+.side-node{position:absolute;transform:translate(-50%,-50%);animation:nodeCounter 46s linear infinite;
+  width:56px;height:56px;border-radius:50%;padding:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:1px;font-size:.5rem;line-height:1.15;text-align:center;
   border:1px solid;background:rgba(30,22,40,.90);white-space:nowrap;box-shadow:0 0 12px rgba(0,0,0,.6),0 0 10px rgba(56,225,255,.18)}
 .side-node.up{color:var(--green);border-color:rgba(0,255,136,.65)}
 .side-node.down{color:var(--red);border-color:rgba(255,77,94,.65)}
@@ -965,12 +967,12 @@ function renderSideThreads(items, ghostMode) {
   var n = Math.max(1, shown.length);
 
   // دائرتان حقيقيتان على الشاشة (مش بيضاويتين): نصف القطر بالبكسل ثم يُحوَّل لوحدات الـviewBox
-  var _mk = (window.matchMedia && window.matchMedia('(max-width:520px)').matches) ? 0.84 : 1;
+  var _mk = (window.matchMedia && window.matchMedia('(max-width:520px)').matches) ? 1.02 : 1;
   var _baseR = Math.min(_tw, _th) * 0.395 * _mk;
   shown.forEach(function(it, i) {
     var angle = -Math.PI / 2 + (i / n) * Math.PI * 2;
     var outer = (i % 2 === 0);
-    var Rpx = outer ? _baseR : _baseR * 0.72;
+    var Rpx = outer ? _baseR : _baseR * 0.78;
     var x = 50 + (Rpx * Math.cos(angle)) * 100 / _tw;
     var y = 50 + (Rpx * Math.sin(angle)) * 100 / _th;
     var ghost = it.kind === 'ghost' || ghostMode;
@@ -1020,9 +1022,8 @@ function renderSideThreads(items, ghostMode) {
 
     var icon = it.kind === 'pump' ? '◆' : (it.up ? '▲' : '▼');
     var badge = it.partial ? ' ½' : '';
-    node.innerHTML = icon + ' ' + it.label +
-      ' <span class="px">' + priceTxt + '</span>' + badge +
-      '<span class="dot"></span>';
+    node.innerHTML = '<span class="sym">' + icon + ' ' + String(it.label).slice(0, 4) + '</span>' +
+      '<span class="px">' + priceTxt + '</span>' + badge;
     node.style.animationDelay = _phase;
     box.appendChild(node);
   });
