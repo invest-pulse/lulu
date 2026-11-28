@@ -511,6 +511,13 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 </div>
 
 <script>
+function parisFull(ts){
+  var d = new Date(ts);
+  if(isNaN(d)) return '';
+  return d.toLocaleString('fr-FR', {timeZone:'Europe/Paris', month:'2-digit', day:'2-digit',
+    hour:'2-digit', minute:'2-digit', hour12:false}).replace(',', '');
+}
+
 function parisHHMM(ts){
   if(!ts) return '--:--';
   var iso = String(ts).replace(' UTC','Z').replace(' ', 'T');
@@ -640,7 +647,7 @@ async function refresh(){
     document.getElementById('avgpnl').textContent = money(Number(d.avg_pnl_per_trade||0));
 
     document.getElementById('run-status').textContent =
-      'آخر تحديث: ' + new Date(d.updated_at||Date.now()).toLocaleTimeString('ar-EG') +
+      'آخر تحديث: ' + new Date(d.updated_at||Date.now()).toLocaleTimeString('fr-FR', {timeZone:'Europe/Paris', hour12:false}) + ' باريس' +
       ' · ROI: ' + Number(d.roi_pct||0).toFixed(2) + '%';
 
     document.getElementById('shell-state').textContent =
@@ -671,7 +678,7 @@ function renderPositions(rows){
   var tb = document.getElementById('pos');
   if(!rows.length){ tb.innerHTML = '<tr><td colspan="6" style="color:#8b8ba7">لا مراكز مفتوحة حالياً</td></tr>'; return; }
   tb.innerHTML = rows.slice(-10).reverse().map(function(p){
-    var t = (p.opened_at||'').substr(11,8);
+    var t = parisHHMM(p.opened_at);
     var cls = p.outcome==='UP'?'dir-up':'dir-down';
     var arrow = p.outcome==='UP'?'▲':'▼';
     return '<tr><td>'+t+'</td><td>'+(p.asset||'').toUpperCase()+'</td>'+
@@ -697,7 +704,7 @@ function renderQBars(d){
 
 var traceLines = [];
 function addTrace(d){
-  var t = new Date().toISOString().substr(11,8);
+  var t = new Date().toLocaleTimeString('fr-FR', {timeZone:'Europe/Paris', hour12:false});
   var msg = 'balance ' + money(Number(d.current_balance||0)) +
             ' · open ' + (d.trades_open||0) +
             ' · realized ' + money(Number(d.realized_pnl||0));
@@ -708,7 +715,7 @@ function addTrace(d){
 
 function addTradeRow(asset, side, price, stake){
   var el = document.getElementById('trades');
-  var t = new Date().toISOString().substr(11,8);
+  var t = new Date().toLocaleTimeString('fr-FR', {timeZone:'Europe/Paris', hour12:false});
   var cls = side==='UP'?'up':'down';
   var div = document.createElement('div');
   div.className = 'row';
@@ -725,7 +732,7 @@ function seedTrades(d) {
   if (!el) return;
 
   (d.recent_settled || []).slice(-8).forEach(function(p) {
-    var t = (p.closed_at || p.opened_at || '').substr(11, 8);
+    var t = parisHHMM(p.closed_at || p.opened_at || '');
     var pnl = Number(p.pnl_usd || 0);
     var cls = pnl > 0 ? 'up' : 'down';
     var div = document.createElement('div');
@@ -1445,7 +1452,7 @@ function drawEquity(pts){
   ctx.fillText('$' + last.toFixed(2), W-100, 12);
   var el = document.getElementById('eq-meta');
   if(el) el.textContent = 'تراكمي · ' + pts.length + ' نقطة · منذ ' +
-    new Date(pts[0].t).toISOString().substr(5,11).replace('T',' ') + ' UTC';
+    parisFull(pts[0].t) + ' باريس';
 }
 
 async function loadEquity(){
@@ -1592,7 +1599,7 @@ function renderEvents(up, hs){
   if(!evs.length){ el.innerHTML = '<div class="hint">لا أحداث بعد</div>'; return; }
   el.innerHTML = evs.slice(0,30).map(function(e){
     var cls = e.pnl >= 0 ? 'up' : 'down';
-    var time = (e.t||'').substr(11,8);
+    var time = parisHHMM(e.t);
     return '<div class="ev"><span>'+time+' · '+e.txt+'</span>' +
       '<b class="mono '+cls+'">'+(e.pnl>=0?'+':'')+e.pnl.toFixed(2)+'</b></div>';
   }).join('');

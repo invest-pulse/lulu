@@ -1,5 +1,5 @@
 {
-  "balance": 962.2130643443784,
+  "balance": 966.9728235395063,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -28,22 +28,6 @@
       "opened_at": "2026-11-28T18:54:56.541199+00:00",
       "peak_mark": 0.009456,
       "score": 68.3,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "XMR",
-      "side": "LONG",
-      "entry": 433.446672,
-      "notional": 34.47693223170896,
-      "margin": 4.659044896176886,
-      "leverage": 7.4,
-      "opened_at": "2026-11-28T18:55:51.358994+00:00",
-      "peak_mark": 437.81,
-      "score": 75.0,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -1811,6 +1795,22 @@
       "pnl_usd": -0.3496,
       "close_reason": "SL",
       "closed_at": "2026-11-28T19:14:18.391485+00:00"
+    },
+    {
+      "coin": "XMR",
+      "side": "LONG",
+      "entry": 433.446672,
+      "notional": 34.47693223170896,
+      "margin": 4.659044896176886,
+      "leverage": 7.4,
+      "opened_at": "2026-11-28T18:55:51.358994+00:00",
+      "peak_mark": 437.81,
+      "score": 75.0,
+      "settled": true,
+      "exit_price": 435.102962,
+      "pnl_usd": 0.1007,
+      "close_reason": "TRAIL",
+      "closed_at": "2026-11-28T19:16:42.556080+00:00"
     }
   ],
   "params": {
@@ -1847,7 +1847,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 1,
+  "consecutive_losses": 0,
   "pause_until": 1795891870.98419,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,

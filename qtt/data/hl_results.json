@@ -1,18 +1,18 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 962.21,
-  "equity": 995.18,
-  "realized_pnl": -3.7845,
+  "current_balance": 966.97,
+  "equity": 995.28,
+  "realized_pnl": -3.6838,
   "withdrawn": 0.0,
-  "net_profit": -3.78,
-  "roi_pct": -0.378,
-  "trades_open": 8,
-  "trades_closed": 105,
-  "wins": 32,
+  "net_profit": -3.68,
+  "roi_pct": -0.368,
+  "trades_open": 7,
+  "trades_closed": 106,
+  "wins": 33,
   "losses": 73,
-  "win_rate_pct": 30.48,
-  "realized_today": -3.7845,
-  "consecutive_losses": 1,
+  "win_rate_pct": 31.13,
+  "realized_today": -3.6838,
+  "consecutive_losses": 0,
   "paused_until": null,
   "params": {
     "stake_pct": 0.005,
@@ -92,22 +92,6 @@
       "closed_at": null
     },
     {
-      "coin": "XMR",
-      "side": "LONG",
-      "entry": 433.446672,
-      "notional": 34.47693223170896,
-      "margin": 4.659044896176886,
-      "leverage": 7.4,
-      "opened_at": "2026-11-28T18:55:51.358994+00:00",
-      "peak_mark": 437.81,
-      "score": 75.0,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
       "coin": "ZRO",
       "side": "SHORT",
       "entry": 1.05918812,
@@ -147,7 +131,7 @@
       "margin": 3.7696044205457655,
       "leverage": 5.7,
       "opened_at": "2026-11-28T18:57:40.178862+00:00",
-      "peak_mark": 0.75358,
+      "peak_mark": 0.75415,
       "score": 64.7,
       "settled": false,
       "exit_price": 0.0,
@@ -189,22 +173,6 @@
     }
   ],
   "recent_closed": [
-    {
-      "coin": "BNB",
-      "side": "SHORT",
-      "entry": 550.814815,
-      "notional": 26.495724867096044,
-      "margin": 4.139957010483757,
-      "leverage": 6.4,
-      "opened_at": "2026-11-28T17:46:27.552338+00:00",
-      "peak_mark": 550.814815,
-      "score": 68.8,
-      "settled": true,
-      "exit_price": 552.370452,
-      "pnl_usd": -0.0987,
-      "close_reason": "TIME",
-      "closed_at": "2026-11-28T18:46:45.332809+00:00"
-    },
     {
       "coin": "INIT",
       "side": "LONG",
@@ -348,7 +316,23 @@
       "pnl_usd": -0.3496,
       "close_reason": "SL",
       "closed_at": "2026-11-28T19:14:18.391485+00:00"
+    },
+    {
+      "coin": "XMR",
+      "side": "LONG",
+      "entry": 433.446672,
+      "notional": 34.47693223170896,
+      "margin": 4.659044896176886,
+      "leverage": 7.4,
+      "opened_at": "2026-11-28T18:55:51.358994+00:00",
+      "peak_mark": 437.81,
+      "score": 75.0,
+      "settled": true,
+      "exit_price": 435.102962,
+      "pnl_usd": 0.1007,
+      "close_reason": "TRAIL",
+      "closed_at": "2026-11-28T19:16:42.556080+00:00"
     }
   ],
-  "updated_at": "2026-11-28T19:14:18.394707+00:00"
+  "updated_at": "2026-11-28T19:16:42.559457+00:00"
 }
