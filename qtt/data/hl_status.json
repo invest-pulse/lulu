@@ -1,12 +1,12 @@
 {
-  "cycle": 235,
-  "updated_at": "2026-11-29T03:00:16.555396+00:00",
+  "cycle": 240,
+  "updated_at": "2026-11-29T03:02:31.186383+00:00",
   "paused": false,
   "scanned": 36,
   "opened": 0,
   "closed": 0,
-  "balance": 939.2,
-  "open": 4,
+  "balance": 923.12,
+  "open": 5,
   "closed_total": 314,
   "params": {
     "stake_pct": 0.015,
@@ -46,85 +46,85 @@
     {
       "coin": "BTC",
       "signal": "SKIP",
-      "score": 80.0,
-      "mark": 59317.0,
-      "ret5m": 0.0,
-      "funding": -3.0023e-06,
-      "vol24": 1242.8
-    },
-    {
-      "coin": "ETH",
-      "signal": "SKIP",
-      "score": 77.1,
-      "mark": 1645.0,
-      "ret5m": 0.0,
-      "funding": 9.3344e-06,
-      "vol24": 262.4
+      "score": 80.2,
+      "mark": 59366.0,
+      "ret5m": 0.05,
+      "funding": -4.8825e-06,
+      "vol24": 1243.7
     },
     {
       "coin": "HYPE",
       "signal": "SKIP",
-      "score": 76.6,
-      "mark": 62.546,
-      "ret5m": 0.0,
-      "funding": -6.8085e-06,
-      "vol24": 206.8
+      "score": 77.5,
+      "mark": 62.7196,
+      "ret5m": 0.19,
+      "funding": 1.25e-05,
+      "vol24": 206.9
+    },
+    {
+      "coin": "ETH",
+      "signal": "SKIP",
+      "score": 77.4,
+      "mark": 1647.1,
+      "ret5m": 0.07,
+      "funding": 1.17092e-05,
+      "vol24": 262.5
     },
     {
       "coin": "ZEC",
-      "signal": "SKIP",
-      "score": 75.8,
-      "mark": 726.9884,
-      "ret5m": -0.04,
-      "funding": 1.19695e-05,
-      "vol24": 134.1
-    },
-    {
-      "coin": "PEOPLE",
       "signal": "LONG",
-      "score": 72.6,
-      "mark": 0.005184,
-      "ret5m": 1.15,
+      "score": 76.6,
+      "mark": 731.64,
+      "ret5m": 0.2,
       "funding": 1.25e-05,
-      "vol24": 2.4
+      "vol24": 134.5
     },
     {
       "coin": "TRUMP",
-      "signal": "SKIP",
-      "score": 72.4,
-      "mark": 0.75649,
-      "ret5m": 0.02,
-      "funding": -6.45627e-05,
+      "signal": "LONG",
+      "score": 75.4,
+      "mark": 0.76356,
+      "ret5m": 0.61,
+      "funding": -5.48245e-05,
       "vol24": 29.2
+    },
+    {
+      "coin": "SOL",
+      "signal": "SKIP",
+      "score": 75.2,
+      "mark": 70.579,
+      "ret5m": 0.1,
+      "funding": 1.20891e-05,
+      "vol24": 86.4
     },
     {
       "coin": "OP",
       "signal": "SKIP",
-      "score": 71.0,
-      "mark": 0.06687,
-      "ret5m": 0.25,
+      "score": 72.5,
+      "mark": 0.06745,
+      "ret5m": 0.57,
       "funding": 1.25e-05,
       "vol24": 8.7
     },
     {
       "coin": "NEAR",
       "signal": "SKIP",
-      "score": 71.0,
-      "mark": 2.9404,
-      "ret5m": 0.0,
+      "score": 71.8,
+      "mark": 2.9475,
+      "ret5m": 0.16,
       "funding": 1.25e-05,
       "vol24": 15.6
     }
   ],
   "summary": {
     "starting_balance": 1000.0,
-    "current_balance": 939.2,
-    "equity": 980.54,
+    "current_balance": 923.12,
+    "equity": 980.49,
     "realized_pnl": -15.2741,
     "withdrawn": 0.0,
     "net_profit": -15.27,
     "roi_pct": -1.527,
-    "trades_open": 4,
+    "trades_open": 5,
     "trades_closed": 314,
     "wins": 116,
     "losses": 198,
@@ -233,8 +233,24 @@
         "margin": 16.263545953186384,
         "leverage": 7.7,
         "opened_at": "2026-11-29T02:07:10.565873+00:00",
-        "peak_mark": 728.1522,
+        "peak_mark": 731.64,
         "score": 76.4,
+        "settled": false,
+        "exit_price": 0.0,
+        "pnl_usd": 0.0,
+        "close_reason": null,
+        "closed_at": null
+      },
+      {
+        "coin": "TRUMP",
+        "side": "LONG",
+        "entry": 0.761372244,
+        "notional": 120.20188974795519,
+        "margin": 16.026918633060692,
+        "leverage": 7.5,
+        "opened_at": "2026-11-29T03:02:09.991285+00:00",
+        "peak_mark": 0.76356,
+        "score": 75.4,
         "settled": false,
         "exit_price": 0.0,
         "pnl_usd": 0.0,
@@ -404,6 +420,6 @@
         "closed_at": "2026-11-29T02:59:23.683966+00:00"
       }
     ],
-    "updated_at": "2026-11-29T03:00:16.555598+00:00"
+    "updated_at": "2026-11-29T03:02:31.186513+00:00"
   }
 }
