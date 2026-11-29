@@ -381,6 +381,22 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     .hero-shell .hubs .side-node{width:48px;height:48px;font-size:.42rem}
   }
   </style>
+
+  <style>
+  .health-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;
+    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:8px 10px}
+  .health-bar .hb{display:flex;align-items:center;gap:5px;font-size:.72rem;color:#8b8ba7}
+  .health-bar .hb b{color:#e9e6f5;font-size:.74rem}
+  .health-bar .dot{width:8px;height:8px;border-radius:50%;background:#39f5a1;box-shadow:0 0 8px #39f5a1;animation:dotPulse 1.8s ease-in-out infinite}
+  .health-bar .dot.bad{background:#ff5d6c;box-shadow:0 0 8px #ff5d6c}
+  .health-bar .kill{margin-inline-start:auto;text-decoration:none;font-size:.72rem;font-weight:900;color:#ff8f99;
+    border:1px solid rgba(255,93,108,.55);border-radius:9px;padding:6px 10px;background:rgba(255,93,108,.10)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .stats-grid .st{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:9px 10px}
+  .stats-grid .st .k{font-size:.66rem;color:#8b8ba7;margin-bottom:3px}
+  .stats-grid .st .v{font-size:.95rem;font-weight:900}
+  @media(max-width:560px){ .stats-grid{grid-template-columns:repeat(2,1fr)} }
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -439,6 +455,16 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     <div class="runline">
       <span id="run-status">حساب كراكن الحقيقي — تحديث كل دقيقة</span>
       <span class="badge" style="border-color:rgba(255,93,108,.6);color:#ff8f99;background:rgba(255,93,108,.10)">🔴 LIVE — أموال حقيقية</span>
+    </div>
+
+    <div class="health-bar" id="healthBar">
+      <div class="hb"><span class="dot" id="hb_dot"></span><b id="hb_state">جارٍ الفحص…</b></div>
+      <div class="hb"><span>آخر نبضة</span><b class="mono" id="hb_age">—</b></div>
+      <div class="hb"><span>أخطاء</span><b class="mono" id="hb_err">0</b></div>
+      <div class="hb"><span>مدة التشغيل</span><b class="mono" id="hb_up">—</b></div>
+      <div class="hb"><span>الوضع</span><b id="hb_mode">—</b></div>
+      <a class="kill" href="https://t.me/Miro02_bot?text=%D8%A3%D9%88%D9%82%D9%81%20%D9%83%D8%B1%D8%A7%D9%83%D9%86" target="_blank">⛔ إيقاف طارئ</a>
+    
     </div>
 
     
@@ -533,6 +559,16 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
         <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — KRAKEN</div>
         <canvas id="krakenEq"></canvas>
+      </div>
+      <div class="stats-grid" id="krakenStats">
+        <div class="st"><div class="k">صفقات مغلقة</div><div class="v mono" id="st_trades">0</div></div>
+        <div class="st"><div class="k">نسبة النجاح</div><div class="v mono" id="st_wr">—</div></div>
+        <div class="st"><div class="k">Profit Factor</div><div class="v mono" id="st_pf">—</div></div>
+        <div class="st"><div class="k">التوقع/صفقة</div><div class="v mono" id="st_exp">—</div></div>
+        <div class="st"><div class="k">متوسط ربح</div><div class="v mono" id="st_aw">—</div></div>
+        <div class="st"><div class="k">متوسط خسارة</div><div class="v mono" id="st_al">—</div></div>
+        <div class="st"><div class="k">أقصى تراجع</div><div class="v mono" id="st_dd">—</div></div>
+        <div class="st"><div class="k">رسوم مدفوعة</div><div class="v mono" id="st_fee">—</div></div>
       </div>
       <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
       <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px">
@@ -1446,6 +1482,54 @@ async function updateOrbits() {
 }
 
 
+
+
+/* ===== صحة البوت + الإحصاءات ===== */
+function _ago(iso){
+  var t = new Date(iso).getTime(); if(!t) return '—';
+  var s = Math.max(0, (Date.now()-t)/1000);
+  if(s < 90) return Math.round(s) + ' ث';
+  if(s < 5400) return Math.round(s/60) + ' د';
+  return (s/3600).toFixed(1) + ' س';
+}
+function _dur(sec){
+  sec = Number(sec||0);
+  if(sec < 3600) return Math.round(sec/60) + ' د';
+  return (sec/3600).toFixed(1) + ' س';
+}
+async function loadHealth(){
+  try{
+    var st = await (await fetch(DATA_BASE + 'data/kraken_status.json?t='+Date.now(),{cache:'no-store'})).json();
+    var age = (Date.now() - new Date(st.updated_at).getTime())/1000;
+    var dot = document.getElementById('hb_dot');
+    var ok = age < 180 && !st.kill;
+    if(dot) dot.className = 'dot' + (ok ? '' : ' bad');
+    document.getElementById('hb_state').textContent = st.kill ? 'متوقف (KILL)' : (age < 180 ? 'البوت حي' : 'لا نبضة!');
+    document.getElementById('hb_age').textContent = _ago(st.updated_at);
+    document.getElementById('hb_err').textContent = st.errors || 0;
+    document.getElementById('hb_up').textContent = _dur(st.uptime_s);
+    document.getElementById('hb_mode').textContent = st.armed ? 'حي 🔴' : 'ورقي';
+  }catch(e){
+    var d2 = document.getElementById('hb_dot'); if(d2) d2.className = 'dot bad';
+    var s2 = document.getElementById('hb_state'); if(s2) s2.textContent = 'تعذر القراءة';
+  }
+  try{
+    var k = await (await fetch(DATA_BASE + 'data/kraken_stats.json?t='+Date.now(),{cache:'no-store'})).json();
+    var g = function(id,v){ var el = document.getElementById(id); if(el) el.textContent = v; };
+    g('st_trades', k.trades || 0);
+    g('st_wr', k.trades ? (k.winrate.toFixed(1) + '%') : '—');
+    g('st_pf', k.trades ? Number(k.profit_factor).toFixed(2) : '—');
+    g('st_exp', k.trades ? (k.expectancy >= 0 ? '+' : '') + '$' + Number(k.expectancy).toFixed(3) : '—');
+    g('st_aw', k.wins ? '$' + Number(k.avg_win).toFixed(3) : '—');
+    g('st_al', k.losses ? '$' + Number(k.avg_loss).toFixed(3) : '—');
+    g('st_dd', Number(k.max_drawdown_pct||0).toFixed(2) + '%');
+    g('st_fee', '$' + Number(k.fees||0).toFixed(3));
+    var pf = document.getElementById('st_pf');
+    if(pf && k.trades) pf.style.color = Number(k.profit_factor) >= 1 ? '#39f5a1' : '#ff5d6c';
+  }catch(e){}
+}
+loadHealth();
+setInterval(loadHealth, 30000);
 
 /* ===== كراكن ورقي (PAPER) ===== */
 async function loadKrakenPaper(){
