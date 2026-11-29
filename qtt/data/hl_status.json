@@ -1,12 +1,12 @@
 {
-  "cycle": 117,
-  "updated_at": "2026-11-29T02:05:20.486976+00:00",
+  "cycle": 121,
+  "updated_at": "2026-11-29T02:07:10.572561+00:00",
   "paused": false,
   "scanned": 36,
-  "opened": 0,
+  "opened": 1,
   "closed": 0,
-  "balance": 954.48,
-  "open": 3,
+  "balance": 938.16,
+  "open": 4,
   "closed_total": 310,
   "params": {
     "stake_pct": 0.015,
@@ -44,87 +44,87 @@
   },
   "candidates": [
     {
-      "coin": "BTC",
-      "signal": "SKIP",
-      "score": 77.5,
-      "mark": 59253.0,
-      "ret5m": 0.0,
-      "funding": -1.0502e-05,
-      "vol24": 1252.4
-    },
-    {
-      "coin": "ETH",
-      "signal": "SKIP",
-      "score": 77.1,
-      "mark": 1643.27,
-      "ret5m": -0.01,
-      "funding": 1.01028e-05,
-      "vol24": 258.0
-    },
-    {
       "coin": "HYPE",
       "signal": "SKIP",
-      "score": 76.7,
-      "mark": 62.399,
-      "ret5m": 0.02,
+      "score": 77.6,
+      "mark": 62.512,
+      "ret5m": 0.2,
       "funding": 1.25e-05,
-      "vol24": 205.1
+      "vol24": 205.3
     },
     {
       "coin": "ZEC",
-      "signal": "SKIP",
-      "score": 75.7,
-      "mark": 723.93,
-      "ret5m": -0.01,
+      "signal": "LONG",
+      "score": 76.4,
+      "mark": 724.95,
+      "ret5m": 0.16,
       "funding": 1.25e-05,
-      "vol24": 132.3
+      "vol24": 132.5
+    },
+    {
+      "coin": "SOL",
+      "signal": "SKIP",
+      "score": 75.6,
+      "mark": 70.635,
+      "ret5m": 0.19,
+      "funding": -6.899e-06,
+      "vol24": 86.0
     },
     {
       "coin": "XMR",
       "signal": "SKIP",
       "score": 74.9,
-      "mark": 424.78,
-      "ret5m": -0.0,
-      "funding": -5.67502e-05,
+      "mark": 424.8,
+      "ret5m": 0.0,
+      "funding": -4.49684e-05,
       "vol24": 94.7
-    },
-    {
-      "coin": "SOL",
-      "signal": "SKIP",
-      "score": 74.8,
-      "mark": 70.5341,
-      "ret5m": 0.02,
-      "funding": -8.0298e-06,
-      "vol24": 85.9
     },
     {
       "coin": "TRUMP",
       "signal": "SKIP",
       "score": 74.0,
-      "mark": 0.76688,
-      "ret5m": -0.35,
-      "funding": -6.37305e-05,
+      "mark": 0.76393,
+      "ret5m": -0.34,
+      "funding": -7.32687e-05,
       "vol24": 28.8
     },
     {
-      "coin": "PEOPLE",
+      "coin": "WLFI",
       "signal": "SKIP",
-      "score": 73.7,
-      "mark": 0.004843,
-      "ret5m": -1.4,
-      "funding": 7.4209e-06,
-      "vol24": 2.2
+      "score": 73.6,
+      "mark": 0.017422,
+      "ret5m": -3.11,
+      "funding": -0.000136579,
+      "vol24": 94.1
+    },
+    {
+      "coin": "PUMP",
+      "signal": "LONG",
+      "score": 71.3,
+      "mark": 0.002576,
+      "ret5m": 0.47,
+      "funding": 1.25e-05,
+      "vol24": 6.3
+    },
+    {
+      "coin": "FARTCOIN",
+      "signal": "SKIP",
+      "score": 71.3,
+      "mark": 0.07776,
+      "ret5m": 0.18,
+      "funding": 1.25e-05,
+      "vol24": 12.0
     }
   ],
   "summary": {
     "starting_balance": 1000.0,
-    "current_balance": 954.48,
-    "equity": 979.55,
+    "current_balance": 938.16,
+    "equity": 979.5,
     "realized_pnl": -16.5304,
     "withdrawn": 0.0,
     "net_profit": -16.53,
     "roi_pct": -1.653,
-    "trades_open": 3,
+    "trades_open": 4,
     "trades_closed": 310,
     "wins": 114,
     "losses": 196,
@@ -219,6 +219,22 @@
         "opened_at": "2026-11-29T02:03:51.936992+00:00",
         "peak_mark": 424.45509200000004,
         "score": 79.4,
+        "settled": false,
+        "exit_price": 0.0,
+        "pnl_usd": 0.0,
+        "close_reason": null,
+        "closed_at": null
+      },
+      {
+        "coin": "ZEC",
+        "side": "LONG",
+        "entry": 725.09499,
+        "notional": 125.22930383953516,
+        "margin": 16.263545953186384,
+        "leverage": 7.7,
+        "opened_at": "2026-11-29T02:07:10.565873+00:00",
+        "peak_mark": 725.09499,
+        "score": 76.4,
         "settled": false,
         "exit_price": 0.0,
         "pnl_usd": 0.0,
@@ -388,6 +404,6 @@
         "closed_at": "2026-11-29T02:04:25.478894+00:00"
       }
     ],
-    "updated_at": "2026-11-29T02:05:20.487097+00:00"
+    "updated_at": "2026-11-29T02:07:10.572682+00:00"
   }
 }
