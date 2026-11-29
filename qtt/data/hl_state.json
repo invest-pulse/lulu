@@ -1,5 +1,5 @@
 {
-  "balance": 926.8351569446155,
+  "balance": 941.465410941671,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -108,22 +108,6 @@
       "opened_at": "2026-11-29T01:18:17.957457+00:00",
       "peak_mark": 724.19481,
       "score": 77.1,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "ONDO",
-      "side": "LONG",
-      "entry": 0.294038796,
-      "notional": 120.25257663693796,
-      "margin": 16.03367688492506,
-      "leverage": 7.5,
-      "opened_at": "2026-11-29T01:34:56.364287+00:00",
-      "peak_mark": 0.29478,
-      "score": 75.2,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -4947,6 +4931,22 @@
       "pnl_usd": 0.0035,
       "close_reason": "TIME",
       "closed_at": "2026-11-29T01:36:12.871767+00:00"
+    },
+    {
+      "coin": "ONDO",
+      "side": "LONG",
+      "entry": 0.294038796,
+      "notional": 120.25257663693796,
+      "margin": 16.03367688492506,
+      "leverage": 7.5,
+      "opened_at": "2026-11-29T01:34:56.364287+00:00",
+      "peak_mark": 0.29478,
+      "score": 75.2,
+      "settled": true,
+      "exit_price": 0.290871814,
+      "pnl_usd": -1.4034,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T01:37:06.725111+00:00"
     }
   ],
   "params": {
@@ -4983,7 +4983,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 0,
+  "consecutive_losses": 1,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,

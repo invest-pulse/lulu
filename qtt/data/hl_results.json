@@ -1,18 +1,18 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 926.84,
-  "equity": 983.48,
-  "realized_pnl": -12.835,
+  "current_balance": 941.47,
+  "equity": 982.08,
+  "realized_pnl": -14.2384,
   "withdrawn": 0.0,
-  "net_profit": -12.84,
-  "roi_pct": -1.284,
-  "trades_open": 8,
-  "trades_closed": 301,
+  "net_profit": -14.24,
+  "roi_pct": -1.424,
+  "trades_open": 7,
+  "trades_closed": 302,
   "wins": 112,
-  "losses": 189,
-  "win_rate_pct": 37.21,
-  "realized_today": -0.644,
-  "consecutive_losses": 0,
+  "losses": 190,
+  "win_rate_pct": 37.09,
+  "realized_today": -2.0474,
+  "consecutive_losses": 1,
   "paused_until": null,
   "params": {
     "stake_pct": 0.015,
@@ -170,41 +170,9 @@
       "pnl_usd": 0.0,
       "close_reason": null,
       "closed_at": null
-    },
-    {
-      "coin": "ONDO",
-      "side": "LONG",
-      "entry": 0.294038796,
-      "notional": 120.25257663693796,
-      "margin": 16.03367688492506,
-      "leverage": 7.5,
-      "opened_at": "2026-11-29T01:34:56.364287+00:00",
-      "peak_mark": 0.29478,
-      "score": 75.2,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
     }
   ],
   "recent_closed": [
-    {
-      "coin": "XAI",
-      "side": "SHORT",
-      "entry": 0.004789042,
-      "notional": 20.169210399958317,
-      "margin": 3.667129163628785,
-      "leverage": 5.5,
-      "opened_at": "2026-11-29T00:43:55.772992+00:00",
-      "peak_mark": 0.00471,
-      "score": 64.0,
-      "settled": true,
-      "exit_price": 0.004710942,
-      "pnl_usd": 0.3108,
-      "close_reason": "TP",
-      "closed_at": "2026-11-29T01:06:47.437543+00:00"
-    },
     {
       "coin": "ONDO",
       "side": "LONG",
@@ -348,7 +316,23 @@
       "pnl_usd": 0.0035,
       "close_reason": "TIME",
       "closed_at": "2026-11-29T01:36:12.871767+00:00"
+    },
+    {
+      "coin": "ONDO",
+      "side": "LONG",
+      "entry": 0.294038796,
+      "notional": 120.25257663693796,
+      "margin": 16.03367688492506,
+      "leverage": 7.5,
+      "opened_at": "2026-11-29T01:34:56.364287+00:00",
+      "peak_mark": 0.29478,
+      "score": 75.2,
+      "settled": true,
+      "exit_price": 0.290871814,
+      "pnl_usd": -1.4034,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T01:37:06.725111+00:00"
     }
   ],
-  "updated_at": "2026-11-29T01:36:12.878104+00:00"
+  "updated_at": "2026-11-29T01:38:01.301681+00:00"
 }
