@@ -1,12 +1,12 @@
 {
-  "cycle": 556,
-  "updated_at": "2026-11-29T05:28:24.457529+00:00",
+  "cycle": 560,
+  "updated_at": "2026-11-29T05:30:13.835126+00:00",
   "paused": false,
   "scanned": 33,
   "opened": 0,
   "closed": 0,
-  "balance": 971.53,
-  "open": 2,
+  "balance": 955.23,
+  "open": 3,
   "closed_total": 324,
   "params": {
     "stake_pct": 0.015,
@@ -47,84 +47,84 @@
       "coin": "BTC",
       "signal": "SKIP",
       "score": 80.3,
-      "mark": 59422.1,
+      "mark": 59407.0,
       "ret5m": -0.06,
-      "funding": -8.67e-08,
-      "vol24": 1187.6
+      "funding": 2.443e-07,
+      "vol24": 1190.4
     },
     {
       "coin": "ETH",
       "signal": "SKIP",
-      "score": 77.2,
-      "mark": 1646.2,
-      "ret5m": -0.03,
+      "score": 77.3,
+      "mark": 1645.6,
+      "ret5m": -0.05,
       "funding": 1.25e-05,
       "vol24": 254.9
     },
     {
       "coin": "HYPE",
       "signal": "SKIP",
-      "score": 76.7,
-      "mark": 62.18,
-      "ret5m": -0.04,
-      "funding": 1.25e-05,
+      "score": 77.2,
+      "mark": 62.148,
+      "ret5m": -0.14,
+      "funding": 1.14426e-05,
       "vol24": 200.0
+    },
+    {
+      "coin": "TRUMP",
+      "signal": "SHORT",
+      "score": 76.2,
+      "mark": 0.74598,
+      "ret5m": -0.8,
+      "funding": -5.30077e-05,
+      "vol24": 27.7
     },
     {
       "coin": "ZEC",
       "signal": "SKIP",
-      "score": 76.3,
-      "mark": 723.87,
-      "ret5m": 0.16,
+      "score": 76.0,
+      "mark": 723.32,
+      "ret5m": 0.1,
       "funding": 1.25e-05,
       "vol24": 126.6
     },
     {
       "coin": "SOL",
       "signal": "SKIP",
-      "score": 74.9,
-      "mark": 70.527,
-      "ret5m": -0.0,
+      "score": 75.3,
+      "mark": 70.464,
+      "ret5m": -0.09,
       "funding": 1.25e-05,
-      "vol24": 94.4
-    },
-    {
-      "coin": "TRUMP",
-      "signal": "SKIP",
-      "score": 74.8,
-      "mark": 0.7481,
-      "ret5m": -0.53,
-      "funding": -5.21199e-05,
-      "vol24": 27.6
+      "vol24": 94.5
     },
     {
       "coin": "XRP",
       "signal": "SKIP",
-      "score": 72.1,
-      "mark": 0.93325,
-      "ret5m": -0.13,
-      "funding": -8.9513e-06,
+      "score": 72.3,
+      "mark": 0.93273,
+      "ret5m": -0.16,
+      "funding": -9.0465e-06,
       "vol24": 19.7
     },
     {
-      "coin": "NEAR",
+      "coin": "OP",
       "signal": "SKIP",
-      "score": 71.2,
-      "mark": 2.9267,
-      "ret5m": -0.03,
-      "funding": 4.3922e-06,
-      "vol24": 16.4
+      "score": 71.8,
+      "mark": 0.06842,
+      "ret5m": -0.42,
+      "funding": 4.5751e-06,
+      "vol24": 8.8
     }
   ],
   "summary": {
     "starting_balance": 1000.0,
-    "current_balance": 971.53,
-    "equity": 979.58,
+    "current_balance": 955.23,
+    "equity": 979.52,
     "realized_pnl": -15.7738,
     "withdrawn": 0.0,
     "net_profit": -15.77,
     "roi_pct": -1.577,
-    "trades_open": 2,
+    "trades_open": 3,
     "trades_closed": 324,
     "wins": 120,
     "losses": 204,
@@ -203,6 +203,22 @@
         "opened_at": "2026-11-28T21:20:11.443244+00:00",
         "peak_mark": 0.17268,
         "score": 67.1,
+        "settled": false,
+        "exit_price": 0.0,
+        "pnl_usd": 0.0,
+        "close_reason": null,
+        "closed_at": null
+      },
+      {
+        "coin": "TRUMP",
+        "side": "SHORT",
+        "entry": 0.74620073,
+        "notional": 125.05664182174547,
+        "margin": 16.2411223145124,
+        "leverage": 7.7,
+        "opened_at": "2026-11-29T05:28:56.615554+00:00",
+        "peak_mark": 0.74598,
+        "score": 76.3,
         "settled": false,
         "exit_price": 0.0,
         "pnl_usd": 0.0,
@@ -372,6 +388,6 @@
         "closed_at": "2026-11-29T04:31:28.054293+00:00"
       }
     ],
-    "updated_at": "2026-11-29T05:28:24.457685+00:00"
+    "updated_at": "2026-11-29T05:30:13.835250+00:00"
   }
 }
