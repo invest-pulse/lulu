@@ -1,19 +1,19 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 891.74,
-  "equity": 966.13,
-  "realized_pnl": -27.6541,
+  "current_balance": 921.2,
+  "equity": 963.67,
+  "realized_pnl": -30.1188,
   "withdrawn": 0.0,
-  "net_profit": -27.65,
-  "roi_pct": -2.765,
-  "trades_open": 6,
-  "trades_closed": 347,
+  "net_profit": -30.12,
+  "roi_pct": -3.012,
+  "trades_open": 4,
+  "trades_closed": 349,
   "wins": 125,
-  "losses": 222,
-  "win_rate_pct": 36.02,
-  "realized_today": -15.4631,
-  "consecutive_losses": 8,
-  "paused_until": "2026-11-29T08:34:18.343641+00:00",
+  "losses": 224,
+  "win_rate_pct": 35.82,
+  "realized_today": -17.9278,
+  "consecutive_losses": 10,
+  "paused_until": "2026-11-29T08:36:08.786770+00:00",
   "params": {
     "stake_pct": 0.015,
     "stake_pct_min": 0.01,
@@ -49,14 +49,14 @@
     "candle_bars": 160
   },
   "lessons": [
-    "2026-11-29T00:21:18.775828+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-29T03:59:58.156443+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T07:30:34.605817+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T08:14:13.218911+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T08:25:12.128529+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T08:28:57.078993+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T08:29:18.336713+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-29T08:29:18.343641+00:00 | 5 consecutive losses → entries paused"
+    "2026-11-29T08:29:18.343641+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T08:31:08.779683+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T08:31:08.786771+00:00 | 5 consecutive losses → entries paused"
   ],
   "open_positions": [
     {
@@ -108,22 +108,6 @@
       "closed_at": null
     },
     {
-      "coin": "UNI",
-      "side": "SHORT",
-      "entry": 4.58033375,
-      "notional": 125.15833565906314,
-      "margin": 16.254329306371837,
-      "leverage": 7.7,
-      "opened_at": "2026-11-29T08:23:21.284709+00:00",
-      "peak_mark": 4.579,
-      "score": 76.5,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
       "coin": "XRP",
       "side": "SHORT",
       "entry": 0.91816633,
@@ -138,57 +122,9 @@
       "pnl_usd": 0.0,
       "close_reason": null,
       "closed_at": null
-    },
-    {
-      "coin": "WLD",
-      "side": "SHORT",
-      "entry": 0.23555288000000002,
-      "notional": 114.3432239995468,
-      "margin": 15.66345534240367,
-      "leverage": 7.3,
-      "opened_at": "2026-11-29T08:23:42.463392+00:00",
-      "peak_mark": 0.23555288000000002,
-      "score": 74.1,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
     }
   ],
   "recent_closed": [
-    {
-      "coin": "HYPE",
-      "side": "LONG",
-      "entry": 62.855568600000005,
-      "notional": 127.73354409226661,
-      "margin": 16.376095396444438,
-      "leverage": 7.8,
-      "opened_at": "2026-11-29T07:13:41.356328+00:00",
-      "peak_mark": 63.3112,
-      "score": 77.2,
-      "settled": true,
-      "exit_price": 62.798537780000004,
-      "pnl_usd": -0.2309,
-      "close_reason": "TIME",
-      "closed_at": "2026-11-29T08:14:13.218385+00:00"
-    },
-    {
-      "coin": "ZEC",
-      "side": "SHORT",
-      "entry": 720.2059300000001,
-      "notional": 124.33188979020157,
-      "margin": 16.146998674052153,
-      "leverage": 7.7,
-      "opened_at": "2026-11-29T07:41:10.136061+00:00",
-      "peak_mark": 694.84,
-      "score": 76.4,
-      "settled": true,
-      "exit_price": 694.978968,
-      "pnl_usd": 4.2431,
-      "close_reason": "TP",
-      "closed_at": "2026-11-29T08:22:45.534317+00:00"
-    },
     {
       "coin": "ZEC",
       "side": "SHORT",
@@ -316,7 +252,39 @@
       "pnl_usd": -1.805,
       "close_reason": "SL",
       "closed_at": "2026-11-29T08:29:18.343562+00:00"
+    },
+    {
+      "coin": "UNI",
+      "side": "SHORT",
+      "entry": 4.58033375,
+      "notional": 125.15833565906314,
+      "margin": 16.254329306371837,
+      "leverage": 7.7,
+      "opened_at": "2026-11-29T08:23:21.284709+00:00",
+      "peak_mark": 4.579,
+      "score": 76.5,
+      "settled": true,
+      "exit_price": 4.62472476,
+      "pnl_usd": -1.3256,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T08:31:08.779562+00:00"
+    },
+    {
+      "coin": "WLD",
+      "side": "SHORT",
+      "entry": 0.23555288000000002,
+      "notional": 114.3432239995468,
+      "margin": 15.66345534240367,
+      "leverage": 7.3,
+      "opened_at": "2026-11-29T08:23:42.463392+00:00",
+      "peak_mark": 0.23555288000000002,
+      "score": 74.1,
+      "settled": true,
+      "exit_price": 0.23768752799999998,
+      "pnl_usd": -1.1391,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T08:31:08.786687+00:00"
     }
   ],
-  "updated_at": "2026-11-29T08:30:13.644566+00:00"
+  "updated_at": "2026-11-29T08:32:00.975547+00:00"
 }
