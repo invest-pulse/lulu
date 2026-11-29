@@ -1,5 +1,5 @@
 {
-  "balance": 925.1011744137611,
+  "balance": 940.021620835457,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -28,22 +28,6 @@
       "opened_at": "2026-11-28T21:20:11.443244+00:00",
       "peak_mark": 0.17268,
       "score": 67.1,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "TRUMP",
-      "side": "LONG",
-      "entry": 0.761372244,
-      "notional": 120.20188974795519,
-      "margin": 16.026918633060692,
-      "leverage": 7.5,
-      "opened_at": "2026-11-29T03:02:09.991285+00:00",
-      "peak_mark": 0.7675,
-      "score": 75.4,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -5219,6 +5203,22 @@
       "pnl_usd": -1.2523,
       "close_reason": "SL",
       "closed_at": "2026-11-29T03:15:35.760411+00:00"
+    },
+    {
+      "coin": "TRUMP",
+      "side": "LONG",
+      "entry": 0.761372244,
+      "notional": 120.20188974795519,
+      "margin": 16.026918633060692,
+      "leverage": 7.5,
+      "opened_at": "2026-11-29T03:02:09.991285+00:00",
+      "peak_mark": 0.7675,
+      "score": 75.4,
+      "settled": true,
+      "exit_price": 0.75504896,
+      "pnl_usd": -1.1065,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T03:36:29.166134+00:00"
     }
   ],
   "params": {
@@ -5255,7 +5255,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 3,
+  "consecutive_losses": 4,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
