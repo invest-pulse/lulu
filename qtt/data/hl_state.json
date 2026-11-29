@@ -1,5 +1,5 @@
 {
-  "balance": 940.021620835457,
+  "balance": 955.1664117156629,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -35,22 +35,6 @@
       "closed_at": null
     },
     {
-      "coin": "ZEC",
-      "side": "LONG",
-      "entry": 729.0757859999999,
-      "notional": 125.40465979396646,
-      "margin": 16.286319453761877,
-      "leverage": 7.7,
-      "opened_at": "2026-11-29T03:16:11.451053+00:00",
-      "peak_mark": 729.0757859999999,
-      "score": 76.4,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
       "coin": "XMR",
       "side": "SHORT",
       "entry": 419.61606,
@@ -58,7 +42,7 @@
       "margin": 16.14899905801207,
       "leverage": 7.6,
       "opened_at": "2026-11-29T03:31:12.932694+00:00",
-      "peak_mark": 419.61606,
+      "peak_mark": 418.71,
       "score": 75.8,
       "settled": false,
       "exit_price": 0.0,
@@ -5219,6 +5203,22 @@
       "pnl_usd": -1.1065,
       "close_reason": "SL",
       "closed_at": "2026-11-29T03:36:29.166134+00:00"
+    },
+    {
+      "coin": "ZEC",
+      "side": "LONG",
+      "entry": 729.0757859999999,
+      "notional": 125.40465979396646,
+      "margin": 16.286319453761877,
+      "leverage": 7.7,
+      "opened_at": "2026-11-29T03:16:11.451053+00:00",
+      "peak_mark": 729.0757859999999,
+      "score": 76.4,
+      "settled": true,
+      "exit_price": 723.095352,
+      "pnl_usd": -1.1415,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T03:59:58.155776+00:00"
     }
   ],
   "params": {
@@ -5255,12 +5255,11 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 4,
-  "pause_until": 1795911978.7758274,
+  "consecutive_losses": 5,
+  "pause_until": 1795925098.156364,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
   "lessons": [
-    "2026-11-28T17:05:44.212261+00:00 | win rate 33% → min_score 78",
     "2026-11-28T17:08:34.691739+00:00 | win rate 33% → min_score 81",
     "2026-11-28T17:12:51.533101+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T17:12:51.535783+00:00 | 5 consecutive losses → entries paused",
@@ -5309,6 +5308,7 @@
     "2026-11-28T22:22:06.584765+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T22:39:45.128133+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T00:17:05.824408+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-29T00:21:18.775828+00:00 | 5 consecutive losses → entries paused"
+    "2026-11-29T00:21:18.775828+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T03:59:58.156443+00:00 | 5 consecutive losses → entries paused"
   ]
 }

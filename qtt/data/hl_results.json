@@ -1,19 +1,19 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 940.02,
-  "equity": 980.51,
-  "realized_pnl": -14.8443,
+  "current_balance": 955.17,
+  "equity": 979.37,
+  "realized_pnl": -15.9858,
   "withdrawn": 0.0,
-  "net_profit": -14.84,
-  "roi_pct": -1.484,
-  "trades_open": 4,
-  "trades_closed": 322,
+  "net_profit": -15.99,
+  "roi_pct": -1.599,
+  "trades_open": 3,
+  "trades_closed": 323,
   "wins": 119,
-  "losses": 203,
-  "win_rate_pct": 36.96,
-  "realized_today": -2.6533,
-  "consecutive_losses": 4,
-  "paused_until": null,
+  "losses": 204,
+  "win_rate_pct": 36.84,
+  "realized_today": -3.7948,
+  "consecutive_losses": 5,
+  "paused_until": "2026-11-29T04:04:58.156364+00:00",
   "params": {
     "stake_pct": 0.015,
     "stake_pct_min": 0.01,
@@ -49,14 +49,14 @@
     "candle_bars": 160
   },
   "lessons": [
-    "2026-11-28T21:35:30.158412+00:00 | win rate 33% → min_score 60",
     "2026-11-28T21:45:04.302877+00:00 | win rate 33% → min_score 62",
     "2026-11-28T22:05:51.557080+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T22:20:19.927238+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T22:22:06.584765+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T22:39:45.128133+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T00:17:05.824408+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-29T00:21:18.775828+00:00 | 5 consecutive losses → entries paused"
+    "2026-11-29T00:21:18.775828+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T03:59:58.156443+00:00 | 5 consecutive losses → entries paused"
   ],
   "open_positions": [
     {
@@ -92,22 +92,6 @@
       "closed_at": null
     },
     {
-      "coin": "ZEC",
-      "side": "LONG",
-      "entry": 729.0757859999999,
-      "notional": 125.40465979396646,
-      "margin": 16.286319453761877,
-      "leverage": 7.7,
-      "opened_at": "2026-11-29T03:16:11.451053+00:00",
-      "peak_mark": 729.0757859999999,
-      "score": 76.4,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
       "coin": "XMR",
       "side": "SHORT",
       "entry": 419.61606,
@@ -125,22 +109,6 @@
     }
   ],
   "recent_closed": [
-    {
-      "coin": "PEOPLE",
-      "side": "LONG",
-      "entry": 0.0050980194,
-      "notional": 114.81565730088417,
-      "margin": 15.728172232997832,
-      "leverage": 7.3,
-      "opened_at": "2026-11-29T02:54:13.098895+00:00",
-      "peak_mark": 0.005192,
-      "score": 74.2,
-      "settled": true,
-      "exit_price": 0.005190961599999999,
-      "pnl_usd": 1.9899,
-      "close_reason": "TP",
-      "closed_at": "2026-11-29T02:57:33.049678+00:00"
-    },
     {
       "coin": "WLFI",
       "side": "LONG",
@@ -284,7 +252,23 @@
       "pnl_usd": -1.1065,
       "close_reason": "SL",
       "closed_at": "2026-11-29T03:36:29.166134+00:00"
+    },
+    {
+      "coin": "ZEC",
+      "side": "LONG",
+      "entry": 729.0757859999999,
+      "notional": 125.40465979396646,
+      "margin": 16.286319453761877,
+      "leverage": 7.7,
+      "opened_at": "2026-11-29T03:16:11.451053+00:00",
+      "peak_mark": 729.0757859999999,
+      "score": 76.4,
+      "settled": true,
+      "exit_price": 723.095352,
+      "pnl_usd": -1.1415,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T03:59:58.155776+00:00"
     }
   ],
-  "updated_at": "2026-11-29T03:58:06.973453+00:00"
+  "updated_at": "2026-11-29T03:59:58.167942+00:00"
 }
