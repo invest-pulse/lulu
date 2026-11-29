@@ -1,5 +1,5 @@
 {
-  "balance": 937.1834586892863,
+  "balance": 952.5156968590063,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -42,24 +42,8 @@
       "margin": 4.2394209294450675,
       "leverage": 6.7,
       "opened_at": "2026-11-29T01:02:24.224832+00:00",
-      "peak_mark": 0.06622,
+      "peak_mark": 0.06619,
       "score": 70.7,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "ZEC",
-      "side": "LONG",
-      "entry": 724.19481,
-      "notional": 128.7287529374724,
-      "margin": 16.503686274034923,
-      "leverage": 7.8,
-      "opened_at": "2026-11-29T01:18:17.957457+00:00",
-      "peak_mark": 724.19481,
-      "score": 77.1,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -4963,6 +4947,22 @@
       "pnl_usd": -0.2402,
       "close_reason": "SL",
       "closed_at": "2026-11-29T01:49:44.699486+00:00"
+    },
+    {
+      "coin": "ZEC",
+      "side": "LONG",
+      "entry": 724.19481,
+      "notional": 128.7287529374724,
+      "margin": 16.503686274034923,
+      "leverage": 7.8,
+      "opened_at": "2026-11-29T01:18:17.957457+00:00",
+      "peak_mark": 724.19481,
+      "score": 77.1,
+      "settled": true,
+      "exit_price": 718.25632,
+      "pnl_usd": -1.1714,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T01:56:29.624915+00:00"
     }
   ],
   "params": {
@@ -4999,7 +4999,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 1,
+  "consecutive_losses": 2,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
