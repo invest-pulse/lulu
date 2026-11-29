@@ -1937,7 +1937,7 @@ function initHolo(canvasId, opt) {
   var RGB = col[0] + ',' + col[1] + ',' + col[2];
   var R = 1.0, r = 0.30;
   var TH = 36, PH = 13;                      // كثافة الشبكة
-  var tiltBase = (opt.tilt || 24) * Math.PI / 180;
+  var tiltBase = (opt.tilt || 78) * Math.PI / 180;
   var speed = opt.speed || 0.22;
   var glow = opt.glow || 12;
   var sc = 0;                                 // يُحسب كل إطار
@@ -2146,8 +2146,8 @@ function buildWheelInto(id, lite){
 
 buildWheelInto('wheel');
 buildWheelInto('wheelB', true);
-initHolo('holoA', { color: [201,164,255], speed: 0.22, size: 0.29, glow: 12, tilt: 24 });
-initHolo('holoB', { color: [240,194,135], speed: 0.17, size: 0.29, glow: 10, tilt: 24 });
+initHolo('holoA', { color: [201,164,255], speed: 0.22, size: 0.235, glow: 13, tilt: 78 });
+initHolo('holoB', { color: [240,194,135], speed: 0.17, size: 0.235, glow: 11, tilt: 78 });
 initGauges();
 initChart();
 drawPriceChart();
