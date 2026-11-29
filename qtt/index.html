@@ -431,8 +431,8 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     </div>
 
     <div class="metrics">
-      <div class="metric"><div class="k">PnL محقق (حساب تجريبي)</div><div class="v mono" id="pnl">$0.00</div></div>
-      <div class="metric"><div class="k">رصيد الحساب التجريبي</div><div class="v mono" id="balance">$1,000.00</div></div>
+      <div class="metric"><div class="k">PnL كراكن (حقيقي)</div><div class="v mono" id="pnl">$0.00</div></div>
+      <div class="metric"><div class="k">حقوق الملكية — كراكن</div><div class="v mono" id="balance">$1,000.00</div></div>
       <div class="metric"><div class="k">صفقات مفتوحة</div><div class="v mono" id="open">0</div></div>
       <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="winrate">—</div></div>
     </div>
@@ -846,10 +846,10 @@ async function refresh(){
       elPmPnl.style.color = pnl > 0 ? '#39f5a1' : (pnl < 0 ? '#ff5d6c' : '#93a0b5');
     }
 
-    document.getElementById('balance').textContent = money(Number(d.current_balance||1000));
+    // البطاقات العلوية مخصّصة لكراكن — لا نكتب عليها بيانات بوليماركت
     window.paperOpen = Number(d.trades_open||0);
-    document.getElementById('open').textContent = window.paperOpen + (window.hlOpenCount||0);
-    document.getElementById('winrate').textContent = (d.trades_settled? Number(d.win_rate_pct||0).toFixed(1)+'%' : '—');
+    window.paperOpen = Number(d.trades_open||0);
+    window.paperWinrate = (d.trades_settled? Number(d.win_rate_pct||0).toFixed(1)+'%' : '—');
     document.getElementById('settled').textContent = d.trades_settled||0;
     document.getElementById('wl').textContent = (d.wins||0)+' / '+(d.losses||0);
     document.getElementById('staked').textContent = money(Number(d.total_staked_usd||0));
@@ -1576,10 +1576,23 @@ async function loadHL() {
       elHlPnl.innerHTML = '<span class="lbl">PnL</span>' + (pnl > 0 ? '+' : (pnl < 0 ? '-' : '')) + money(Math.abs(pnl));
       elHlPnl.style.color = pnl > 0 ? '#39f5a1' : (pnl < 0 ? '#ff5d6c' : '#93a0b5');
     }
+    var _pnlEl = document.getElementById('pnl');
+    if (_pnlEl) {
+      var _tot = Number(d.total_pnl != null ? d.total_pnl : pnl);
+      _pnlEl.textContent = (_tot>=0?'+':'-') + money(Math.abs(_tot));
+      _pnlEl.style.color = _tot >= 0 ? '#39f5a1' : '#ff5d6c';
+    }
     var el = document.getElementById('h_pnl');
     el.textContent = (pnl > 0 ? '+' : '') + money(pnl);
     el.className = 'v mono ' + (pnl > 0 ? 'green' : (pnl < 0 ? 'red' : ''));
     document.getElementById('h_open').textContent = d.trades_open || 0;
+    // البطاقات العلوية = الحساب الحقيقي (كراكن)
+    var _balEl = document.getElementById('balance');
+    if (_balEl) _balEl.textContent = money(equity);
+    var _openEl = document.getElementById('open');
+    if (_openEl) _openEl.textContent = d.trades_open || 0;
+    var _wrEl = document.getElementById('winrate');
+    if (_wrEl) _wrEl.textContent = d.trades_closed ? Number(d.win_rate_pct||0).toFixed(1) + '%' : '—';
     document.getElementById('h_wr').textContent =
       d.trades_closed ? Number(d.win_rate_pct || 0).toFixed(1) + '%' : '—';
 
@@ -1606,7 +1619,7 @@ async function loadHL() {
     try {
       var s = await (await fetch(DATA_BASE + 'data/hl_status.json?t=' + Date.now(), { cache: 'no-store' })).json();
       window.hlOpenCount = Number(s.open || 0);
-      document.getElementById('open').textContent = (window.paperOpen||0) + window.hlOpenCount;
+      /* البطاقة العلوية = كراكن فقط */
       var cs = s.candidates || [];
       var tb3 = document.getElementById('h_candidates');
       tb3.innerHTML = cs.length ? cs.map(function(c) {
