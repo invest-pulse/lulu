@@ -422,7 +422,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         </svg></div>
         <div>
           <div class="title">المتداول الذكي <span dir="ltr" style="letter-spacing:1px">TURNOVER</span></div>
-          <div class="subtitle">POLYMARKET · UP / DOWN · 5M CRYPTO</div>
+          <div class="subtitle">KRAKEN SPOT · 15M TREND · LIVE</div>
         </div>
       </div>
       <div class="clock mono" id="utc-clock">--:--:-- باريس</div>
@@ -438,28 +438,18 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     </div>
 
     <div class="runline">
-      <span id="run-status">جارٍ قراءة نتائج الحساب التجريبي…</span>
+      <span id="run-status">حساب كراكن الحقيقي — تحديث كل دقيقة</span>
       <span>الإجمالي (UP/DOWN + Kraken): <b class="mono" id="total-pnl" style="color:#38e1ff">—</b></span>
-      <span class="badge">PAPER TRADING — لا أموال حقيقية</span>
+      <span class="badge" style="border-color:rgba(255,93,108,.6);color:#ff8f99;background:rgba(255,93,108,.10)">🔴 LIVE — أموال حقيقية</span>
     </div>
 
     <div class="risk-strip">
-      <div class="chip"><span>الانكشاف</span><b class="mono" id="r_exposure">—</b></div>
-      <div class="chip"><span>الهامش المستخدم</span><b class="mono" id="r_margin">—</b></div>
-      <div class="chip"><span>أقصى تراجع</span><b class="mono" id="r_dd">—</b></div>
-      <div class="chip"><span>حد الخسارة اليومي</span><b class="mono" id="r_daily">—</b></div>
-      <div class="chip"><span>أرباح مسحوبة</span><b class="mono" id="r_withdrawn">—</b></div>
-      <div class="chip"><span>حالة الدخول</span><b id="r_state">—</b></div>
-      <div class="chip"><span>آخر دورة HL</span><b class="mono" id="r_cycle">—</b></div>
-      <div class="ctrls">
-        <button class="ctl" id="ctl_pause">إيقاف الدخول</button>
-        <button class="ctl" id="ctl_resume" style="display:none">استئناف الدخول</button>
-        <button class="ctl danger" id="ctl_close">إغلاق الكل</button>
-        <button class="ctl danger" id="ctl_reset">تصفير</button>
-        <button class="ctl" id="ctl_export">تصدير CSV</button>
-        <a class="ctl" href="data/trades.db" download>SQLite ⬇</a>
-        <button class="ctl" id="ctl_alerts">تنبيهات تلغرام</button>
-      </div>
+      <div class="chip"><span>أسهم</span><b class="mono" id="r_exposure">—</b></div>
+      <div class="chip"><span>نقد</span><b class="mono" id="r_margin">—</b></div>
+      <div class="chip"><span>قيمة المراكز</span><b class="mono" id="r_dd">—</b></div>
+      <div class="chip"><span>حد الخسارة اليومي</span><b class="mono" id="r_daily">$3.00</b></div>
+      <div class="chip"><span>الحالة</span><b id="r_state">حي</b></div>
+      <div class="chip"><span>آخر تحديث</span><b class="mono" id="r_cycle">—</b></div>
     </div>
   </header>
 
@@ -539,7 +529,9 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       </section>
 
     <!-- ===== Kraken (live) on the main page ===== -->
-    <section class="panel" style="grid-column:1/-1">
+        
+
+<section class="panel" style="grid-column:1/-1">
       <h3>KRAKEN — حساب حقيقي (LIVE) <small><a href="https://pro.kraken.com" target="_blank" style="color:#c4b5fd;text-decoration:none">المنصة ↗</a></small></h3>
       <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
         <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="h_equity">$1,000.00</div></div>
@@ -571,6 +563,30 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         </div>
       </div>
     </section>
+
+    <!-- ===== Kraken PAPER ===== -->
+    <section class="panel" style="grid-column:1/-1" id="paperSec">
+      <h3>PAPER TRADING — KRAKEN <small>نفس الاستراتيجية · مال وهمي · للمقارنة</small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="p_equity">$21.09</div></div>
+        <div class="metric"><div class="k">نقد</div><div class="v mono" id="p_cash">—</div></div>
+        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="p_open">0</div></div>
+        <div class="metric"><div class="k">الفرق عن الحي</div><div class="v mono" id="p_diff">—</div></div>
+      </div>
+      <div class="canvas-box" style="height:170px;margin-top:12px;position:relative">
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#f0c257;font-weight:800;z-index:2">EQUITY — PAPER</div>
+        <canvas id="krakenPaperEq"></canvas>
+      </div>
+      <div class="positions" style="margin-top:10px;max-height:170px"><table>
+        <thead><tr><th>العملة</th><th>الاتجاه</th><th>دخول</th><th>الحجم</th><th>PnL</th></tr></thead>
+        <tbody id="p_positions"><tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
+      </table></div>
+    </section>
+
+    <div class="sect" style="grid-column:1/-1;margin:18px 0 2px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08)">
+      <h2 style="font-size:.92rem;color:#8b8ba7">أرشيف بوليماركت — ورقي (للمقارنة فقط)</h2>
+      <span style="font-size:.72rem;color:#6f6f8a">لا تُنفَّذ أي أوامر — بيانات تحليلية</span>
+    </div>
 
     <section class="panel" style="grid-column:1/-1">
       <h3>EQUITY CURVE <small id="eq-meta">—</small></h3>
@@ -681,24 +697,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 
     
 
-      <!-- ===== Kraken PAPER ===== -->
-    <section class="panel" style="grid-column:1/-1" id="paperSec">
-      <h3>PAPER TRADING — KRAKEN <small>نفس الاستراتيجية · مال وهمي · للمقارنة</small></h3>
-      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
-        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="p_equity">$21.09</div></div>
-        <div class="metric"><div class="k">نقد</div><div class="v mono" id="p_cash">—</div></div>
-        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="p_open">0</div></div>
-        <div class="metric"><div class="k">الفرق عن الحي</div><div class="v mono" id="p_diff">—</div></div>
-      </div>
-      <div class="canvas-box" style="height:170px;margin-top:12px;position:relative">
-        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#f0c257;font-weight:800;z-index:2">EQUITY — PAPER</div>
-        <canvas id="krakenPaperEq"></canvas>
-      </div>
-      <div class="positions" style="margin-top:10px;max-height:170px"><table>
-        <thead><tr><th>العملة</th><th>الاتجاه</th><th>دخول</th><th>الحجم</th><th>PnL</th></tr></thead>
-        <tbody id="p_positions"><tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
-      </table></div>
-    </section>
+      
 
   </div>
 
@@ -1586,6 +1585,14 @@ async function loadHL() {
     el.textContent = (pnl > 0 ? '+' : '') + money(pnl);
     el.className = 'v mono ' + (pnl > 0 ? 'green' : (pnl < 0 ? 'red' : ''));
     document.getElementById('h_open').textContent = d.trades_open || 0;
+    try {
+      var _e1 = document.getElementById('r_exposure'); if(_e1) _e1.textContent = '$' + Number(equity||0).toFixed(2);
+      var _e2 = document.getElementById('r_margin');   if(_e2) _e2.textContent = '$' + Number(d.current_balance||0).toFixed(2);
+      var _e3 = document.getElementById('r_dd');       if(_e3) _e3.textContent = '$' + (d.open_positions||[]).reduce(function(a,p){return a+Number(p.notional||0);},0).toFixed(2);
+      var _e6 = document.getElementById('r_daily');    if(_e6) _e6.textContent = '$3.00';
+      var _e4 = document.getElementById('r_state');    if(_e4) _e4.textContent = 'حي ✓';
+      var _e5 = document.getElementById('r_cycle');    if(_e5) _e5.textContent = (d.updated_at||'').slice(11,16);
+    } catch(e){}
     // البطاقات العلوية = الحساب الحقيقي (كراكن)
     var _balEl = document.getElementById('balance');
     if (_balEl) _balEl.textContent = money(equity);
@@ -1860,7 +1867,7 @@ function renderRisk(up, hl, ctrl, hls){
   set('r_exposure', exposure.toFixed(1)+'%', exposure>80?'bad':(exposure>50?'warn':'good'));
   set('r_margin', margin.toFixed(1)+'%', margin>50?'warn':'good');
   set('r_dd', '$'+dd.usd.toFixed(2)+' ('+dd.pct.toFixed(1)+'%)', dd.pct>5?'bad':(dd.pct>2?'warn':'good'));
-  set('r_daily', '$'+daily.toFixed(2)+' / $20', daily>=15?'bad':(daily>=8?'warn':'good'));
+  // الحد اليومي يُعرض من إعدادات كراكن (loadHL)
   set('r_withdrawn', '$'+wd.toFixed(2), wd>0?'good':'');
   set('r_cycle', (hls.cycle!=null? hls.cycle : '—'), '');
 
@@ -2045,7 +2052,8 @@ async function loadMonitor(){
   window.lastHs = hs || window.lastHs;
   window.lastHlStatus = hls || window.lastHlStatus;
 
-  renderRisk(window.lastUp, window.lastHl, state && state.control, window.lastHlStatus);
+  // شرائح المخاطر أصبحت من بيانات كراكن (loadHL) — لا نكتب فوقها
+  // renderRisk(window.lastUp, window.lastHl, state && state.control, window.lastHlStatus);
   renderHealth(status, hls);
   renderCompare(window.lastUp, window.lastHl);
   renderAttribution(window.lastUp, window.lastHs);
