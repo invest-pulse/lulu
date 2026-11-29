@@ -1,5 +1,5 @@
 {
-  "balance": 923.1185927896316,
+  "balance": 923.6939575146371,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -35,22 +35,6 @@
       "closed_at": null
     },
     {
-      "coin": "XMR",
-      "side": "SHORT",
-      "entry": 424.45509200000004,
-      "notional": 139.5953797053381,
-      "margin": 17.023826793333917,
-      "leverage": 8.2,
-      "opened_at": "2026-11-29T02:03:51.936992+00:00",
-      "peak_mark": 422.71,
-      "score": 79.4,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
       "coin": "ZEC",
       "side": "LONG",
       "entry": 725.09499,
@@ -58,7 +42,7 @@
       "margin": 16.263545953186384,
       "leverage": 7.7,
       "opened_at": "2026-11-29T02:07:10.565873+00:00",
-      "peak_mark": 728.61,
+      "peak_mark": 733.46,
       "score": 76.4,
       "settled": false,
       "exit_price": 0.0,
@@ -74,8 +58,24 @@
       "margin": 16.026918633060692,
       "leverage": 7.5,
       "opened_at": "2026-11-29T03:02:09.991285+00:00",
-      "peak_mark": 0.761372244,
+      "peak_mark": 0.76356,
       "score": 75.4,
+      "settled": false,
+      "exit_price": 0.0,
+      "pnl_usd": 0.0,
+      "close_reason": null,
+      "closed_at": null
+    },
+    {
+      "coin": "WLFI",
+      "side": "LONG",
+      "entry": 0.01730346,
+      "notional": 125.5602606677671,
+      "margin": 16.30652735945027,
+      "leverage": 7.7,
+      "opened_at": "2026-11-29T03:04:03.686435+00:00",
+      "peak_mark": 0.01730346,
+      "score": 76.5,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -5107,6 +5107,22 @@
       "pnl_usd": -1.1285,
       "close_reason": "SL",
       "closed_at": "2026-11-29T02:59:23.683966+00:00"
+    },
+    {
+      "coin": "XMR",
+      "side": "SHORT",
+      "entry": 424.45509200000004,
+      "notional": 139.5953797053381,
+      "margin": 17.023826793333917,
+      "leverage": 8.2,
+      "opened_at": "2026-11-29T02:03:51.936992+00:00",
+      "peak_mark": 422.71,
+      "score": 79.4,
+      "settled": true,
+      "exit_price": 424.3328496,
+      "pnl_usd": -0.0854,
+      "close_reason": "TIME",
+      "closed_at": "2026-11-29T03:04:03.679628+00:00"
     }
   ],
   "params": {
@@ -5143,7 +5159,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 1,
+  "consecutive_losses": 2,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,

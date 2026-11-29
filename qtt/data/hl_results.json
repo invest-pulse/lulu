@@ -1,18 +1,18 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 923.12,
-  "equity": 980.49,
-  "realized_pnl": -15.2741,
+  "current_balance": 923.69,
+  "equity": 980.34,
+  "realized_pnl": -15.3595,
   "withdrawn": 0.0,
-  "net_profit": -15.27,
-  "roi_pct": -1.527,
+  "net_profit": -15.36,
+  "roi_pct": -1.536,
   "trades_open": 5,
-  "trades_closed": 314,
+  "trades_closed": 315,
   "wins": 116,
-  "losses": 198,
-  "win_rate_pct": 36.94,
-  "realized_today": -3.0831,
-  "consecutive_losses": 1,
+  "losses": 199,
+  "win_rate_pct": 36.83,
+  "realized_today": -3.1685,
+  "consecutive_losses": 2,
   "paused_until": null,
   "params": {
     "stake_pct": 0.015,
@@ -92,22 +92,6 @@
       "closed_at": null
     },
     {
-      "coin": "XMR",
-      "side": "SHORT",
-      "entry": 424.45509200000004,
-      "notional": 139.5953797053381,
-      "margin": 17.023826793333917,
-      "leverage": 8.2,
-      "opened_at": "2026-11-29T02:03:51.936992+00:00",
-      "peak_mark": 422.71,
-      "score": 79.4,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
       "coin": "ZEC",
       "side": "LONG",
       "entry": 725.09499,
@@ -115,7 +99,7 @@
       "margin": 16.263545953186384,
       "leverage": 7.7,
       "opened_at": "2026-11-29T02:07:10.565873+00:00",
-      "peak_mark": 731.64,
+      "peak_mark": 733.46,
       "score": 76.4,
       "settled": false,
       "exit_price": 0.0,
@@ -138,25 +122,25 @@
       "pnl_usd": 0.0,
       "close_reason": null,
       "closed_at": null
+    },
+    {
+      "coin": "WLFI",
+      "side": "LONG",
+      "entry": 0.01730346,
+      "notional": 125.5602606677671,
+      "margin": 16.30652735945027,
+      "leverage": 7.7,
+      "opened_at": "2026-11-29T03:04:03.686435+00:00",
+      "peak_mark": 0.017345,
+      "score": 76.5,
+      "settled": false,
+      "exit_price": 0.0,
+      "pnl_usd": 0.0,
+      "close_reason": null,
+      "closed_at": null
     }
   ],
   "recent_closed": [
-    {
-      "coin": "XMR",
-      "side": "SHORT",
-      "entry": 424.395104,
-      "notional": 26.150519546914087,
-      "margin": 4.086018679205326,
-      "leverage": 6.4,
-      "opened_at": "2026-11-29T01:06:26.724950+00:00",
-      "peak_mark": 424.07,
-      "score": 68.9,
-      "settled": true,
-      "exit_price": 427.9115652,
-      "pnl_usd": -0.2402,
-      "close_reason": "SL",
-      "closed_at": "2026-11-29T01:49:44.699486+00:00"
-    },
     {
       "coin": "ZEC",
       "side": "LONG",
@@ -300,7 +284,23 @@
       "pnl_usd": -1.1285,
       "close_reason": "SL",
       "closed_at": "2026-11-29T02:59:23.683966+00:00"
+    },
+    {
+      "coin": "XMR",
+      "side": "SHORT",
+      "entry": 424.45509200000004,
+      "notional": 139.5953797053381,
+      "margin": 17.023826793333917,
+      "leverage": 8.2,
+      "opened_at": "2026-11-29T02:03:51.936992+00:00",
+      "peak_mark": 422.71,
+      "score": 79.4,
+      "settled": true,
+      "exit_price": 424.3328496,
+      "pnl_usd": -0.0854,
+      "close_reason": "TIME",
+      "closed_at": "2026-11-29T03:04:03.679628+00:00"
     }
   ],
-  "updated_at": "2026-11-29T03:02:31.185924+00:00"
+  "updated_at": "2026-11-29T03:04:24.851222+00:00"
 }
