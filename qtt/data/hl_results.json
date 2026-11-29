@@ -1,19 +1,19 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 925.81,
-  "equity": 949.83,
-  "realized_pnl": -42.5147,
+  "current_balance": 940.72,
+  "equity": 948.77,
+  "realized_pnl": -43.5686,
   "withdrawn": 0.0,
-  "net_profit": -42.51,
-  "roi_pct": -4.251,
-  "trades_open": 3,
-  "trades_closed": 378,
+  "net_profit": -43.57,
+  "roi_pct": -4.357,
+  "trades_open": 2,
+  "trades_closed": 379,
   "wins": 134,
-  "losses": 244,
-  "win_rate_pct": 35.45,
-  "realized_today": -30.3237,
-  "consecutive_losses": 14,
-  "paused_until": null,
+  "losses": 245,
+  "win_rate_pct": 35.36,
+  "realized_today": -31.3776,
+  "consecutive_losses": 15,
+  "paused_until": "2026-11-29T12:04:41.843191+00:00",
   "params": {
     "stake_pct": 0.015,
     "stake_pct_min": 0.01,
@@ -22,11 +22,11 @@
     "leverage": 10.0,
     "leverage_min": 4.0,
     "leverage_max": 10.0,
-    "take_profit_pct": 1.25,
+    "take_profit_pct": 1.5,
     "stop_loss_pct": 0.8,
     "trailing_pct": 0.5,
     "trailing_trigger_pct": 1.0,
-    "max_hold_minutes": 60.0,
+    "max_hold_minutes": 90.0,
     "max_open": 50,
     "max_per_cycle": 8,
     "fee_pct": 0.045,
@@ -39,24 +39,24 @@
     "skim_threshold_usd": 10.0,
     "skim_pct": 0.5,
     "use_learning": true,
-    "min_trend_pct": 0.3,
+    "min_trend_pct": 0.1,
     "min_ret_pct": 0.1,
     "allow_pullback": false,
     "allow_mr": false,
-    "ema_fast_period": 8,
-    "ema_slow_period": 50,
+    "ema_fast_period": 10,
+    "ema_slow_period": 100,
     "candle_interval": "5m",
     "candle_bars": 160
   },
   "lessons": [
-    "2026-11-29T11:01:46.580566+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T11:01:46.587506+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T11:03:40.113602+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T11:03:40.121054+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T11:04:14.664156+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T11:19:59.480289+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T11:19:59.492397+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-29T11:38:26.178620+00:00 | 5 consecutive losses → entries paused"
+    "2026-11-29T11:38:26.178620+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T11:59:41.843263+00:00 | 5 consecutive losses → entries paused"
   ],
   "open_positions": [
     {
@@ -90,41 +90,9 @@
       "pnl_usd": 0.0,
       "close_reason": null,
       "closed_at": null
-    },
-    {
-      "coin": "TRUMP",
-      "side": "SHORT",
-      "entry": 0.723095352,
-      "notional": 122.89227826462619,
-      "margin": 15.96003613826314,
-      "leverage": 7.7,
-      "opened_at": "2026-11-29T10:59:32.477998+00:00",
-      "peak_mark": 0.71742,
-      "score": 76.3,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
     }
   ],
   "recent_closed": [
-    {
-      "coin": "ZEC",
-      "side": "SHORT",
-      "entry": 693.0213679999999,
-      "notional": 123.55535786780383,
-      "margin": 16.046150372442057,
-      "leverage": 7.7,
-      "opened_at": "2026-11-29T10:46:39.084720+00:00",
-      "peak_mark": 691.81,
-      "score": 76.6,
-      "settled": true,
-      "exit_price": 702.480468,
-      "pnl_usd": -1.7976,
-      "close_reason": "SL",
-      "closed_at": "2026-11-29T11:01:46.563059+00:00"
-    },
     {
       "coin": "VVV",
       "side": "SHORT",
@@ -268,7 +236,23 @@
       "pnl_usd": -0.9023,
       "close_reason": "SL",
       "closed_at": "2026-11-29T11:38:26.178038+00:00"
+    },
+    {
+      "coin": "TRUMP",
+      "side": "SHORT",
+      "entry": 0.723095352,
+      "notional": 122.89227826462619,
+      "margin": 15.96003613826314,
+      "leverage": 7.7,
+      "opened_at": "2026-11-29T10:59:32.477998+00:00",
+      "peak_mark": 0.71742,
+      "score": 76.3,
+      "settled": true,
+      "exit_price": 0.7286457000000001,
+      "pnl_usd": -1.0539,
+      "close_reason": "TIME",
+      "closed_at": "2026-11-29T11:59:41.842628+00:00"
     }
   ],
-  "updated_at": "2026-11-29T11:58:11.634149+00:00"
+  "updated_at": "2026-11-29T12:00:02.853089+00:00"
 }
