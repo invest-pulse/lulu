@@ -272,6 +272,22 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 .hero-shell h3{justify-content:center;font-size:.85rem;gap:10px;margin-bottom:8px}
 .hero-shell .torus{height:340px}
 .hero-shell .shell-wrap{grid-template-columns:72px 1fr 72px}
+.hubs{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-width:0}
+.hub{position:relative;min-width:0}
+.hub-title{display:flex;align-items:center;justify-content:center;gap:6px;font-size:.62rem;
+  color:var(--gold);letter-spacing:.4px;margin-bottom:2px;text-shadow:0 0 10px rgba(240,194,87,.4)}
+.hub-title b{color:#fff6d6;font-size:.58rem;font-weight:700;background:rgba(240,194,87,.14);
+  border:1px solid rgba(240,194,87,.32);border-radius:999px;padding:0 6px}
+.hdot{width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.hdot.hl{background:#7cc4ff;box-shadow:0 0 8px #7cc4ff}
+.hdot.pm{background:var(--gold);box-shadow:0 0 8px rgba(240,194,87,.9)}
+.hero-shell .hubs .torus{height:300px}
+.hero-shell .hubs .side-node{width:50px;height:50px;font-size:.46rem}
+.hero-shell .hubs .side-node .sym{font-size:.5rem}
+@media (max-width:520px){
+  .hubs{grid-template-columns:1fr;gap:4px}
+  .hero-shell .hubs .torus{height:230px}
+}
 .hero-shell .shell-line,.hero-shell .hint{justify-content:center;text-align:center}
 .hero-shell .hint{margin-top:10px;line-height:1.9}
 @media(max-width:720px){
@@ -389,9 +405,12 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
   </header>
 
           <section class="panel hero-shell">
-        <h3>NEURAL SHELL <small>live · fair-P torus</small></h3>
+        <h3>NEURAL SHELL <small>محرّكان · ثقبان ذهبيان</small></h3>
         <div class="shell-wrap">
           <div class="rail" id="railLeft"></div>
+          <div class="hubs">
+        <div class="hub">
+          <div class="hub-title"><span class="hdot hl"></span>هايبرليكويد <b class="mono" id="hlCount">0</b></div>
           <div class="torus" id="torus">
             <div class="ring three" id="ring3"></div>
             <div class="ring" id="ring1"></div>
@@ -410,6 +429,30 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
               <div class="wave d4"></div>
               <div class="horizon"></div>
             </div>
+          </div>
+        </div>
+        <div class="hub">
+          <div class="hub-title"><span class="hdot pm"></span>بوليماركت <b class="mono" id="pmCount">0</b></div>
+          <div class="torus" id="torusB">
+            <div class="ring three" id="ring3B"></div>
+            <div class="ring" id="ring1B"></div>
+            <div class="ring two" id="ring2B"></div>
+            <div class="orbit" id="orbitB"></div>
+            <svg class="thread-layer" id="threadsB" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <div class="side-nodes" id="sideNodesB"></div>
+            <div class="core" id="coreB">
+              <div class="wheel" id="wheelB"></div>
+              <div class="disk"></div>
+              <div class="disk two"></div>
+              <div class="disk edge"></div>
+              <div class="wave"></div>
+              <div class="wave d2"></div>
+              <div class="wave d3"></div>
+              <div class="wave d4"></div>
+              <div class="horizon"></div>
+            </div>
+          </div>
+        </div>
           </div>
           <div class="rail" id="railRight"></div>
         </div>
@@ -944,16 +987,20 @@ function orbitPhase(){
   return '-' + ((performance.now() / 1000) % ORBIT_S).toFixed(2) + 's';
 }
 
-function renderSideThreads(items, ghostMode) {
-  var svg = document.getElementById('threads');
-  var box = document.getElementById('sideNodes');
+function renderSideThreads(items, ghostMode, hub) {
+  var sfx = hub === 'B' ? 'B' : '';
+  var svg = document.getElementById('threads' + sfx);
+  var box = document.getElementById('sideNodes' + sfx);
+  if (!svg || !box) return;
   svg.innerHTML = svgDefs();
+  var _cntEl = document.getElementById(hub === 'B' ? 'pmCount' : 'hlCount');
+  if (_cntEl) _cntEl.textContent = (items || []).length;
   var _phase = orbitPhase();
   svg.style.animationDelay = _phase;
   box.innerHTML = '';
 
   items = items || [];
-  var orbitEl = document.getElementById('orbit');
+  var orbitEl = document.getElementById('orbit' + sfx);
   if (!items.length) {
     if (orbitEl) orbitEl.style.opacity = '1';
     return;
@@ -975,7 +1022,7 @@ function renderSideThreads(items, ghostMode) {
 
   // دائرتان حقيقيتان على الشاشة (مش بيضاويتين): نصف القطر بالبكسل ثم يُحوَّل لوحدات الـviewBox
   var _mk = (window.matchMedia && window.matchMedia('(max-width:520px)').matches) ? 1.02 : 1;
-  var _baseR = Math.min(_tw, _th) * 0.395 * _mk;
+  var _baseR = Math.min(_tw, _th) * 0.37 * _mk;
   shown.forEach(function(it, i) {
     var angle = -Math.PI / 2 + (i / n) * Math.PI * 2;
     var outer = (i % 2 === 0);
@@ -1074,22 +1121,25 @@ function updateShell(d) {
 
   document.getElementById('shell-entries').textContent = shell.entries;
   document.getElementById('shell-exits').textContent = shell.exits;
-  var items = [];
+  var pmItems = [], hlItems = [];
   open.forEach(function(p) {
-    items.push({ label: p.asset.toUpperCase(), up: p.outcome === 'UP', kind: 'pm', price: p.entry_price });
+    pmItems.push({ label: p.asset.toUpperCase(), up: p.outcome === 'UP', kind: 'pm', price: p.entry_price });
   });
   var hd = window.hlState;
   if (hd && hd.open_positions) {
     hd.open_positions.forEach(function(p) {
-      items.push({ label: p.coin, up: p.side === 'LONG', kind: 'hl', price: p.entry });
+      hlItems.push({ label: p.coin, up: p.side === 'LONG', kind: 'hl', price: p.entry });
     });
   }
-  if (!items.length && (d.recent_settled || []).length) {
+  if (!pmItems.length && (d.recent_settled || []).length) {
     (d.recent_settled || []).slice(-2).forEach(function(p) {
-      items.push({ label: p.asset.toUpperCase(), up: p.outcome === 'UP', kind: 'ghost', price: p.exit_price });
+      pmItems.push({ label: p.asset.toUpperCase(), up: p.outcome === 'UP', kind: 'ghost', price: p.exit_price });
     });
   }
-  renderSideThreads(items);
+  // ثقبين منفصلين: هايبرليكويد (A) وبوليماركت (B)
+  renderSideThreads(hlItems, false, 'A');
+  renderSideThreads(pmItems, false, 'B');
+  var items = hlItems.concat(pmItems);
 
   // Core (black hole) grows slightly with activity
   var n = items.filter(function(x) { return x.kind !== 'ghost'; }).length;
@@ -1827,8 +1877,8 @@ function tickCountdown(){
   if(window.lastUpOpen && window.lastUpOpen.length) renderPositions(window.lastUpOpen);
 }
 
-function buildWheel(){
-  var w = document.getElementById('wheel');
+function buildWheelInto(id, lite){
+  var w = document.getElementById(id);
   if (!w || w.getAttribute('data-built')) return;
   var html = '', i, a;
   function dot(ang, r, s, z, op){
@@ -1837,8 +1887,9 @@ function buildWheel(){
   }
   // ---- front face: solid field of white dots (no empty gaps) ----
   var FRONT = 14;
+  var BANDS = lite ? 4 : 7;
   // interior polar grid
-  for (var band = 0; band < 7; band++) {
+  for (var band = 0; band < BANDS; band++) {
     var rr = 12 + band * 4.6;
     var cnt = 18 + band * 3;
     var sz = 1.8 + band * 0.14;
@@ -1852,7 +1903,7 @@ function buildWheel(){
   }
   // ---- tyre wall: dotted band giving the wheel its thickness ----
   var R = 52;
-  for (var tz = 0; tz < 4; tz++) {
+  for (var tz = 0; tz < (lite ? 3 : 4); tz++) {
     var zz = FRONT - 10 - tz*26;                // rows marching back into the screen
     var top = [4.0, 3.4, 2.8, 2.3][tz];
     var topOp = [1, .85, .7, .55][tz];
@@ -1861,7 +1912,7 @@ function buildWheel(){
   // back edge of the tyre
   for (var kb = 0; kb < 56; kb++) html += dot(kb/56*Math.PI*2, R, 2.2, FRONT - 118, .35);
   // ---- dots streaming out of the screen ----
-  var F = 46;
+  var F = lite ? 18 : 46;
   for (var fi = 0; fi < F; fi++) {
     var ang = fi/F*Math.PI*2*3;
     var rr2 = 14 + (fi % 8) * 4.6;
@@ -1874,7 +1925,8 @@ function buildWheel(){
   w.setAttribute('data-built', '1');
 }
 
-buildWheel();
+buildWheelInto('wheel');
+buildWheelInto('wheelB', true);
 initGauges();
 initChart();
 drawPriceChart();
