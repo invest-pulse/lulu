@@ -178,9 +178,9 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
 @keyframes nodeCounter{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(-360deg)}}
 /* نبض التوهج: طبقة داخلية بتنبض بالشفافية والتكبير — تعمل في كل المتصفحات */
 .side-node::after{content:'';position:absolute;inset:-2px;border-radius:50%;pointer-events:none;
-  box-shadow:0 0 13px 3px currentColor, 0 0 26px 7px currentColor;
-  opacity:.26;animation:nodePulse 2.4s ease-in-out infinite;animation-delay:var(--pd,0s)}
-@keyframes nodePulse{0%,100%{opacity:.20;transform:scale(.94)}50%{opacity:.9;transform:scale(1.08)}}
+  box-shadow:0 0 8px 2px currentColor, 0 0 16px 4px currentColor;
+  opacity:.22;animation:nodePulse 2.4s ease-in-out infinite;animation-delay:var(--pd,0s)}
+@keyframes nodePulse{0%,100%{opacity:.18;transform:scale(.95)}50%{opacity:.62;transform:scale(1.05)}}
 .thread-bloom{stroke-width:1.4;opacity:.16;filter:blur(2px);stroke-linecap:round}
 .thread-core{stroke-width:0.45;opacity:.55;stroke-dasharray:1.5 3.5;animation:dash 1.2s linear infinite;filter:url(#glow);stroke-linecap:round}
 /* Side rails with live gauges */
@@ -282,8 +282,8 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 .hdot.hl{background:#7cc4ff;box-shadow:0 0 8px #7cc4ff}
 .hdot.pm{background:var(--gold);box-shadow:0 0 8px rgba(240,194,87,.9)}
 .hero-shell .hubs .torus{height:300px}
-.hero-shell .hubs .side-node{width:50px;height:50px;font-size:.46rem}
-.hero-shell .hubs .side-node .sym{font-size:.5rem}
+.hero-shell .hubs .side-node{width:44px;height:44px;font-size:.42rem}
+.hero-shell .hubs .side-node .sym{font-size:.46rem}
 /* الثقب البنفسجي (هايبرليكويد) + دوران محوري مثل الأرض */
 .hub:first-child .horizon{
   background:
@@ -305,6 +305,9 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 @keyframes earthSpin{
   from{transform:rotateX(var(--tilt,54deg)) rotateY(0deg) scale(var(--k,1))}
   to{transform:rotateX(var(--tilt,54deg)) rotateY(360deg) scale(var(--k,1))}}
+.holo{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hub .wheel,.hub .horizon,.hub .disk,.hub .wave{display:none}
+.hub .ring{opacity:.55}
 .hub-pnl{margin-top:4px;text-align:center;font-family:ui-monospace,monospace;font-size:.78rem;
   font-weight:700;letter-spacing:.2px;color:var(--muted);text-shadow:0 0 12px currentColor}
 .hub-pnl .lbl{font-family:inherit;font-size:.56rem;color:var(--muted);opacity:.85;margin-inline-end:5px;
@@ -442,6 +445,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
             <div class="ring two" id="ring2"></div>
             <div class="orbit" id="orbit"></div>
             <svg class="thread-layer" id="threads" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <canvas class="holo" id="holoA"></canvas>
             <div class="side-nodes" id="sideNodes"></div>
             <div class="core" id="core">
               <div class="wheel" id="wheel"></div>
@@ -465,6 +469,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
             <div class="ring two" id="ring2B"></div>
             <div class="orbit" id="orbitB"></div>
             <svg class="thread-layer" id="threadsB" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <canvas class="holo" id="holoB"></canvas>
             <div class="side-nodes" id="sideNodesB"></div>
             <div class="core" id="coreB">
               <div class="wheel" id="wheelB"></div>
@@ -1072,10 +1077,13 @@ function renderSideThreads(items, ghostMode, hub) {
       : (it.up ? '#00ff88' : '#ff4d5e');
     var opacity = ghost ? 0.25 : 1;
     var rp = rimPoint(x, y);
+    // خيط قصير جداً: من إطار الطارة مسافة صغيرة فقط باتجاه الصفقة
+    var LK = 0.16;
+    var tx = rp.x + (x - rp.x) * LK, ty = rp.y + (y - rp.y) * LK;
 
     var bloom = document.createElementNS(NS, 'line');
     bloom.setAttribute('x1', String(rp.x)); bloom.setAttribute('y1', String(rp.y));
-    bloom.setAttribute('x2', String(x)); bloom.setAttribute('y2', String(y));
+    bloom.setAttribute('x2', String(tx)); bloom.setAttribute('y2', String(ty));
     bloom.setAttribute('stroke', color);
     bloom.setAttribute('class', 'thread-bloom');
     bloom.setAttribute('opacity', String(0.18 * opacity));
@@ -1083,7 +1091,7 @@ function renderSideThreads(items, ghostMode, hub) {
 
     var core = document.createElementNS(NS, 'line');
     core.setAttribute('x1', String(rp.x)); core.setAttribute('y1', String(rp.y));
-    core.setAttribute('x2', String(x)); core.setAttribute('y2', String(y));
+    core.setAttribute('x2', String(tx)); core.setAttribute('y2', String(ty));
     core.setAttribute('stroke', color);
     core.setAttribute('class', 'thread-core');
     core.setAttribute('opacity', String(0.95 * opacity));
@@ -1097,7 +1105,7 @@ function renderSideThreads(items, ghostMode, hub) {
       var anim = document.createElementNS(NS, 'animateMotion');
       anim.setAttribute('dur', (2.6 + i * 0.25) + 's');
       anim.setAttribute('repeatCount', 'indefinite');
-      anim.setAttribute('path', 'M' + rp.x + ',' + rp.y + ' L' + x + ',' + y);
+      anim.setAttribute('path', 'M' + rp.x + ',' + rp.y + ' L' + tx + ',' + ty);
       dot.appendChild(anim);
       svg.appendChild(dot);
     }
@@ -1919,6 +1927,132 @@ function tickCountdown(){
   if(window.lastUpOpen && window.lastUpOpen.length) renderPositions(window.lastUpOpen);
 }
 
+
+/* ===== الثقب الهولوغرافي: طارة شبكية ثلاثية الأبعاد (زي التصميم المرجعي) ===== */
+var HOLO = { list: [] };
+function initHolo(canvasId, opt) {
+  var cv = document.getElementById(canvasId);
+  if (!cv) return;
+  var ctx = cv.getContext('2d');
+  var R = opt.R || 1.0, r = opt.r || 0.30;         // نصف قطر الطارة والأنبوب
+  var TH = 30, PH = 12;                             // شبكة: حول المحور / حول الأنبوب
+  var tilt = (opt.tilt || 24) * Math.PI / 180;
+  var col = opt.color || [201, 164, 255];
+  var speed = opt.speed || 0.22;
+  var glow = opt.glow || 10;
+
+  function resize() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    var w = cv.clientWidth || 300, h = cv.clientHeight || 300;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { w: w, h: h };
+  }
+  var dim = resize();
+  window.addEventListener('resize', function(){ dim = resize(); });
+
+  var pts = [];
+  function build(t) {
+    pts = [];
+    var ry = t * speed;
+    var breath = 1 + 0.055 * Math.sin(t * 1.15);          // نبض الأنبوب
+    var rN = r * breath;
+    var tiltDyn = tilt + 0.055 * Math.sin(t * 0.55);       // تمايل المحور
+    for (var i = 0; i <= TH; i++) {
+      var th = i / TH * Math.PI * 2;
+      var row = [];
+      for (var j = 0; j <= PH; j++) {
+        var ph = j / PH * Math.PI * 2;
+        var x = (R + rN * Math.cos(ph)) * Math.cos(th);
+        var y = rN * Math.sin(ph);
+        var z = (R + rN * Math.cos(ph)) * Math.sin(th);
+        // دوران حول المحور الرأسي
+        var x1 = x * Math.cos(ry) + z * Math.sin(ry);
+        var z1 = -x * Math.sin(ry) + z * Math.cos(ry);
+        // ميل المحور
+        var y2 = y * Math.cos(tiltDyn) - z1 * Math.sin(tiltDyn);
+        var z2 = y * Math.sin(tiltDyn) + z1 * Math.cos(tiltDyn);
+        row.push([x1, y2, z2]);
+      }
+      pts.push(row);
+    }
+  }
+
+  var S = opt.scale || 1;
+  function project(p, cx, cy, sc) {
+    var f = 3.2;
+    var k = f / (f + p[2]);
+    return [cx + p[0] * sc * k, cy + p[1] * sc * k, k];
+  }
+
+  function draw(now) {
+   try {
+    var w = dim.w, h = dim.h, cx = w / 2, cy = h / 2;
+    var sc = Math.min(w, h) * (opt.size || 0.30) * S;
+    build(now / 1000);
+    ctx.clearRect(0, 0, w, h);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+
+    function stroke(a, b, alpha) {
+      var pa = project(a, cx, cy, sc), pb = project(b, cx, cy, sc);
+      if (pa[2] <= 0 || pb[2] <= 0) return;
+      var depth = (pa[2] + pb[2]) / 2;
+      var al = alpha * Math.min(1, Math.max(0.06, depth * depth));
+      ctx.strokeStyle = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',' + al.toFixed(3) + ')';
+      ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
+    }
+
+    var pulse = 0.80 + 0.20 * Math.sin(now / 1300);        // نبض اللمعان
+    ctx.globalAlpha = pulse;
+    ctx.shadowBlur = glow; ctx.shadowColor = 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.9)';
+    ctx.lineWidth = 1;
+    // خطوط حول المحور (طولية)
+    for (var i = 0; i < TH; i++)
+      for (var j = 0; j < PH; j++) stroke(pts[i][j], pts[i + 1][j], 0.55);
+    // خطوط حول الأنبوب (عرضية)
+    for (var i2 = 0; i2 < TH; i2++)
+      for (var j2 = 0; j2 < PH; j2++) stroke(pts[i2][j2], pts[i2][j2 + 1], 0.32);
+
+    // نقاط مضيئة على السطح
+    ctx.shadowBlur = glow * 1.6;
+    for (var i3 = 0; i3 <= TH; i3 += 2) {
+      for (var j3 = 0; j3 <= PH; j3 += 2) {
+        var q = project(pts[i3][j3], cx, cy, sc);
+        if (q[2] <= 0) continue;
+        var a3 = Math.min(1, Math.max(0.05, q[2] * q[2]));
+        ctx.fillStyle = 'rgba(255,255,255,' + (a3 * 0.75).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(q[0], q[1], 1.1 * q[2] + 0.4, 0, 6.2832); ctx.fill();
+      }
+    }
+    // أشعة ضوئية رأسية تنزل من الحلقة
+    ctx.shadowBlur = 6;
+    for (var b2 = 0; b2 < 3; b2++) {
+      var bx = cx + (b2 - 1) * sc * 0.95;
+      var g = ctx.createLinearGradient(bx, cy + sc * 0.2, bx, h);
+      g.addColorStop(0, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.30)');
+      g.addColorStop(1, 'rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(bx, cy + sc * 0.15); ctx.lineTo(bx, h); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    // جزيئات صاعدة (حياة)
+    ctx.shadowBlur = 8;
+    for (var pi = 0; pi < 9; pi++) {
+      var ph2 = (now / (1400 + pi * 190) + pi * 0.37) % 1;
+      var px2 = cx + Math.sin(pi * 2.3 + now / 2400) * sc * 0.85;
+      var py2 = cy + sc * 0.55 - ph2 * sc * 1.5;
+      var pa2 = (1 - ph2) * 0.55;
+      ctx.fillStyle = 'rgba(255,255,255,' + pa2.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(px2, py2, 1.3, 0, 6.2832); ctx.fill();
+    }
+   } catch (e) { window.__holoErr = String(e && e.stack || e); }
+    requestAnimationFrame(draw);
+  }
+  window.__holoDraw = window.__holoDraw || {};
+  window.__holoDraw[canvasId] = draw;
+  requestAnimationFrame(draw);
+}
+
 function buildWheelInto(id, lite){
   var w = document.getElementById(id);
   if (!w || w.getAttribute('data-built')) return;
@@ -1969,6 +2103,8 @@ function buildWheelInto(id, lite){
 
 buildWheelInto('wheel');
 buildWheelInto('wheelB', true);
+initHolo('holoA', { color: [201,164,255], speed: 0.22, size: 0.29, glow: 12, tilt: 24 });
+initHolo('holoB', { color: [240,194,135], speed: 0.17, size: 0.29, glow: 10, tilt: 24 });
 initGauges();
 initChart();
 drawPriceChart();
