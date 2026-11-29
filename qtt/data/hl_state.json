@@ -1,5 +1,5 @@
 {
-  "balance": 892.2044719861262,
+  "balance": 878.4819330973589,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -28,22 +28,6 @@
       "opened_at": "2026-11-28T21:20:11.443244+00:00",
       "peak_mark": 0.17268,
       "score": 67.1,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "NEAR",
-      "side": "SHORT",
-      "entry": 2.8774244,
-      "notional": 112.92959534154821,
-      "margin": 15.469807581034,
-      "leverage": 7.3,
-      "opened_at": "2026-11-29T09:47:44.759014+00:00",
-      "peak_mark": 2.8535,
-      "score": 74.3,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -83,15 +67,47 @@
       "closed_at": null
     },
     {
+      "coin": "ZEC",
+      "side": "SHORT",
+      "entry": 693.0213679999999,
+      "notional": 123.55535786780383,
+      "margin": 16.046150372442057,
+      "leverage": 7.7,
+      "opened_at": "2026-11-29T10:46:39.084720+00:00",
+      "peak_mark": 693.0213679999999,
+      "score": 76.6,
+      "settled": false,
+      "exit_price": 0.0,
+      "pnl_usd": 0.0,
+      "close_reason": null,
+      "closed_at": null
+    },
+    {
       "coin": "TRUMP",
       "side": "SHORT",
-      "entry": 0.73610275,
-      "notional": 112.64576334059807,
-      "margin": 15.430926485013433,
-      "leverage": 7.3,
-      "opened_at": "2026-11-29T10:34:41.256367+00:00",
-      "peak_mark": 0.73044,
-      "score": 74.2,
+      "entry": 0.725044962,
+      "notional": 117.80305614790731,
+      "margin": 15.707074153054307,
+      "leverage": 7.5,
+      "opened_at": "2026-11-29T10:46:39.084857+00:00",
+      "peak_mark": 0.725044962,
+      "score": 75.2,
+      "settled": false,
+      "exit_price": 0.0,
+      "pnl_usd": 0.0,
+      "close_reason": null,
+      "closed_at": null
+    },
+    {
+      "coin": "VVV",
+      "side": "SHORT",
+      "entry": 24.3931204,
+      "notional": 97.74022361129708,
+      "margin": 14.588093076312997,
+      "leverage": 6.7,
+      "opened_at": "2026-11-29T10:48:30.712443+00:00",
+      "peak_mark": 24.3931204,
+      "score": 70.5,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -5891,6 +5907,38 @@
       "pnl_usd": -0.0297,
       "close_reason": "TIME",
       "closed_at": "2026-11-29T10:46:05.547119+00:00"
+    },
+    {
+      "coin": "TRUMP",
+      "side": "SHORT",
+      "entry": 0.73610275,
+      "notional": 112.64576334059807,
+      "margin": 15.430926485013433,
+      "leverage": 7.3,
+      "opened_at": "2026-11-29T10:34:41.256367+00:00",
+      "peak_mark": 0.72519,
+      "score": 74.2,
+      "settled": true,
+      "exit_price": 0.725335038,
+      "pnl_usd": 1.5464,
+      "close_reason": "TP",
+      "closed_at": "2026-11-29T10:46:39.075322+00:00"
+    },
+    {
+      "coin": "NEAR",
+      "side": "SHORT",
+      "entry": 2.8774244,
+      "notional": 112.92959534154821,
+      "margin": 15.469807581034,
+      "leverage": 7.3,
+      "opened_at": "2026-11-29T09:47:44.759014+00:00",
+      "peak_mark": 2.8535,
+      "score": 74.3,
+      "settled": true,
+      "exit_price": 2.8665732,
+      "pnl_usd": 0.3242,
+      "close_reason": "TIME",
+      "closed_at": "2026-11-29T10:47:56.296748+00:00"
     }
   ],
   "params": {
@@ -5910,7 +5958,7 @@
     "max_per_cycle": 8,
     "fee_pct": 0.045,
     "slippage_pct": 0.02,
-    "min_score": 74.0,
+    "min_score": 70.0,
     "use_supertrend_filter": true,
     "weak_signal_score": 65.0,
     "daily_loss_limit_usd": 20.0,
@@ -5927,13 +5975,11 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 1,
+  "consecutive_losses": 0,
   "pause_until": 1795945304.360531,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
   "lessons": [
-    "2026-11-28T17:40:20.423573+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-28T17:40:20.426169+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T17:40:20.428380+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T17:40:20.430689+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T17:49:45.669523+00:00 | win rate 67% → min_score 60",
@@ -5981,6 +6027,8 @@
     "2026-11-29T09:06:33.192374+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T09:23:54.748537+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T09:23:54.759103+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-29T09:36:44.360603+00:00 | 5 consecutive losses → entries paused"
+    "2026-11-29T09:36:44.360603+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T10:46:39.075819+00:00 | win rate 67% → min_score 72",
+    "2026-11-29T10:47:56.296918+00:00 | win rate 75% → min_score 70"
   ]
 }
