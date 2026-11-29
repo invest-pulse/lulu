@@ -1,5 +1,5 @@
 {
-  "balance": 944.8053559726725,
+  "balance": 949.1113691932532,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -28,22 +28,6 @@
       "opened_at": "2026-11-28T21:20:11.443244+00:00",
       "peak_mark": 0.17268,
       "score": 67.1,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "VVV",
-      "side": "SHORT",
-      "entry": 25.8868216,
-      "notional": 28.29829158218376,
-      "margin": 4.223625609281158,
-      "leverage": 6.7,
-      "opened_at": "2026-11-29T00:43:55.772889+00:00",
-      "peak_mark": 25.786,
-      "score": 70.5,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -4947,6 +4931,22 @@
       "pnl_usd": -0.1663,
       "close_reason": "SL",
       "closed_at": "2026-11-29T01:41:21.048943+00:00"
+    },
+    {
+      "coin": "VVV",
+      "side": "SHORT",
+      "entry": 25.8868216,
+      "notional": 28.29829158218376,
+      "margin": 4.223625609281158,
+      "leverage": 6.7,
+      "opened_at": "2026-11-29T00:43:55.772889+00:00",
+      "peak_mark": 25.783,
+      "score": 70.5,
+      "settled": true,
+      "exit_price": 25.7881566,
+      "pnl_usd": 0.0824,
+      "close_reason": "TIME",
+      "closed_at": "2026-11-29T01:44:06.064991+00:00"
     }
   ],
   "params": {
@@ -4983,7 +4983,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 2,
+  "consecutive_losses": 0,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
