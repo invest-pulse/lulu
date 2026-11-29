@@ -1,12 +1,12 @@
 {
-  "cycle": 45,
-  "updated_at": "2026-11-29T01:32:10.749429+00:00",
+  "cycle": 51,
+  "updated_at": "2026-11-29T01:34:56.371134+00:00",
   "paused": false,
   "scanned": 35,
-  "opened": 0,
+  "opened": 1,
   "closed": 0,
-  "balance": 938.65,
-  "open": 8,
+  "balance": 922.56,
+  "open": 9,
   "closed_total": 300,
   "params": {
     "stake_pct": 0.015,
@@ -46,85 +46,85 @@
     {
       "coin": "BTC",
       "signal": "SKIP",
-      "score": 80.2,
-      "mark": 59157.0,
-      "ret5m": 0.03,
-      "funding": -4.099e-06,
-      "vol24": 1258.8
-    },
-    {
-      "coin": "ZEC",
-      "signal": "LONG",
-      "score": 77.3,
-      "mark": 722.1606,
-      "ret5m": 0.32,
-      "funding": 1.25e-05,
-      "vol24": 137.8
-    },
-    {
-      "coin": "ETH",
-      "signal": "SKIP",
-      "score": 77.3,
-      "mark": 1640.18,
-      "ret5m": 0.05,
-      "funding": 8.0125e-06,
-      "vol24": 256.4
+      "score": 80.3,
+      "mark": 59175.0,
+      "ret5m": 0.06,
+      "funding": -5.0247e-06,
+      "vol24": 1259.9
     },
     {
       "coin": "HYPE",
       "signal": "SKIP",
+      "score": 77.5,
+      "mark": 62.388,
+      "ret5m": 0.16,
+      "funding": -1.94616e-05,
+      "vol24": 212.6
+    },
+    {
+      "coin": "ETH",
+      "signal": "SKIP",
+      "score": 77.4,
+      "mark": 1640.6,
+      "ret5m": 0.07,
+      "funding": 7.4841e-06,
+      "vol24": 256.5
+    },
+    {
+      "coin": "ZEC",
+      "signal": "LONG",
       "score": 77.2,
-      "mark": 62.358,
-      "ret5m": 0.12,
-      "funding": -1.99898e-05,
-      "vol24": 212.4
+      "mark": 722.26,
+      "ret5m": 0.3,
+      "funding": 1.25e-05,
+      "vol24": 138.0
+    },
+    {
+      "coin": "ONDO",
+      "signal": "LONG",
+      "score": 75.2,
+      "mark": 0.29398,
+      "ret5m": 1.46,
+      "funding": 1.25e-05,
+      "vol24": 3.8
     },
     {
       "coin": "SOL",
       "signal": "SKIP",
-      "score": 74.9,
-      "mark": 70.388,
-      "ret5m": 0.04,
-      "funding": 1.9949e-06,
-      "vol24": 85.9
+      "score": 75.2,
+      "mark": 70.423,
+      "ret5m": 0.1,
+      "funding": 1.9032e-06,
+      "vol24": 86.0
     },
     {
       "coin": "FARTCOIN",
       "signal": "LONG",
-      "score": 72.3,
-      "mark": 0.07769,
-      "ret5m": 0.37,
+      "score": 71.6,
+      "mark": 0.07761,
+      "ret5m": 0.25,
       "funding": 1.25e-05,
       "vol24": 12.0
     },
     {
       "coin": "XRP",
       "signal": "SKIP",
-      "score": 71.8,
-      "mark": 0.93701,
-      "ret5m": 0.07,
-      "funding": -2.18445e-05,
+      "score": 71.6,
+      "mark": 0.93683,
+      "ret5m": 0.04,
+      "funding": -2.2242e-05,
       "vol24": 19.2
-    },
-    {
-      "coin": "WLFI",
-      "signal": "SHORT",
-      "score": 71.0,
-      "mark": 0.016774,
-      "ret5m": -1.36,
-      "funding": -0.0002108115,
-      "vol24": 91.0
     }
   ],
   "summary": {
     "starting_balance": 1000.0,
-    "current_balance": 938.65,
-    "equity": 983.53,
+    "current_balance": 922.56,
+    "equity": 983.48,
     "realized_pnl": -12.8385,
     "withdrawn": 0.0,
     "net_profit": -12.84,
     "roi_pct": -1.284,
-    "trades_open": 8,
+    "trades_open": 9,
     "trades_closed": 300,
     "wins": 111,
     "losses": 189,
@@ -304,6 +304,22 @@
         "pnl_usd": 0.0,
         "close_reason": null,
         "closed_at": null
+      },
+      {
+        "coin": "ONDO",
+        "side": "LONG",
+        "entry": 0.294038796,
+        "notional": 120.25257663693796,
+        "margin": 16.03367688492506,
+        "leverage": 7.5,
+        "opened_at": "2026-11-29T01:34:56.364287+00:00",
+        "peak_mark": 0.294038796,
+        "score": 75.2,
+        "settled": false,
+        "exit_price": 0.0,
+        "pnl_usd": 0.0,
+        "close_reason": null,
+        "closed_at": null
       }
     ],
     "recent_closed": [
@@ -468,6 +484,6 @@
         "closed_at": "2026-11-29T01:26:36.352851+00:00"
       }
     ],
-    "updated_at": "2026-11-29T01:32:10.749572+00:00"
+    "updated_at": "2026-11-29T01:34:56.371272+00:00"
   }
 }
