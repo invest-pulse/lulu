@@ -1,5 +1,5 @@
 {
-  "balance": 888.036212430877,
+  "balance": 887.2020123808518,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -42,7 +42,7 @@
       "margin": 16.2411223145124,
       "leverage": 7.7,
       "opened_at": "2026-11-29T05:28:56.615554+00:00",
-      "peak_mark": 0.74293,
+      "peak_mark": 0.7397,
       "score": 76.3,
       "settled": false,
       "exit_price": 0.0,
@@ -58,7 +58,7 @@
       "margin": 16.623193572685416,
       "leverage": 7.9,
       "opened_at": "2026-11-29T05:52:45.178729+00:00",
-      "peak_mark": 63.423,
+      "peak_mark": 63.442,
       "score": 77.9,
       "settled": false,
       "exit_price": 0.0,
@@ -83,22 +83,6 @@
       "closed_at": null
     },
     {
-      "coin": "LIT",
-      "side": "LONG",
-      "entry": 2.660532,
-      "notional": 142.59145405328508,
-      "margin": 17.179693259431936,
-      "leverage": 8.3,
-      "opened_at": "2026-11-29T06:02:45.834848+00:00",
-      "peak_mark": 2.660532,
-      "score": 80.2,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
       "coin": "SOL",
       "side": "LONG",
       "entry": 70.96218959999999,
@@ -106,8 +90,24 @@
       "margin": 16.029475072965436,
       "leverage": 7.5,
       "opened_at": "2026-11-29T06:02:45.834945+00:00",
-      "peak_mark": 70.96218959999999,
+      "peak_mark": 70.964,
       "score": 75.5,
+      "settled": false,
+      "exit_price": 0.0,
+      "pnl_usd": 0.0,
+      "close_reason": null,
+      "closed_at": null
+    },
+    {
+      "coin": "LIT",
+      "side": "LONG",
+      "entry": 2.63812752,
+      "notional": 130.89780090283006,
+      "margin": 16.569341886434184,
+      "leverage": 7.9,
+      "opened_at": "2026-11-29T06:04:57.137435+00:00",
+      "peak_mark": 2.63812752,
+      "score": 77.8,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -5347,6 +5347,22 @@
       "pnl_usd": 1.8026,
       "close_reason": "TP",
       "closed_at": "2026-11-29T06:02:45.828305+00:00"
+    },
+    {
+      "coin": "LIT",
+      "side": "LONG",
+      "entry": 2.660532,
+      "notional": 142.59145405328508,
+      "margin": 17.179693259431936,
+      "leverage": 8.3,
+      "opened_at": "2026-11-29T06:02:45.834848+00:00",
+      "peak_mark": 2.660532,
+      "score": 80.2,
+      "settled": true,
+      "exit_price": 2.63707248,
+      "pnl_usd": -1.3856,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T06:04:57.130758+00:00"
     }
   ],
   "params": {
@@ -5383,7 +5399,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 0,
+  "consecutive_losses": 1,
   "pause_until": 1795925098.156364,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
