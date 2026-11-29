@@ -1,5 +1,5 @@
 {
-  "balance": 823.5317222750441,
+  "balance": 838.0572444964421,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -138,24 +138,8 @@
       "margin": 16.135354430862826,
       "leverage": 7.8,
       "opened_at": "2026-11-29T08:38:01.624194+00:00",
-      "peak_mark": 62.212,
+      "peak_mark": 62.1891,
       "score": 77.0,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "TRUMP",
-      "side": "SHORT",
-      "entry": 0.7382423220000001,
-      "notional": 115.61383044510998,
-      "margin": 15.623490600690538,
-      "leverage": 7.4,
-      "opened_at": "2026-11-29T08:38:56.275487+00:00",
-      "peak_mark": 0.7382423220000001,
-      "score": 74.9,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -5747,6 +5731,22 @@
       "pnl_usd": -1.1391,
       "close_reason": "SL",
       "closed_at": "2026-11-29T08:31:08.786687+00:00"
+    },
+    {
+      "coin": "TRUMP",
+      "side": "SHORT",
+      "entry": 0.7382423220000001,
+      "notional": 115.61383044510998,
+      "margin": 15.623490600690538,
+      "leverage": 7.4,
+      "opened_at": "2026-11-29T08:38:56.275487+00:00",
+      "peak_mark": 0.7382423220000001,
+      "score": 74.9,
+      "settled": true,
+      "exit_price": 0.744588888,
+      "pnl_usd": -1.098,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T08:47:10.228577+00:00"
     }
   ],
   "params": {
@@ -5783,12 +5783,11 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 10,
-  "pause_until": 1795941368.7867703,
+  "consecutive_losses": 11,
+  "pause_until": 1795942330.22895,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
   "lessons": [
-    "2026-11-28T17:15:02.541317+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T17:15:02.543833+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T17:15:02.546316+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T17:15:02.548639+00:00 | 5 consecutive losses → entries paused",
@@ -5837,6 +5836,7 @@
     "2026-11-29T08:29:18.336713+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T08:29:18.343641+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T08:31:08.779683+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-29T08:31:08.786771+00:00 | 5 consecutive losses → entries paused"
+    "2026-11-29T08:31:08.786771+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T08:47:10.229024+00:00 | 5 consecutive losses → entries paused"
   ]
 }
