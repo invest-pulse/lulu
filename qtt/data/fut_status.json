@@ -1,9 +1,9 @@
 {
- "updated_at": "2026-11-29T23:27:19.526624+00:00",
- "mode": "paper-futures",
+ "updated_at": "2026-11-29T23:32:04.829572+00:00",
+ "mode": "scalp-1m",
  "balance": 100.0,
- "equity": 99.9853,
- "open": 9,
+ "equity": 100.0966,
+ "open": 6,
  "closed": 0,
  "wins": 0,
  "winrate": 0.0,
@@ -11,89 +11,71 @@
  "fees": 0.0,
  "profit_factor": 0,
  "leverage": 3.0,
- "max_open": 11,
- "min_trend": 0.5,
+ "max_open": 6,
+ "tp": 0.6,
+ "sl": 0.5,
+ "max_hold_min": 12,
+ "interval_min": 1,
  "positions": [
+  {
+   "coin": "XBT",
+   "side": "LONG",
+   "entry": 59628.8,
+   "mark": 59669.9,
+   "notional": 24.0,
+   "pnl_usd": 0.0165,
+   "slope": 0.705,
+   "opened_at": "2026-11-29T23:31:34.666020+00:00"
+  },
+  {
+   "coin": "ETH",
+   "side": "LONG",
+   "entry": 1645.34,
+   "mark": 1646.58,
+   "notional": 24.0,
+   "pnl_usd": 0.0181,
+   "slope": 0.852,
+   "opened_at": "2026-11-29T23:31:34.666020+00:00"
+  },
   {
    "coin": "ZEC",
    "side": "LONG",
-   "entry": 726.58,
-   "mark": 724.52,
-   "notional": 5.0,
-   "pnl_usd": -0.0142,
-   "slope": 0.66
+   "entry": 733.13,
+   "mark": 734.4,
+   "notional": 24.0,
+   "pnl_usd": 0.0416,
+   "slope": 1.188,
+   "opened_at": "2026-11-29T23:31:34.666020+00:00"
+  },
+  {
+   "coin": "SOL",
+   "side": "LONG",
+   "entry": 70.74,
+   "mark": 70.82,
+   "notional": 24.0,
+   "pnl_usd": 0.0271,
+   "slope": 0.741,
+   "opened_at": "2026-11-29T23:31:34.666020+00:00"
   },
   {
    "coin": "HYPE",
    "side": "LONG",
-   "entry": 63.7,
-   "mark": 63.72,
-   "notional": 5.0,
-   "pnl_usd": 0.0016,
-   "slope": 0.84
-  },
-  {
-   "coin": "TAO",
-   "side": "LONG",
-   "entry": 182.9,
-   "mark": 181.8372,
-   "notional": 5.0,
-   "pnl_usd": -0.0291,
-   "slope": 0.65
-  },
-  {
-   "coin": "ADA",
-   "side": "SHORT",
-   "entry": 0.142318,
-   "mark": 0.141703,
-   "notional": 5.0,
-   "pnl_usd": 0.0216,
-   "slope": -0.81
-  },
-  {
-   "coin": "NEAR",
-   "side": "SHORT",
-   "entry": 2.9035,
-   "mark": 2.8872,
-   "notional": 5.0,
-   "pnl_usd": 0.0281,
-   "slope": -0.55
-  },
-  {
-   "coin": "LINK",
-   "side": "SHORT",
-   "entry": 9.05694,
-   "mark": 9.01907,
-   "notional": 5.0,
-   "pnl_usd": 0.0209,
-   "slope": -0.62
-  },
-  {
-   "coin": "SOL",
-   "side": "SHORT",
-   "entry": 69.91,
-   "mark": 70.26,
-   "notional": 5.0,
-   "pnl_usd": -0.025,
-   "slope": -0.58
+   "entry": 64.44,
+   "mark": 64.4,
+   "notional": 24.0,
+   "pnl_usd": -0.0149,
+   "slope": 1.321,
+   "opened_at": "2026-11-29T23:31:34.666020+00:00"
   },
   {
    "coin": "XRP",
-   "side": "SHORT",
-   "entry": 0.92335,
-   "mark": 0.92612,
-   "notional": 5.0,
-   "pnl_usd": -0.015,
-   "slope": -0.6
-  },
-  {
-   "coin": "ETH",
-   "side": "SHORT",
-   "entry": 1630.19,
-   "mark": 1631.37,
-   "notional": 5.0,
-   "pnl_usd": -0.0036,
-   "slope": -0.55
+   "side": "LONG",
+   "entry": 0.93267,
+   "mark": 0.93299,
+   "notional": 24.0,
+   "pnl_usd": 0.0082,
+   "slope": 0.736,
+   "opened_at": "2026-11-29T23:31:34.666020+00:00"
   }
  ],
  "closed_trades": []
