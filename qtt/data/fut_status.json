@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-29T23:40:06.179078+00:00",
+ "updated_at": "2026-11-29T23:42:06.549475+00:00",
  "mode": "scalp-1m",
- "balance": 100.1629,
- "equity": 100.5068,
+ "balance": 100.2848,
+ "equity": 100.7032,
  "open": 6,
- "closed": 1,
- "wins": 1,
+ "closed": 2,
+ "wins": 2,
  "winrate": 100.0,
- "realized": 0.1629,
- "fees": 0.024,
- "profit_factor": 0.16,
+ "realized": 0.2848,
+ "fees": 0.048,
+ "profit_factor": 0.28,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
@@ -21,9 +21,9 @@
    "coin": "XBT",
    "side": "LONG",
    "entry": 59628.8,
-   "mark": 59820.0,
+   "mark": 59841.4,
    "notional": 24.0,
-   "pnl_usd": 0.077,
+   "pnl_usd": 0.0856,
    "slope": 0.705,
    "opened_at": "2026-11-29T23:31:34.666020+00:00"
   },
@@ -31,29 +31,19 @@
    "coin": "ETH",
    "side": "LONG",
    "entry": 1645.34,
-   "mark": 1648.51,
+   "mark": 1650.94,
    "notional": 24.0,
-   "pnl_usd": 0.0462,
+   "pnl_usd": 0.0817,
    "slope": 0.852,
-   "opened_at": "2026-11-29T23:31:34.666020+00:00"
-  },
-  {
-   "coin": "SOL",
-   "side": "LONG",
-   "entry": 70.74,
-   "mark": 71.02,
-   "notional": 24.0,
-   "pnl_usd": 0.095,
-   "slope": 0.741,
    "opened_at": "2026-11-29T23:31:34.666020+00:00"
   },
   {
    "coin": "HYPE",
    "side": "LONG",
    "entry": 64.44,
-   "mark": 64.64,
+   "mark": 64.74,
    "notional": 24.0,
-   "pnl_usd": 0.0745,
+   "pnl_usd": 0.1117,
    "slope": 1.321,
    "opened_at": "2026-11-29T23:31:34.666020+00:00"
   },
@@ -61,9 +51,9 @@
    "coin": "XRP",
    "side": "LONG",
    "entry": 0.93267,
-   "mark": 0.93466,
+   "mark": 0.93646,
    "notional": 24.0,
-   "pnl_usd": 0.0512,
+   "pnl_usd": 0.0975,
    "slope": 0.736,
    "opened_at": "2026-11-29T23:31:34.666020+00:00"
   },
@@ -71,11 +61,21 @@
    "coin": "NEAR",
    "side": "LONG",
    "entry": 2.9327,
-   "mark": 2.9327,
+   "mark": 2.9378,
    "notional": 24.12,
-   "pnl_usd": 0.0,
+   "pnl_usd": 0.0419,
    "slope": 0.445,
    "opened_at": "2026-11-29T23:40:06.179078+00:00"
+  },
+  {
+   "coin": "ZEC",
+   "side": "LONG",
+   "entry": 742.93,
+   "mark": 742.93,
+   "notional": 24.18,
+   "pnl_usd": 0.0,
+   "slope": 0.554,
+   "opened_at": "2026-11-29T23:42:06.549475+00:00"
   }
  ],
  "closed_trades": [
@@ -89,6 +89,17 @@
    "slope": 1.188,
    "lev": 3.0,
    "closed_at": "2026-11-29T23:40:06.179078+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "side": "LONG",
+   "entry": 70.74,
+   "exit": 71.17,
+   "pnl": 0.1219,
+   "reason": "TP",
+   "slope": 0.741,
+   "lev": 3.0,
+   "closed_at": "2026-11-29T23:42:06.549475+00:00"
   }
  ]
 }
