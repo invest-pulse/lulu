@@ -1,5 +1,5 @@
 {
-  "balance": 942.2808033104394,
+  "balance": 941.3054030485516,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -42,7 +42,7 @@
       "margin": 16.026918633060692,
       "leverage": 7.5,
       "opened_at": "2026-11-29T03:02:09.991285+00:00",
-      "peak_mark": 0.76693,
+      "peak_mark": 0.7675,
       "score": 75.4,
       "settled": false,
       "exit_price": 0.0,
@@ -51,15 +51,15 @@
       "closed_at": null
     },
     {
-      "coin": "PEOPLE",
+      "coin": "ZEC",
       "side": "LONG",
-      "entry": 0.0053650728,
-      "notional": 134.83397709141684,
-      "margin": 16.854247136427105,
-      "leverage": 8.0,
-      "opened_at": "2026-11-29T03:12:00.479419+00:00",
-      "peak_mark": 0.0053650728,
-      "score": 78.5,
+      "entry": 729.0757859999999,
+      "notional": 125.40465979396646,
+      "margin": 16.286319453761877,
+      "leverage": 7.7,
+      "opened_at": "2026-11-29T03:16:11.451053+00:00",
+      "peak_mark": 729.0757859999999,
+      "score": 76.4,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -5171,6 +5171,38 @@
       "pnl_usd": -1.3932,
       "close_reason": "SL",
       "closed_at": "2026-11-29T03:12:32.104049+00:00"
+    },
+    {
+      "coin": "PEOPLE",
+      "side": "LONG",
+      "entry": 0.0053650728,
+      "notional": 134.83397709141684,
+      "margin": 16.854247136427105,
+      "leverage": 8.0,
+      "opened_at": "2026-11-29T03:12:00.479419+00:00",
+      "peak_mark": 0.005419,
+      "score": 78.5,
+      "settled": true,
+      "exit_price": 0.0053629272,
+      "pnl_usd": -0.1753,
+      "close_reason": "TRAIL",
+      "closed_at": "2026-11-29T03:14:41.655943+00:00"
+    },
+    {
+      "coin": "PEOPLE",
+      "side": "LONG",
+      "entry": 0.0053650728,
+      "notional": 131.82833198468234,
+      "margin": 16.687130630972447,
+      "leverage": 7.9,
+      "opened_at": "2026-11-29T03:14:41.662504+00:00",
+      "peak_mark": 0.0053650728,
+      "score": 77.9,
+      "settled": true,
+      "exit_price": 0.005318936,
+      "pnl_usd": -1.2523,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T03:15:35.760411+00:00"
     }
   ],
   "params": {
@@ -5207,7 +5239,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 1,
+  "consecutive_losses": 3,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
