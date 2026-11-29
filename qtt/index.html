@@ -1936,7 +1936,7 @@ function initHolo(canvasId, opt) {
   var col = opt.color || [201, 164, 255];
   var RGB = col[0] + ',' + col[1] + ',' + col[2];
   var R = 1.0, r = 0.30;
-  var TH = 46, PH = 16;                      // كثافة الشبكة
+  var TH = 36, PH = 13;                      // كثافة الشبكة
   var tiltBase = (opt.tilt || 24) * Math.PI / 180;
   var speed = opt.speed || 0.22;
   var glow = opt.glow || 12;
@@ -2011,15 +2011,14 @@ function initHolo(canvasId, opt) {
       }
 
       var pulse = 0.82 + 0.18 * Math.sin(t * 2.2);
-      ctx.shadowBlur = glow;
-      ctx.shadowColor = rgba(0.85);
+      ctx.shadowBlur = 0;                       // الخطوط بدون ظل (أداء على الموبايل)
 
       // خطوط حول المحور
       ctx.lineWidth = 1;
       for (var i = 0; i < TH; i++) {
         for (var j = 0; j < PH; j++) {
           var nz = noise(i, j);
-          if (nz < 0.16) continue;                       // بعض الفراغات = ملمس سحابي
+          if (nz < 0.22) continue;                       // بعض الفراغات = ملمس سحابي
           var pa = proj(P[i][j]), pb = proj(P[i + 1][j]);
           var dep = (pa[2] + pb[2]) / 2;
           var al = (0.05 + dep * dep * 0.55) * pulse * (0.55 + nz * 0.45);
