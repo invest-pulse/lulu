@@ -463,60 +463,18 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     </div>
   </header>
 
-    <!-- ===== Kraken (live) on the main page ===== -->
-    <section class="panel" style="grid-column:1/-1">
-      <h3>KRAKEN — حساب حقيقي (LIVE) <small><a href="https://pro.kraken.com" target="_blank" style="color:#c4b5fd;text-decoration:none">المنصة ↗</a></small></h3>
-      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
-        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="h_equity">$1,000.00</div></div>
-        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="h_pnl">$0.00</div></div>
-        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="h_open">0</div></div>
-        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
-      </div>
-      <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
-        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — KRAKEN</div>
-        <canvas id="krakenEq"></canvas>
-      </div>
-      <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
-      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px">
-        <div>
-          <div class="hint" style="margin:0 0 6px">المراكز المفتوحة — شراء فقط (SPOT) · خروج آلي على الهدف/الوقف</div>
-          <div class="positions" style="max-height:190px"><table>
-            <thead><tr><th>العملة</th><th>الاتجاه</th><th>Score</th><th>دخول</th><th>Notional</th><th>Lev</th></tr></thead>
-            <tbody id="h_positions"><tr><td colspan="6" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
-          </table></div>
-        </div>
-        <div>
-          <div class="hint" style="margin:0 0 6px">آخر الصفقات المغلقة</div>
-          <div class="positions" style="max-height:190px"><table>
-            <thead><tr><th>العملة</th><th>الاتجاه</th><th>السبب</th><th>PnL</th></tr></thead>
-            <tbody id="h_closed"><tr><td colspan="4" style="color:#8b8ba7">لا صفقات</td></tr></tbody>
-          </table></div>
-        </div>
-        
-        </div>
-      </div>
-    </section>
-    <!-- ===== Kraken PAPER ===== -->
-    <section class="panel" style="grid-column:1/-1" id="paperSec">
-      <h3>PAPER TRADING — KRAKEN <small>نفس الاستراتيجية · مال وهمي · للمقارنة</small></h3>
-      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
-        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="p_equity">$21.09</div></div>
-        <div class="metric"><div class="k">نقد</div><div class="v mono" id="p_cash">—</div></div>
-        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="p_open">0</div></div>
-        <div class="metric"><div class="k">الفرق عن الحي</div><div class="v mono" id="p_diff">—</div></div>
-      </div>
-      <div class="canvas-box" style="height:170px;margin-top:12px;position:relative">
-        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#f0c257;font-weight:800;z-index:2">EQUITY — PAPER</div>
-        <canvas id="krakenPaperEq"></canvas>
-      </div>
-      <div class="positions" style="margin-top:10px;max-height:170px"><table>
-        <thead><tr><th>العملة</th><th>الاتجاه</th><th>دخول</th><th>الحجم</th><th>PnL</th></tr></thead>
-        <tbody id="p_positions"><tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
-      </table></div>
-    </section>
+    
+    
 
 
-          <section class="panel hero-shell">
+          
+
+    
+
+
+  <div class="grid">
+
+    <section class="panel hero-shell">
         <h3>NEURAL SHELL <small>محرّكان · ثقبان ذهبيان</small></h3>
         <div class="shell-wrap">
           <div class="rail" id="railLeft"></div>
@@ -580,10 +538,39 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         </div>
       </section>
 
-    
-
-
-  <div class="grid">
+    <!-- ===== Kraken (live) on the main page ===== -->
+    <section class="panel" style="grid-column:1/-1">
+      <h3>KRAKEN — حساب حقيقي (LIVE) <small><a href="https://pro.kraken.com" target="_blank" style="color:#c4b5fd;text-decoration:none">المنصة ↗</a></small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="h_equity">$1,000.00</div></div>
+        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="h_pnl">$0.00</div></div>
+        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="h_open">0</div></div>
+        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
+      </div>
+      <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — KRAKEN</div>
+        <canvas id="krakenEq"></canvas>
+      </div>
+      <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px">
+        <div>
+          <div class="hint" style="margin:0 0 6px">المراكز المفتوحة — شراء فقط (SPOT) · خروج آلي على الهدف/الوقف</div>
+          <div class="positions" style="max-height:190px"><table>
+            <thead><tr><th>العملة</th><th>الاتجاه</th><th>Score</th><th>دخول</th><th>Notional</th><th>Lev</th></tr></thead>
+            <tbody id="h_positions"><tr><td colspan="6" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="hint" style="margin:0 0 6px">آخر الصفقات المغلقة</div>
+          <div class="positions" style="max-height:190px"><table>
+            <thead><tr><th>العملة</th><th>الاتجاه</th><th>السبب</th><th>PnL</th></tr></thead>
+            <tbody id="h_closed"><tr><td colspan="4" style="color:#8b8ba7">لا صفقات</td></tr></tbody>
+          </table></div>
+        </div>
+        
+        </div>
+      </div>
+    </section>
 
     <section class="panel" style="grid-column:1/-1">
       <h3>EQUITY CURVE <small id="eq-meta">—</small></h3>
@@ -693,6 +680,25 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     </section>
 
     
+
+      <!-- ===== Kraken PAPER ===== -->
+    <section class="panel" style="grid-column:1/-1" id="paperSec">
+      <h3>PAPER TRADING — KRAKEN <small>نفس الاستراتيجية · مال وهمي · للمقارنة</small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="p_equity">$21.09</div></div>
+        <div class="metric"><div class="k">نقد</div><div class="v mono" id="p_cash">—</div></div>
+        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="p_open">0</div></div>
+        <div class="metric"><div class="k">الفرق عن الحي</div><div class="v mono" id="p_diff">—</div></div>
+      </div>
+      <div class="canvas-box" style="height:170px;margin-top:12px;position:relative">
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#f0c257;font-weight:800;z-index:2">EQUITY — PAPER</div>
+        <canvas id="krakenPaperEq"></canvas>
+      </div>
+      <div class="positions" style="margin-top:10px;max-height:170px"><table>
+        <thead><tr><th>العملة</th><th>الاتجاه</th><th>دخول</th><th>الحجم</th><th>PnL</th></tr></thead>
+        <tbody id="p_positions"><tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
+      </table></div>
+    </section>
 
   </div>
 
