@@ -1,12 +1,12 @@
 {
-  "cycle": 1120,
-  "updated_at": "2026-11-29T09:46:13.229655+00:00",
+  "cycle": 1124,
+  "updated_at": "2026-11-29T09:48:05.952596+00:00",
   "paused": false,
   "scanned": 33,
   "opened": 0,
   "closed": 0,
-  "balance": 871.86,
-  "open": 7,
+  "balance": 856.34,
+  "open": 8,
   "closed_total": 357,
   "params": {
     "stake_pct": 0.015,
@@ -46,85 +46,85 @@
     {
       "coin": "BTC",
       "signal": "SHORT",
-      "score": 81.0,
-      "mark": 58434.0,
-      "ret5m": -0.2,
-      "funding": -4.4454e-06,
-      "vol24": 1381.1
-    },
-    {
-      "coin": "ETH",
-      "signal": "SHORT",
-      "score": 78.7,
-      "mark": 1615.7,
-      "ret5m": -0.23,
-      "funding": -5.623e-07,
-      "vol24": 325.6
-    },
-    {
-      "coin": "ZEC",
-      "signal": "SHORT",
-      "score": 77.3,
-      "mark": 696.985,
-      "ret5m": -0.28,
-      "funding": 1.25e-05,
-      "vol24": 153.8
+      "score": 80.7,
+      "mark": 58518.9,
+      "ret5m": -0.13,
+      "funding": -4.7034e-06,
+      "vol24": 1391.2
     },
     {
       "coin": "HYPE",
       "signal": "SHORT",
-      "score": 77.3,
-      "mark": 61.294,
-      "ret5m": -0.16,
+      "score": 79.1,
+      "mark": 61.334,
+      "ret5m": -0.52,
       "funding": 1.25e-05,
-      "vol24": 199.5
+      "vol24": 202.5
+    },
+    {
+      "coin": "ETH",
+      "signal": "SHORT",
+      "score": 78.4,
+      "mark": 1618.2,
+      "ret5m": -0.17,
+      "funding": -2.462e-07,
+      "vol24": 327.0
+    },
+    {
+      "coin": "ZEC",
+      "signal": "SHORT",
+      "score": 77.4,
+      "mark": 698.44,
+      "ret5m": -0.3,
+      "funding": 1.25e-05,
+      "vol24": 153.9
     },
     {
       "coin": "SOL",
       "signal": "SHORT",
-      "score": 76.1,
-      "mark": 69.408,
-      "ret5m": -0.21,
-      "funding": -2.3668e-06,
-      "vol24": 101.9
+      "score": 76.6,
+      "mark": 69.435,
+      "ret5m": -0.31,
+      "funding": -2.6053e-06,
+      "vol24": 102.0
     },
     {
       "coin": "XMR",
       "signal": "SKIP",
-      "score": 75.0,
-      "mark": 417.8,
-      "ret5m": -0.04,
-      "funding": 3.3417e-05,
-      "vol24": 91.6
+      "score": 75.5,
+      "mark": 417.43,
+      "ret5m": -0.13,
+      "funding": 3.78503e-05,
+      "vol24": 91.7
     },
     {
       "coin": "NEAR",
       "signal": "SHORT",
-      "score": 73.1,
-      "mark": 2.8804,
-      "ret5m": -0.33,
-      "funding": -9.1322e-06,
-      "vol24": 19.1
+      "score": 74.3,
+      "mark": 2.8805,
+      "ret5m": -0.59,
+      "funding": -8.8824e-06,
+      "vol24": 19.2
     },
     {
-      "coin": "TRUMP",
-      "signal": "SKIP",
-      "score": 72.1,
-      "mark": 0.73967,
-      "ret5m": 0.04,
-      "funding": -7.09221e-05,
-      "vol24": 24.4
+      "coin": "PUMP",
+      "signal": "SHORT",
+      "score": 73.0,
+      "mark": 0.002507,
+      "ret5m": -0.6,
+      "funding": 1.25e-05,
+      "vol24": 9.9
     }
   ],
   "summary": {
     "starting_balance": 1000.0,
-    "current_balance": 871.86,
-    "equity": 961.66,
+    "current_balance": 856.34,
+    "equity": 961.61,
     "realized_pnl": -31.485,
     "withdrawn": 0.0,
     "net_profit": -31.48,
     "roi_pct": -3.148,
-    "trades_open": 7,
+    "trades_open": 8,
     "trades_closed": 357,
     "wins": 128,
     "losses": 229,
@@ -249,7 +249,7 @@
         "margin": 16.193506303927208,
         "leverage": 7.8,
         "opened_at": "2026-11-29T09:45:52.049645+00:00",
-        "peak_mark": 696.985,
+        "peak_mark": 696.68,
         "score": 77.3,
         "settled": false,
         "exit_price": 0.0,
@@ -265,7 +265,7 @@
         "margin": 16.180215392256695,
         "leverage": 7.8,
         "opened_at": "2026-11-29T09:45:52.049696+00:00",
-        "peak_mark": 61.294,
+        "peak_mark": 61.262,
         "score": 77.3,
         "settled": false,
         "exit_price": 0.0,
@@ -281,8 +281,24 @@
         "margin": 15.892625555246957,
         "leverage": 7.6,
         "opened_at": "2026-11-29T09:45:52.049736+00:00",
-        "peak_mark": 69.408,
+        "peak_mark": 69.384,
         "score": 76.1,
+        "settled": false,
+        "exit_price": 0.0,
+        "pnl_usd": 0.0,
+        "close_reason": null,
+        "closed_at": null
+      },
+      {
+        "coin": "NEAR",
+        "side": "SHORT",
+        "entry": 2.8774244,
+        "notional": 112.92959534154821,
+        "margin": 15.469807581034,
+        "leverage": 7.3,
+        "opened_at": "2026-11-29T09:47:44.759014+00:00",
+        "peak_mark": 2.8774244,
+        "score": 74.3,
         "settled": false,
         "exit_price": 0.0,
         "pnl_usd": 0.0,
@@ -452,6 +468,6 @@
         "closed_at": "2026-11-29T09:38:02.312533+00:00"
       }
     ],
-    "updated_at": "2026-11-29T09:46:13.229805+00:00"
+    "updated_at": "2026-11-29T09:48:05.952744+00:00"
   }
 }
