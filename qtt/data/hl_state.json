@@ -1,5 +1,5 @@
 {
-  "balance": 931.3700639445333,
+  "balance": 934.9993618623023,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -60,22 +60,6 @@
       "opened_at": "2026-11-29T00:43:55.772889+00:00",
       "peak_mark": 25.7994,
       "score": 70.5,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "MON",
-      "side": "SHORT",
-      "entry": 0.0093541288,
-      "notional": 24.123788070324295,
-      "margin": 3.954719355790868,
-      "leverage": 6.1,
-      "opened_at": "2026-11-29T01:01:07.083490+00:00",
-      "peak_mark": 0.009336,
-      "score": 67.4,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -4931,6 +4915,22 @@
       "pnl_usd": -0.2794,
       "close_reason": "SL",
       "closed_at": "2026-11-29T01:18:17.950362+00:00"
+    },
+    {
+      "coin": "MON",
+      "side": "SHORT",
+      "entry": 0.0093541288,
+      "notional": 24.123788070324295,
+      "margin": 3.954719355790868,
+      "leverage": 6.1,
+      "opened_at": "2026-11-29T01:01:07.083490+00:00",
+      "peak_mark": 0.009336,
+      "score": 67.4,
+      "settled": true,
+      "exit_price": 0.009471894,
+      "pnl_usd": -0.3254,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T01:23:12.158934+00:00"
     }
   ],
   "params": {
@@ -4967,7 +4967,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 2,
+  "consecutive_losses": 3,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
