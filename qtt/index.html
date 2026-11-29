@@ -496,6 +496,25 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         </div>
       </div>
     </section>
+    <!-- ===== Kraken PAPER ===== -->
+    <section class="panel" style="grid-column:1/-1" id="paperSec">
+      <h3>PAPER TRADING — KRAKEN <small>نفس الاستراتيجية · مال وهمي · للمقارنة</small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="p_equity">$21.09</div></div>
+        <div class="metric"><div class="k">نقد</div><div class="v mono" id="p_cash">—</div></div>
+        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="p_open">0</div></div>
+        <div class="metric"><div class="k">الفرق عن الحي</div><div class="v mono" id="p_diff">—</div></div>
+      </div>
+      <div class="canvas-box" style="height:170px;margin-top:12px;position:relative">
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#f0c257;font-weight:800;z-index:2">EQUITY — PAPER</div>
+        <canvas id="krakenPaperEq"></canvas>
+      </div>
+      <div class="positions" style="margin-top:10px;max-height:170px"><table>
+        <thead><tr><th>العملة</th><th>الاتجاه</th><th>دخول</th><th>الحجم</th><th>PnL</th></tr></thead>
+        <tbody id="p_positions"><tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
+      </table></div>
+    </section>
+
 
           <section class="panel hero-shell">
         <h3>NEURAL SHELL <small>محرّكان · ثقبان ذهبيان</small></h3>
@@ -1433,6 +1452,36 @@ async function updateOrbits() {
   } catch (e) { /* ignore */ }
 }
 
+
+
+/* ===== كراكن ورقي (PAPER) ===== */
+async function loadKrakenPaper(){
+  try{
+    var st = await (await fetch(DATA_BASE + 'data/kraken_paper_status.json?t='+Date.now(),{cache:'no-store'})).json();
+    document.getElementById('p_equity').textContent = '$' + Number(st.equity||0).toFixed(2);
+    document.getElementById('p_cash').textContent = '$' + Number(st.balance||0).toFixed(2);
+    document.getElementById('p_open').textContent = st.open || 0;
+    var liveEq = Number((window.lastHl && window.lastHl.equity) || 0);
+    var diff = Number(st.equity||0) - liveEq;
+    var el = document.getElementById('p_diff');
+    el.textContent = (diff>=0?'+':'') + '$' + diff.toFixed(2);
+    el.style.color = diff>=0 ? '#39f5a1' : '#ff5d6c';
+    var rows = st.positions || [];
+    var tb = document.getElementById('p_positions');
+    tb.innerHTML = rows.length ? rows.map(function(p){
+      var c = Number(p.pnl_usd||0) > 0 ? 'up' : 'down';
+      return '<tr><td>'+p.coin+'</td><td class="'+ (p.side==='LONG'?'up':'down') +'">'+p.side+
+        '</td><td>'+Number(p.entry).toFixed(4)+'</td><td>$'+Number(p.notional).toFixed(2)+
+        '</td><td class="'+c+'">'+(Number(p.pnl_usd||0)>=0?'+':'')+Number(p.pnl_usd||0).toFixed(4)+'</td></tr>';
+    }).join('') : '<tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr>';
+  }catch(e){}
+  try{
+    var eq = await (await fetch(DATA_BASE + 'data/kraken_paper_equity.json?t='+Date.now(),{cache:'no-store'})).json();
+    if(Array.isArray(eq) && eq.length > 1) drawCurve('krakenPaperEq', eq, '240,194,87');
+  }catch(e){}
+}
+loadKrakenPaper();
+setInterval(loadKrakenPaper, 60000);
 
 /* ===== منحنى أسهم كراكن ===== */
 var _curveCharts = {};
