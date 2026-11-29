@@ -1,5 +1,5 @@
 {
-  "balance": 841.4242941911212,
+  "balance": 884.2803279895948,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -35,22 +35,6 @@
       "closed_at": null
     },
     {
-      "coin": "PUMP",
-      "side": "SHORT",
-      "entry": 0.002489502,
-      "notional": 121.1058810296477,
-      "margin": 15.934984346006278,
-      "leverage": 7.6,
-      "opened_at": "2026-11-29T10:19:54.935364+00:00",
-      "peak_mark": 0.002481,
-      "score": 76.3,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
       "coin": "FARTCOIN",
       "side": "SHORT",
       "entry": 0.075064984,
@@ -60,22 +44,6 @@
       "opened_at": "2026-11-29T10:19:54.935889+00:00",
       "peak_mark": 0.07479,
       "score": 74.8,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "ENA",
-      "side": "SHORT",
-      "entry": 0.0965626836,
-      "notional": 88.82070864878693,
-      "margin": 14.098525182347132,
-      "leverage": 6.3,
-      "opened_at": "2026-11-29T10:53:04.199971+00:00",
-      "peak_mark": 0.096513,
-      "score": 68.5,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -108,22 +76,6 @@
       "opened_at": "2026-11-29T10:54:20.429140+00:00",
       "peak_mark": 0.004722,
       "score": 68.1,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "HYPE",
-      "side": "SHORT",
-      "entry": 61.332731,
-      "notional": 126.0616037835041,
-      "margin": 16.16174407480822,
-      "leverage": 7.8,
-      "opened_at": "2026-11-29T10:58:36.740576+00:00",
-      "peak_mark": 61.284,
-      "score": 77.1,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -6099,6 +6051,54 @@
       "pnl_usd": -0.8506,
       "close_reason": "SL",
       "closed_at": "2026-11-29T11:01:46.587411+00:00"
+    },
+    {
+      "coin": "ENA",
+      "side": "SHORT",
+      "entry": 0.0965626836,
+      "notional": 88.82070864878693,
+      "margin": 14.098525182347132,
+      "leverage": 6.3,
+      "opened_at": "2026-11-29T10:53:04.199971+00:00",
+      "peak_mark": 0.096513,
+      "score": 68.5,
+      "settled": true,
+      "exit_price": 0.0974024766,
+      "pnl_usd": -0.8524,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T11:03:40.113469+00:00"
+    },
+    {
+      "coin": "HYPE",
+      "side": "SHORT",
+      "entry": 61.332731,
+      "notional": 126.0616037835041,
+      "margin": 16.16174407480822,
+      "leverage": 7.8,
+      "opened_at": "2026-11-29T10:58:36.740576+00:00",
+      "peak_mark": 61.284,
+      "score": 77.1,
+      "settled": true,
+      "exit_price": 61.937385,
+      "pnl_usd": -1.3562,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T11:03:40.120974+00:00"
+    },
+    {
+      "coin": "PUMP",
+      "side": "SHORT",
+      "entry": 0.002489502,
+      "notional": 121.1058810296477,
+      "margin": 15.934984346006278,
+      "leverage": 7.6,
+      "opened_at": "2026-11-29T10:19:54.935364+00:00",
+      "peak_mark": 0.002481,
+      "score": 76.3,
+      "settled": true,
+      "exit_price": 0.002510502,
+      "pnl_usd": -1.1306,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T11:04:14.663970+00:00"
     }
   ],
   "params": {
@@ -6135,14 +6135,11 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 8,
-  "pause_until": 1795950406.5875056,
+  "consecutive_losses": 11,
+  "pause_until": 1795950554.6641548,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
   "lessons": [
-    "2026-11-28T18:45:50.261945+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-28T18:45:50.264899+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-28T18:45:50.267738+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T18:45:50.270644+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T18:46:10.978710+00:00 | 5 consecutive losses → entries paused",
     "2026-11-28T18:46:10.981563+00:00 | 5 consecutive losses → entries paused",
@@ -6189,6 +6186,9 @@
     "2026-11-29T11:01:46.563309+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T11:01:46.572134+00:00 | 5 consecutive losses → entries paused",
     "2026-11-29T11:01:46.580566+00:00 | 5 consecutive losses → entries paused",
-    "2026-11-29T11:01:46.587506+00:00 | 5 consecutive losses → entries paused"
+    "2026-11-29T11:01:46.587506+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T11:03:40.113602+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T11:03:40.121054+00:00 | 5 consecutive losses → entries paused",
+    "2026-11-29T11:04:14.664156+00:00 | 5 consecutive losses → entries paused"
   ]
 }
