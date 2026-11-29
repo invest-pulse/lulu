@@ -1,5 +1,5 @@
 {
-  "balance": 941.465410941671,
+  "balance": 944.8053559726725,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -44,22 +44,6 @@
       "opened_at": "2026-11-29T00:43:55.772889+00:00",
       "peak_mark": 25.786,
       "score": 70.5,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "PNUT",
-      "side": "SHORT",
-      "entry": 0.025584882000000003,
-      "notional": 18.23224244781704,
-      "margin": 3.5062004707340457,
-      "leverage": 5.2,
-      "opened_at": "2026-11-29T01:01:30.671828+00:00",
-      "peak_mark": 0.02556,
-      "score": 62.2,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -4947,6 +4931,22 @@
       "pnl_usd": -1.4034,
       "close_reason": "SL",
       "closed_at": "2026-11-29T01:37:06.725111+00:00"
+    },
+    {
+      "coin": "PNUT",
+      "side": "SHORT",
+      "entry": 0.025584882000000003,
+      "notional": 18.23224244781704,
+      "margin": 3.5062004707340457,
+      "leverage": 5.2,
+      "opened_at": "2026-11-29T01:01:30.671828+00:00",
+      "peak_mark": 0.02556,
+      "score": 62.2,
+      "settled": true,
+      "exit_price": 0.025795158,
+      "pnl_usd": -0.1663,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T01:41:21.048943+00:00"
     }
   ],
   "params": {
@@ -4983,7 +4983,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 1,
+  "consecutive_losses": 2,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
