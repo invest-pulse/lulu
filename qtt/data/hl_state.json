@@ -1,5 +1,5 @@
 {
-  "balance": 926.2385612837703,
+  "balance": 942.2808033104394,
   "starting_balance": 1000.0,
   "positions": [
     {
@@ -44,22 +44,6 @@
       "opened_at": "2026-11-29T03:02:09.991285+00:00",
       "peak_mark": 0.76693,
       "score": 75.4,
-      "settled": false,
-      "exit_price": 0.0,
-      "pnl_usd": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    },
-    {
-      "coin": "WLFI",
-      "side": "LONG",
-      "entry": 0.0178955784,
-      "notional": 146.45765059576297,
-      "margin": 17.435434594733685,
-      "leverage": 8.4,
-      "opened_at": "2026-11-29T03:09:08.868441+00:00",
-      "peak_mark": 0.017956,
-      "score": 80.8,
       "settled": false,
       "exit_price": 0.0,
       "pnl_usd": 0.0,
@@ -5171,6 +5155,22 @@
       "pnl_usd": 1.6396,
       "close_reason": "TP",
       "closed_at": "2026-11-29T03:09:08.861715+00:00"
+    },
+    {
+      "coin": "WLFI",
+      "side": "LONG",
+      "entry": 0.0178955784,
+      "notional": 146.45765059576297,
+      "margin": 17.435434594733685,
+      "leverage": 8.4,
+      "opened_at": "2026-11-29T03:09:08.868441+00:00",
+      "peak_mark": 0.017956,
+      "score": 80.8,
+      "settled": true,
+      "exit_price": 0.017741451000000002,
+      "pnl_usd": -1.3932,
+      "close_reason": "SL",
+      "closed_at": "2026-11-29T03:12:32.104049+00:00"
     }
   ],
   "params": {
@@ -5207,7 +5207,7 @@
     "candle_interval": "5m",
     "candle_bars": 160
   },
-  "consecutive_losses": 0,
+  "consecutive_losses": 1,
   "pause_until": 1795911978.7758274,
   "withdrawn": 0.0,
   "profit_hwm": 0.0,
