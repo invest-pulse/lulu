@@ -473,7 +473,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
       </div>
       <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
-        <div style="position:absolute;top:6px;right:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — KRAKEN</div>
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — KRAKEN</div>
         <canvas id="krakenEq"></canvas>
       </div>
       <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
@@ -1441,29 +1441,54 @@ function drawCurve(canvasId, pts, rgb){
   if(!ch || !pts || pts.length < 2) return;
   var ctx = ch.ctx, W = ch.w, H = ch.h;
   ctx.clearRect(0,0,W,H); ctx.direction='ltr';
-  var vals = pts.map(function(p){return p.v;});
+  var vals = pts.map(function(p){return Number(p.v);});
   var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
-  var pad = Math.max(0.05, (hi-lo)*0.25);
-  lo -= pad; hi += pad; var span = (hi-lo)||1;
+  var first = vals[0], last = vals[vals.length-1];
+  var up = last >= first;
+  var line = up ? '57,245,161' : '255,93,108';
+  var pad = Math.max(0.05, (hi-lo)*0.30);
+  var dlo = lo - pad, dhi = hi + pad, span = (dhi-dlo)||1;
   var x = function(i){ return 6 + i*(W-12)/(pts.length-1); };
-  var y = function(v){ return H - 12 - (v-lo)/span*(H-24); };
-  ctx.strokeStyle='rgba(255,255,255,.05)'; ctx.lineWidth=1;
-  for(var g=0;g<=3;g++){ var gy=6+g*(H-20)/3; ctx.beginPath(); ctx.moveTo(6,gy); ctx.lineTo(W-6,gy); ctx.stroke(); }
+  var y = function(v){ return H - 16 - (v-dlo)/span*(H-30); };
+
+  // شبكة
+  ctx.strokeStyle='rgba(255,255,255,.045)'; ctx.lineWidth=1;
+  for(var g=0;g<=3;g++){ var gy=8+g*(H-26)/3; ctx.beginPath(); ctx.moveTo(6,gy); ctx.lineTo(W-6,gy); ctx.stroke(); }
+
+  // خط البداية (متقطع)
+  ctx.setLineDash([3,4]); ctx.strokeStyle='rgba(255,255,255,.22)'; ctx.lineWidth=1;
+  var yb=y(first); ctx.beginPath(); ctx.moveTo(6,yb); ctx.lineTo(W-6,yb); ctx.stroke(); ctx.setLineDash([]);
+
+  // التعبئة
   var grad = ctx.createLinearGradient(0,0,0,H);
-  grad.addColorStop(0,'rgba('+rgb+',.30)'); grad.addColorStop(1,'rgba('+rgb+',0)');
-  ctx.beginPath(); ctx.moveTo(x(0), y(pts[0].v));
-  for(var i=1;i<pts.length;i++) ctx.lineTo(x(i), y(pts[i].v));
-  ctx.lineTo(x(pts.length-1), H-4); ctx.lineTo(x(0), H-4); ctx.closePath();
+  grad.addColorStop(0,'rgba('+line+',.34)'); grad.addColorStop(1,'rgba('+line+',0)');
+  ctx.beginPath(); ctx.moveTo(x(0), y(first));
+  for(var i=1;i<pts.length;i++) ctx.lineTo(x(i), y(vals[i]));
+  ctx.lineTo(x(pts.length-1), H-6); ctx.lineTo(x(0), H-6); ctx.closePath();
   ctx.fillStyle=grad; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(x(0), y(pts[0].v));
-  for(var j=1;j<pts.length;j++) ctx.lineTo(x(j), y(pts[j].v));
-  ctx.strokeStyle='rgb('+rgb+')'; ctx.lineWidth=1.8;
-  ctx.shadowColor='rgba('+rgb+',.8)'; ctx.shadowBlur=8; ctx.stroke(); ctx.shadowBlur=0;
-  var last = pts[pts.length-1].v;
-  ctx.fillStyle='#8b8ba7'; ctx.font='10px monospace';
-  ctx.fillText('$'+hi.toFixed(2), 8, 11); ctx.fillText('$'+lo.toFixed(2), 8, H-4);
-  ctx.fillStyle = last >= pts[0].v ? '#39f5a1' : '#ff5d6c';
-  ctx.font='bold 11px monospace'; ctx.fillText('$'+last.toFixed(2), W-66, 11);
+
+  // الخط
+  ctx.beginPath(); ctx.moveTo(x(0), y(first));
+  for(var j=1;j<pts.length;j++) ctx.lineTo(x(j), y(vals[j]));
+  ctx.strokeStyle='rgb('+line+')'; ctx.lineWidth=2;
+  ctx.shadowColor='rgba('+line+',.85)'; ctx.shadowBlur=9; ctx.stroke(); ctx.shadowBlur=0;
+
+  // نقطة النهاية
+  var ex=x(pts.length-1), ey=y(last);
+  ctx.beginPath(); ctx.arc(ex,ey,3.4,0,6.2832); ctx.fillStyle='rgb('+line+')'; ctx.fill();
+  ctx.beginPath(); ctx.arc(ex,ey,7,0,6.2832); ctx.strokeStyle='rgba('+line+',.45)'; ctx.lineWidth=1.4; ctx.stroke();
+
+  // تسميات
+  var pct = first ? ((last-first)/first*100) : 0;
+  ctx.font='10px monospace'; ctx.fillStyle='#8b8ba7';
+  ctx.fillText('$'+hi.toFixed(2), 8, 11);
+  ctx.fillText('$'+lo.toFixed(2), 8, H-4);
+  ctx.font='bold 11px monospace'; ctx.fillStyle='rgb('+line+')';
+  ctx.fillText('$'+last.toFixed(2)+'  '+(pct>=0?'+':'')+pct.toFixed(2)+'%', W-118, 11);
+  // وقت البداية/النهاية
+  ctx.font='9px monospace'; ctx.fillStyle='rgba(139,139,167,.75)';
+  var t0=(pts[0].t||'').slice(11,16), t1=(pts[pts.length-1].t||'').slice(11,16);
+  ctx.fillText(t0 + '→' + t1, W-72, H-5);
 }
 async function loadKrakenEquity(){
   try{
