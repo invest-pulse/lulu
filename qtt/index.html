@@ -633,6 +633,43 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     </section>
 
 
+    
+    <!-- ===== FUTURES PAPER (تعلّم) ===== -->
+    <section class="panel" style="grid-column:1/-1" id="futSec">
+      <h3>FUTURES PAPER — تعلّم <small>رافعة 3x · LONG + SHORT · مال وهمي</small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="f_equity">$100.00</div></div>
+        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="f_pnl">$0.00</div></div>
+        <div class="metric"><div class="k">مراكز (L/S)</div><div class="v mono" id="f_open">0</div></div>
+        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="f_wr">—</div></div>
+      </div>
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-top:10px">
+        <div class="st"><div class="k">صفقات مغلقة</div><div class="v mono" id="f_closed">0</div></div>
+        <div class="st"><div class="k">Profit Factor</div><div class="v mono" id="f_pf">—</div></div>
+        <div class="st"><div class="k">رسوم</div><div class="v mono" id="f_fee">$0.00</div></div>
+      </div>
+      <div class="canvas-box" style="height:170px;margin-top:12px;position:relative">
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#38e1ff;font-weight:800;z-index:2">EQUITY — FUTURES (ورقي)</div>
+        <canvas id="futEq"></canvas>
+      </div>
+      <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px">
+        <div>
+          <div class="hint" style="margin:0 0 6px">المراكز المفتوحة (تشمل SHORT)</div>
+          <div class="positions" style="max-height:180px"><table>
+            <thead><tr><th>العملة</th><th>الاتجاه</th><th>دخول</th><th>الهامش</th><th>PnL</th></tr></thead>
+            <tbody id="f_positions"><tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="hint" style="margin:0 0 6px">دروس التعلّم</div>
+          <div class="positions" style="max-height:180px"><table>
+            <thead><tr><th>الحالة</th><th>عدد</th><th>نجاح</th><th>PnL</th></tr></thead>
+            <tbody id="f_lessons"><tr><td colspan="4" style="color:#8b8ba7">لا دروس بعد</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Kraken PAPER ===== -->
     <section class="panel" style="grid-column:1/-1" id="paperSec">
       <h3>PAPER TRADING — KRAKEN <small>نفس الاستراتيجية · مال وهمي · للمقارنة</small></h3>
@@ -1526,6 +1563,51 @@ async function updateOrbits() {
 
 
 
+
+
+/* ===== FUTURES PAPER ===== */
+async function loadFutures(){
+  try{
+    var d = await (await fetch(DATA_BASE + 'data/fut_status.json?t='+Date.now(),{cache:'no-store'})).json();
+    var g = function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
+    g('f_equity', '$' + Number(d.equity||0).toFixed(2));
+    var pnl = Number(d.realized||0);
+    var pe = document.getElementById('f_pnl');
+    if(pe){ pe.textContent = (pnl>=0?'+':'-') + '$' + Math.abs(pnl).toFixed(2); pe.style.color = pnl>=0?'#39f5a1':'#ff5d6c'; }
+    var longs = (d.positions||[]).filter(function(p){return p.side==='LONG';}).length;
+    var shorts = (d.positions||[]).length - longs;
+    g('f_open', longs + 'L / ' + shorts + ' SH');
+    g('f_wr', d.closed ? Number(d.winrate||0).toFixed(1) + '%' : '—');
+    g('f_closed', d.closed || 0);
+    g('f_pf', d.closed ? Number(d.profit_factor||0).toFixed(2) : '—');
+    g('f_fee', '$' + Number(d.fees||0).toFixed(3));
+    var rows = d.positions || [];
+    var tb = document.getElementById('f_positions');
+    if(tb) tb.innerHTML = rows.length ? rows.map(function(p){
+      var v = Number(p.pnl_usd||0), c = v>=0?'#39f5a1':'#ff5d6c';
+      return '<tr><td><b>'+p.coin+'</b></td><td class="'+(p.side==='LONG'?'up':'down')+'">'+p.side+
+        '</td><td class="mono">'+Number(p.entry).toFixed(4)+'</td><td class="mono">$'+(Number(p.notional)/3).toFixed(2)+
+        '</td><td class="mono" style="color:'+c+'">'+(v>=0?'+':'')+v.toFixed(3)+'</td></tr>';
+    }).join('') : '<tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr>';
+  }catch(e){}
+  try{
+    var l = await (await fetch(DATA_BASE + 'data/fut_learn.json?t='+Date.now(),{cache:'no-store'})).json();
+    var tb2 = document.getElementById('f_lessons');
+    var items = Object.entries(l.buckets || {}).map(function(kv){ return [kv[0], kv[1]]; })
+      .sort(function(a,b){ return b[1].n - a[1].n; }).slice(0,8);
+    if(tb2) tb2.innerHTML = items.length ? items.map(function(it){
+      var k = it[0].split('|'), r = it[1];
+      var col = r.pnl >= 0 ? '#39f5a1' : '#ff5d6c';
+      return '<tr><td style="font-size:.7rem">'+(k[0]==='LONG'?'▲':'▼')+' '+k[1]+'</td><td class="mono">'+r.n+
+        '</td><td class="mono">'+(r.wr||0).toFixed(0)+'%</td><td class="mono" style="color:'+col+'">'+(r.pnl>=0?'+':'')+Number(r.pnl).toFixed(2)+'</td></tr>';
+    }).join('') : '<tr><td colspan="4" style="color:#8b8ba7">لا دروس بعد</td></tr>';
+  }catch(e){}
+  try{
+    var eq = await (await fetch(DATA_BASE + 'data/fut_equity.json?t='+Date.now(),{cache:'no-store'})).json();
+    if(Array.isArray(eq) && eq.length > 1) drawCurve('futEq', eq, '56,225,255');
+  }catch(e){}
+}
+loadFutures(); setInterval(loadFutures, 120000);
 
 /* ===== جدول المراقبة ===== */
 async function loadWatch(){
