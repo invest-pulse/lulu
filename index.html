@@ -1003,6 +1003,19 @@ document.getElementById('backBtn').addEventListener('click', goHome);
 
 // ---- Portfolio ----
 let currentRange = 'all';
+function cashValue(){
+  const o = localStorage.getItem('lulu_cash_override');
+  if(o !== null && o !== '' && !isNaN(Number(o))) return Number(o);
+  return Number((typeof DATA!=='undefined' && DATA.cash_eur) || 0);
+}
+function editCash(){
+  const cur = cashValue();
+  const v = prompt('النقد المتاح في حساب Trading 212 (بالدولار/اليورو حسب حسابك):', cur.toFixed(2));
+  if(v === null) return;
+  if(v.trim() === '') localStorage.removeItem('lulu_cash_override');
+  else localStorage.setItem('lulu_cash_override', String(Number(v)||0));
+  refreshPortfolioTotals();
+}
 function refreshPortfolioTotals(){
   const all = getAllHoldings();
   const tv = all.reduce((s,h)=>s+(h.value_eur||0), 0);
@@ -1011,14 +1024,23 @@ function refreshPortfolioTotals(){
   const n_assets = all.length;
   const n_live = all.filter(h=>h.live_price!=null).length;
   const tpp = totalCost ? (tp/totalCost*100) : 0;
-  document.getElementById('totalValue').innerHTML = '<span class="num-shine">'+fmtEUR(tv)+'</span> <span class="cur">EUR</span>';
-  document.getElementById('gridTotal').textContent = '€' + Number(tv).toLocaleString('en-US',{maximumFractionDigits:0});
+  const _cash0 = cashValue();
+  const _total = tv + _cash0;
+  document.getElementById('totalValue').innerHTML = '<span class="num-shine">'+fmtEUR(_total)+'</span> <span class="cur">EUR</span>';
+  document.getElementById('gridTotal').textContent = '€' + Number(_total).toLocaleString('en-US',{maximumFractionDigits:0});
   const gd = document.getElementById('gridDelta');
   gd.className = 'cnt grid-delta ' + (tp>=0?'up':'down');
   gd.innerHTML = (tp>=0?'▲':'▼') + ' ' + sign(tp) + '€ (' + sign(tpp) + '%)';
-  document.getElementById('gridMeta').innerHTML = 'أصل ' + n_assets + ' · حي ' + n_live + ' <span class="live-dot"></span>';
+  const cash = cashValue();
+  document.getElementById('gridMeta').innerHTML = 'أصول €' + tv.toFixed(0) + ' + نقد €' + cash.toFixed(0)
+    + ' <span onclick="event.stopPropagation();editCash()" style="text-decoration:underline;color:var(--gold);cursor:pointer">تعديل</span>'
+    + ' <span class="live-dot"></span>';
   document.getElementById('totalDelta').innerHTML = `<span class="delta ${tp>=0?'up':'down'}">${tp>=0?'▲':'▼'} ${sign(tp)}€ (${sign(tpp)}%)</span>`;
-  document.getElementById('heroSub').innerHTML = 'التكلفة: €'+(totalCost||0).toFixed(0)+' · '+n_live+'/'+n_assets+' أصل بسعر حي <span class="live-dot"></span>';
+  const _cash = cashValue();
+  document.getElementById('heroSub').innerHTML = 'أصول: €'+tv.toFixed(2)
+    + ' · نقد: €'+_cash.toFixed(2)
+    + ' · التكلفة: €'+(totalCost||0).toFixed(0)
+    + ' · '+n_live+'/'+n_assets+' بسعر حي <span class="live-dot"></span>';
   // تحديث توزيع الأصول + رسم التطور (ردة فعل على إضافة/حذف العملات)
   if(typeof renderStats === 'function'){ try{ renderStats(); }catch(e){} }
   if(typeof renderAllocation === 'function'){ try{ renderAllocation(); }catch(e){} }
@@ -1144,11 +1166,13 @@ function enrichWithLive(h){
   return h;
 }
 function getAllHoldings(){
-  const imported = loadImported();
-  const base = imported.length ? imported : DATA.holdings;
+  // البيانات الرسمية (المحسوبة على السيرفر) هي الأساس دائماً — لا استبدال بكشف مستورد
   const removed = new Set(loadRemoved());
+  const baseTickers = new Set((DATA.holdings||[]).map(h=>h.ticker));
+  // المستورد يُستخدم فقط لإضافة رموز غير موجودة في البيانات الرسمية (بدون تكرار)
+  const extra = loadImported().filter(h=>h && h.ticker && !baseTickers.has(h.ticker) && !removed.has(h.ticker));
   const custom = loadCustom().map(enrichWithLive);
-  return mergeHoldings(base.filter(h=>!removed.has(h.ticker)).concat(custom).concat(getCryptoHoldings()));
+  return mergeHoldings((DATA.holdings||[]).filter(h=>!removed.has(h.ticker)).concat(extra, custom, getCryptoHoldings()));
 }
 
 function renderHolds(filter){
