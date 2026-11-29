@@ -284,7 +284,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 .hero-shell .hubs .torus{height:300px}
 .hero-shell .hubs .side-node{width:44px;height:44px;font-size:.42rem}
 .hero-shell .hubs .side-node .sym{font-size:.46rem}
-/* الثقب البنفسجي (هايبرليكويد) + دوران محوري مثل الأرض */
+/* الثقب البنفسجي (كراكن) + دوران محوري مثل الأرض */
 .hub:first-child .horizon{
   background:
     radial-gradient(circle at 28% 20%, rgba(246,238,255,.9) 0%, rgba(200,160,255,.28) 6%, rgba(140,90,220,.12) 14%, transparent 26%),
@@ -395,7 +395,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         </div>
       </div>
       <div class="clock mono" id="utc-clock">--:--:-- باريس</div>
-      <a href="https://app.hyperliquid.xyz/trade" target="_blank" style="text-decoration:none;border:1px solid rgba(56,225,255,.5);color:#38e1ff;padding:8px 12px;border-radius:9px;font-size:.78rem">Hyperliquid ↗</a>
+      <a href="https://pro.kraken.com" target="_blank" style="text-decoration:none;border:1px solid rgba(167,139,250,.55);color:#c4b5fd;padding:8px 12px;border-radius:9px;font-size:.78rem">Kraken ↗</a>
       <button class="wallet-btn" id="wallet-btn">ربط المحفظة / Connect Wallet</button>
     </div>
 
@@ -408,7 +408,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 
     <div class="runline">
       <span id="run-status">جارٍ قراءة نتائج الحساب التجريبي…</span>
-      <span>الإجمالي (UP/DOWN + Hyperliquid): <b class="mono" id="total-pnl" style="color:#38e1ff">—</b></span>
+      <span>الإجمالي (UP/DOWN + Kraken): <b class="mono" id="total-pnl" style="color:#38e1ff">—</b></span>
       <span class="badge">PAPER TRADING — لا أموال حقيقية</span>
     </div>
 
@@ -438,7 +438,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
           <div class="rail" id="railLeft"></div>
           <div class="hubs">
         <div class="hub">
-          <div class="hub-title"><span class="hdot hl"></span>هايبرليكويد <b class="mono" id="hlCount">0</b></div>
+          <div class="hub-title"><span class="hdot hl"></span>كراكن <b class="mono" id="hlCount">0</b></div>
           <div class="torus" id="torus">
             <div class="ring three" id="ring3"></div>
             <div class="ring" id="ring1"></div>
@@ -605,9 +605,9 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       </div>
     </section>
 
-    <!-- ===== Hyperliquid on the main page ===== -->
+    <!-- ===== Kraken (live) on the main page ===== -->
     <section class="panel" style="grid-column:1/-1">
-      <h3>HYPERLIQUID — حساب تجريبي (PERPS) <small><a href="https://app.hyperliquid.xyz/trade" target="_blank" style="color:#38e1ff;text-decoration:none">المنصة ↗</a></small></h3>
+      <h3>KRAKEN — حساب حقيقي (LIVE) <small><a href="https://pro.kraken.com" target="_blank" style="color:#c4b5fd;text-decoration:none">المنصة ↗</a></small></h3>
       <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
         <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="h_equity">$1,000.00</div></div>
         <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="h_pnl">$0.00</div></div>
@@ -1181,7 +1181,7 @@ function updateShell(d) {
       pmItems.push({ label: p.asset.toUpperCase(), up: p.outcome === 'UP', kind: 'ghost', price: p.exit_price });
     });
   }
-  // ثقبين منفصلين: هايبرليكويد (A) وبوليماركت (B)
+  // ثقبين منفصلين: كراكن (A) وبوليماركت (B)
   renderSideThreads(hlItems, false, 'A');
   renderSideThreads(pmItems, false, 'B');
   var items = hlItems.concat(pmItems);
@@ -1398,7 +1398,7 @@ async function updateOrbits() {
   } catch (e) { /* ignore */ }
 }
 
-/* ============ Hyperliquid block on the main page ============ */
+/* ============ Kraken block on the main page ============ */
 async function loadHL() {
   try {
     var res = await fetch(DATA_BASE + 'data/hl_results.json?t=' + Date.now(), { cache: 'no-store' });
@@ -1716,7 +1716,7 @@ function renderHealth(status, hls){
   var a1 = age(status && status.updated_at);
   var a2 = age(hls && hls.updated_at);
   var items = [
-    ['UP/DOWN', a1], ['Hyperliquid', a2],
+    ['UP/DOWN', a1], ['Kraken', a2],
     ['Supertrend', age(window.lastST && window.lastST.updated_at)],
     ['Equity log', age(window.eqPoints && window.eqPoints.length ? window.eqPoints[window.eqPoints.length-1].t : null)]
   ];
@@ -1729,7 +1729,7 @@ function renderCompare(up, hl){
   up = up||{}; hl = hl||{};
   var rows = [
     ['UP/DOWN', Number(up.current_balance||0), Number(up.realized_pnl||0), Number(up.win_rate_pct||0), Number(up.trades_open||0)],
-    ['Hyperliquid', Number(hl.current_balance||0), Number(hl.realized_pnl||0), Number(hl.win_rate_pct||0), Number(hl.trades_open||0)]
+    ['Kraken', Number(hl.current_balance||0), Number(hl.realized_pnl||0), Number(hl.win_rate_pct||0), Number(hl.trades_open||0)]
   ];
   var tb = document.getElementById('cmpBody'); if(!tb) return;
   tb.innerHTML = rows.map(function(r){
@@ -1815,7 +1815,7 @@ function exportCSV(){
   var up = window.lastUp || {}, hs = window.lastHs || {};
   var rows = [['engine','symbol','side','close_reason','pnl_usd','closed_at']];
   ((hs.closed)||[]).forEach(function(p){
-    rows.push(['Hyperliquid', p.coin, p.side, p.close_reason, p.pnl_usd, p.closed_at]);
+    rows.push(['Kraken', p.coin, p.side, p.close_reason, p.pnl_usd, p.closed_at]);
   });
   ((up.recent_settled)||[]).forEach(function(p){
     rows.push(['UP/DOWN', String(p.asset||'').toUpperCase(), p.outcome, p.close_reason||'SETTLE', p.pnl_usd, p.closed_at]);

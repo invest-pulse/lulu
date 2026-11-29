@@ -1,99 +1,59 @@
 {
-  "updated_at": "2026-11-28T17:58:31.081045+00:00",
+  "updated_at": "2026-11-29T11:59:44.598042+00:00",
   "params": {
-    "ema_fast": 8,
-    "ema_slow": 50,
+    "ema_fast": 10,
+    "ema_slow": 100,
     "mode": "trend",
-    "min_trend": 0.3,
+    "min_trend": 0.1,
     "min_ret": 0.1,
-    "take_profit_pct": 1.25,
+    "take_profit_pct": 1.5,
     "stop_loss_pct": 0.8,
-    "max_hold_minutes": 60
+    "max_hold_minutes": 90
   },
   "validation": {
-    "win_rate": 62.0,
-    "pf": 2.26,
-    "coins": 4
+    "win_rate": 64.6,
+    "pf": 2.38,
+    "coins": 2
   },
   "per_coin": {
-    "HYPE": {
+    "ZEC": {
       "params": {
         "ema_fast": 7,
         "ema_slow": 100,
         "mode": "trend",
-        "min_trend": 0.3,
-        "min_ret": 0.1,
-        "tp": 1.5,
-        "sl": 0.8,
-        "hold": 12
-      },
-      "win_rate": 58.33,
-      "pf": 2.525,
-      "trades": 12,
-      "live": {
-        "trades": 3,
-        "win_rate": 33.3,
-        "pnl": 0.11
-      }
-    },
-    "ZEC": {
-      "params": {
-        "ema_fast": 7,
-        "ema_slow": 50,
-        "mode": "trend",
-        "min_trend": 0.3,
-        "min_ret": 0.1,
-        "tp": 1.0,
-        "sl": 0.8,
-        "hold": 12
-      },
-      "win_rate": 83.33,
-      "pf": 2.925,
-      "trades": 12,
-      "live": {
-        "trades": 4,
-        "win_rate": 50.0,
-        "pnl": -0.32
-      }
-    },
-    "SOL": {
-      "params": {
-        "ema_fast": 9,
-        "ema_slow": 50,
-        "mode": "both",
         "min_trend": 0.1,
         "min_ret": 0.1,
-        "tp": 1.0,
+        "tp": 2.0,
         "sl": 0.8,
         "hold": 12
       },
-      "win_rate": 50.0,
-      "pf": 1.174,
-      "trades": 12,
+      "win_rate": 69.23,
+      "pf": 3.165,
+      "trades": 13,
       "live": {
-        "trades": 3,
-        "win_rate": 0.0,
-        "pnl": -0.05
+        "trades": 17,
+        "win_rate": 35.3,
+        "pnl": -4.73
       }
     },
     "XMR": {
       "params": {
-        "ema_fast": 9,
-        "ema_slow": 50,
+        "ema_fast": 14,
+        "ema_slow": 100,
         "mode": "trend",
-        "min_trend": 0.6,
-        "min_ret": 0.3,
-        "tp": 1.5,
+        "min_trend": 0.1,
+        "min_ret": 0.1,
+        "tp": 1.0,
         "sl": 0.8,
-        "hold": 12
+        "hold": 24
       },
-      "win_rate": 56.25,
-      "pf": 2.417,
-      "trades": 16,
+      "win_rate": 60.0,
+      "pf": 1.605,
+      "trades": 15,
       "live": {
-        "trades": 4,
-        "win_rate": 25.0,
-        "pnl": -0.43
+        "trades": 17,
+        "win_rate": 41.2,
+        "pnl": -1.81
       }
     }
   },
