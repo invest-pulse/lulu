@@ -472,6 +472,10 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="h_open">0</div></div>
         <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
       </div>
+      <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
+        <div style="position:absolute;top:6px;right:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — KRAKEN</div>
+        <canvas id="krakenEq"></canvas>
+      </div>
       <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
       <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px">
         <div>
@@ -1428,6 +1432,50 @@ async function updateOrbits() {
     });
   } catch (e) { /* ignore */ }
 }
+
+
+/* ===== منحنى أسهم كراكن ===== */
+var _curveCharts = {};
+function drawCurve(canvasId, pts, rgb){
+  var ch = _curveCharts[canvasId] || (_curveCharts[canvasId] = setupCanvas(canvasId));
+  if(!ch || !pts || pts.length < 2) return;
+  var ctx = ch.ctx, W = ch.w, H = ch.h;
+  ctx.clearRect(0,0,W,H); ctx.direction='ltr';
+  var vals = pts.map(function(p){return p.v;});
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+  var pad = Math.max(0.05, (hi-lo)*0.25);
+  lo -= pad; hi += pad; var span = (hi-lo)||1;
+  var x = function(i){ return 6 + i*(W-12)/(pts.length-1); };
+  var y = function(v){ return H - 12 - (v-lo)/span*(H-24); };
+  ctx.strokeStyle='rgba(255,255,255,.05)'; ctx.lineWidth=1;
+  for(var g=0;g<=3;g++){ var gy=6+g*(H-20)/3; ctx.beginPath(); ctx.moveTo(6,gy); ctx.lineTo(W-6,gy); ctx.stroke(); }
+  var grad = ctx.createLinearGradient(0,0,0,H);
+  grad.addColorStop(0,'rgba('+rgb+',.30)'); grad.addColorStop(1,'rgba('+rgb+',0)');
+  ctx.beginPath(); ctx.moveTo(x(0), y(pts[0].v));
+  for(var i=1;i<pts.length;i++) ctx.lineTo(x(i), y(pts[i].v));
+  ctx.lineTo(x(pts.length-1), H-4); ctx.lineTo(x(0), H-4); ctx.closePath();
+  ctx.fillStyle=grad; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(x(0), y(pts[0].v));
+  for(var j=1;j<pts.length;j++) ctx.lineTo(x(j), y(pts[j].v));
+  ctx.strokeStyle='rgb('+rgb+')'; ctx.lineWidth=1.8;
+  ctx.shadowColor='rgba('+rgb+',.8)'; ctx.shadowBlur=8; ctx.stroke(); ctx.shadowBlur=0;
+  var last = pts[pts.length-1].v;
+  ctx.fillStyle='#8b8ba7'; ctx.font='10px monospace';
+  ctx.fillText('$'+hi.toFixed(2), 8, 11); ctx.fillText('$'+lo.toFixed(2), 8, H-4);
+  ctx.fillStyle = last >= pts[0].v ? '#39f5a1' : '#ff5d6c';
+  ctx.font='bold 11px monospace'; ctx.fillText('$'+last.toFixed(2), W-66, 11);
+}
+async function loadKrakenEquity(){
+  try{
+    var r = await fetch(DATA_BASE + 'data/kraken_equity.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) return;
+    var d = await r.json();
+    if(Array.isArray(d) && d.length > 1) drawCurve('krakenEq', d, '167,139,250');
+  }catch(e){}
+}
+loadKrakenEquity();
+setInterval(loadKrakenEquity, 60000);
+window.addEventListener('resize', function(){ loadKrakenEquity(); });
 
 /* ============ Kraken block on the main page ============ */
 async function loadHL() {
