@@ -436,6 +436,13 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
   @media(max-width:900px){ .hero-shell .hubs{grid-template-columns:1fr 1fr} .hub-fut{grid-column:1/-1} }
   @media(max-width:640px){ .hero-shell .hubs{grid-template-columns:1fr} .hub-fut{grid-column:auto} }
   </style>
+
+  <style>
+  .torus .ring, .torus .orbit{transform:rotateY(74deg);transform-origin:50% 50%}
+  .torus::before{transform:rotateY(74deg) scale(1.06);transform-origin:50% 50%}
+  .torus::after{transform:rotateY(74deg);transform-origin:50% 50%}
+  .torus .ring.two{transform:rotateY(74deg) rotate(12deg)}
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -1607,7 +1614,8 @@ async function loadFutHub(){
   try{
     var d = await (await fetch(DATA_BASE + 'data/fut_status.json?t='+Date.now(),{cache:'no-store'})).json();
     var items = (d.positions || []).map(function(p){
-      return {coin: p.coin, side: p.side, state: (Number(p.pnl_usd||0) >= 0 ? 'up' : 'down'),
+      return {label: p.coin, coin: p.coin, side: p.side,
+              state: (Number(p.pnl_usd||0) >= 0 ? 'up' : 'down'),
               px: Number(p.entry||0), pnl: Number(p.pnl_usd||0)};
     });
     renderSideThreads(items, false, 'C');
@@ -2470,14 +2478,16 @@ function initHolo(canvasId, opt) {
 
   var P = [];                                 // نقاط ثلاثية الأبعاد [th][ph]
   function build(t) {
-    var ry = t * speed;
+    // الحلقة واقفة على الجانب (الثقب يمين ويسار) + الدوران داخل مستوى الحلقة
+    var ry = Math.PI / 2 + 0.10 * Math.sin(t * 0.23);
+    var thOff = t * speed;
     var breath = 1 + 0.05 * Math.sin(t * 1.1);
     var rN = r * breath;
-    var tilt = tiltBase + 0.045 * Math.sin(t * 0.5);
+    var tilt = tiltBase + 0.03 * Math.sin(t * 0.5);
     var ct = Math.cos(tilt), st = Math.sin(tilt), cy2 = Math.cos(ry), sy2 = Math.sin(ry);
     P = [];
     for (var i = 0; i <= TH; i++) {
-      var th = i / TH * Math.PI * 2;
+      var th = i / TH * Math.PI * 2 + thOff;
       var row = [];
       var cth = Math.cos(th), sth = Math.sin(th);
       for (var j = 0; j <= PH; j++) {
