@@ -350,6 +350,37 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 #wsheet .wsheet-close{width:100%;padding:11px;border-radius:11px;border:0;margin-top:2px;
   background:rgba(255,255,255,.06);color:#c9d7e2;font-weight:700;cursor:pointer}
 </style>
+
+  <style>
+  /* ===== إعادة تصميم الثقبين (كراكن + بوليماركت) ===== */
+  .hubs .hub:first-child .torus{--accent:167,139,250}
+  .hubs .hub:last-child .torus{--accent:240,194,87}
+  .torus::before{content:'';position:absolute;inset:-7%;border-radius:50%;z-index:0;
+    background:conic-gradient(from 0deg,rgba(var(--accent),.0) 0deg,rgba(var(--accent),.55) 45deg,
+      rgba(var(--accent),.0) 130deg,rgba(var(--accent),.0) 235deg,rgba(var(--accent),.38) 300deg,
+      rgba(var(--accent),.0) 360deg);
+    filter:blur(16px);animation:torusSpin 14s linear infinite;opacity:.9;pointer-events:none}
+  .torus::after{content:'';position:absolute;inset:1%;border-radius:50%;z-index:0;pointer-events:none;
+    background:repeating-conic-gradient(from 0deg,rgba(var(--accent),.55) 0deg 1.1deg,transparent 1.1deg 5.5deg);
+    -webkit-mask:radial-gradient(circle,transparent 60%,#000 61%,#000 67%,transparent 68%);
+    mask:radial-gradient(circle,transparent 60%,#000 61%,#000 67%,transparent 68%);
+    animation:torusSpin 46s linear infinite reverse;opacity:.5}
+  @keyframes torusSpin{to{transform:rotate(360deg)}}
+  .core{filter:drop-shadow(0 0 26px rgba(var(--accent),.55))}
+  .hero-shell .hubs .side-node{width:54px;height:54px;font-size:.46rem;border-width:1.5px;
+    background:radial-gradient(circle at 50% 18%,rgba(var(--ng,167,139,250),.32),rgba(10,8,18,.94) 72%);
+    border-color:rgba(var(--ng,167,139,250),.6);
+    box-shadow:0 0 16px rgba(var(--ng,167,139,250),.45),inset 0 0 12px rgba(var(--ng,167,139,250),.22)}
+  .hub-title{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.86rem;font-weight:800}
+  .hub-title .hdot{width:8px;height:8px;border-radius:50%;box-shadow:0 0 10px currentColor;animation:dotPulse 1.7s ease-in-out infinite}
+  @keyframes dotPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+  .hub-pnl{margin-top:6px;text-align:center;font-size:.86rem;font-weight:900;letter-spacing:.2px}
+  @media(max-width:640px){
+    .hubs{grid-template-columns:1fr}
+    .hero-shell .hubs .torus{height:250px}
+    .hero-shell .hubs .side-node{width:48px;height:48px;font-size:.42rem}
+  }
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -432,6 +463,41 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     </div>
   </header>
 
+    <!-- ===== Kraken (live) on the main page ===== -->
+    <section class="panel" style="grid-column:1/-1">
+      <h3>KRAKEN — حساب حقيقي (LIVE) <small><a href="https://pro.kraken.com" target="_blank" style="color:#c4b5fd;text-decoration:none">المنصة ↗</a></small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="h_equity">$1,000.00</div></div>
+        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="h_pnl">$0.00</div></div>
+        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="h_open">0</div></div>
+        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
+      </div>
+      <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
+      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:12px">
+        <div>
+          <div class="hint" style="margin:0 0 6px">المراكز المفتوحة — Long / Short برافعة 4x–10x حسب قوة الإشارة</div>
+          <div class="positions" style="max-height:190px"><table>
+            <thead><tr><th>العملة</th><th>الاتجاه</th><th>Score</th><th>دخول</th><th>Notional</th><th>Lev</th></tr></thead>
+            <tbody id="h_positions"><tr><td colspan="6" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="hint" style="margin:0 0 6px">آخر الصفقات المغلقة</div>
+          <div class="positions" style="max-height:190px"><table>
+            <thead><tr><th>العملة</th><th>الاتجاه</th><th>السبب</th><th>PnL</th></tr></thead>
+            <tbody id="h_closed"><tr><td colspan="4" style="color:#8b8ba7">لا صفقات</td></tr></tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="hint" style="margin:0 0 6px">أفضل الفرص الحالية</div>
+          <div class="positions" style="max-height:190px"><table>
+            <thead><tr><th>العملة</th><th>إشارة</th><th>Score</th><th>5m</th><th>Funding</th></tr></thead>
+            <tbody id="h_candidates"><tr><td colspan="5" style="color:#8b8ba7">جارٍ المسح…</td></tr></tbody>
+          </table></div>
+        </div>
+      </div>
+    </section>
+
           <section class="panel hero-shell">
         <h3>NEURAL SHELL <small>محرّكان · ثقبان ذهبيان</small></h3>
         <div class="shell-wrap">
@@ -495,6 +561,9 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
           <span>آخر نتيجة: <b class="mono" id="shell-last">—</b></span>
         </div>
       </section>
+
+    
+
 
   <div class="grid">
 
@@ -605,40 +674,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       </div>
     </section>
 
-    <!-- ===== Kraken (live) on the main page ===== -->
-    <section class="panel" style="grid-column:1/-1">
-      <h3>KRAKEN — حساب حقيقي (LIVE) <small><a href="https://pro.kraken.com" target="_blank" style="color:#c4b5fd;text-decoration:none">المنصة ↗</a></small></h3>
-      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
-        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="h_equity">$1,000.00</div></div>
-        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="h_pnl">$0.00</div></div>
-        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="h_open">0</div></div>
-        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
-      </div>
-      <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
-      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:12px;margin-top:12px">
-        <div>
-          <div class="hint" style="margin:0 0 6px">المراكز المفتوحة — Long / Short برافعة 4x–10x حسب قوة الإشارة</div>
-          <div class="positions" style="max-height:190px"><table>
-            <thead><tr><th>العملة</th><th>الاتجاه</th><th>Score</th><th>دخول</th><th>Notional</th><th>Lev</th></tr></thead>
-            <tbody id="h_positions"><tr><td colspan="6" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
-          </table></div>
-        </div>
-        <div>
-          <div class="hint" style="margin:0 0 6px">آخر الصفقات المغلقة</div>
-          <div class="positions" style="max-height:190px"><table>
-            <thead><tr><th>العملة</th><th>الاتجاه</th><th>السبب</th><th>PnL</th></tr></thead>
-            <tbody id="h_closed"><tr><td colspan="4" style="color:#8b8ba7">لا صفقات</td></tr></tbody>
-          </table></div>
-        </div>
-        <div>
-          <div class="hint" style="margin:0 0 6px">أفضل الفرص الحالية</div>
-          <div class="positions" style="max-height:190px"><table>
-            <thead><tr><th>العملة</th><th>إشارة</th><th>Score</th><th>5m</th><th>Funding</th></tr></thead>
-            <tbody id="h_candidates"><tr><td colspan="5" style="color:#8b8ba7">جارٍ المسح…</td></tr></tbody>
-          </table></div>
-        </div>
-      </div>
-    </section>
+    
 
   </div>
 

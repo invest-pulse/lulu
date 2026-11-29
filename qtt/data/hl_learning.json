@@ -1,61 +1,17 @@
 {
-  "updated_at": "2026-11-29T11:59:44.598042+00:00",
-  "params": {
-    "ema_fast": 10,
-    "ema_slow": 100,
-    "mode": "trend",
-    "min_trend": 0.1,
-    "min_ret": 0.1,
-    "take_profit_pct": 1.5,
-    "stop_loss_pct": 0.8,
-    "max_hold_minutes": 90
-  },
-  "validation": {
-    "win_rate": 64.6,
-    "pf": 2.38,
-    "coins": 2
-  },
-  "per_coin": {
-    "ZEC": {
-      "params": {
-        "ema_fast": 7,
-        "ema_slow": 100,
-        "mode": "trend",
-        "min_trend": 0.1,
-        "min_ret": 0.1,
-        "tp": 2.0,
-        "sl": 0.8,
-        "hold": 12
-      },
-      "win_rate": 69.23,
-      "pf": 3.165,
-      "trades": 13,
-      "live": {
-        "trades": 17,
-        "win_rate": 35.3,
-        "pnl": -4.73
-      }
-    },
-    "XMR": {
-      "params": {
-        "ema_fast": 14,
-        "ema_slow": 100,
-        "mode": "trend",
-        "min_trend": 0.1,
-        "min_ret": 0.1,
-        "tp": 1.0,
-        "sl": 0.8,
-        "hold": 24
-      },
-      "win_rate": 60.0,
-      "pf": 1.605,
-      "trades": 15,
-      "live": {
-        "trades": 17,
-        "win_rate": 41.2,
-        "pnl": -1.81
-      }
-    }
-  },
-  "avoid": []
+ "updated_at": "2026-11-29T21:35:30.757110+00:00",
+ "source": "kraken",
+ "params": {
+  "mode": "trend",
+  "ema_fast": 10,
+  "ema_slow": 100,
+  "take_profit_pct": 2.2,
+  "stop_loss_pct": 1.1,
+  "max_hold_minutes": 240
+ },
+ "validation": {
+  "win_rate": 0.0,
+  "pf": 0.0
+ },
+ "avoid": []
 }
