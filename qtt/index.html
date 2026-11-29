@@ -1464,8 +1464,11 @@ async function loadKrakenPaper(){
     var liveEq = Number((window.lastHl && window.lastHl.equity) || 0);
     var diff = Number(st.equity||0) - liveEq;
     var el = document.getElementById('p_diff');
-    el.textContent = (diff>=0?'+':'') + '$' + diff.toFixed(2);
-    el.style.color = diff>=0 ? '#39f5a1' : '#ff5d6c';
+    if(!liveEq){ el.textContent = '—'; el.style.color = '#8b8ba7'; }
+    else {
+      el.textContent = (diff>=0?'+':'') + '$' + diff.toFixed(2);
+      el.style.color = diff>=0 ? '#39f5a1' : '#ff5d6c';
+    }
     var rows = st.positions || [];
     var tb = document.getElementById('p_positions');
     tb.innerHTML = rows.length ? rows.map(function(p){
