@@ -1,12 +1,12 @@
 {
-  "cycle": 188,
-  "updated_at": "2026-11-29T02:38:22.109603+00:00",
+  "cycle": 192,
+  "updated_at": "2026-11-29T02:40:15.980660+00:00",
   "paused": false,
   "scanned": 36,
   "opened": 0,
   "closed": 0,
-  "balance": 922.42,
-  "open": 5,
+  "balance": 906.02,
+  "open": 6,
   "closed_total": 310,
   "params": {
     "stake_pct": 0.015,
@@ -44,87 +44,87 @@
   },
   "candidates": [
     {
-      "coin": "HYPE",
-      "signal": "SKIP",
-      "score": 77.2,
-      "mark": 62.351,
-      "ret5m": -0.13,
-      "funding": 1.3441e-06,
-      "vol24": 206.1
-    },
-    {
       "coin": "ZEC",
       "signal": "SKIP",
       "score": 77.2,
-      "mark": 722.79,
-      "ret5m": -0.31,
+      "mark": 722.64,
+      "ret5m": -0.32,
       "funding": 1.25e-05,
-      "vol24": 134.3
+      "vol24": 134.5
+    },
+    {
+      "coin": "HYPE",
+      "signal": "SKIP",
+      "score": 76.7,
+      "mark": 62.349,
+      "ret5m": -0.02,
+      "funding": 2.2881e-06,
+      "vol24": 206.1
     },
     {
       "coin": "XMR",
       "signal": "SKIP",
-      "score": 75.1,
-      "mark": 423.75,
-      "ret5m": -0.05,
-      "funding": 3.7175e-06,
+      "score": 75.9,
+      "mark": 424.03,
+      "ret5m": 0.2,
+      "funding": -4.3046e-06,
       "vol24": 94.2
-    },
-    {
-      "coin": "PEOPLE",
-      "signal": "LONG",
-      "score": 73.3,
-      "mark": 0.004992,
-      "ret5m": 1.3,
-      "funding": -7.7111e-06,
-      "vol24": 2.3
     },
     {
       "coin": "TRUMP",
       "signal": "SKIP",
-      "score": 72.4,
-      "mark": 0.75947,
-      "ret5m": 0.02,
-      "funding": -6.93921e-05,
+      "score": 73.6,
+      "mark": 0.75661,
+      "ret5m": -0.26,
+      "funding": -6.92672e-05,
       "vol24": 29.1
-    },
-    {
-      "coin": "XRP",
-      "signal": "SKIP",
-      "score": 71.6,
-      "mark": 0.93614,
-      "ret5m": -0.04,
-      "funding": -1.88797e-05,
-      "vol24": 19.0
     },
     {
       "coin": "NEAR",
       "signal": "SKIP",
       "score": 71.5,
-      "mark": 2.9362,
+      "mark": 2.9359,
       "ret5m": -0.11,
       "funding": 1.25e-05,
       "vol24": 15.6
     },
     {
-      "coin": "LIT",
+      "coin": "XRP",
       "signal": "SKIP",
-      "score": 70.7,
-      "mark": 2.5346,
-      "ret5m": -0.28,
+      "score": 71.4,
+      "mark": 0.93614,
+      "ret5m": 0.01,
+      "funding": -1.86372e-05,
+      "vol24": 19.0
+    },
+    {
+      "coin": "PUMP",
+      "signal": "LONG",
+      "score": 70.5,
+      "mark": 0.002562,
+      "ret5m": 0.31,
       "funding": 1.25e-05,
-      "vol24": 7.2
+      "vol24": 6.3
+    },
+    {
+      "coin": "FARTCOIN",
+      "signal": "SKIP",
+      "score": 70.4,
+      "mark": 0.07697,
+      "ret5m": -0.01,
+      "funding": 1.25e-05,
+      "vol24": 11.9
     }
   ],
   "summary": {
     "starting_balance": 1000.0,
-    "current_balance": 922.42,
-    "equity": 979.45,
+    "current_balance": 906.02,
+    "equity": 979.39,
     "realized_pnl": -16.5304,
     "withdrawn": 0.0,
     "net_profit": -16.53,
     "roi_pct": -1.653,
-    "trades_open": 5,
+    "trades_open": 6,
     "trades_closed": 310,
     "wins": 114,
     "losses": 196,
@@ -251,6 +251,22 @@
         "opened_at": "2026-11-29T02:28:42.584392+00:00",
         "peak_mark": 0.760682106,
         "score": 74.1,
+        "settled": false,
+        "exit_price": 0.0,
+        "pnl_usd": 0.0,
+        "close_reason": null,
+        "closed_at": null
+      },
+      {
+        "coin": "PEOPLE",
+        "side": "LONG",
+        "entry": 0.0050190035999999995,
+        "notional": 125.83549386363005,
+        "margin": 16.342271930341564,
+        "leverage": 7.7,
+        "opened_at": "2026-11-29T02:39:18.626094+00:00",
+        "peak_mark": 0.005027,
+        "score": 76.7,
         "settled": false,
         "exit_price": 0.0,
         "pnl_usd": 0.0,
@@ -420,6 +436,6 @@
         "closed_at": "2026-11-29T02:04:25.478894+00:00"
       }
     ],
-    "updated_at": "2026-11-29T02:38:22.109731+00:00"
+    "updated_at": "2026-11-29T02:40:15.980797+00:00"
   }
 }
