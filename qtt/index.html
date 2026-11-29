@@ -397,6 +397,29 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
   .stats-grid .st .v{font-size:.95rem;font-weight:900}
   @media(max-width:560px){ .stats-grid{grid-template-columns:repeat(2,1fr)} }
   </style>
+
+  <style>
+  /* ===== توحيد NEURAL SHELL: ثقبان متساويان ومتمركزان ===== */
+  .hero-shell .shell-wrap{grid-template-columns:1fr !important;gap:0 !important}
+  .hero-shell .rail{display:none !important}
+  .hero-shell .hubs{grid-template-columns:1fr 1fr;gap:14px;align-items:start;justify-items:center}
+  .hero-shell .hub{width:100%;display:flex;flex-direction:column;align-items:center}
+  .hero-shell .hubs .torus{height:300px;width:100%;max-width:320px;margin:0 auto}
+  .hero-shell .hub-title{margin-bottom:6px}
+  .hero-shell .hub-pnl{margin-top:8px}
+  @media(max-width:640px){
+    .hero-shell .hubs{grid-template-columns:1fr;gap:20px}
+    .hero-shell .hubs .torus{height:270px;max-width:330px}
+  }
+  </style>
+
+  <style>
+  .tl-f{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);color:#c9c4d8;
+    border-radius:9px;padding:6px 12px;font-size:.74rem;font-weight:800;font-family:inherit;cursor:pointer}
+  .tl-f.on{background:rgba(167,139,250,.2);border-color:rgba(167,139,250,.55);color:#e6dcff}
+  .wbar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;min-width:60px}
+  .wbar i{display:block;height:100%;border-radius:99px}
+  </style>
 </head>
 <body>
 <div class="wrap">
@@ -570,6 +593,11 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         <div class="st"><div class="k">أقصى تراجع</div><div class="v mono" id="st_dd">—</div></div>
         <div class="st"><div class="k">رسوم مدفوعة</div><div class="v mono" id="st_fee">—</div></div>
       </div>
+      <div class="hint" style="margin:14px 0 6px">العملات المراقبة — الميل الحالي (حد الدخول <span id="w_min">0.5</span>% · فريم <span id="w_iv">15</span>د)</div>
+      <div class="positions" style="max-height:260px"><table>
+        <thead><tr><th>العملة</th><th>السعر</th><th>الميل</th><th>الحالة</th></tr></thead>
+        <tbody id="w_rows"><tr><td colspan="4" style="color:#8b8ba7">جارٍ المسح…</td></tr></tbody>
+      </table></div>
       <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
       <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px">
         <div>
@@ -590,6 +618,20 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         </div>
       </div>
     </section>
+    <section class="panel" style="grid-column:1/-1" id="tradesLogSec">
+      <h3>سجل الصفقات — كراكن <small id="tl_meta">—</small></h3>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px">
+        <button class="tl-f on" data-f="all">الكل</button>
+        <button class="tl-f" data-f="win">رابحة</button>
+        <button class="tl-f" data-f="loss">خاسرة</button>
+        <button class="tl-f" id="tl_csv" style="margin-inline-start:auto">⬇ تصدير CSV</button>
+      </div>
+      <div class="positions" style="max-height:320px"><table>
+        <thead><tr><th>الوقت</th><th>العملة</th><th>الاتجاه</th><th>دخول</th><th>خروج</th><th>السبب</th><th>النتيجة</th></tr></thead>
+        <tbody id="tl_rows"><tr><td colspan="7" style="color:#8b8ba7">لا صفقات مغلقة بعد</td></tr></tbody>
+      </table></div>
+    </section>
+
 
     <!-- ===== Kraken PAPER ===== -->
     <section class="panel" style="grid-column:1/-1" id="paperSec">
@@ -1484,6 +1526,80 @@ async function updateOrbits() {
 
 
 
+
+/* ===== جدول المراقبة ===== */
+async function loadWatch(){
+  try{
+    var d = await (await fetch(DATA_BASE + 'data/kraken_watch.json?t='+Date.now(),{cache:'no-store'})).json();
+    var m = document.getElementById('w_min'); if(m) m.textContent = d.min_trend;
+    var iv = document.getElementById('w_iv'); if(iv) iv.textContent = d.interval;
+    var rows = d.rows || [];
+    var tb = document.getElementById('w_rows');
+    if(!tb) return;
+    tb.innerHTML = rows.length ? rows.map(function(r){
+      var up = r.slope >= 0;
+      var w = Math.min(100, Math.abs(r.slope) / (d.min_trend*2) * 100);
+      var sig = r.signal === 'LONG' ? '<span style="color:#39f5a1">▲ شراء</span>'
+              : (r.signal === 'SHORT' ? '<span style="color:#ff5d6c">▼ هبوط</span>'
+              : (r.near ? '<span style="color:#f0c257">قريب</span>' : '<span style="color:#8b8ba7">انتظار</span>'));
+      return '<tr><td><b>'+r.coin+'</b></td><td class="mono">'+Number(r.price).toLocaleString(undefined,{maximumFractionDigits:r.price<1?5:2})+
+        '</td><td><div style="display:flex;align-items:center;gap:6px"><div class="wbar"><i style="width:'+w.toFixed(0)+'%;background:'+(up?'#39f5a1':'#ff5d6c')+'"></i></div>'+
+        '<span class="mono" style="font-size:.7rem;color:'+(up?'#39f5a1':'#ff5d6c')+'">'+(up?'+':'')+r.slope.toFixed(2)+'%</span></div></td><td>'+sig+'</td></tr>';
+    }).join('') : '<tr><td colspan="4" style="color:#8b8ba7">لا بيانات</td></tr>';
+  }catch(e){}
+}
+loadWatch(); setInterval(loadWatch, 60000);
+
+/* ===== سجل الصفقات ===== */
+var _tlAll = [], _tlFilter = 'all';
+function renderTradesLog(){
+  var tb = document.getElementById('tl_rows'); if(!tb) return;
+  var rows = _tlAll.filter(function(t){
+    var p = Number(t.pnl || 0);
+    if(_tlFilter === 'win') return p > 0;
+    if(_tlFilter === 'loss') return p <= 0;
+    return true;
+  }).slice().reverse();
+  tb.innerHTML = rows.length ? rows.map(function(t){
+    var p = Number(t.pnl || 0), col = p >= 0 ? '#39f5a1' : '#ff5d6c';
+    var rs = {TP:'الهدف', SL:'وقف', TIME:'مدة'}[t.reason] || t.reason || '—';
+    return '<tr><td class="mono" style="font-size:.68rem">'+(t.closed_at||'').slice(5,16).replace('T',' ')+
+      '</td><td><b>'+(t.pair||'').replace('USD','')+'</b></td><td class="'+(t.side==='LONG'?'up':'down')+'">'+t.side+
+      '</td><td class="mono">'+Number(t.entry).toFixed(4)+'</td><td class="mono">'+Number(t.exit).toFixed(4)+
+      '</td><td>'+rs+'</td><td class="mono" style="color:'+col+';font-weight:900">'+(p>=0?'+':'')+p.toFixed(4)+'$</td></tr>';
+  }).join('') : '<tr><td colspan="7" style="color:#8b8ba7">لا صفقات مطابقة</td></tr>';
+  var meta = document.getElementById('tl_meta');
+  if(meta) meta.textContent = _tlAll.length + ' صفقة مغلقة';
+}
+async function loadTradesLog(){
+  try{
+    var d = await (await fetch(DATA_BASE + 'data/kraken_results.json?t='+Date.now(),{cache:'no-store'})).json();
+    _tlAll = d.trades || [];
+    renderTradesLog();
+  }catch(e){}
+}
+document.querySelectorAll('.tl-f[data-f]').forEach(function(b){
+  b.addEventListener('click', function(){
+    _tlFilter = b.dataset.f;
+    document.querySelectorAll('.tl-f[data-f]').forEach(function(x){ x.classList.toggle('on', x === b); });
+    renderTradesLog();
+  });
+});
+var _csv = document.getElementById('tl_csv');
+if(_csv) _csv.addEventListener('click', function(){
+  if(!_tlAll.length){ return; }
+  var head = 'closed_at,pair,side,entry,exit,reason,pnl\n';
+  var body = _tlAll.map(function(t){
+    return [t.closed_at, t.pair, t.side, t.entry, t.exit, t.reason, t.pnl].join(',');
+  }).join('\n');
+  var blob = new Blob([head + body], {type:'text/csv'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'kraken-trades-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click(); URL.revokeObjectURL(a.href);
+});
+loadTradesLog(); setInterval(loadTradesLog, 60000);
+
 /* ===== صحة البوت + الإحصاءات ===== */
 function _ago(iso){
   var t = new Date(iso).getTime(); if(!t) return '—';
@@ -2276,7 +2392,7 @@ function initHolo(canvasId, opt) {
           if (nz < 0.18) continue;                       // بعض الفراغات = ملمس سحابي
           var pa = proj(P[i][j]), pb = proj(P[i + 1][j]);
           var dep = (pa[2] + pb[2]) / 2;
-          var al = (0.035 + dep * dep * 0.42) * pulse * (0.55 + nz * 0.45);
+          var al = (0.018 + dep * dep * 0.20) * pulse * (0.55 + nz * 0.45);
           ctx.strokeStyle = rgba(al);
           ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
         }
@@ -2289,7 +2405,7 @@ function initHolo(canvasId, opt) {
           if (nz2 < 0.42) continue;
           var qa = proj(P[i2][j2]), qb = proj(P[i2][j2 + 1]);
           var dep2 = (qa[2] + qb[2]) / 2;
-          ctx.strokeStyle = rgba((0.03 + dep2 * dep2 * 0.32) * pulse * nz2);
+          ctx.strokeStyle = rgba((0.014 + dep2 * dep2 * 0.16) * pulse * nz2);
           ctx.beginPath(); ctx.moveTo(qa[0], qa[1]); ctx.lineTo(qb[0], qb[1]); ctx.stroke();
         }
       }
