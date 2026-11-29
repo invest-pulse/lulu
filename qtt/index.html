@@ -353,8 +353,9 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 
   <style>
   /* ===== إعادة تصميم الثقبين (كراكن + بوليماركت) ===== */
-  .hubs .hub:first-child .torus{--accent:167,139,250}
-  .hubs .hub:last-child .torus{--accent:240,194,87}
+  .hubs .hub:nth-child(1) .torus{--accent:167,139,250}
+  .hubs .hub:nth-child(2) .torus{--accent:240,194,87}
+  .hubs .hub:nth-child(3) .torus{--accent:56,225,255}
   .torus::before{content:'';position:absolute;inset:-7%;border-radius:50%;z-index:0;
     background:conic-gradient(from 0deg,rgba(var(--accent),.0) 0deg,rgba(var(--accent),.55) 45deg,
       rgba(var(--accent),.0) 130deg,rgba(var(--accent),.0) 235deg,rgba(var(--accent),.38) 300deg,
@@ -419,6 +420,21 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
   .tl-f.on{background:rgba(167,139,250,.2);border-color:rgba(167,139,250,.55);color:#e6dcff}
   .wbar{height:6px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;min-width:60px}
   .wbar i{display:block;height:100%;border-radius:99px}
+  </style>
+
+  <style>
+  .hero-shell .hubs{grid-template-columns:repeat(3,1fr);gap:10px}
+  .hub-fut .horizon{background:
+    radial-gradient(circle at 28% 20%, rgba(220,250,255,.9) 0%, rgba(120,220,255,.28) 6%, rgba(60,140,200,.12) 14%, transparent 26%),
+    repeating-conic-gradient(from 0deg, rgba(120,215,255,.24) 0deg 6deg, rgba(30,70,110,.55) 6deg 12deg),
+    radial-gradient(circle at 50% 55%, #bfeaff 0%, #7cc4ea 17%, #4f97c8 36%, #2e6b96 56%, #1d4a68 74%, #123046 90%, #0a1c28 100%)}
+  .hub-fut .ring{border-color:rgba(120,215,255,.26)}
+  .hub-fut .ring.three{border-color:rgba(90,180,240,.18)}
+  .hub-fut .disk{background:conic-gradient(from 0deg, rgba(90,200,255,0) 0deg, rgba(90,200,255,.95) 70deg, rgba(255,255,255,.6) 160deg, rgba(90,200,255,.95) 250deg, rgba(90,200,255,0) 360deg)}
+  .hub-fut .wheel{animation-name:earthSpin;animation-duration:34s;filter:drop-shadow(0 0 5px rgba(255,255,255,.8)) drop-shadow(0 0 16px rgba(120,215,255,.6))}
+  .hdot.fut{background:#38e1ff;box-shadow:0 0 8px #38e1ff}
+  @media(max-width:900px){ .hero-shell .hubs{grid-template-columns:1fr 1fr} .hub-fut{grid-column:1/-1} }
+  @media(max-width:640px){ .hero-shell .hubs{grid-template-columns:1fr} .hub-fut{grid-column:auto} }
   </style>
 </head>
 <body>
@@ -557,6 +573,26 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
           </div>
           <div class="hub-pnl" id="pmPnl"><span class="lbl">PnL</span>—</div>
         </div>
+        <div class="hub hub-fut">
+          <div class="hub-title"><span class="hdot fut"></span>فيوتشر <b class="mono" id="futCount">0</b></div>
+          <div class="torus" id="torusC">
+            <div class="ring three" id="ring3C"></div>
+            <div class="ring" id="ring1C"></div>
+            <div class="ring two" id="ring2C"></div>
+            <div class="orbit" id="orbitC"></div>
+            <svg class="thread-layer" id="threadsC" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <canvas class="holo" id="holoC"></canvas>
+            <div class="side-nodes" id="sideNodesC"></div>
+            <div class="core" id="coreC">
+              <div class="wheel" id="wheelC"></div>
+              <div class="disk"></div><div class="disk two"></div><div class="disk edge"></div>
+              <div class="wave"></div><div class="wave d2"></div><div class="wave d3"></div><div class="wave d4"></div>
+              <div class="horizon"></div>
+            </div>
+          </div>
+          <div class="hub-pnl" id="futPnl"><span class="lbl">PnL</span>—</div>
+        </div>
+        
           </div>
           <div class="rail" id="railRight"></div>
         </div>
@@ -1192,12 +1228,12 @@ function orbitPhase(){
 }
 
 function renderSideThreads(items, ghostMode, hub) {
-  var sfx = hub === 'B' ? 'B' : '';
+  var sfx = hub === 'B' ? 'B' : (hub === 'C' ? 'C' : '');
   var svg = document.getElementById('threads' + sfx);
   var box = document.getElementById('sideNodes' + sfx);
   if (!svg || !box) return;
   svg.innerHTML = svgDefs();
-  var _cntEl = document.getElementById(hub === 'B' ? 'pmCount' : 'hlCount');
+  var _cntEl = document.getElementById(hub === 'B' ? 'pmCount' : (hub === 'C' ? 'futCount' : 'hlCount'));
   if (_cntEl) _cntEl.textContent = (items || []).length;
   var _phase = orbitPhase();
   svg.style.animationDelay = _phase;
@@ -1564,6 +1600,26 @@ async function updateOrbits() {
 
 
 
+
+
+/* ===== الثقب الثالث: فيوتشر ===== */
+async function loadFutHub(){
+  try{
+    var d = await (await fetch(DATA_BASE + 'data/fut_status.json?t='+Date.now(),{cache:'no-store'})).json();
+    var items = (d.positions || []).map(function(p){
+      return {coin: p.coin, side: p.side, state: (Number(p.pnl_usd||0) >= 0 ? 'up' : 'down'),
+              px: Number(p.entry||0), pnl: Number(p.pnl_usd||0)};
+    });
+    renderSideThreads(items, false, 'C');
+    var el = document.getElementById('futPnl');
+    if(el){
+      var pnl = Number(d.realized||0);
+      el.innerHTML = '<span class="lbl">PnL</span>' + (pnl>=0?'+':'') + '$' + Math.abs(pnl).toFixed(2);
+      el.style.color = pnl >= 0 ? '#39f5a1' : '#ff5d6c';
+    }
+  }catch(e){}
+}
+loadFutHub(); setInterval(loadFutHub, 60000);
 
 /* ===== FUTURES PAPER ===== */
 async function loadFutures(){
@@ -2389,7 +2445,7 @@ function initHolo(canvasId, opt) {
   var col = opt.color || [201, 164, 255];
   var RGB = col[0] + ',' + col[1] + ',' + col[2];
   var R = 1.0, r = 0.30;
-  var TH = 64, PH = 22;                      // كثافة عالية للسحابة
+  var TH = 52, PH = 18;                      // كثافة عالية للسحابة
   var tiltBase = (opt.tilt || 78) * Math.PI / 180;
   var speed = opt.speed || 0.34;
   var glow = opt.glow || 12;
@@ -2474,7 +2530,7 @@ function initHolo(canvasId, opt) {
           if (nz < 0.18) continue;                       // بعض الفراغات = ملمس سحابي
           var pa = proj(P[i][j]), pb = proj(P[i + 1][j]);
           var dep = (pa[2] + pb[2]) / 2;
-          var al = (0.018 + dep * dep * 0.20) * pulse * (0.55 + nz * 0.45);
+          var al = (0.010 + dep * dep * 0.13) * pulse * (0.55 + nz * 0.45);
           ctx.strokeStyle = rgba(al);
           ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
         }
@@ -2487,7 +2543,7 @@ function initHolo(canvasId, opt) {
           if (nz2 < 0.42) continue;
           var qa = proj(P[i2][j2]), qb = proj(P[i2][j2 + 1]);
           var dep2 = (qa[2] + qb[2]) / 2;
-          ctx.strokeStyle = rgba((0.014 + dep2 * dep2 * 0.16) * pulse * nz2);
+          ctx.strokeStyle = rgba((0.008 + dep2 * dep2 * 0.10) * pulse * nz2);
           ctx.beginPath(); ctx.moveTo(qa[0], qa[1]); ctx.lineTo(qb[0], qb[1]); ctx.stroke();
         }
       }
@@ -2601,6 +2657,7 @@ buildWheelInto('wheel');
 buildWheelInto('wheelB', true);
 initHolo('holoA', { color: [201,164,255], speed: 0.22, size: 0.235, glow: 13, tilt: 78 });
 initHolo('holoB', { color: [240,194,135], speed: 0.17, size: 0.235, glow: 11, tilt: 78 });
+initHolo('holoC', { color: [120,215,255], speed: 0.20, size: 0.235, glow: 12, tilt: 78 });
 initGauges();
 initChart();
 drawPriceChart();
