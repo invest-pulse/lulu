@@ -427,7 +427,6 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       </div>
       <div class="clock mono" id="utc-clock">--:--:-- باريس</div>
       <a href="https://pro.kraken.com" target="_blank" style="text-decoration:none;border:1px solid rgba(167,139,250,.55);color:#c4b5fd;padding:8px 12px;border-radius:9px;font-size:.78rem">Kraken ↗</a>
-      <button class="wallet-btn" id="wallet-btn">ربط المحفظة / Connect Wallet</button>
     </div>
 
     <div class="metrics">
@@ -439,18 +438,10 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 
     <div class="runline">
       <span id="run-status">حساب كراكن الحقيقي — تحديث كل دقيقة</span>
-      <span>الإجمالي (UP/DOWN + Kraken): <b class="mono" id="total-pnl" style="color:#38e1ff">—</b></span>
       <span class="badge" style="border-color:rgba(255,93,108,.6);color:#ff8f99;background:rgba(255,93,108,.10)">🔴 LIVE — أموال حقيقية</span>
     </div>
 
-    <div class="risk-strip">
-      <div class="chip"><span>أسهم</span><b class="mono" id="r_exposure">—</b></div>
-      <div class="chip"><span>نقد</span><b class="mono" id="r_margin">—</b></div>
-      <div class="chip"><span>قيمة المراكز</span><b class="mono" id="r_dd">—</b></div>
-      <div class="chip"><span>حد الخسارة اليومي</span><b class="mono" id="r_daily">$3.00</b></div>
-      <div class="chip"><span>الحالة</span><b id="r_state">حي</b></div>
-      <div class="chip"><span>آخر تحديث</span><b class="mono" id="r_cycle">—</b></div>
-    </div>
+    
   </header>
 
     
@@ -737,7 +728,7 @@ setInterval(tickClock, 1000); tickClock();
 
 /* ===== Wallet: open the phone's installed wallet app + injected provider ===== */
 var WKEY = 'qtt_wallet_v1';
-var wb = document.getElementById('wallet-btn');
+var wb = document.getElementById('wallet-btn') || document.createElement('span'); // الزر أُزيل — حماية
 var CHAINS = {'0x1':'Ethereum','0x38':'BNB Chain','0x89':'Polygon','0xa4b1':'Arbitrum','0xa':'Optimism','0x2105':'Base','0xaa36a7':'Sepolia'};
 
 function shortAddr(a){ return a ? a.slice(0,6) + '\u2026' + a.slice(-4) : ''; }
@@ -836,9 +827,7 @@ async function refresh(){
     window.lastPaperData = d;
 
     var pnl = Number(d.realized_pnl||0);
-    var elPnl = document.getElementById('pnl');
-    elPnl.textContent = (pnl>0?'+':'') + money(pnl);
-    elPnl.className = 'v mono ' + (pnl>0?'green':(pnl<0?'red':''));
+    // بطاقة PnL العلوية مخصّصة لكراكن — بوليماركت له بطاقته pmPnl
     var elPmPnl = document.getElementById('pmPnl');
     if (elPmPnl) {
       elPmPnl.innerHTML = '<span class="lbl">PnL</span>' + (pnl>0?'+':(pnl<0?'-':'')) + money(Math.abs(pnl));
@@ -854,9 +843,8 @@ async function refresh(){
     document.getElementById('staked').textContent = money(Number(d.total_staked_usd||0));
     document.getElementById('avgpnl').textContent = money(Number(d.avg_pnl_per_trade||0));
 
-    document.getElementById('run-status').textContent =
-      'آخر تحديث: ' + new Date(d.updated_at||Date.now()).toLocaleTimeString('fr-FR', {timeZone:'Europe/Paris', hour12:false}) + ' باريس' +
-      ' · ROI: ' + Number(d.roi_pct||0).toFixed(2) + '%';
+    // شريط الحالة العلوي مخصّص لكراكن — لا نكتب عليه بيانات بوليماركت
+    window._pmUpdated = d.updated_at || Date.now();
 
     document.getElementById('shell-state').textContent =
       (d.trades_open||0) + ' مركز مفتوح · ' + (d.trades_settled||0) + ' صفقة مسوّاة';
@@ -1539,13 +1527,13 @@ function drawCurve(canvasId, pts, rgb){
   var pct = first ? ((last-first)/first*100) : 0;
   ctx.font='10px monospace'; ctx.fillStyle='#8b8ba7';
   ctx.fillText('$'+hi.toFixed(2), 8, 11);
-  ctx.fillText('$'+lo.toFixed(2), 8, H-4);
+  ctx.fillText('$'+lo.toFixed(2), 8, H-15);
   ctx.font='bold 11px monospace'; ctx.fillStyle='rgb('+line+')';
   ctx.fillText('$'+last.toFixed(2)+'  '+(pct>=0?'+':'')+pct.toFixed(2)+'%', W-118, 11);
   // وقت البداية/النهاية
   ctx.font='9px monospace'; ctx.fillStyle='rgba(139,139,167,.75)';
   var t0=(pts[0].t||'').slice(11,16), t1=(pts[pts.length-1].t||'').slice(11,16);
-  ctx.fillText(t0 + '→' + t1, W-72, H-5);
+  ctx.fillText(t0 + '→' + t1, W-78, H-4);
 }
 async function loadKrakenEquity(){
   try{
@@ -2204,7 +2192,7 @@ function initHolo(canvasId, opt) {
           if (nz < 0.18) continue;                       // بعض الفراغات = ملمس سحابي
           var pa = proj(P[i][j]), pb = proj(P[i + 1][j]);
           var dep = (pa[2] + pb[2]) / 2;
-          var al = (0.05 + dep * dep * 0.55) * pulse * (0.55 + nz * 0.45);
+          var al = (0.035 + dep * dep * 0.42) * pulse * (0.55 + nz * 0.45);
           ctx.strokeStyle = rgba(al);
           ctx.beginPath(); ctx.moveTo(pa[0], pa[1]); ctx.lineTo(pb[0], pb[1]); ctx.stroke();
         }
