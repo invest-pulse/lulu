@@ -76,6 +76,24 @@ document.getElementById('go').addEventListener('click', async () => {
   const s = clean(document.getElementById('fd').value);
   msg.style.display = 'block';
   if (!k || !s) { msg.style.color = '#ffb4b4'; msg.textContent = 'املأ الحقلين أول'; return; }
+  // رفض القيم التي تحتوي رموز غريبة (علامات ترقيم = نسخ من صورة/Live Text)
+  const junk = /[:.,;\s'"<>()\[\]{}|]/;
+  if (junk.test(k) || junk.test(s)) {
+    msg.style.color = '#ffb4b4';
+    msg.textContent = 'القيم فيها رموز غريبة (: . , ;) — استخدم زر النسخ 📋 في Kraken';
+    return;
+  }
+  if (!/^[A-Za-z0-9+/=_-]{40,64}$/.test(k)) {
+    msg.style.color = '#ffb4b4';
+    msg.textContent = 'مفتاح API غير مطابق للمعتاد (56 حرف) — اعد النسخ من Kraken';
+    return;
+  }
+  const b64ok = /^[A-Za-z0-9+/=]{80,92}$/.test(s) && s.length % 4 === 0;
+  if (!b64ok) {
+    msg.style.color = '#ffb4b4';
+    msg.textContent = 'المفتاح السري غير صالح (لازم 88 حرف base64) — اعد النسخ';
+    return;
+  }
   msg.style.color = '#ffe6a8'; msg.textContent = 'جاري التشفير...';
   try {
     const code = await encryptText(JSON.stringify({
