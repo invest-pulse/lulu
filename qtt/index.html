@@ -702,7 +702,8 @@ async function refresh(){
     elPnl.className = 'v mono ' + (pnl>0?'green':(pnl<0?'red':''));
 
     document.getElementById('balance').textContent = money(Number(d.current_balance||1000));
-    document.getElementById('open').textContent = d.trades_open||0;
+    window.paperOpen = Number(d.trades_open||0);
+    document.getElementById('open').textContent = window.paperOpen + (window.hlOpenCount||0);
     document.getElementById('winrate').textContent = (d.trades_settled? Number(d.win_rate_pct||0).toFixed(1)+'%' : '—');
     document.getElementById('settled').textContent = d.trades_settled||0;
     document.getElementById('wl').textContent = (d.wins||0)+' / '+(d.losses||0);
@@ -1342,6 +1343,8 @@ async function loadHL() {
 
     try {
       var s = await (await fetch('data/hl_status.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      window.hlOpenCount = Number(s.open || 0);
+      document.getElementById('open').textContent = (window.paperOpen||0) + window.hlOpenCount;
       var cs = s.candidates || [];
       var tb3 = document.getElementById('h_candidates');
       tb3.innerHTML = cs.length ? cs.map(function(c) {
