@@ -171,7 +171,7 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
 .node.down{color:var(--red);border-color:rgba(255,77,94,.55)}
 .node .p{opacity:.75;margin-right:3px}
 .thread-layer{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:visible;
-  transform-origin:50% 50%;animation:orbitSpin 46s linear infinite}
+  transform-origin:50% 50%;animation:none}
 .thread{stroke-width:.35;opacity:.6;stroke-dasharray:2 2;animation:dash 2.2s linear infinite;filter:drop-shadow(0 0 1px currentColor)}
 @keyframes dash{to{stroke-dashoffset:-8}}
 @keyframes orbitSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
@@ -203,9 +203,9 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
 .chart-legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.62rem;margin-top:6px}
 .chart-legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-left:4px}
 .side-nodes{position:absolute;inset:0;z-index:4;pointer-events:none;
-  transform-origin:50% 50%;animation:orbitSpin 46s linear infinite}
+  transform-origin:50% 50%;animation:none}
 .side-node{position:absolute;transform:translate(-50%,-50%);
-  animation:nodeCounter 46s linear infinite;
+  animation:nodeGlow 2.6s ease-in-out infinite;
   width:56px;height:56px;border-radius:50%;padding:0;display:flex;flex-direction:column;
   align-items:center;justify-content:center;gap:1px;font-size:.5rem;line-height:1.15;text-align:center;
   border:1px solid;background:rgba(30,22,40,.90);white-space:nowrap;box-shadow:0 0 12px rgba(0,0,0,.6),0 0 10px rgba(56,225,255,.18)}
@@ -1972,9 +1972,9 @@ function initHolo(canvasId, opt) {
   var col = opt.color || [201, 164, 255];
   var RGB = col[0] + ',' + col[1] + ',' + col[2];
   var R = 1.0, r = 0.30;
-  var TH = 36, PH = 13;                      // كثافة الشبكة
+  var TH = 64, PH = 22;                      // كثافة عالية للسحابة
   var tiltBase = (opt.tilt || 78) * Math.PI / 180;
-  var speed = opt.speed || 0.22;
+  var speed = opt.speed || 0.34;
   var glow = opt.glow || 12;
   var sc = 0;                                 // يُحسب كل إطار
 
@@ -2054,7 +2054,7 @@ function initHolo(canvasId, opt) {
       for (var i = 0; i < TH; i++) {
         for (var j = 0; j < PH; j++) {
           var nz = noise(i, j);
-          if (nz < 0.22) continue;                       // بعض الفراغات = ملمس سحابي
+          if (nz < 0.18) continue;                       // بعض الفراغات = ملمس سحابي
           var pa = proj(P[i][j]), pb = proj(P[i + 1][j]);
           var dep = (pa[2] + pb[2]) / 2;
           var al = (0.05 + dep * dep * 0.55) * pulse * (0.55 + nz * 0.45);
@@ -2067,7 +2067,7 @@ function initHolo(canvasId, opt) {
       for (var i2 = 0; i2 < TH; i2++) {
         for (var j2 = 0; j2 < PH; j2++) {
           var nz2 = noise(i2 + 7, j2 + 3);
-          if (nz2 < 0.3) continue;
+          if (nz2 < 0.42) continue;
           var qa = proj(P[i2][j2]), qb = proj(P[i2][j2 + 1]);
           var dep2 = (qa[2] + qb[2]) / 2;
           ctx.strokeStyle = rgba((0.03 + dep2 * dep2 * 0.32) * pulse * nz2);
