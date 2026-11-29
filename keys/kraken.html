@@ -30,9 +30,11 @@
   <div class="sub">مفاتيح Kraken تُشفَّر على جهازك قبل الإرسال. المفتاح الخاص بفك التشفير موجود على السيرفر فقط.</div>
 
   <label>KRAKEN_API_KEY</label>
+  <div style="font-size:10.5px;color:#8f86a3;margin-top:4px" id="pkLen">0 حرف</div>
   <input id="pk" placeholder="مفتاح الـAPI من Kraken" autocomplete="off" spellcheck="false">
 
   <label>KRAKEN_API_SECRET (المفتاح السري)</label>
+  <div style="font-size:10.5px;color:#8f86a3;margin-top:4px" id="fdLen">0 حرف</div>
   <input id="fd" placeholder="Kraken API Private Key (Base64)" autocomplete="off" spellcheck="false">
 
   <input type="hidden" id="sg" value="kraken">
@@ -53,9 +55,20 @@ async function encrypt(text){
   const ct = await crypto.subtle.encrypt({name:"RSA-OAEP"}, key, new TextEncoder().encode(text));
   return b64e(ct);
 }
+
+function clean(v){ return (v||'').replace(/[\s\u200e\u200f\u202a-\u202e]/g,''); }
+function upd(){
+  const k=clean(document.getElementById('pk').value), s=clean(document.getElementById('fd').value);
+  const ke=document.getElementById('pkLen'), se=document.getElementById('fdLen');
+  if(ke){ ke.textContent=k.length+' حرف ' + (k.length===56?'✓':(k.length?'(المتوقع 56)':'')); ke.style.color=(k.length===56?'#8dffc9':'#a99fbb'); }
+  if(se){ se.textContent=s.length+' حرف ' + (s.length===88?'✓':(s.length?'(المتوقع 88)':'')); se.style.color=(s.length===88?'#8dffc9':'#a99fbb'); }
+}
+['pk','fd'].forEach(id=>{ const el=document.getElementById(id); if(el) el.addEventListener('input',upd); });
+upd();
+
 document.getElementById('go').addEventListener('click', async ()=>{
-  const pk=(document.getElementById('pk').value||'').trim();
-  const fd=(document.getElementById('fd').value||'').trim();
+  const pk=clean(document.getElementById('pk').value);
+  const fd=clean(document.getElementById('fd').value);
   const sg='kraken';
   if(!pk || !fd){ alert('املأ الحقلين أول'); return; }
   const payload = JSON.stringify({KRAKEN_API_KEY:pk, KRAKEN_API_SECRET:fd, KR_ARMED:'0', KR_MAX_NOTIONAL:'5', KR_MAX_OPEN:'2', KR_DAILY_LOSS:'5'});
