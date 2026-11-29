@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-29T23:42:06.549475+00:00",
+ "updated_at": "2026-11-29T23:44:07.051037+00:00",
  "mode": "scalp-1m",
- "balance": 100.2848,
- "equity": 100.7032,
- "open": 6,
- "closed": 2,
- "wins": 2,
+ "balance": 100.6489,
+ "equity": 100.7206,
+ "open": 3,
+ "closed": 6,
+ "wins": 6,
  "winrate": 100.0,
- "realized": 0.2848,
- "fees": 0.048,
- "profit_factor": 0.28,
+ "realized": 0.6489,
+ "fees": 0.144,
+ "profit_factor": 0.65,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
@@ -18,52 +18,12 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "XBT",
-   "side": "LONG",
-   "entry": 59628.8,
-   "mark": 59841.4,
-   "notional": 24.0,
-   "pnl_usd": 0.0856,
-   "slope": 0.705,
-   "opened_at": "2026-11-29T23:31:34.666020+00:00"
-  },
-  {
-   "coin": "ETH",
-   "side": "LONG",
-   "entry": 1645.34,
-   "mark": 1650.94,
-   "notional": 24.0,
-   "pnl_usd": 0.0817,
-   "slope": 0.852,
-   "opened_at": "2026-11-29T23:31:34.666020+00:00"
-  },
-  {
-   "coin": "HYPE",
-   "side": "LONG",
-   "entry": 64.44,
-   "mark": 64.74,
-   "notional": 24.0,
-   "pnl_usd": 0.1117,
-   "slope": 1.321,
-   "opened_at": "2026-11-29T23:31:34.666020+00:00"
-  },
-  {
-   "coin": "XRP",
-   "side": "LONG",
-   "entry": 0.93267,
-   "mark": 0.93646,
-   "notional": 24.0,
-   "pnl_usd": 0.0975,
-   "slope": 0.736,
-   "opened_at": "2026-11-29T23:31:34.666020+00:00"
-  },
-  {
    "coin": "NEAR",
    "side": "LONG",
    "entry": 2.9327,
-   "mark": 2.9378,
+   "mark": 2.9385,
    "notional": 24.12,
-   "pnl_usd": 0.0419,
+   "pnl_usd": 0.0477,
    "slope": 0.445,
    "opened_at": "2026-11-29T23:40:06.179078+00:00"
   },
@@ -71,11 +31,21 @@
    "coin": "ZEC",
    "side": "LONG",
    "entry": 742.93,
-   "mark": 742.93,
+   "mark": 743.47,
    "notional": 24.18,
-   "pnl_usd": 0.0,
+   "pnl_usd": 0.0176,
    "slope": 0.554,
    "opened_at": "2026-11-29T23:42:06.549475+00:00"
+  },
+  {
+   "coin": "TAO",
+   "side": "LONG",
+   "entry": 184.5125,
+   "mark": 184.561,
+   "notional": 24.18,
+   "pnl_usd": 0.0064,
+   "slope": 0.25,
+   "opened_at": "2026-11-29T23:42:36.653037+00:00"
   }
  ],
  "closed_trades": [
@@ -100,6 +70,50 @@
    "slope": 0.741,
    "lev": 3.0,
    "closed_at": "2026-11-29T23:42:06.549475+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 64.44,
+   "exit": 64.96,
+   "pnl": 0.1697,
+   "reason": "TP",
+   "slope": 1.321,
+   "lev": 3.0,
+   "closed_at": "2026-11-29T23:42:36.653037+00:00"
+  },
+  {
+   "pair": "XBTUSD",
+   "side": "LONG",
+   "entry": 59628.8,
+   "exit": 59838.6,
+   "pnl": 0.0604,
+   "reason": "TIME",
+   "slope": 0.705,
+   "lev": 3.0,
+   "closed_at": "2026-11-29T23:43:36.855967+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "side": "LONG",
+   "entry": 1645.34,
+   "exit": 1651.47,
+   "pnl": 0.0654,
+   "reason": "TIME",
+   "slope": 0.852,
+   "lev": 3.0,
+   "closed_at": "2026-11-29T23:43:36.855967+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "side": "LONG",
+   "entry": 0.93267,
+   "exit": 0.93627,
+   "pnl": 0.0686,
+   "reason": "TIME",
+   "slope": 0.736,
+   "lev": 3.0,
+   "closed_at": "2026-11-29T23:43:36.855967+00:00"
   }
  ]
 }
