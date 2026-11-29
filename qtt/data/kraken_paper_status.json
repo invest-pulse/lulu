@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-29T23:50:22.731605+00:00",
+ "updated_at": "2026-11-29T23:52:23.874206+00:00",
  "mode": "dry",
- "balance": 4.64,
- "equity": 21.34,
- "realized": 0.12,
+ "balance": 5.36,
+ "equity": 21.36,
+ "realized": 0.24,
  "open": 4,
- "closed": 1,
+ "closed": 2,
  "winrate": 100.0,
- "fee_total": 0.069,
- "cycles": 2,
+ "fee_total": 0.094,
+ "cycles": 4,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "ZECUSD",
-   "pair": "ZECUSD",
-   "side": "LONG",
-   "entry": 728.58,
-   "mark": 745.64,
-   "notional": 5.0,
-   "pnl_usd": 0.1171,
-   "opened_at": "2026-11-29T21:57:57.685434+00:00"
-  },
-  {
    "coin": "TAOUSD",
    "pair": "TAOUSD",
    "side": "LONG",
    "entry": 182.8886,
-   "mark": 184.8252,
+   "mark": 185.2122,
    "notional": 4.98,
-   "pnl_usd": 0.0527,
+   "pnl_usd": 0.0633,
    "opened_at": "2026-11-29T21:57:57.685434+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "XDGUSD",
    "side": "LONG",
    "entry": 0.0568093,
-   "mark": 0.057231,
+   "mark": 0.0573607,
    "notional": 2.73,
-   "pnl_usd": 0.0203,
+   "pnl_usd": 0.0265,
    "opened_at": "2026-11-29T21:57:57.685434+00:00"
   },
   {
@@ -54,10 +44,20 @@
    "pair": "HYPEUSD",
    "side": "LONG",
    "entry": 65.41,
-   "mark": 65.41,
+   "mark": 65.49,
    "notional": 3.8,
-   "pnl_usd": 0.0,
+   "pnl_usd": 0.0046,
    "opened_at": "2026-11-29T23:46:20.430517+00:00"
+  },
+  {
+   "coin": "ZECUSD",
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 748.02,
+   "mark": null,
+   "notional": 4.39,
+   "pnl_usd": null,
+   "opened_at": "2026-11-29T23:52:23.536469+00:00"
   }
  ],
  "recent_closed": [
@@ -70,6 +70,16 @@
    "pnl_usd": 0.1201,
    "close_reason": "TP",
    "closed_at": "2026-11-29T23:46:20.430517+00:00"
+  },
+  {
+   "coin": "ZECUSD",
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 728.58,
+   "exit": 748.02,
+   "pnl_usd": 0.1201,
+   "close_reason": "TP",
+   "closed_at": "2026-11-29T23:52:23.536469+00:00"
   }
  ]
 }
