@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-29T23:44:19.614219+00:00",
+ "updated_at": "2026-11-29T23:46:20.729118+00:00",
  "mode": "dry",
- "balance": 3.33,
- "equity": 21.3,
- "realized": 0.0,
+ "balance": 4.64,
+ "equity": 21.33,
+ "realized": 0.12,
  "open": 4,
- "closed": 0,
- "winrate": 0.0,
- "fee_total": 0.046,
- "cycles": 0,
+ "closed": 1,
+ "winrate": 100.0,
+ "fee_total": 0.069,
+ "cycles": 2,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -24,19 +24,9 @@
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 728.58,
-   "mark": 743.04,
+   "mark": 745.34,
    "notional": 5.0,
-   "pnl_usd": 0.0992,
-   "opened_at": "2026-11-29T21:57:57.685434+00:00"
-  },
-  {
-   "coin": "HYPEUSD",
-   "pair": "HYPEUSD",
-   "side": "LONG",
-   "entry": 63.71,
-   "mark": 64.91,
-   "notional": 5.0,
-   "pnl_usd": 0.0942,
+   "pnl_usd": 0.115,
    "opened_at": "2026-11-29T21:57:57.685434+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "TAOUSD",
    "side": "LONG",
    "entry": 182.8886,
-   "mark": 184.4302,
+   "mark": 184.5601,
    "notional": 4.98,
-   "pnl_usd": 0.042,
+   "pnl_usd": 0.0455,
    "opened_at": "2026-11-29T21:57:57.685434+00:00"
   },
   {
@@ -54,11 +44,32 @@
    "pair": "XDGUSD",
    "side": "LONG",
    "entry": 0.0568093,
-   "mark": 0.0571661,
+   "mark": 0.0571727,
    "notional": 2.73,
-   "pnl_usd": 0.0171,
+   "pnl_usd": 0.0175,
    "opened_at": "2026-11-29T21:57:57.685434+00:00"
+  },
+  {
+   "coin": "HYPEUSD",
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 65.41,
+   "mark": null,
+   "notional": 3.8,
+   "pnl_usd": null,
+   "opened_at": "2026-11-29T23:46:20.430517+00:00"
   }
  ],
- "recent_closed": []
+ "recent_closed": [
+  {
+   "coin": "HYPEUSD",
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 63.71,
+   "exit": 65.41,
+   "pnl_usd": 0.1201,
+   "close_reason": "TP",
+   "closed_at": "2026-11-29T23:46:20.430517+00:00"
+  }
+ ]
 }
