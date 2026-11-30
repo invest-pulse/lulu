@@ -1,6 +1,6 @@
 {
  "mode": "multi",
- "balance": 96.9482,
+ "balance": 95.8639,
  "closed": [
   {
    "pair": "SOLUSD",
@@ -491,25 +491,58 @@
    "slope": 0.813,
    "stake": 4.81,
    "closed_at": "2026-11-30T14:12:23.433921+00:00"
-  }
- ],
- "fees": 0.0912,
- "open": [
+  },
   {
    "pair": "SOLUSD",
    "coin": "SOL",
    "h": 15,
    "side": "UP",
    "entry": 70.48,
-   "mark": 70.48,
+   "exit": 70.4,
+   "pnl": -1.0584,
+   "reason": "SL",
+   "slope": 1.107,
    "stake": 4.85,
-   "score": 1.107,
-   "score_s": 0.0152,
-   "flip": false,
-   "mode": "book",
-   "odds": 0.52,
-   "opened_at": "2026-11-30T14:12:23.433921+00:00",
-   "expires_at": "2026-11-30T14:27:23.433921+00:00"
+   "closed_at": "2026-11-30T14:13:15.518216+00:00"
+  },
+  {
+   "pair": "ADAUSD",
+   "coin": "ADA",
+   "h": 1,
+   "side": "DOWN",
+   "entry": 0.142531,
+   "exit": 0.142357,
+   "pnl": 0.8198,
+   "reason": "TP",
+   "slope": 0.2,
+   "stake": 4.85,
+   "closed_at": "2026-11-30T14:13:15.518216+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 1633.41,
+   "exit": 1632.56,
+   "pnl": -0.59,
+   "reason": "SL",
+   "slope": 0.725,
+   "stake": 4.85,
+   "closed_at": "2026-11-30T14:13:15.518216+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 15,
+   "side": "UP",
+   "entry": 1633.41,
+   "exit": 1632.56,
+   "pnl": -0.59,
+   "reason": "SL",
+   "slope": 1.289,
+   "stake": 4.85,
+   "closed_at": "2026-11-30T14:13:15.518216+00:00"
   },
   {
    "pair": "XRPUSD",
@@ -517,29 +550,98 @@
    "h": 15,
    "side": "DOWN",
    "entry": 0.93012,
-   "mark": 0.93012,
+   "exit": 0.92949,
+   "pnl": 0.3343,
+   "reason": "TP",
+   "slope": 0.875,
    "stake": 4.85,
-   "score": 0.875,
-   "score_s": 0.0115,
+   "closed_at": "2026-11-30T14:13:35.645616+00:00"
+  }
+ ],
+ "fees": 0.0912,
+ "open": [
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 15,
+   "side": "DOWN",
+   "entry": 63.94,
+   "mark": 63.93,
+   "stake": 4.78,
+   "score": 1.17,
+   "score_s": 0.0162,
    "flip": true,
    "mode": "book",
    "odds": 0.52,
-   "opened_at": "2026-11-30T14:12:23.433921+00:00",
-   "expires_at": "2026-11-30T14:27:23.433921+00:00"
+   "opened_at": "2026-11-30T14:13:15.518216+00:00",
+   "expires_at": "2026-11-30T14:28:15.518216+00:00",
+   "pnl_usd": -0.064
+  },
+  {
+   "pair": "XBTUSD",
+   "coin": "XBT",
+   "h": 15,
+   "side": "DOWN",
+   "entry": 58954.5,
+   "mark": 58950.6,
+   "stake": 4.78,
+   "score": 0.813,
+   "score_s": 0.0105,
+   "flip": true,
+   "mode": "book",
+   "odds": 0.52,
+   "opened_at": "2026-11-30T14:13:15.518216+00:00",
+   "expires_at": "2026-11-30T14:28:15.518216+00:00",
+   "pnl_usd": -0.133
+  },
+  {
+   "pair": "XBTUSD",
+   "coin": "XBT",
+   "h": 1,
+   "side": "DOWN",
+   "entry": 58973.6,
+   "mark": 58950.6,
+   "stake": 4.79,
+   "score": 0.281,
+   "score_s": 0.0436,
+   "flip": false,
+   "mode": "pool",
+   "odds": 0.5128,
+   "opened_at": "2026-11-30T14:13:55.701670+00:00",
+   "expires_at": "2026-11-30T14:14:55.701670+00:00",
+   "pnl_usd": 0.184
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 1632.53,
+   "mark": 1631.84,
+   "stake": 4.79,
+   "score": 0.725,
+   "score_s": 0.0271,
+   "flip": false,
+   "mode": "book",
+   "odds": 0.52,
+   "opened_at": "2026-11-30T14:13:55.701670+00:00",
+   "expires_at": "2026-11-30T14:18:55.701670+00:00",
+   "pnl_usd": -0.508
   }
  ],
  "day": "2026-11-30",
- "day_start_balance": 95.9102,
+ "day_start_balance": 96.9482,
  "cooldown": {
-  "SOLUSD|15": 1796047903.147875,
+  "SOLUSD|15": 1796047995.5322068,
   "HYPEUSD|1": 1796047482.9364216,
   "HYPEUSD|5": 1796047564.0204904,
   "XBTUSD|15": 1796047943.490406,
   "SOLUSD|5": 1796047543.8301737,
-  "XRPUSD|15": 1796047903.1346326,
+  "XRPUSD|15": 1796048015.6621432,
   "XRPUSD|5": 1796047543.8678763,
-  "ETHUSD|15": 1796047943.4762583,
-  "ETHUSD|5": 1796047943.4614882,
-  "HYPEUSD|15": 1796047943.4477627
+  "ETHUSD|15": 1796047995.6120136,
+  "ETHUSD|5": 1796047995.5993555,
+  "HYPEUSD|15": 1796047943.4477627,
+  "ADAUSD|1": 1796047995.5849473
  }
 }
