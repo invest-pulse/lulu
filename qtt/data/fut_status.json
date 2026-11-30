@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T00:32:21.919574+00:00",
+ "updated_at": "2026-11-30T00:34:22.453854+00:00",
  "mode": "scalp-1m",
- "balance": 100.9307,
- "equity": 101.0643,
- "open": 6,
- "closed": 24,
- "wins": 13,
- "winrate": 54.2,
- "realized": 0.9307,
- "fees": 0.5809,
- "profit_factor": 2.87,
+ "balance": 100.8838,
+ "equity": 100.938,
+ "open": 3,
+ "closed": 27,
+ "wins": 14,
+ "winrate": 51.9,
+ "realized": 0.8838,
+ "fees": 0.6535,
+ "profit_factor": 2.55,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
@@ -18,42 +18,12 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "SOL",
-   "side": "SHORT",
-   "entry": 71.24,
-   "mark": 71.19,
-   "notional": 24.24,
-   "pnl_usd": 0.017,
-   "slope": -0.28,
-   "opened_at": "2026-11-30T00:22:19.426749+00:00"
-  },
-  {
-   "coin": "HYPE",
-   "side": "SHORT",
-   "entry": 65.69,
-   "mark": 65.62,
-   "notional": 24.24,
-   "pnl_usd": 0.0258,
-   "slope": -0.485,
-   "opened_at": "2026-11-30T00:22:19.426749+00:00"
-  },
-  {
-   "coin": "NEAR",
-   "side": "SHORT",
-   "entry": 2.9454,
-   "mark": 2.9465,
-   "notional": 24.24,
-   "pnl_usd": -0.0091,
-   "slope": -0.257,
-   "opened_at": "2026-11-30T00:22:19.426749+00:00"
-  },
-  {
    "coin": "XDG",
    "side": "SHORT",
    "entry": 0.0573251,
-   "mark": 0.0572446,
+   "mark": 0.0572527,
    "notional": 24.24,
-   "pnl_usd": 0.034,
+   "pnl_usd": 0.0306,
    "slope": -0.228,
    "opened_at": "2026-11-30T00:22:49.629917+00:00"
   },
@@ -61,9 +31,9 @@
    "coin": "XRP",
    "side": "SHORT",
    "entry": 0.93624,
-   "mark": 0.93557,
+   "mark": 0.93589,
    "notional": 24.24,
-   "pnl_usd": 0.0173,
+   "pnl_usd": 0.0091,
    "slope": -0.288,
    "opened_at": "2026-11-30T00:23:49.923184+00:00"
   },
@@ -71,9 +41,9 @@
    "coin": "TAO",
    "side": "SHORT",
    "entry": 185.1416,
-   "mark": 184.7704,
+   "mark": 185.0306,
    "notional": 24.24,
-   "pnl_usd": 0.0486,
+   "pnl_usd": 0.0145,
    "slope": -0.152,
    "opened_at": "2026-11-30T00:24:20.086257+00:00"
   }
@@ -342,6 +312,39 @@
    "slope": 0.15,
    "lev": 3.0,
    "closed_at": "2026-11-30T00:24:20.086257+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "side": "SHORT",
+   "entry": 71.24,
+   "exit": 71.3,
+   "pnl": -0.0447,
+   "reason": "TIME",
+   "slope": -0.28,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:34:22.453854+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "side": "SHORT",
+   "entry": 65.69,
+   "exit": 65.56,
+   "pnl": 0.0237,
+   "reason": "TIME",
+   "slope": -0.485,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:34:22.453854+00:00"
+  },
+  {
+   "pair": "NEARUSD",
+   "side": "SHORT",
+   "entry": 2.9454,
+   "exit": 2.9456,
+   "pnl": -0.0259,
+   "reason": "TIME",
+   "slope": -0.257,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:34:22.453854+00:00"
   }
  ]
 }
