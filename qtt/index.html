@@ -495,14 +495,14 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     </div>
 
     <div class="metrics">
-      <div class="metric"><div class="k">PnL كراكن (حقيقي)</div><div class="v mono" id="pnl">$0.00</div></div>
-      <div class="metric"><div class="k">حقوق الملكية — كراكن</div><div class="v mono" id="balance">$1,000.00</div></div>
+      <div class="metric"><div class="k">PnL JUPITER (حقيقي)</div><div class="v mono" id="pnl">$0.00</div></div>
+      <div class="metric"><div class="k">حقوق الملكية — JUPITER</div><div class="v mono" id="balance">$1,000.00</div></div>
       <div class="metric"><div class="k">صفقات مفتوحة</div><div class="v mono" id="open">0</div></div>
       <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="winrate">—</div></div>
     </div>
 
     <div class="runline">
-      <span id="run-status">حساب كراكن الحقيقي — تحديث كل دقيقة</span>
+      <span id="run-status">محفظة JUPITER الحقيقية — Solana · تحديث كل دقيقة</span>
       <span class="badge" style="border-color:rgba(255,93,108,.6);color:#ff8f99;background:rgba(255,93,108,.10)">🔴 LIVE — أموال حقيقية</span>
     </div>
 
@@ -578,7 +578,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       </div>
     </section>
     <section class="panel" style="grid-column:1/-1" id="tradesLogSec">
-      <h3>سجل الصفقات — كراكن <small id="tl_meta">—</small></h3>
+      <h3>سجل الصفقات — JUPITER حيّ <small id="tl_meta">—</small></h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px">
         <button class="tl-f on" data-f="all">الكل</button>
         <button class="tl-f" data-f="win">رابحة</button>
@@ -600,7 +600,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
           <div class="rail" id="railLeft"></div>
           <div class="hubs">
         <div class="hub">
-          <div class="hub-title"><span class="hdot hl"></span>كراكن <b class="mono" id="hlCount">0</b></div>
+          <div class="hub-title"><span class="hdot hl"></span>JUPITER حيّ <b class="mono" id="hlCount">0</b></div>
           <div class="torus" id="torus">
             <div class="ring three" id="ring3"></div>
             <div class="ring" id="ring1"></div>
@@ -648,7 +648,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
           <div class="hub-pnl" id="pmPnl"><span class="lbl">PnL</span>—</div>
         </div>
         <div class="hub hub-fut">
-          <div class="hub-title"><span class="hdot fut"></span>JUPITER <b class="mono" id="futCount">0</b></div>
+          <div class="hub-title"><span class="hdot fut"></span>JUPITER ورقي <b class="mono" id="futCount">0</b></div>
           <div class="torus" id="torusC">
             <div class="ring three" id="ring3C"></div>
             <div class="ring" id="ring1C"></div>
@@ -1975,7 +1975,7 @@ async function loadHL() {
     }).join('') : '<tr><td colspan="4" style="color:#8b8ba7">لا صفقات</td></tr>';
 
     try {
-      var s = await (await fetch(DATA_BASE + 'data/hl_status.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      var s = await (await fetch(DATA_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' })).json();
       window.hlOpenCount = Number(s.open || 0);
       /* البطاقة العلوية = كراكن فقط */
       var cs = s.candidates || [];
@@ -2394,7 +2394,7 @@ async function loadMonitor(){
   var hl = await getJSON(DATA_BASE + 'data/hl_results.json');
   var hs = await getJSON(DATA_BASE + 'data/hl_state.json');
   var status = await getJSON(DATA_BASE + 'data/status.json');
-  var hls = await getJSON(DATA_BASE + 'data/hl_status.json');
+  var hls = await getJSON(DATA_BASE + 'data/live_view.json');
   var state = await getJSON('/api/state');
   var learn = await getJSON(DATA_BASE + 'data/hl_learning.json');
 
