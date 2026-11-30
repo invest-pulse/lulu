@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T14:10:22.525654+00:00",
+ "updated_at": "2026-11-30T14:12:23.524595+00:00",
  "mode": "jupiter-multi",
- "balance": 95.6889,
- "equity": 95.6889,
- "open": 3,
- "closed": 27,
- "wins": 10,
- "winrate": 37.0,
- "realized": -4.3111,
+ "balance": 96.9482,
+ "equity": 96.9482,
+ "open": 2,
+ "closed": 37,
+ "wins": 18,
+ "winrate": 48.6,
+ "realized": -3.0518,
  "fees": 0.0912,
- "profit_factor": 0.8,
+ "profit_factor": 0.87,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
@@ -18,37 +18,26 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "HYPE · 15د",
+   "coin": "SOL · 15د",
    "side": "UP",
-   "entry": 64.03,
-   "mark": 64.01,
-   "stake": 4.8,
-   "notional": 4.8,
-   "pnl_usd": -0.425,
-   "slope": 1.17,
-   "opened_at": "2026-11-30T14:09:41.807475+00:00"
+   "entry": 70.48,
+   "mark": 70.48,
+   "stake": 4.85,
+   "notional": 4.85,
+   "pnl_usd": 0.0,
+   "slope": 1.107,
+   "opened_at": "2026-11-30T14:12:23.433921+00:00"
   },
   {
    "coin": "XRP · 15د",
-   "side": "UP",
-   "entry": 0.92951,
-   "mark": 0.92942,
-   "stake": 4.82,
-   "notional": 4.82,
-   "pnl_usd": -0.26,
-   "slope": 0.875,
-   "opened_at": "2026-11-30T14:10:02.342758+00:00"
-  },
-  {
-   "coin": "XBT · 15د",
-   "side": "UP",
-   "entry": 58835.3,
-   "mark": 58835.3,
-   "stake": 4.78,
-   "notional": 4.78,
+   "side": "DOWN",
+   "entry": 0.93012,
+   "mark": 0.93012,
+   "stake": 4.85,
+   "notional": 4.85,
    "pnl_usd": 0.0,
-   "slope": 0.813,
-   "opened_at": "2026-11-30T14:10:22.463735+00:00"
+   "slope": 0.875,
+   "opened_at": "2026-11-30T14:12:23.433921+00:00"
   }
  ],
  "closed_trades": [
@@ -411,6 +400,136 @@
    "slope": 1.107,
    "stake": 4.82,
    "closed_at": "2026-11-30T14:10:22.463735+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 15,
+   "side": "UP",
+   "entry": 64.03,
+   "exit": 63.93,
+   "pnl": -1.3596,
+   "reason": "SL",
+   "slope": 1.17,
+   "stake": 4.8,
+   "closed_at": "2026-11-30T14:10:42.527209+00:00"
+  },
+  {
+   "pair": "XBTUSD",
+   "coin": "XBT",
+   "h": 15,
+   "side": "UP",
+   "entry": 58835.3,
+   "exit": 58868.2,
+   "pnl": 0.2408,
+   "reason": "TP",
+   "slope": 0.813,
+   "stake": 4.78,
+   "closed_at": "2026-11-30T14:10:42.527209+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 1629.19,
+   "exit": 1630.62,
+   "pnl": 0.4739,
+   "reason": "TP",
+   "slope": 0.672,
+   "stake": 4.73,
+   "closed_at": "2026-11-30T14:11:02.773327+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 15,
+   "side": "UP",
+   "entry": 1629.19,
+   "exit": 1630.62,
+   "pnl": 0.4739,
+   "reason": "TP",
+   "slope": 1.289,
+   "stake": 4.73,
+   "closed_at": "2026-11-30T14:11:02.773327+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "coin": "XRP",
+   "h": 15,
+   "side": "UP",
+   "entry": 0.92951,
+   "exit": 0.93008,
+   "pnl": 0.2838,
+   "reason": "TP",
+   "slope": 0.875,
+   "stake": 4.82,
+   "closed_at": "2026-11-30T14:11:43.120758+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "coin": "SOL",
+   "h": 15,
+   "side": "UP",
+   "entry": 70.35,
+   "exit": 70.41,
+   "pnl": 0.4605,
+   "reason": "TP",
+   "slope": 1.107,
+   "stake": 4.78,
+   "closed_at": "2026-11-30T14:11:43.120758+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 15,
+   "side": "UP",
+   "entry": 63.93,
+   "exit": 63.99,
+   "pnl": 0.524,
+   "reason": "TP",
+   "slope": 1.17,
+   "stake": 4.78,
+   "closed_at": "2026-11-30T14:12:23.433921+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 1632.21,
+   "exit": 1633.72,
+   "pnl": 0.5173,
+   "reason": "TP",
+   "slope": 0.725,
+   "stake": 4.81,
+   "closed_at": "2026-11-30T14:12:23.433921+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 15,
+   "side": "UP",
+   "entry": 1632.21,
+   "exit": 1633.72,
+   "pnl": 0.5173,
+   "reason": "TP",
+   "slope": 1.289,
+   "stake": 4.81,
+   "closed_at": "2026-11-30T14:12:23.433921+00:00"
+  },
+  {
+   "pair": "XBTUSD",
+   "coin": "XBT",
+   "h": 15,
+   "side": "DOWN",
+   "entry": 58971.4,
+   "exit": 59024.4,
+   "pnl": -0.8726,
+   "reason": "SL",
+   "slope": 0.813,
+   "stake": 4.81,
+   "closed_at": "2026-11-30T14:12:23.433921+00:00"
   }
  ],
  "by_h": {
@@ -420,17 +539,17 @@
    "pnl": 0.89
   },
   "5m": {
-   "n": 9,
-   "wr": 44.4,
-   "pnl": 4.04
+   "n": 11,
+   "wr": 54.5,
+   "pnl": 5.03
   },
   "15m": {
-   "n": 17,
-   "wr": 29.4,
-   "pnl": -9.24
+   "n": 25,
+   "wr": 44.0,
+   "pnl": -8.97
   }
  },
- "day_pnl": -0.2213,
+ "day_pnl": 1.038,
  "halted": false,
  "daily_loss_limit": 10.0
 }
