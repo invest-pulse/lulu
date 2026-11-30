@@ -1,53 +1,22 @@
 {
- "updated_at": "2026-11-30T00:34:22.453854+00:00",
+ "updated_at": "2026-11-30T00:36:23.100499+00:00",
  "mode": "scalp-1m",
- "balance": 100.8838,
- "equity": 100.938,
- "open": 3,
- "closed": 27,
+ "balance": 100.7828,
+ "equity": 100.7828,
+ "open": 0,
+ "closed": 30,
  "wins": 14,
- "winrate": 51.9,
- "realized": 0.8838,
- "fees": 0.6535,
- "profit_factor": 2.55,
+ "winrate": 46.7,
+ "realized": 0.7828,
+ "fees": 0.7261,
+ "profit_factor": 2.17,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
  "sl": 0.5,
  "max_hold_min": 12,
  "interval_min": 1,
- "positions": [
-  {
-   "coin": "XDG",
-   "side": "SHORT",
-   "entry": 0.0573251,
-   "mark": 0.0572527,
-   "notional": 24.24,
-   "pnl_usd": 0.0306,
-   "slope": -0.228,
-   "opened_at": "2026-11-30T00:22:49.629917+00:00"
-  },
-  {
-   "coin": "XRP",
-   "side": "SHORT",
-   "entry": 0.93624,
-   "mark": 0.93589,
-   "notional": 24.24,
-   "pnl_usd": 0.0091,
-   "slope": -0.288,
-   "opened_at": "2026-11-30T00:23:49.923184+00:00"
-  },
-  {
-   "coin": "TAO",
-   "side": "SHORT",
-   "entry": 185.1416,
-   "mark": 185.0306,
-   "notional": 24.24,
-   "pnl_usd": 0.0145,
-   "slope": -0.152,
-   "opened_at": "2026-11-30T00:24:20.086257+00:00"
-  }
- ],
+ "positions": [],
  "closed_trades": [
   {
    "pair": "ZECUSD",
@@ -345,6 +314,39 @@
    "slope": -0.257,
    "lev": 3.0,
    "closed_at": "2026-11-30T00:34:22.453854+00:00"
+  },
+  {
+   "pair": "XDGUSD",
+   "side": "SHORT",
+   "entry": 0.0573251,
+   "exit": 0.0573072,
+   "pnl": -0.0167,
+   "reason": "TIME",
+   "slope": -0.228,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:34:52.675148+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "side": "SHORT",
+   "entry": 0.93624,
+   "exit": 0.93645,
+   "pnl": -0.0297,
+   "reason": "TIME",
+   "slope": -0.288,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:35:52.985615+00:00"
+  },
+  {
+   "pair": "TAOUSD",
+   "side": "SHORT",
+   "entry": 185.1416,
+   "exit": 185.3735,
+   "pnl": -0.0546,
+   "reason": "TIME",
+   "slope": -0.152,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:36:23.100499+00:00"
   }
  ]
 }

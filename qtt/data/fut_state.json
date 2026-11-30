@@ -1,38 +1,7 @@
 {
- "balance": 100.8838,
+ "balance": 100.7828,
  "starting": 100.0,
- "positions": {
-  "XDGUSD": {
-   "side": "SHORT",
-   "entry": 0.0573251,
-   "notional": 24.24,
-   "margin": 8.08,
-   "opened_at": "2026-11-30T00:22:49.629917+00:00",
-   "mom": -0.228,
-   "mark": 0.0572527,
-   "pnl_usd": 0.0306
-  },
-  "XRPUSD": {
-   "side": "SHORT",
-   "entry": 0.93624,
-   "notional": 24.24,
-   "margin": 8.08,
-   "opened_at": "2026-11-30T00:23:49.923184+00:00",
-   "mom": -0.288,
-   "mark": 0.93589,
-   "pnl_usd": 0.0091
-  },
-  "TAOUSD": {
-   "side": "SHORT",
-   "entry": 185.1416,
-   "notional": 24.24,
-   "margin": 8.08,
-   "opened_at": "2026-11-30T00:24:20.086257+00:00",
-   "mom": -0.152,
-   "mark": 185.0306,
-   "pnl_usd": 0.0145
-  }
- },
+ "positions": {},
  "closed": [
   {
    "pair": "ZECUSD",
@@ -330,19 +299,52 @@
    "slope": -0.257,
    "lev": 3.0,
    "closed_at": "2026-11-30T00:34:22.453854+00:00"
+  },
+  {
+   "pair": "XDGUSD",
+   "side": "SHORT",
+   "entry": 0.0573251,
+   "exit": 0.0573072,
+   "pnl": -0.0167,
+   "reason": "TIME",
+   "slope": -0.228,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:34:52.675148+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "side": "SHORT",
+   "entry": 0.93624,
+   "exit": 0.93645,
+   "pnl": -0.0297,
+   "reason": "TIME",
+   "slope": -0.288,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:35:52.985615+00:00"
+  },
+  {
+   "pair": "TAOUSD",
+   "side": "SHORT",
+   "entry": 185.1416,
+   "exit": 185.3735,
+   "pnl": -0.0546,
+   "reason": "TIME",
+   "slope": -0.152,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T00:36:23.100499+00:00"
   }
  ],
- "fees": 0.6535,
+ "fees": 0.7261,
  "cooldown": {
   "ZECUSD": 1795997475.560883,
   "SOLUSD": 1795998862.453854,
   "HYPEUSD": 1795998862.453854,
   "XBTUSD": 1795998260.086257,
   "ETHUSD": 1795997897.524667,
-  "XRPUSD": 1795995816.855967,
+  "XRPUSD": 1795998952.985615,
   "NEARUSD": 1795998862.453854,
-  "TAOUSD": 1795997837.067384,
+  "TAOUSD": 1795998983.100499,
   "ADAUSD": 1795998229.923184,
-  "XDGUSD": 1795997143.25335
+  "XDGUSD": 1795998892.675148
  }
 }
