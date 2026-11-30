@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T05:56:31.455956+00:00",
+ "updated_at": "2026-11-30T05:58:31.460482+00:00",
  "source": "kraken",
  "mode": "live",
- "equity": 20.79,
- "current_balance": 5.27,
- "realized_pnl": 0.12,
- "total_pnl": -1.01,
+ "equity": 20.75,
+ "current_balance": 5.21,
+ "realized_pnl": 0.06,
+ "total_pnl": -1.05,
  "trades_open": 4,
- "trades_closed": 9,
- "win_rate_pct": 55.56,
- "fee_total": 0.246,
+ "trades_closed": 10,
+ "win_rate_pct": 50.0,
+ "fee_total": 0.268,
  "open_positions": [
   {
    "coin": "XDG",
@@ -22,24 +22,14 @@
    "pnl_usd": 0.0358
   },
   {
-   "coin": "ZEC",
-   "side": "LONG",
-   "score": 4.3,
-   "entry": 769.74,
-   "notional": 4.3,
-   "leverage": 1.0,
-   "mark": 759.99,
-   "pnl_usd": -0.0545
-  },
-  {
    "coin": "XBT",
    "side": "LONG",
    "score": 4.2,
    "entry": 60364.9,
    "notional": 4.23,
    "leverage": 1.0,
-   "mark": 60057.6,
-   "pnl_usd": -0.0215
+   "mark": 60025.8,
+   "pnl_usd": -0.0238
   },
   {
    "coin": "ETH",
@@ -48,8 +38,18 @@
    "entry": 1674.82,
    "notional": 4.33,
    "leverage": 1.0,
-   "mark": 1672.76,
-   "pnl_usd": -0.0053
+   "mark": 1671.4,
+   "pnl_usd": -0.0088
+  },
+  {
+   "coin": "ZEC",
+   "side": "LONG",
+   "score": 4.3,
+   "entry": 759.49,
+   "notional": 4.28,
+   "leverage": 1.0,
+   "mark": 759.04,
+   "pnl_usd": -0.0025
   }
  ],
  "recent_closed": [
@@ -142,6 +142,16 @@
    "pnl_usd": -0.0152,
    "close_reason": "TIME",
    "closed_at": "2026-11-30T05:51:25.772698+00:00"
+  },
+  {
+   "coin": "ZECUSD",
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 769.74,
+   "exit": 759.49,
+   "pnl_usd": -0.0683,
+   "close_reason": "TIME",
+   "closed_at": "2026-11-30T05:57:29.059660+00:00"
   }
  ]
 }

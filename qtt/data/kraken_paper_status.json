@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-30T05:56:28.762772+00:00",
+ "updated_at": "2026-11-30T05:58:30.013128+00:00",
  "mode": "dry",
- "balance": 4.87,
- "equity": 21.38,
- "realized": 0.53,
+ "balance": 5.4,
+ "equity": 21.34,
+ "realized": 0.49,
  "open": 4,
- "closed": 10,
- "winrate": 80.0,
- "fee_total": 0.267,
- "cycles": 20,
+ "closed": 11,
+ "winrate": 72.7,
+ "fee_total": 0.291,
+ "cycles": 22,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "TAOUSD",
-   "pair": "TAOUSD",
-   "side": "LONG",
-   "entry": 185.5527,
-   "mark": 184.924,
-   "notional": 5.0,
-   "pnl_usd": -0.0169,
-   "opened_at": "2026-11-30T01:58:28.922808+00:00"
-  },
-  {
    "coin": "XBTUSD",
    "pair": "XBTUSD",
    "side": "LONG",
    "entry": 60235.4,
-   "mark": 60057.6,
+   "mark": 60025.8,
    "notional": 3.33,
-   "pnl_usd": -0.0098,
+   "pnl_usd": -0.0116,
    "opened_at": "2026-11-30T02:32:45.917372+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "ETHUSD",
    "side": "LONG",
    "entry": 1673.32,
-   "mark": 1672.76,
+   "mark": 1671.4,
    "notional": 4.27,
-   "pnl_usd": -0.0014,
+   "pnl_usd": -0.0049,
    "opened_at": "2026-11-30T02:50:55.538403+00:00"
   },
   {
@@ -54,10 +44,20 @@
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 770.43,
-   "mark": 759.99,
+   "mark": 759.04,
    "notional": 3.99,
-   "pnl_usd": -0.0541,
+   "pnl_usd": -0.059,
    "opened_at": "2026-11-30T03:21:10.068084+00:00"
+  },
+  {
+   "coin": "SOLUSD",
+   "pair": "SOLUSD",
+   "side": "LONG",
+   "entry": 71.72,
+   "mark": null,
+   "notional": 4.43,
+   "pnl_usd": null,
+   "opened_at": "2026-11-30T05:58:29.621523+00:00"
   }
  ],
  "recent_closed": [
@@ -160,6 +160,16 @@
    "pnl_usd": 0.0818,
    "close_reason": "TP",
    "closed_at": "2026-11-30T03:21:10.068084+00:00"
+  },
+  {
+   "coin": "TAOUSD",
+   "pair": "TAOUSD",
+   "side": "LONG",
+   "entry": 185.5527,
+   "exit": 184.8042,
+   "pnl_usd": -0.0331,
+   "close_reason": "TIME",
+   "closed_at": "2026-11-30T05:58:29.621523+00:00"
   }
  ]
 }
