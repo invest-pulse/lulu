@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T11:54:01.709587+00:00",
+ "updated_at": "2026-11-30T11:56:01.956377+00:00",
  "mode": "scalp-1m",
- "balance": 100.2212,
- "equity": 100.4272,
+ "balance": 100.5069,
+ "equity": 100.7326,
  "open": 2,
- "closed": 2,
- "wins": 1,
- "winrate": 50.0,
- "realized": 0.2212,
- "fees": 0.1803,
- "profit_factor": 1.77,
+ "closed": 3,
+ "wins": 2,
+ "winrate": 66.7,
+ "realized": 0.5069,
+ "fees": 0.2705,
+ "profit_factor": 2.76,
  "leverage": 3.0,
  "max_open": 2,
  "tp": 0.6,
@@ -18,24 +18,24 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "NEAR",
-   "side": "SHORT",
-   "entry": 2.9761,
-   "mark": 2.9711,
-   "notional": 90.21,
-   "pnl_usd": 0.1516,
-   "slope": -0.372,
-   "opened_at": "2026-11-30T11:43:54.975218+00:00"
-  },
-  {
    "coin": "ZEC",
    "side": "SHORT",
    "entry": 763.92,
-   "mark": 763.46,
+   "mark": 762.01,
    "notional": 90.27,
-   "pnl_usd": 0.0544,
+   "pnl_usd": 0.2257,
    "slope": -0.569,
    "opened_at": "2026-11-30T11:52:01.146352+00:00"
+  },
+  {
+   "coin": "HYPE",
+   "side": "SHORT",
+   "entry": 65.12,
+   "mark": 65.12,
+   "notional": 90.66,
+   "pnl_usd": 0.0,
+   "slope": -0.504,
+   "opened_at": "2026-11-30T11:56:01.956377+00:00"
   }
  ],
  "closed_trades": [
@@ -60,6 +60,17 @@
    "slope": -0.547,
    "lev": 3.0,
    "closed_at": "2026-11-30T11:42:23.892467+00:00"
+  },
+  {
+   "pair": "NEARUSD",
+   "side": "SHORT",
+   "entry": 2.9761,
+   "exit": 2.9637,
+   "pnl": 0.2857,
+   "reason": "TIME",
+   "slope": -0.372,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T11:56:01.956377+00:00"
   }
  ]
 }
