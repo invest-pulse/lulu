@@ -553,7 +553,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
           <div class="rail" id="railLeft"></div>
           <div class="hubs">
         <div class="hub">
-          <div class="hub-title"><span class="hdot hl"></span>JUPITER حيّ <b class="mono" id="hlCount">0</b></div>
+          <div class="hub-title"><span class="hdot hl"></span>JUPITER <b class="mono" id="hlCount">0</b><span style="font-size:.52rem;opacity:.75;color:#39f5a1">LIVE</span></div>
           <div class="torus" id="torus">
             <div class="ring three" id="ring3"></div>
             <div class="ring" id="ring1"></div>
@@ -1393,7 +1393,8 @@ function updateShell(d) {
     });
   }
   // ثقبين منفصلين: كراكن (A) وبوليماركت (B)
-  renderSideThreads(hlItems, false, 'A');
+  if (hlItems.length > 6) { shell.ghost = true; }
+  renderSideThreads(hlItems.slice(0, 6), false, 'A');
   renderSideThreads(pmItems, false, 'B');
   var items = hlItems.concat(pmItems);
 
