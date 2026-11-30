@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-30T10:32:00.323670+00:00",
+ "updated_at": "2026-11-30T10:34:01.622445+00:00",
  "mode": "dry",
- "balance": 5.07,
- "equity": 21.15,
- "realized": 0.3,
+ "balance": 4.84,
+ "equity": 21.13,
+ "realized": 0.26,
  "open": 4,
- "closed": 16,
- "winrate": 50.0,
- "fee_total": 0.396,
- "cycles": 32,
+ "closed": 17,
+ "winrate": 47.1,
+ "fee_total": 0.416,
+ "cycles": 34,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "XBTUSD",
-   "pair": "XBTUSD",
-   "side": "LONG",
-   "entry": 60137.5,
-   "mark": 59565.3,
-   "notional": 3.79,
-   "pnl_usd": -0.0361,
-   "opened_at": "2026-11-30T06:32:46.911829+00:00"
-  },
-  {
    "coin": "ETHUSD",
    "pair": "ETHUSD",
    "side": "LONG",
    "entry": 1670.72,
-   "mark": 1660.27,
+   "mark": 1661.71,
    "notional": 3.99,
-   "pnl_usd": -0.025,
+   "pnl_usd": -0.0215,
    "opened_at": "2026-11-30T06:51:55.905764+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "HYPEUSD",
    "side": "LONG",
    "entry": 66.22,
-   "mark": 66.14,
+   "mark": 66.17,
    "notional": 4.17,
-   "pnl_usd": -0.005,
+   "pnl_usd": -0.0031,
    "opened_at": "2026-11-30T09:58:42.075835+00:00"
   },
   {
@@ -54,23 +44,23 @@
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 753.51,
-   "mark": 760.58,
+   "mark": 760.07,
    "notional": 4.16,
-   "pnl_usd": 0.039,
+   "pnl_usd": 0.0362,
    "opened_at": "2026-11-30T10:15:51.248692+00:00"
+  },
+  {
+   "coin": "NEARUSD",
+   "pair": "NEARUSD",
+   "side": "LONG",
+   "entry": 3.0017,
+   "mark": 3.0025,
+   "notional": 3.96,
+   "pnl_usd": 0.0011,
+   "opened_at": "2026-11-30T10:33:00.662268+00:00"
   }
  ],
  "recent_closed": [
-  {
-   "coin": "ZECUSD",
-   "pair": "ZECUSD",
-   "side": "LONG",
-   "entry": 767.42,
-   "exit": 752.33,
-   "pnl_usd": -0.0984,
-   "close_reason": "SL",
-   "closed_at": "2026-11-30T01:39:19.278628+00:00"
-  },
   {
    "coin": "TAOUSD",
    "pair": "TAOUSD",
@@ -180,6 +170,16 @@
    "pnl_usd": -0.0193,
    "close_reason": "TIME",
    "closed_at": "2026-11-30T10:15:51.248692+00:00"
+  },
+  {
+   "coin": "XBTUSD",
+   "pair": "XBTUSD",
+   "side": "LONG",
+   "entry": 60137.5,
+   "exit": 59568.5,
+   "pnl_usd": -0.0456,
+   "close_reason": "TIME",
+   "closed_at": "2026-11-30T10:33:00.662268+00:00"
   }
  ]
 }

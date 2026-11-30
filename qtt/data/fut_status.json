@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-30T10:32:28.245580+00:00",
+ "updated_at": "2026-11-30T10:34:29.353961+00:00",
  "mode": "scalp-1m",
- "balance": 97.7408,
- "equity": 97.7396,
- "open": 1,
- "closed": 96,
+ "balance": 97.7161,
+ "equity": 97.7161,
+ "open": 0,
+ "closed": 97,
  "wins": 36,
- "winrate": 37.5,
- "realized": -2.2592,
- "fees": 2.3027,
+ "winrate": 37.1,
+ "realized": -2.2839,
+ "fees": 2.3262,
  "profit_factor": 0.62,
  "leverage": 3.0,
  "max_open": 6,
@@ -16,30 +16,8 @@
  "sl": 0.5,
  "max_hold_min": 12,
  "interval_min": 1,
- "positions": [
-  {
-   "coin": "ZEC",
-   "side": "LONG",
-   "entry": 761.83,
-   "mark": 761.79,
-   "notional": 23.46,
-   "pnl_usd": -0.0012,
-   "slope": 0.625,
-   "opened_at": "2026-11-30T10:20:51.935355+00:00"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "ZECUSD",
-   "side": "SHORT",
-   "entry": 763.71,
-   "exit": 758.43,
-   "pnl": 0.1419,
-   "reason": "TP",
-   "slope": -0.433,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T01:36:46.213224+00:00"
-  },
   {
    "pair": "HYPEUSD",
    "side": "SHORT",
@@ -468,6 +446,17 @@
    "slope": 0.641,
    "lev": 3.0,
    "closed_at": "2026-11-30T10:18:50.940063+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 761.83,
+   "exit": 761.79,
+   "pnl": -0.0247,
+   "reason": "TIME",
+   "slope": 0.625,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T10:32:58.523055+00:00"
   }
  ]
 }
