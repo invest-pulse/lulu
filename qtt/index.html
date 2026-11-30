@@ -539,7 +539,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
         <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
       </div>
       <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
-        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — KRAKEN</div>
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — JUPITER حيّ</div>
         <canvas id="krakenEq"></canvas>
       </div>
       <div class="stats-grid" id="krakenStats">
@@ -1900,10 +1900,10 @@ function drawCurve(canvasId, pts, rgb){
 }
 async function loadKrakenEquity(){
   try{
-    var r = await fetch(DATA_BASE + 'data/kraken_equity.json?t=' + Date.now(), {cache:'no-store'});
+    var r = await fetch(DATA_BASE + 'data/jup_live_equity.json?t=' + Date.now(), {cache:'no-store'});
     if(!r.ok) return;
     var d = await r.json();
-    if(Array.isArray(d) && d.length > 1) drawCurve('krakenEq', d, '167,139,250');
+    if(Array.isArray(d) && d.length > 1) drawCurve('krakenEq', d, '56,225,255');
   }catch(e){}
 }
 loadKrakenEquity();
@@ -1913,13 +1913,13 @@ window.addEventListener('resize', function(){ loadKrakenEquity(); });
 /* ============ Kraken block on the main page ============ */
 async function loadHL() {
   try {
-    var res = await fetch(DATA_BASE + 'data/hl_results.json?t=' + Date.now(), { cache: 'no-store' });
+    var res = await fetch(DATA_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     var d = await res.json();
     window.hlState = d;
 
     var equity = Number(d.equity || d.current_balance || 1000);
-    var pnl = Number(d.realized_pnl || 0);
+    var pnl = Number(d.realized != null ? d.realized : (d.realized_pnl || 0));
     document.getElementById('h_equity').textContent = money(equity);
     var elHlPnl = document.getElementById('hlPnl');
     if (elHlPnl) {
