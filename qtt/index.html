@@ -1559,42 +1559,18 @@ async function updateOrbits() {
       updateGauges(s.markets);
       drawPriceChart();
     }
-    var sig = s.signals || [];
-    var orbit = document.getElementById('orbit');
-    orbit.innerHTML = '';
-
-    var items = sig.map(function(x){
+    // عُقد الثقب الأول = صفقات جوبتر الحيّة المفتوحة فقط (لا إشارات ولا أسعار)
+    var lv = {};
+    try {
+      lv = await (await fetch(DATA_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' })).json();
+    } catch (e) { lv = {}; }
+    var items = ((lv && lv.open_positions) || []).map(function (p) {
       return {
-        label: x.asset.toUpperCase(),
-        up: x.recommendation === 'BUY_UP',
-        val: Number(x.p_up).toFixed(2)
+        label: String(p.coin || '').toUpperCase(),
+        up: p.side === 'LONG',
+        val: 'OPEN'
       };
     });
-
-    // If there are no fresh signals (e.g. between buckets), show open positions
-    if (!items.length) {
-      var open = (s.paper && s.paper.open_positions) || [];
-      items = open.map(function(p){
-        return {
-          label: p.asset.toUpperCase(),
-          up: p.outcome === 'UP',
-          val: 'OPEN'
-        };
-      });
-    }
-
-    // Otherwise, fall back to live market prices for all assets
-    if (!items.length) {
-      items = (s.markets || []).filter(function(m){
-        return Number(m.price) > 0.01;
-      }).map(function(m){
-        return {
-          label: m.asset.toUpperCase(),
-          up: Number(m.price) >= 0.5,
-          val: Number(m.price).toFixed(2)
-        };
-      });
-    }
 
     items.forEach(function(x, i) {
       var angle = (i / Math.max(1, items.length)) * Math.PI * 2;
