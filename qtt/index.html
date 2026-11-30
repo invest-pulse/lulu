@@ -530,53 +530,6 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 
   <div class="grid">
 
-<section class="panel" style="grid-column:1/-1">
-      <h3>KRAKEN — حساب حقيقي (LIVE) <small><a href="https://pro.kraken.com" target="_blank" style="color:#c4b5fd;text-decoration:none">المنصة ↗</a></small></h3>
-      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
-        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="h_equity">$1,000.00</div></div>
-        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="h_pnl">$0.00</div></div>
-        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="h_open">0</div></div>
-        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
-      </div>
-      <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
-        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — JUPITER حيّ</div>
-        <canvas id="krakenEq"></canvas>
-      </div>
-      <div class="stats-grid" id="krakenStats">
-        <div class="st"><div class="k">صفقات مغلقة</div><div class="v mono" id="st_trades">0</div></div>
-        <div class="st"><div class="k">نسبة النجاح</div><div class="v mono" id="st_wr">—</div></div>
-        <div class="st"><div class="k">Profit Factor</div><div class="v mono" id="st_pf">—</div></div>
-        <div class="st"><div class="k">التوقع/صفقة</div><div class="v mono" id="st_exp">—</div></div>
-        <div class="st"><div class="k">متوسط ربح</div><div class="v mono" id="st_aw">—</div></div>
-        <div class="st"><div class="k">متوسط خسارة</div><div class="v mono" id="st_al">—</div></div>
-        <div class="st"><div class="k">أقصى تراجع</div><div class="v mono" id="st_dd">—</div></div>
-        <div class="st"><div class="k">رسوم مدفوعة</div><div class="v mono" id="st_fee">—</div></div>
-      </div>
-      <div class="hint" style="margin:14px 0 6px">العملات المراقبة — الميل الحالي (حد الدخول <span id="w_min">0.5</span>% · فريم <span id="w_iv">15</span>د)</div>
-      <div class="positions" style="max-height:260px"><table>
-        <thead><tr><th>العملة</th><th>السعر</th><th>الميل</th><th>الحالة</th></tr></thead>
-        <tbody id="w_rows"><tr><td colspan="4" style="color:#8b8ba7">جارٍ المسح…</td></tr></tbody>
-      </table></div>
-      <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
-      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px">
-        <div>
-          <div class="hint" style="margin:0 0 6px">المراكز المفتوحة — شراء فقط (SPOT) · خروج آلي على الهدف/الوقف</div>
-          <div class="positions" style="max-height:190px"><table>
-            <thead><tr><th>العملة</th><th>الاتجاه</th><th>Score</th><th>دخول</th><th>Notional</th><th>Lev</th></tr></thead>
-            <tbody id="h_positions"><tr><td colspan="6" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
-          </table></div>
-        </div>
-        <div>
-          <div class="hint" style="margin:0 0 6px">آخر الصفقات المغلقة</div>
-          <div class="positions" style="max-height:190px"><table>
-            <thead><tr><th>العملة</th><th>الاتجاه</th><th>السبب</th><th>PnL</th></tr></thead>
-            <tbody id="h_closed"><tr><td colspan="4" style="color:#8b8ba7">لا صفقات</td></tr></tbody>
-          </table></div>
-        </div>
-        
-        </div>
-      </div>
-    </section>
     <section class="panel" style="grid-column:1/-1" id="tradesLogSec">
       <h3>سجل الصفقات — JUPITER حيّ <small id="tl_meta">—</small></h3>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 10px">
@@ -853,6 +806,55 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       
 
   </div>
+
+    <!-- ===== كراكن الحقيقي — أُسفل الصفحة ===== -->
+<section class="panel" style="grid-column:1/-1">
+      <h3>KRAKEN — حساب حقيقي (LIVE) <small><a href="https://pro.kraken.com" target="_blank" style="color:#c4b5fd;text-decoration:none">المنصة ↗</a></small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="h_equity">$1,000.00</div></div>
+        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="h_pnl">$0.00</div></div>
+        <div class="metric"><div class="k">مراكز مفتوحة</div><div class="v mono" id="h_open">0</div></div>
+        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
+      </div>
+      <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — JUPITER حيّ</div>
+        <canvas id="krakenEq"></canvas>
+      </div>
+      <div class="stats-grid" id="krakenStats">
+        <div class="st"><div class="k">صفقات مغلقة</div><div class="v mono" id="st_trades">0</div></div>
+        <div class="st"><div class="k">نسبة النجاح</div><div class="v mono" id="st_wr">—</div></div>
+        <div class="st"><div class="k">Profit Factor</div><div class="v mono" id="st_pf">—</div></div>
+        <div class="st"><div class="k">التوقع/صفقة</div><div class="v mono" id="st_exp">—</div></div>
+        <div class="st"><div class="k">متوسط ربح</div><div class="v mono" id="st_aw">—</div></div>
+        <div class="st"><div class="k">متوسط خسارة</div><div class="v mono" id="st_al">—</div></div>
+        <div class="st"><div class="k">أقصى تراجع</div><div class="v mono" id="st_dd">—</div></div>
+        <div class="st"><div class="k">رسوم مدفوعة</div><div class="v mono" id="st_fee">—</div></div>
+      </div>
+      <div class="hint" style="margin:14px 0 6px">العملات المراقبة — الميل الحالي (حد الدخول <span id="w_min">0.5</span>% · فريم <span id="w_iv">15</span>د)</div>
+      <div class="positions" style="max-height:260px"><table>
+        <thead><tr><th>العملة</th><th>السعر</th><th>الميل</th><th>الحالة</th></tr></thead>
+        <tbody id="w_rows"><tr><td colspan="4" style="color:#8b8ba7">جارٍ المسح…</td></tr></tbody>
+      </table></div>
+      <div class="hint" id="hl-learn" style="margin-top:8px">🧠 التعلّم اليومي: —</div>
+      <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-top:12px">
+        <div>
+          <div class="hint" style="margin:0 0 6px">المراكز المفتوحة — شراء فقط (SPOT) · خروج آلي على الهدف/الوقف</div>
+          <div class="positions" style="max-height:190px"><table>
+            <thead><tr><th>العملة</th><th>الاتجاه</th><th>Score</th><th>دخول</th><th>Notional</th><th>Lev</th></tr></thead>
+            <tbody id="h_positions"><tr><td colspan="6" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
+          </table></div>
+        </div>
+        <div>
+          <div class="hint" style="margin:0 0 6px">آخر الصفقات المغلقة</div>
+          <div class="positions" style="max-height:190px"><table>
+            <thead><tr><th>العملة</th><th>الاتجاه</th><th>السبب</th><th>PnL</th></tr></thead>
+            <tbody id="h_closed"><tr><td colspan="4" style="color:#8b8ba7">لا صفقات</td></tr></tbody>
+          </table></div>
+        </div>
+        
+        </div>
+      </div>
+    </section>
 
   <footer>
     المتداول الذكي TURNOVER — نسخة تجريبية (Paper Trading). لا تُنفَّذ أي أوامر حقيقية ولا توجد ضمانات ربح.<br>
