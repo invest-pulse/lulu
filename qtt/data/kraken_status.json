@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-30T01:50:18.471674+00:00",
+ "updated_at": "2026-11-30T01:52:19.782938+00:00",
  "mode": "live",
- "balance": 4.89,
- "equity": 20.83,
- "realized": -0.09,
+ "balance": 5.44,
+ "equity": 20.8,
+ "realized": -0.05,
  "open": 4,
- "closed": 5,
- "winrate": 40.0,
- "fee_total": 0.155,
- "cycles": 10,
+ "closed": 6,
+ "winrate": 50.0,
+ "fee_total": 0.18,
+ "cycles": 12,
  "pid": 130562,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "TAOUSD",
-   "pair": "TAOUSD",
-   "side": "LONG",
-   "entry": 183.1822,
-   "mark": 185.1989,
-   "notional": 4.98,
-   "pnl_usd": 0.0548,
-   "opened_at": "2026-11-29T21:50:30.504972+00:00"
-  },
-  {
    "coin": "XDGUSD",
    "pair": "XDGUSD",
    "side": "LONG",
    "entry": 0.0568809,
-   "mark": 0.0573405,
+   "mark": 0.0573346,
    "notional": 2.7,
-   "pnl_usd": 0.0218,
+   "pnl_usd": 0.0215,
    "opened_at": "2026-11-29T21:52:32.166842+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "HYPEUSD",
    "side": "LONG",
    "entry": 64.42,
-   "mark": 64.74,
+   "mark": 64.72,
    "notional": 4.08,
-   "pnl_usd": 0.0203,
+   "pnl_usd": 0.019,
    "opened_at": "2026-11-30T01:36:09.476415+00:00"
   },
   {
@@ -54,10 +44,20 @@
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 750.52,
-   "mark": 764.79,
+   "mark": 765.63,
    "notional": 4.01,
-   "pnl_usd": 0.0762,
+   "pnl_usd": 0.0807,
    "opened_at": "2026-11-30T01:40:12.069628+00:00"
+  },
+  {
+   "coin": "TAOUSD",
+   "pair": "TAOUSD",
+   "side": "LONG",
+   "entry": 185.3555,
+   "mark": 184.9372,
+   "notional": 4.46,
+   "pnl_usd": -0.0101,
+   "opened_at": "2026-11-30T01:51:18.772279+00:00"
   }
  ],
  "recent_closed": [
@@ -110,6 +110,16 @@
    "pnl_usd": -0.0934,
    "close_reason": "SL",
    "closed_at": "2026-11-30T01:40:12.069628+00:00"
+  },
+  {
+   "coin": "TAOUSD",
+   "pair": "TAOUSD",
+   "side": "LONG",
+   "entry": 183.1822,
+   "exit": 185.3555,
+   "pnl_usd": 0.046,
+   "close_reason": "TIME",
+   "closed_at": "2026-11-30T01:51:18.772279+00:00"
   }
  ]
 }
