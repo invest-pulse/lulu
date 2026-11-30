@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-30T23:44:01.693603+00:00",
+ "updated_at": "2026-11-30T23:45:02.371779+00:00",
  "mode": "dry",
- "balance": 4.62,
- "equity": 21.33,
- "realized": 0.4,
+ "balance": 5.28,
+ "equity": 21.34,
+ "realized": 0.52,
  "open": 4,
- "closed": 35,
- "winrate": 48.6,
- "fee_total": 0.856,
- "cycles": 70,
+ "closed": 36,
+ "winrate": 50.0,
+ "fee_total": 0.88,
+ "cycles": 72,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "NEARUSD",
-   "pair": "NEARUSD",
-   "side": "LONG",
-   "entry": 3.049,
-   "mark": 3.1204,
-   "notional": 4.88,
-   "pnl_usd": 0.1143,
-   "opened_at": "2026-11-30T22:15:13.765099+00:00"
-  },
-  {
    "coin": "ZECUSD",
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 825.75,
-   "mark": 842.19,
+   "mark": 844.08,
    "notional": 5.0,
-   "pnl_usd": 0.0995,
+   "pnl_usd": 0.111,
    "opened_at": "2026-11-30T22:17:14.825064+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "HYPEUSD",
    "side": "LONG",
    "entry": 66.66,
-   "mark": 67.62,
+   "mark": 67.79,
    "notional": 2.75,
-   "pnl_usd": 0.0396,
+   "pnl_usd": 0.0466,
    "opened_at": "2026-11-30T22:18:15.454042+00:00"
   },
   {
@@ -54,23 +44,23 @@
    "pair": "XDGUSD",
    "side": "LONG",
    "entry": 0.0589258,
-   "mark": 0.0595214,
+   "mark": 0.0595374,
    "notional": 3.79,
-   "pnl_usd": 0.0383,
+   "pnl_usd": 0.0393,
    "opened_at": "2026-11-30T22:54:34.235535+00:00"
+  },
+  {
+   "coin": "ETHUSD",
+   "pair": "ETHUSD",
+   "side": "LONG",
+   "entry": 1665.71,
+   "mark": null,
+   "notional": 4.33,
+   "pnl_usd": null,
+   "opened_at": "2026-11-30T23:45:01.989635+00:00"
   }
  ],
  "recent_closed": [
-  {
-   "coin": "ZECUSD",
-   "pair": "ZECUSD",
-   "side": "LONG",
-   "entry": 743.31,
-   "exit": 763.84,
-   "pnl_usd": 0.1247,
-   "close_reason": "TP",
-   "closed_at": "2026-11-30T14:30:36.133607+00:00"
-  },
   {
    "coin": "XDGUSD",
    "pair": "XDGUSD",
@@ -180,6 +170,16 @@
    "pnl_usd": 0.0675,
    "close_reason": "TIME",
    "closed_at": "2026-11-30T22:54:34.235535+00:00"
+  },
+  {
+   "coin": "NEARUSD",
+   "pair": "NEARUSD",
+   "side": "LONG",
+   "entry": 3.049,
+   "exit": 3.1314,
+   "pnl_usd": 0.1189,
+   "close_reason": "TP",
+   "closed_at": "2026-11-30T23:45:01.989635+00:00"
   }
  ]
 }
