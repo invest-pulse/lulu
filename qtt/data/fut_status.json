@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T01:46:19.648226+00:00",
+ "updated_at": "2026-11-30T01:48:20.476261+00:00",
  "mode": "scalp-1m",
- "balance": 100.0731,
- "equity": 99.9295,
- "open": 3,
- "closed": 61,
+ "balance": 99.9039,
+ "equity": 99.7956,
+ "open": 1,
+ "closed": 63,
  "wins": 27,
- "winrate": 44.3,
- "realized": 0.0731,
- "fees": 1.4728,
- "profit_factor": 1.03,
+ "winrate": 42.9,
+ "realized": -0.0961,
+ "fees": 1.5208,
+ "profit_factor": 0.97,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
@@ -18,59 +18,17 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "XRP",
-   "side": "SHORT",
-   "entry": 0.93234,
-   "mark": 0.93433,
-   "notional": 24.03,
-   "pnl_usd": -0.0513,
-   "slope": -0.32,
-   "opened_at": "2026-11-30T01:35:45.828705+00:00"
-  },
-  {
-   "coin": "NEAR",
-   "side": "SHORT",
-   "entry": 2.9449,
-   "mark": 2.9486,
-   "notional": 24.03,
-   "pnl_usd": -0.0302,
-   "slope": -0.5,
-   "opened_at": "2026-11-30T01:35:45.828705+00:00"
-  },
-  {
    "coin": "LINK",
    "side": "SHORT",
    "entry": 9.06948,
-   "mark": 9.09288,
+   "mark": 9.11031,
    "notional": 24.06,
-   "pnl_usd": -0.0621,
+   "pnl_usd": -0.1083,
    "slope": -0.362,
    "opened_at": "2026-11-30T01:36:46.213224+00:00"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "SOLUSD",
-   "side": "LONG",
-   "entry": 71.4,
-   "exit": 71.44,
-   "pnl": -0.0107,
-   "reason": "TIME",
-   "slope": 0.225,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T00:18:17.524667+00:00"
-  },
-  {
-   "pair": "ADAUSD",
-   "side": "LONG",
-   "entry": 0.144115,
-   "exit": 0.143593,
-   "pnl": -0.1126,
-   "reason": "TIME",
-   "slope": 0.177,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T00:23:49.923184+00:00"
-  },
   {
    "pair": "XBTUSD",
    "side": "LONG",
@@ -488,6 +446,28 @@
    "slope": -0.446,
    "lev": 3.0,
    "closed_at": "2026-11-30T01:46:19.648226+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "side": "SHORT",
+   "entry": 0.93234,
+   "exit": 0.93438,
+   "pnl": -0.0766,
+   "reason": "TIME",
+   "slope": -0.32,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:47:50.286398+00:00"
+  },
+  {
+   "pair": "NEARUSD",
+   "side": "SHORT",
+   "entry": 2.9449,
+   "exit": 2.9533,
+   "pnl": -0.0926,
+   "reason": "TIME",
+   "slope": -0.5,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:47:50.286398+00:00"
   }
  ]
 }
