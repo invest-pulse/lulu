@@ -1246,6 +1246,39 @@ function orbitPhase(){
   return '-' + ((performance.now() / 1000) % ORBIT_S).toFixed(2) + 's';
 }
 
+
+function _niRow(k, v){
+  return '<div style="display:flex;justify-content:space-between;gap:10px;margin:3px 0"><span style="opacity:.7">'+k+'</span><b class="mono">'+v+'</b></div>';
+}
+function showNodeInfo(p, el){
+  var old = document.getElementById('nodeInfo'); if (old) old.remove();
+  if (!p) return;
+  var pnl = Number(p.pnl || 0), cls = pnl >= 0 ? '#57f5a1' : '#ff5d6c';
+  var d = document.createElement('div');
+  d.id = 'nodeInfo';
+  d.style.cssText = 'position:fixed;z-index:9999;min-width:200px;background:linear-gradient(180deg,#2a1e34,#160f1d);' +
+    'border:1px solid rgba(240,194,87,.5);border-radius:12px;padding:10px 12px;font-size:.72rem;color:#f7e7c2;' +
+    'box-shadow:0 12px 34px rgba(0,0,0,.65),0 0 18px rgba(240,194,87,.12);direction:rtl;text-align:right';
+  d.innerHTML =
+    '<div style="font-weight:800;color:#f0c257;font-size:.8rem;margin-bottom:6px">' +
+      (p.coin || '—') + ' ' + (p.side === 'LONG' ? '▲ شراء' : '▼ بيع') + '</div>' +
+    _niRow('سعر الدخول', '$' + Number(p.price || 0).toFixed(4)) +
+    _niRow('السعر الحالي', p.mark ? '$' + Number(p.mark).toFixed(4) : '—') +
+    _niRow('التكلفة', '$' + Number(p.cost || 0).toFixed(2)) +
+    _niRow('القيمة الآن', p.value ? '$' + Number(p.value).toFixed(2) : '—') +
+    _niRow('العقود', Number(p.contracts || 0).toFixed(2)) +
+    '<div style="display:flex;justify-content:space-between;margin:5px 0 0"><span style="opacity:.7">الربح/الخسارة</span>' +
+      '<b class="mono" style="color:' + cls + '">' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + '$</b></div>' +
+    _niRow('السوق', String(p.marketId || '—').replace('POLY-', '#'));
+  document.body.appendChild(d);
+  var r = el.getBoundingClientRect();
+  var top = r.bottom + 10, left = Math.min(Math.max(8, r.left - 70), window.innerWidth - 240);
+  if (top + 210 > window.innerHeight) top = Math.max(8, r.top - 220);
+  d.style.top = top + 'px'; d.style.left = left + 'px';
+  d.onclick = function(){ d.remove(); };
+  setTimeout(function(){ if (d.parentNode) d.remove(); }, 9000);
+}
+
 function renderSideThreads(items, ghostMode, hub) {
   var sfx = hub === 'B' ? 'B' : (hub === 'C' ? 'C' : '');
   var svg = document.getElementById('threads' + sfx);
@@ -1340,6 +1373,12 @@ function renderSideThreads(items, ghostMode, hub) {
     var badge = it.partial ? ' ½' : '';
     node.innerHTML = '<span class="sym">' + icon + ' ' + String(it.label).slice(0, 5) + '</span>' +
       '<span class="px">' + priceTxt + '</span>' + badge;
+    if (it.pos) {
+      node.style.cursor = 'pointer';
+      node.style.pointerEvents = 'auto';
+      node.title = 'اضغط للمعلومات';
+      node.addEventListener('click', function (ev) { ev.stopPropagation(); showNodeInfo(it.pos, node); });
+    }
     node.style.animationDelay = _phase;
     node.style.setProperty('--pd', (-(i * 0.21)).toFixed(2) + 's');
     box.appendChild(node);
@@ -1390,7 +1429,7 @@ function updateShell(d) {
   var hd = window.hlState;
   if (hd && hd.open_positions) {
     hd.open_positions.forEach(function(p) {
-      hlItems.push({ label: p.coin, up: p.side === 'LONG', kind: 'hl', price: p.entry });
+      hlItems.push({ label: p.coin, up: p.side === 'LONG', kind: 'hl', price: p.price || p.entry, pos: p });
     });
   }
   if (!pmItems.length && (d.recent_settled || []).length) {
