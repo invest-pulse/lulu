@@ -1,17 +1,7 @@
 {
- "balance": 4.399537535544798,
+ "balance": 5.222006746368638,
  "starting_balance": 21.0897,
  "positions": {
-  "HYPEUSD": {
-   "side": "LONG",
-   "entry": 64.21,
-   "volume": 0.07786949,
-   "notional": 5.0,
-   "opened_at": "2026-11-29T21:50:30.504972+00:00",
-   "slope": 1.5,
-   "mark": 65.79,
-   "pnl_usd": 0.123
-  },
   "TAOUSD": {
    "side": "LONG",
    "entry": 183.1822,
@@ -19,8 +9,8 @@
    "notional": 4.98,
    "opened_at": "2026-11-29T21:50:30.504972+00:00",
    "slope": 1.01,
-   "mark": 185.3878,
-   "pnl_usd": 0.06
+   "mark": 185.3646,
+   "pnl_usd": 0.0593
   },
   "XDGUSD": {
    "side": "LONG",
@@ -29,8 +19,8 @@
    "notional": 2.7,
    "opened_at": "2026-11-29T21:52:32.166842+00:00",
    "slope": 0.6,
-   "mark": 0.0574581,
-   "pnl_usd": 0.0274
+   "mark": 0.0574406,
+   "pnl_usd": 0.0266
   },
   "ZECUSD": {
    "side": "LONG",
@@ -39,8 +29,18 @@
    "notional": 3.61,
    "opened_at": "2026-11-29T23:47:12.921736+00:00",
    "slope": 0.51,
-   "mark": 749.98,
-   "pnl_usd": 0.0205
+   "mark": 751.11,
+   "pnl_usd": 0.0259
+  },
+  "HYPEUSD": {
+   "side": "LONG",
+   "entry": 65.83,
+   "volume": 0.06501595,
+   "notional": 4.28,
+   "opened_at": "2026-11-29T23:59:18.754881+00:00",
+   "slope": 0.92,
+   "mark": 65.88,
+   "pnl_usd": 0.0033
   }
  },
  "closed": [
@@ -52,8 +52,17 @@
    "pnl": -0.1052,
    "reason": "SL",
    "closed_at": "2026-11-29T22:48:44.158720+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 64.21,
+   "exit": 65.84,
+   "pnl": 0.1136,
+   "reason": "TP",
+   "closed_at": "2026-11-29T23:59:18.754881+00:00"
   }
  ],
- "realized": -0.10517622245519992,
- "fees": 0.0681137164552
+ "realized": 0.008421035468640842,
+ "fees": 0.09257172723136
 }

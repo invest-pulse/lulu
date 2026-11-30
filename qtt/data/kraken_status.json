@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-29T23:58:18.460538+00:00",
+ "updated_at": "2026-11-30T00:00:19.602286+00:00",
  "mode": "live",
- "balance": 4.4,
- "equity": 20.92,
- "realized": -0.11,
+ "balance": 5.22,
+ "equity": 20.91,
+ "realized": 0.01,
  "open": 4,
- "closed": 1,
- "winrate": 0.0,
- "fee_total": 0.068,
- "cycles": 2,
+ "closed": 2,
+ "winrate": 50.0,
+ "fee_total": 0.093,
+ "cycles": 4,
  "pid": 130562,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "HYPEUSD",
-   "pair": "HYPEUSD",
-   "side": "LONG",
-   "entry": 64.21,
-   "mark": 65.79,
-   "notional": 5.0,
-   "pnl_usd": 0.123,
-   "opened_at": "2026-11-29T21:50:30.504972+00:00"
-  },
-  {
    "coin": "TAOUSD",
    "pair": "TAOUSD",
    "side": "LONG",
    "entry": 183.1822,
-   "mark": 185.3878,
+   "mark": 185.3646,
    "notional": 4.98,
-   "pnl_usd": 0.06,
+   "pnl_usd": 0.0593,
    "opened_at": "2026-11-29T21:50:30.504972+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "XDGUSD",
    "side": "LONG",
    "entry": 0.0568809,
-   "mark": 0.0574581,
+   "mark": 0.0574406,
    "notional": 2.7,
-   "pnl_usd": 0.0274,
+   "pnl_usd": 0.0266,
    "opened_at": "2026-11-29T21:52:32.166842+00:00"
   },
   {
@@ -54,10 +44,20 @@
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 745.75,
-   "mark": 749.98,
+   "mark": 751.11,
    "notional": 3.61,
-   "pnl_usd": 0.0205,
+   "pnl_usd": 0.0259,
    "opened_at": "2026-11-29T23:47:12.921736+00:00"
+  },
+  {
+   "coin": "HYPEUSD",
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 65.83,
+   "mark": 65.88,
+   "notional": 4.28,
+   "pnl_usd": 0.0033,
+   "opened_at": "2026-11-29T23:59:18.754881+00:00"
   }
  ],
  "recent_closed": [
@@ -70,6 +70,16 @@
    "pnl_usd": -0.1052,
    "close_reason": "SL",
    "closed_at": "2026-11-29T22:48:44.158720+00:00"
+  },
+  {
+   "coin": "HYPEUSD",
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 64.21,
+   "exit": 65.84,
+   "pnl_usd": 0.1136,
+   "close_reason": "TP",
+   "closed_at": "2026-11-29T23:59:18.754881+00:00"
   }
  ]
 }

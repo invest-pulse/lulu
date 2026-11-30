@@ -1,26 +1,16 @@
 {
- "updated_at": "2026-11-29T23:58:31.469787+00:00",
+ "updated_at": "2026-11-30T00:00:31.453290+00:00",
  "source": "kraken",
  "mode": "live",
- "equity": 20.92,
- "current_balance": 4.4,
- "realized_pnl": -0.11,
- "total_pnl": -0.88,
+ "equity": 20.91,
+ "current_balance": 5.22,
+ "realized_pnl": 0.01,
+ "total_pnl": -0.89,
  "trades_open": 4,
- "trades_closed": 1,
- "win_rate_pct": 0.0,
- "fee_total": 0.068,
+ "trades_closed": 2,
+ "win_rate_pct": 50.0,
+ "fee_total": 0.093,
  "open_positions": [
-  {
-   "coin": "HYPE",
-   "side": "LONG",
-   "score": 5.0,
-   "entry": 64.21,
-   "notional": 5.0,
-   "leverage": 1.0,
-   "mark": 65.79,
-   "pnl_usd": 0.123
-  },
   {
    "coin": "TAO",
    "side": "LONG",
@@ -28,8 +18,8 @@
    "entry": 183.1822,
    "notional": 4.98,
    "leverage": 1.0,
-   "mark": 185.3878,
-   "pnl_usd": 0.06
+   "mark": 185.3646,
+   "pnl_usd": 0.0593
   },
   {
    "coin": "XDG",
@@ -38,8 +28,8 @@
    "entry": 0.0568809,
    "notional": 2.7,
    "leverage": 1.0,
-   "mark": 0.0574581,
-   "pnl_usd": 0.0274
+   "mark": 0.0574406,
+   "pnl_usd": 0.0266
   },
   {
    "coin": "ZEC",
@@ -48,8 +38,18 @@
    "entry": 745.75,
    "notional": 3.61,
    "leverage": 1.0,
-   "mark": 749.98,
-   "pnl_usd": 0.0205
+   "mark": 751.11,
+   "pnl_usd": 0.0259
+  },
+  {
+   "coin": "HYPE",
+   "side": "LONG",
+   "score": 4.3,
+   "entry": 65.83,
+   "notional": 4.28,
+   "leverage": 1.0,
+   "mark": 65.88,
+   "pnl_usd": 0.0033
   }
  ],
  "recent_closed": [
@@ -62,6 +62,16 @@
    "pnl_usd": -0.1052,
    "close_reason": "SL",
    "closed_at": "2026-11-29T22:48:44.158720+00:00"
+  },
+  {
+   "coin": "HYPEUSD",
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 64.21,
+   "exit": 65.84,
+   "pnl_usd": 0.1136,
+   "close_reason": "TP",
+   "closed_at": "2026-11-29T23:59:18.754881+00:00"
   }
  ]
 }
