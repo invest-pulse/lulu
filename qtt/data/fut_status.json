@@ -1,108 +1,23 @@
 {
- "updated_at": "2026-11-30T01:24:09.280278+00:00",
+ "updated_at": "2026-11-30T01:26:10.194625+00:00",
  "mode": "scalp-1m",
- "balance": 100.261,
- "equity": 99.8305,
- "open": 4,
- "closed": 49,
+ "balance": 99.5963,
+ "equity": 99.5963,
+ "open": 0,
+ "closed": 53,
  "wins": 21,
- "winrate": 42.9,
- "realized": 0.261,
- "fees": 1.1845,
- "profit_factor": 1.14,
+ "winrate": 39.6,
+ "realized": -0.4037,
+ "fees": 1.2809,
+ "profit_factor": 0.84,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
  "sl": 0.5,
  "max_hold_min": 12,
  "interval_min": 1,
- "positions": [
-  {
-   "coin": "HYPE",
-   "side": "LONG",
-   "entry": 65.78,
-   "mark": 65.53,
-   "notional": 24.06,
-   "pnl_usd": -0.0914,
-   "slope": 0.443,
-   "opened_at": "2026-11-30T01:15:06.931505+00:00"
-  },
-  {
-   "coin": "SOL",
-   "side": "LONG",
-   "entry": 71.88,
-   "mark": 71.56,
-   "notional": 24.12,
-   "pnl_usd": -0.1074,
-   "slope": 0.405,
-   "opened_at": "2026-11-30T01:16:07.291036+00:00"
-  },
-  {
-   "coin": "XRP",
-   "side": "LONG",
-   "entry": 0.94421,
-   "mark": 0.93973,
-   "notional": 24.12,
-   "pnl_usd": -0.1144,
-   "slope": 0.34,
-   "opened_at": "2026-11-30T01:16:07.291036+00:00"
-  },
-  {
-   "coin": "TAO",
-   "side": "LONG",
-   "entry": 186.8091,
-   "mark": 185.9005,
-   "notional": 24.12,
-   "pnl_usd": -0.1173,
-   "slope": 0.515,
-   "opened_at": "2026-11-30T01:16:07.291036+00:00"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "TAOUSD",
-   "side": "LONG",
-   "entry": 184.5125,
-   "exit": 185.0132,
-   "pnl": 0.0414,
-   "reason": "TIME",
-   "slope": 0.25,
-   "lev": 3.0,
-   "closed_at": "2026-11-29T23:54:40.679914+00:00"
-  },
-  {
-   "pair": "ADAUSD",
-   "side": "LONG",
-   "entry": 0.144006,
-   "exit": 0.14414,
-   "pnl": -0.0017,
-   "reason": "TIME",
-   "slope": 0.213,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T00:00:41.845441+00:00"
-  },
-  {
-   "pair": "ETHUSD",
-   "side": "LONG",
-   "entry": 1653.22,
-   "exit": 1653.02,
-   "pnl": -0.0272,
-   "reason": "TIME",
-   "slope": 0.17,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T00:02:42.309619+00:00"
-  },
-  {
-   "pair": "XBTUSD",
-   "side": "LONG",
-   "entry": 59925.9,
-   "exit": 59883.5,
-   "pnl": -0.0415,
-   "reason": "TIME",
-   "slope": 0.194,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T00:04:12.651003+00:00"
-  },
   {
    "pair": "SOLUSD",
    "side": "LONG",
@@ -498,6 +413,50 @@
    "slope": 0.417,
    "lev": 3.0,
    "closed_at": "2026-11-30T01:22:08.647688+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "side": "LONG",
+   "entry": 71.88,
+   "exit": 71.49,
+   "pnl": -0.155,
+   "reason": "SL",
+   "slope": 0.405,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:25:09.665544+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 65.78,
+   "exit": 65.44,
+   "pnl": -0.1484,
+   "reason": "SL",
+   "slope": 0.443,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:25:39.858076+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "side": "LONG",
+   "entry": 0.94421,
+   "exit": 0.93905,
+   "pnl": -0.1559,
+   "reason": "SL",
+   "slope": 0.34,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:25:39.858076+00:00"
+  },
+  {
+   "pair": "TAOUSD",
+   "side": "LONG",
+   "entry": 186.8091,
+   "exit": 185.4052,
+   "pnl": -0.2054,
+   "reason": "SL",
+   "slope": 0.515,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:26:10.194625+00:00"
   }
  ]
 }

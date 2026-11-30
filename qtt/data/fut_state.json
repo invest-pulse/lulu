@@ -1,48 +1,7 @@
 {
- "balance": 100.261,
+ "balance": 99.5963,
  "starting": 100.0,
- "positions": {
-  "HYPEUSD": {
-   "side": "LONG",
-   "entry": 65.78,
-   "notional": 24.06,
-   "margin": 8.02,
-   "opened_at": "2026-11-30T01:15:06.931505+00:00",
-   "mom": 0.443,
-   "mark": 65.53,
-   "pnl_usd": -0.0914
-  },
-  "SOLUSD": {
-   "side": "LONG",
-   "entry": 71.88,
-   "notional": 24.12,
-   "margin": 8.04,
-   "opened_at": "2026-11-30T01:16:07.291036+00:00",
-   "mom": 0.405,
-   "mark": 71.56,
-   "pnl_usd": -0.1074
-  },
-  "XRPUSD": {
-   "side": "LONG",
-   "entry": 0.94421,
-   "notional": 24.12,
-   "margin": 8.04,
-   "opened_at": "2026-11-30T01:16:07.291036+00:00",
-   "mom": 0.34,
-   "mark": 0.93973,
-   "pnl_usd": -0.1144
-  },
-  "TAOUSD": {
-   "side": "LONG",
-   "entry": 186.8091,
-   "notional": 24.12,
-   "margin": 8.04,
-   "opened_at": "2026-11-30T01:16:07.291036+00:00",
-   "mom": 0.515,
-   "mark": 185.9005,
-   "pnl_usd": -0.1173
-  }
- },
+ "positions": {},
  "closed": [
   {
    "pair": "ZECUSD",
@@ -582,18 +541,62 @@
    "slope": 0.417,
    "lev": 3.0,
    "closed_at": "2026-11-30T01:22:08.647688+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "side": "LONG",
+   "entry": 71.88,
+   "exit": 71.49,
+   "pnl": -0.155,
+   "reason": "SL",
+   "slope": 0.405,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:25:09.665544+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 65.78,
+   "exit": 65.44,
+   "pnl": -0.1484,
+   "reason": "SL",
+   "slope": 0.443,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:25:39.858076+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "side": "LONG",
+   "entry": 0.94421,
+   "exit": 0.93905,
+   "pnl": -0.1559,
+   "reason": "SL",
+   "slope": 0.34,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:25:39.858076+00:00"
+  },
+  {
+   "pair": "TAOUSD",
+   "side": "LONG",
+   "entry": 186.8091,
+   "exit": 185.4052,
+   "pnl": -0.2054,
+   "reason": "SL",
+   "slope": 0.515,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:26:10.194625+00:00"
   }
  ],
- "fees": 1.1845,
+ "fees": 1.2809,
  "cooldown": {
   "ZECUSD": 1796001337.11214,
-  "SOLUSD": 1796000492.411502,
-  "HYPEUSD": 1796000733.442368,
+  "SOLUSD": 1796001909.665544,
+  "HYPEUSD": 1796001939.858076,
   "XBTUSD": 1795998260.086257,
   "ETHUSD": 1796001125.744156,
-  "XRPUSD": 1795998952.985615,
+  "XRPUSD": 1796001939.858076,
   "NEARUSD": 1796001367.291036,
-  "TAOUSD": 1796001186.13437,
+  "TAOUSD": 1796001970.194625,
   "ADAUSD": 1796001005.189792,
   "XDGUSD": 1796001728.647688,
   "LINKUSD": 1796001698.46902
