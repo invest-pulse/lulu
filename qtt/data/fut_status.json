@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T12:58:29.177177+00:00",
+ "updated_at": "2026-11-30T13:00:29.311075+00:00",
  "mode": "scalp-1m",
- "balance": 100.9589,
- "equity": 100.2686,
- "open": 2,
- "closed": 11,
+ "balance": 99.7662,
+ "equity": 99.7662,
+ "open": 1,
+ "closed": 13,
  "wins": 7,
- "winrate": 63.6,
- "realized": 0.9589,
- "fees": 0.9965,
- "profit_factor": 1.65,
+ "winrate": 53.8,
+ "realized": -0.2338,
+ "fees": 1.1783,
+ "profit_factor": 0.91,
  "leverage": 3.0,
  "max_open": 2,
  "tp": 0.6,
@@ -18,24 +18,14 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "ZEC",
-   "side": "LONG",
-   "entry": 771.95,
-   "mark": 769.06,
-   "notional": 90.81,
-   "pnl_usd": -0.34,
-   "slope": 0.84,
-   "opened_at": "2026-11-30T12:51:28.106285+00:00"
-  },
-  {
-   "coin": "ADA",
-   "side": "LONG",
-   "entry": 0.144667,
-   "mark": 0.14411,
-   "notional": 90.99,
-   "pnl_usd": -0.3503,
-   "slope": 0.711,
-   "opened_at": "2026-11-30T12:52:58.513140+00:00"
+   "coin": "HYPE",
+   "side": "SHORT",
+   "entry": 65.09,
+   "mark": 65.09,
+   "notional": 89.79,
+   "pnl_usd": 0.0,
+   "slope": -0.823,
+   "opened_at": "2026-11-30T13:00:29.311075+00:00"
   }
  ],
  "closed_trades": [
@@ -159,6 +149,28 @@
    "slope": 0.537,
    "lev": 3.0,
    "closed_at": "2026-11-30T12:52:58.513140+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 771.95,
+   "exit": 767.89,
+   "pnl": -0.5684,
+   "reason": "SL",
+   "slope": 0.84,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T13:00:29.311075+00:00"
+  },
+  {
+   "pair": "ADAUSD",
+   "side": "LONG",
+   "entry": 0.144667,
+   "exit": 0.143819,
+   "pnl": -0.6243,
+   "reason": "SL",
+   "slope": 0.711,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T13:00:29.311075+00:00"
   }
  ]
 }
