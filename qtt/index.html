@@ -1704,7 +1704,7 @@ function renderTradesLog(){
   }).slice().reverse();
   tb.innerHTML = rows.length ? rows.map(function(t){
     var p = Number(t.pnl || 0), col = p >= 0 ? '#39f5a1' : '#ff5d6c';
-    var rs = {TP:'الهدف', SL:'وقف', TIME:'مدة'}[t.reason] || t.reason || '—';
+    var rs = {TP:'الهدف', SL:'وقف', TIME:'مدة', WIN:'كسب', LOSS:'خسر', SELL:'بيع'}[t.reason] || t.reason || '—';
     return '<tr><td class="mono" style="font-size:.68rem">'+(t.closed_at||'').slice(5,16).replace('T',' ')+
       '</td><td><b>'+(t.pair||'').replace('USD','')+'</b></td><td class="'+(t.side==='LONG'?'up':'down')+'">'+t.side+
       '</td><td class="mono">'+Number(t.entry).toFixed(4)+'</td><td class="mono">'+Number(t.exit).toFixed(4)+
@@ -1715,7 +1715,7 @@ function renderTradesLog(){
 }
 async function loadTradesLog(){
   try{
-    var d = await (await fetch(DATA_BASE + 'data/kraken_results.json?t='+Date.now(),{cache:'no-store'})).json();
+    var d = await (await fetch(DATA_BASE + 'data/jup_live_trades.json?t='+Date.now(),{cache:'no-store'})).json();
     _tlAll = d.trades || [];
     renderTradesLog();
   }catch(e){}
