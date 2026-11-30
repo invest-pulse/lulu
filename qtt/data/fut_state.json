@@ -1,28 +1,7 @@
 {
- "balance": 100.5069,
+ "balance": 101.5576,
  "starting": 100.0,
- "positions": {
-  "ZECUSD": {
-   "side": "SHORT",
-   "entry": 763.92,
-   "notional": 90.27,
-   "margin": 30.09,
-   "opened_at": "2026-11-30T11:52:01.146352+00:00",
-   "mom": -0.569,
-   "mark": 762.46,
-   "pnl_usd": 0.1725
-  },
-  "HYPEUSD": {
-   "side": "SHORT",
-   "entry": 65.12,
-   "notional": 90.66,
-   "margin": 30.22,
-   "opened_at": "2026-11-30T11:56:01.956377+00:00",
-   "mom": -0.504,
-   "mark": 65.07,
-   "pnl_usd": 0.0696
-  }
- },
+ "positions": {},
  "closed": [
   {
    "pair": "HYPEUSD",
@@ -56,12 +35,34 @@
    "slope": -0.372,
    "lev": 3.0,
    "closed_at": "2026-11-30T11:56:01.956377+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "SHORT",
+   "entry": 763.92,
+   "exit": 758.21,
+   "pnl": 0.5845,
+   "reason": "TP",
+   "slope": -0.569,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T12:00:32.967446+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "side": "SHORT",
+   "entry": 65.12,
+   "exit": 64.72,
+   "pnl": 0.4662,
+   "reason": "TP",
+   "slope": -0.504,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T12:02:04.035763+00:00"
   }
  ],
- "fees": 0.2705,
+ "fees": 0.4515,
  "cooldown": {
-  "HYPEUSD": 1796038427.533467,
-  "ZECUSD": 1796038943.892467,
+  "HYPEUSD": 1796040124.035763,
+  "ZECUSD": 1796040032.967446,
   "NEARUSD": 1796039761.956377
  }
 }
