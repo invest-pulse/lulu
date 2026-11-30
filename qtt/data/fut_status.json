@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-11-30T18:42:31.016960+00:00",
+ "updated_at": "2026-11-30T18:44:30.564303+00:00",
  "mode": "jupiter-multi",
- "balance": 1124.9608,
- "equity": 1124.9608,
- "open": 2,
- "closed": 1577,
- "wins": 955,
+ "balance": 1125.3021,
+ "equity": 1125.3021,
+ "open": 0,
+ "closed": 1581,
+ "wins": 958,
  "winrate": 60.6,
- "realized": 1024.9608,
+ "realized": 1025.3021,
  "fees": 0.0912,
  "profit_factor": 2.3,
  "leverage": 1,
@@ -16,87 +16,8 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
-  {
-   "coin": "ETH · 5د",
-   "side": "UP",
-   "entry": 1634.31,
-   "mark": 1634.31,
-   "stake": 15.0,
-   "notional": 15.0,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-11-30T18:42:26.810309+00:00"
-  },
-  {
-   "coin": "XBT · 5د",
-   "side": "UP",
-   "entry": 58393.9,
-   "mark": 58393.9,
-   "stake": 15.0,
-   "notional": 15.0,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-11-30T18:42:26.810309+00:00"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "XRPUSD",
-   "coin": "XRP",
-   "h": 5,
-   "side": "UP",
-   "entry": 0.92408,
-   "exit": 0.43,
-   "pnl": 2.3388,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-11-30T18:36:57.742608+00:00",
-   "pm_id": "7456494"
-  },
-  {
-   "pair": "XDGUSD",
-   "coin": "XDG",
-   "h": 5,
-   "side": "UP",
-   "entry": 0.0578251,
-   "exit": 0.37,
-   "pnl": 3.3775,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-11-30T18:37:06.004327+00:00",
-   "pm_id": "7456491"
-  },
-  {
-   "pair": "HYPEUSD",
-   "coin": "HYPE",
-   "h": 5,
-   "side": "UP",
-   "entry": 64.26,
-   "exit": 0.28,
-   "pnl": -1.5385,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-11-30T18:37:18.457229+00:00",
-   "pm_id": "7456505"
-  },
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 5,
-   "side": "UP",
-   "entry": 70.52,
-   "exit": 0.36,
-   "pnl": 0.7895,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-11-30T18:37:26.691500+00:00",
-   "pm_id": "7456489"
-  },
   {
    "pair": "XDGUSD",
    "coin": "XDG",
@@ -600,6 +521,62 @@
    "stake": 15.0,
    "closed_at": "2026-11-30T18:42:26.810309+00:00",
    "pm_id": "7456489"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 1634.31,
+   "exit": 0.5,
+   "pnl": 3.204,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-11-30T18:42:35.040488+00:00",
+   "pm_id": "7456510"
+  },
+  {
+   "pair": "XBTUSD",
+   "coin": "XBT",
+   "h": 5,
+   "side": "UP",
+   "entry": 58393.9,
+   "exit": 0.29,
+   "pnl": -4.4417,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-11-30T18:42:35.040488+00:00",
+   "pm_id": "7456511"
+  },
+  {
+   "pair": "SOLUSD",
+   "coin": "SOL",
+   "h": 5,
+   "side": "UP",
+   "entry": 70.59,
+   "exit": 0.36,
+   "pnl": 0.7895,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-11-30T18:43:07.559842+00:00",
+   "pm_id": "7456489"
+  },
+  {
+   "pair": "SOLUSD",
+   "coin": "SOL",
+   "h": 5,
+   "side": "UP",
+   "entry": 70.59,
+   "exit": 0.36,
+   "pnl": 0.7895,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-11-30T18:43:13.735690+00:00",
+   "pm_id": "7456489"
   }
  ],
  "by_h": {
@@ -609,9 +586,9 @@
    "pnl": 1.74
   },
   "5m": {
-   "n": 1534,
+   "n": 1538,
    "wr": 60.8,
-   "pnl": 1030.21
+   "pnl": 1030.55
   },
   "15m": {
    "n": 39,
@@ -619,7 +596,7 @@
    "pnl": -6.99
   }
  },
- "day_pnl": 1026.4624,
+ "day_pnl": 1026.8037,
  "halted": false,
  "daily_loss_limit": 30.0
 }
