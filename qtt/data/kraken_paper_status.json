@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-30T22:53:33.920132+00:00",
+ "updated_at": "2026-11-30T22:55:35.017529+00:00",
  "mode": "dry",
- "balance": 3.35,
- "equity": 21.05,
- "realized": 0.33,
+ "balance": 4.62,
+ "equity": 21.0,
+ "realized": 0.4,
  "open": 4,
- "closed": 34,
- "winrate": 47.1,
- "fee_total": 0.833,
- "cycles": 68,
+ "closed": 35,
+ "winrate": 48.6,
+ "fee_total": 0.856,
+ "cycles": 70,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "XDGUSD",
-   "pair": "XDGUSD",
-   "side": "LONG",
-   "entry": 0.05799,
-   "mark": 0.0589663,
-   "notional": 5.0,
-   "pnl_usd": 0.0842,
-   "opened_at": "2026-11-30T18:53:48.786539+00:00"
-  },
-  {
    "coin": "NEARUSD",
    "pair": "NEARUSD",
    "side": "LONG",
    "entry": 3.049,
-   "mark": 3.0595,
+   "mark": 3.0592,
    "notional": 4.88,
-   "pnl_usd": 0.0168,
+   "pnl_usd": 0.0163,
    "opened_at": "2026-11-30T22:15:13.765099+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 825.75,
-   "mark": 821.57,
+   "mark": 818.77,
    "notional": 5.0,
-   "pnl_usd": -0.0253,
+   "pnl_usd": -0.0423,
    "opened_at": "2026-11-30T22:17:14.825064+00:00"
   },
   {
@@ -54,23 +44,23 @@
    "pair": "HYPEUSD",
    "side": "LONG",
    "entry": 66.66,
-   "mark": 66.44,
+   "mark": 66.34,
    "notional": 2.75,
-   "pnl_usd": -0.0091,
+   "pnl_usd": -0.0132,
    "opened_at": "2026-11-30T22:18:15.454042+00:00"
+  },
+  {
+   "coin": "XDGUSD",
+   "pair": "XDGUSD",
+   "side": "LONG",
+   "entry": 0.0589258,
+   "mark": 0.0588556,
+   "notional": 3.79,
+   "pnl_usd": -0.0045,
+   "opened_at": "2026-11-30T22:54:34.235535+00:00"
   }
  ],
  "recent_closed": [
-  {
-   "coin": "ZECUSD",
-   "pair": "ZECUSD",
-   "side": "LONG",
-   "entry": 758.33,
-   "exit": 743.31,
-   "pnl_usd": -0.1118,
-   "close_reason": "SL",
-   "closed_at": "2026-11-30T14:16:26.994430+00:00"
-  },
   {
    "coin": "ZECUSD",
    "pair": "ZECUSD",
@@ -180,6 +170,16 @@
    "pnl_usd": 0.1634,
    "close_reason": "TP",
    "closed_at": "2026-11-30T22:17:14.825064+00:00"
+  },
+  {
+   "coin": "XDGUSD",
+   "pair": "XDGUSD",
+   "side": "LONG",
+   "entry": 0.05799,
+   "exit": 0.0589258,
+   "pnl_usd": 0.0675,
+   "close_reason": "TIME",
+   "closed_at": "2026-11-30T22:54:34.235535+00:00"
   }
  ]
 }
