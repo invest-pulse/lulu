@@ -697,7 +697,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       </div>
       <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px">
         <div>
-          <div class="hint" style="margin:0 0 6px">الجولة الحالية (UP / DOWN)</div>
+          <div class="hint" id="f_byh" style="margin:0 0 6px">الجولة الحالية</div>
           <div class="positions" style="max-height:180px"><table>
             <thead><tr><th>الأصل</th><th>الاتجاه</th><th>دخول</th><th>الرهان</th><th>PnL</th></tr></thead>
             <tbody id="f_positions"><tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr></tbody>
@@ -1645,6 +1645,9 @@ async function loadFutures(){
     g('f_closed', d.closed || 0);
     g('f_pf', d.closed ? Number(d.profit_factor||0).toFixed(2) : '—');
     g('f_fee', '$' + Number(d.fees||0).toFixed(3));
+    var bh = d.by_h || {};
+    var byh = ['1m','5m','15m'].map(function(k){ var v=bh[k]||{}; return k.replace('m','د')+': '+(v.n||0)+(v.n?(' ('+Number(v.wr||0).toFixed(0)+'%)'):''); }).join(' · ');
+    g('f_byh', 'المراكز المفتوحة · ' + byh + (d.halted?' · ⛔️ موقوف اليوم':''));
     var rows = d.positions || [];
     var tb = document.getElementById('f_positions');
     if(tb) tb.innerHTML = rows.length ? rows.map(function(p){
