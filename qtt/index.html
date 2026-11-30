@@ -45,7 +45,7 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
   background:linear-gradient(135deg,var(--magenta),var(--cyan));color:#000}
 .wallet-btn.on{background:var(--green)}
 
-.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
 .metric{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(38,29,48,.55));
   border:1px solid rgba(240,194,87,.16);border-radius:10px;padding:10px;text-align:center;
   box-shadow:0 0 14px rgba(240,194,87,.07), inset 0 0 12px rgba(240,194,87,.03)}
@@ -497,6 +497,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
     <div class="metrics">
       <div class="metric"><div class="k">PnL JUPITER (حقيقي)</div><div class="v mono" id="pnl">$0.00</div></div>
       <div class="metric"><div class="k">حقوق الملكية — JUPITER</div><div class="v mono" id="balance">$1,000.00</div></div>
+      <div class="metric"><div class="k">رصيد JupUSD</div><div class="v mono" id="jupusd" style="color:#38e1ff">—</div></div>
       <div class="metric"><div class="k">صفقات مفتوحة</div><div class="v mono" id="open">0</div></div>
       <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="winrate">—</div></div>
     </div>
@@ -1942,6 +1943,8 @@ async function loadHL() {
     // البطاقات العلوية = الحساب الحقيقي (كراكن)
     var _balEl = document.getElementById('balance');
     if (_balEl) _balEl.textContent = money(equity);
+    var _ju = document.getElementById('jupusd');
+    if (_ju) _ju.textContent = '$' + Number(d.jupusd || 0).toFixed(2);
     var _openEl = document.getElementById('open');
     if (_openEl) _openEl.textContent = d.trades_open || 0;
     var _wrEl = document.getElementById('winrate');
