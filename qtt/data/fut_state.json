@@ -1,17 +1,7 @@
 {
- "balance": 100.428,
+ "balance": 100.3664,
  "starting": 100.0,
  "positions": {
-  "SOLUSD": {
-   "side": "SHORT",
-   "entry": 71.24,
-   "notional": 24.21,
-   "margin": 8.07,
-   "opened_at": "2026-11-30T00:49:28.477710+00:00",
-   "mom": -0.154,
-   "mark": 71.43,
-   "pnl_usd": -0.0646
-  },
   "HYPEUSD": {
    "side": "SHORT",
    "entry": 65.59,
@@ -29,8 +19,8 @@
    "margin": 8.03,
    "opened_at": "2026-11-30T00:55:29.840132+00:00",
    "mom": -0.206,
-   "mark": 9.11791,
-   "pnl_usd": -0.0422
+   "mark": 9.11217,
+   "pnl_usd": -0.027
   },
   "NEARUSD": {
    "side": "LONG",
@@ -39,8 +29,8 @@
    "margin": 8.02,
    "opened_at": "2026-11-30T00:58:31.041964+00:00",
    "mom": 0.422,
-   "mark": 2.9728,
-   "pnl_usd": -0.0388
+   "mark": 2.9759,
+   "pnl_usd": -0.0137
   },
   "ZECUSD": {
    "side": "LONG",
@@ -49,8 +39,28 @@
    "margin": 8.03,
    "opened_at": "2026-11-30T00:59:01.367336+00:00",
    "mom": 0.333,
-   "mark": 765.31,
-   "pnl_usd": -0.0192
+   "mark": 767.35,
+   "pnl_usd": 0.045
+  },
+  "TAOUSD": {
+   "side": "SHORT",
+   "entry": 185.1554,
+   "notional": 24.06,
+   "margin": 8.02,
+   "opened_at": "2026-11-30T01:01:02.230250+00:00",
+   "mom": -0.22,
+   "mark": 185.3931,
+   "pnl_usd": -0.0309
+  },
+  "ADAUSD": {
+   "side": "SHORT",
+   "entry": 0.143811,
+   "notional": 24.09,
+   "margin": 8.03,
+   "opened_at": "2026-11-30T01:02:02.590521+00:00",
+   "mom": -0.165,
+   "mark": 0.143811,
+   "pnl_usd": 0.0
   }
  },
  "closed": [
@@ -460,12 +470,23 @@
    "slope": 0.311,
    "lev": 3.0,
    "closed_at": "2026-11-30T00:55:29.840132+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "side": "SHORT",
+   "entry": 71.24,
+   "exit": 71.35,
+   "pnl": -0.0616,
+   "reason": "TIME",
+   "slope": -0.154,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:01:32.411502+00:00"
   }
  ],
- "fees": 0.8955,
+ "fees": 0.9197,
  "cooldown": {
   "ZECUSD": 1796000039.36461,
-  "SOLUSD": 1795998862.453854,
+  "SOLUSD": 1796000492.411502,
   "HYPEUSD": 1795998862.453854,
   "XBTUSD": 1795998260.086257,
   "ETHUSD": 1795997897.524667,
