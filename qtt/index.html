@@ -310,6 +310,9 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 .hub .ring{opacity:.55}
 .hub-pnl{margin-top:4px;text-align:center;font-family:ui-monospace,monospace;font-size:.78rem;
   font-weight:700;letter-spacing:.2px;color:var(--muted);text-shadow:0 0 12px currentColor}
+.hub-live{margin-top:2px;text-align:center;font-family:ui-monospace,monospace;font-size:.62rem;color:#8fe3ff;opacity:.9}
+.hub-live b{color:#39f5a1;font-weight:800}
+.hub-live i{color:#ff8b96;font-style:normal;font-weight:800}
 .hub-pnl .lbl{font-family:inherit;font-size:.56rem;color:var(--muted);opacity:.85;margin-inline-end:5px;
   text-shadow:none;font-weight:400}
 @media (max-width:520px){
@@ -662,6 +665,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
             </div>
           </div>
           <div class="hub-pnl" id="futPnl"><span class="lbl">PnL</span>—</div>
+          <div class="hub-live" id="futLive">—</div>
         </div>
         
           </div>
@@ -1625,6 +1629,16 @@ async function loadFutHub(){
       el.innerHTML = '<span class="lbl">PnL</span>' + (pnl>=0?'+':'') + '$' + Math.abs(pnl).toFixed(2);
       el.style.color = pnl >= 0 ? '#39f5a1' : '#ff5d6c';
     }
+    try{
+      var L = await (await fetch(DATA_BASE + 'data/jup_live_status.json?t='+Date.now(),{cache:'no-store'})).json();
+      var lv = document.getElementById('futLive');
+      if(lv){
+        var rp = Number(L.realized_usd||0);
+        lv.innerHTML = 'حيّ $' + Number(L.equity_usd||0).toFixed(2) +
+          ' · ' + (L.open||0) + ' مركز · ' +
+          (rp>=0 ? '<b>+$'+Math.abs(rp).toFixed(2)+'</b>' : '<i>-$'+Math.abs(rp).toFixed(2)+'</i>');
+      }
+    }catch(e){}
   }catch(e){}
 }
 loadFutHub(); setInterval(loadFutHub, 60000);
