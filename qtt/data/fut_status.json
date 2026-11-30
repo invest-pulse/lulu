@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T01:12:05.744156+00:00",
+ "updated_at": "2026-11-30T01:14:06.525580+00:00",
  "mode": "scalp-1m",
- "balance": 100.0719,
- "equity": 100.0952,
- "open": 5,
- "closed": 44,
+ "balance": 99.9566,
+ "equity": 100.1361,
+ "open": 4,
+ "closed": 45,
  "wins": 18,
- "winrate": 40.9,
- "realized": 0.0719,
- "fees": 1.0643,
- "profit_factor": 1.04,
+ "winrate": 40.0,
+ "realized": -0.0434,
+ "fees": 1.0884,
+ "profit_factor": 0.98,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
@@ -18,22 +18,12 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "TAO",
-   "side": "SHORT",
-   "entry": 185.1554,
-   "mark": 185.9096,
-   "notional": 24.06,
-   "pnl_usd": -0.098,
-   "slope": -0.22,
-   "opened_at": "2026-11-30T01:01:02.230250+00:00"
-  },
-  {
    "coin": "NEAR",
    "side": "LONG",
    "entry": 2.9763,
-   "mark": 2.9856,
+   "mark": 2.9875,
    "notional": 24.06,
-   "pnl_usd": 0.0752,
+   "pnl_usd": 0.0905,
    "slope": 0.462,
    "opened_at": "2026-11-30T01:08:04.429896+00:00"
   },
@@ -61,25 +51,14 @@
    "coin": "ZEC",
    "side": "LONG",
    "entry": 774.15,
-   "mark": 776.2,
+   "mark": 777.58,
    "notional": 24.03,
-   "pnl_usd": 0.0636,
+   "pnl_usd": 0.1065,
    "slope": 0.534,
    "opened_at": "2026-11-30T01:11:35.623932+00:00"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "ETHUSD",
-   "side": "LONG",
-   "entry": 1645.34,
-   "exit": 1651.47,
-   "pnl": 0.0654,
-   "reason": "TIME",
-   "slope": 0.852,
-   "lev": 3.0,
-   "closed_at": "2026-11-29T23:43:36.855967+00:00"
-  },
   {
    "pair": "XRPUSD",
    "side": "LONG",
@@ -508,6 +487,17 @@
    "slope": -0.197,
    "lev": 3.0,
    "closed_at": "2026-11-30T01:12:05.744156+00:00"
+  },
+  {
+   "pair": "TAOUSD",
+   "side": "SHORT",
+   "entry": 185.1554,
+   "exit": 185.8573,
+   "pnl": -0.1153,
+   "reason": "TIME",
+   "slope": -0.22,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:13:06.134370+00:00"
   }
  ]
 }
