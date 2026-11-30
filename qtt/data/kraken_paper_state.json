@@ -1,17 +1,7 @@
 {
- "balance": 10.76451502085978,
+ "balance": 10.64504947615014,
  "starting_balance": 21.09,
  "positions": {
-  "ZECUSD": {
-   "side": "LONG",
-   "entry": 772.59,
-   "volume": 0.00647174,
-   "notional": 5.0,
-   "opened_at": "2026-11-30T16:42:07.103882+00:00",
-   "slope": 1.66,
-   "mark": 760.23,
-   "pnl_usd": -0.08
-  },
   "XDGUSD": {
    "side": "LONG",
    "entry": 0.05799,
@@ -19,8 +9,18 @@
    "notional": 5.0,
    "opened_at": "2026-11-30T18:53:48.786539+00:00",
    "slope": 0.53,
-   "mark": 0.0576519,
-   "pnl_usd": -0.0292
+   "mark": 0.0574335,
+   "pnl_usd": -0.048
+  },
+  "ZECUSD": {
+   "side": "LONG",
+   "entry": 758.11,
+   "volume": 0.00659535,
+   "notional": 5.0,
+   "opened_at": "2026-11-30T19:41:29.318621+00:00",
+   "slope": 1.54,
+   "mark": 759.77,
+   "pnl_usd": 0.0109
   }
  },
  "closed": [
@@ -293,8 +293,17 @@
    "pnl": 0.0161,
    "reason": "TIME",
    "closed_at": "2026-11-30T18:53:48.786539+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 772.59,
+   "exit": 758.11,
+   "pnl": -0.1065,
+   "reason": "SL",
+   "closed_at": "2026-11-30T19:41:29.318621+00:00"
   }
  ],
- "realized": 0.04151965832988966,
- "fees": 0.7083514528315974
+ "realized": -0.06494749297975046,
+ "fees": 0.7341078089412374
 }
