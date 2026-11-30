@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-11-30T09:57:41.807098+00:00",
+ "updated_at": "2026-11-30T09:59:42.962981+00:00",
  "mode": "dry",
- "balance": 4.87,
- "equity": 21.07,
- "realized": 0.37,
+ "balance": 5.08,
+ "equity": 21.05,
+ "realized": 0.32,
  "open": 4,
- "closed": 14,
- "winrate": 57.1,
- "fee_total": 0.352,
- "cycles": 28,
+ "closed": 15,
+ "winrate": 53.3,
+ "fee_total": 0.375,
+ "cycles": 30,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "SOLUSD",
-   "pair": "SOLUSD",
-   "side": "LONG",
-   "entry": 71.72,
-   "mark": 71.2,
-   "notional": 4.43,
-   "pnl_usd": -0.0321,
-   "opened_at": "2026-11-30T05:58:29.621523+00:00"
-  },
-  {
    "coin": "ZECUSD",
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 755.03,
-   "mark": 746.87,
+   "mark": 747.88,
    "notional": 4.18,
-   "pnl_usd": -0.0452,
+   "pnl_usd": -0.0396,
    "opened_at": "2026-11-30T06:15:38.232465+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "XBTUSD",
    "side": "LONG",
    "entry": 60137.5,
-   "mark": 59217.2,
+   "mark": 59205.5,
    "notional": 3.79,
-   "pnl_usd": -0.058,
+   "pnl_usd": -0.0587,
    "opened_at": "2026-11-30T06:32:46.911829+00:00"
   },
   {
@@ -54,23 +44,23 @@
    "pair": "ETHUSD",
    "side": "LONG",
    "entry": 1670.72,
-   "mark": 1648.04,
+   "mark": 1647.54,
    "notional": 3.99,
-   "pnl_usd": -0.0542,
+   "pnl_usd": -0.0554,
    "opened_at": "2026-11-30T06:51:55.905764+00:00"
+  },
+  {
+   "coin": "HYPEUSD",
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 66.22,
+   "mark": 66.25,
+   "notional": 4.17,
+   "pnl_usd": 0.0019,
+   "opened_at": "2026-11-30T09:58:42.075835+00:00"
   }
  ],
  "recent_closed": [
-  {
-   "coin": "ZECUSD",
-   "pair": "ZECUSD",
-   "side": "LONG",
-   "entry": 748.02,
-   "exit": 767.35,
-   "pnl_usd": 0.1017,
-   "close_reason": "TP",
-   "closed_at": "2026-11-30T01:02:00.009101+00:00"
-  },
   {
    "coin": "HYPEUSD",
    "pair": "HYPEUSD",
@@ -180,6 +170,16 @@
    "pnl_usd": -0.0177,
    "close_reason": "TIME",
    "closed_at": "2026-11-30T06:51:55.905764+00:00"
+  },
+  {
+   "coin": "SOLUSD",
+   "pair": "SOLUSD",
+   "side": "LONG",
+   "entry": 71.72,
+   "exit": 71.14,
+   "pnl_usd": -0.0473,
+   "close_reason": "TIME",
+   "closed_at": "2026-11-30T09:58:42.075835+00:00"
   }
  ]
 }
