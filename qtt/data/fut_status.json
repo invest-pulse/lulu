@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T01:48:20.476261+00:00",
+ "updated_at": "2026-11-30T01:50:21.343068+00:00",
  "mode": "scalp-1m",
- "balance": 99.9039,
- "equity": 99.7956,
- "open": 1,
- "closed": 63,
+ "balance": 99.7715,
+ "equity": 99.7816,
+ "open": 2,
+ "closed": 64,
  "wins": 27,
- "winrate": 42.9,
- "realized": -0.0961,
- "fees": 1.5208,
- "profit_factor": 0.97,
+ "winrate": 42.2,
+ "realized": -0.2285,
+ "fees": 1.5449,
+ "profit_factor": 0.93,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
@@ -18,28 +18,27 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "LINK",
-   "side": "SHORT",
-   "entry": 9.06948,
-   "mark": 9.11031,
-   "notional": 24.06,
-   "pnl_usd": -0.1083,
-   "slope": -0.362,
-   "opened_at": "2026-11-30T01:36:46.213224+00:00"
+   "coin": "SOL",
+   "side": "LONG",
+   "entry": 71.43,
+   "mark": 71.46,
+   "notional": 23.94,
+   "pnl_usd": 0.0101,
+   "slope": 0.323,
+   "opened_at": "2026-11-30T01:49:51.094623+00:00"
+  },
+  {
+   "coin": "ZEC",
+   "side": "LONG",
+   "entry": 766.12,
+   "mark": 766.12,
+   "notional": 23.94,
+   "pnl_usd": 0.0,
+   "slope": 0.301,
+   "opened_at": "2026-11-30T01:50:21.343068+00:00"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "XBTUSD",
-   "side": "LONG",
-   "entry": 60045.2,
-   "exit": 59850.0,
-   "pnl": -0.1036,
-   "reason": "TIME",
-   "slope": 0.15,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T00:24:20.086257+00:00"
-  },
   {
    "pair": "SOLUSD",
    "side": "SHORT",
@@ -468,6 +467,17 @@
    "slope": -0.5,
    "lev": 3.0,
    "closed_at": "2026-11-30T01:47:50.286398+00:00"
+  },
+  {
+   "pair": "LINKUSD",
+   "side": "SHORT",
+   "entry": 9.06948,
+   "exit": 9.11031,
+   "pnl": -0.1324,
+   "reason": "TIME",
+   "slope": -0.362,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:48:50.666768+00:00"
   }
  ]
 }
