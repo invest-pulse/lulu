@@ -1,12 +1,12 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 3738.84,
+  "current_balance": 3726.84,
   "realized_pnl": 5486.78,
   "withdrawn": 2747.94,
   "net_profit": 2738.84,
   "roi_pct": 548.68,
   "trades_settled": 13537,
-  "trades_open": 0,
+  "trades_open": 2,
   "wins": 9735,
   "losses": 3802,
   "take_profit_exits": 9738,
@@ -14,7 +14,46 @@
   "win_rate_pct": 71.91,
   "total_staked_usd": 75532.0,
   "avg_pnl_per_trade": 0.4053,
-  "open_positions": [],
+  "open_positions": [
+    {
+      "market_id": "7456089",
+      "asset": "xrp",
+      "outcome": "UP",
+      "shares": 19.230769,
+      "entry_price": 0.312,
+      "stake_usd": 6.0,
+      "opened_at": "2026-11-30T18:16:27.295055+00:00",
+      "entry_mid": 0.32,
+      "end_time": "2026-11-30T18:20:00+00:00",
+      "settled": false,
+      "won": null,
+      "payout_usd": 0.0,
+      "pnl_usd": 0.0,
+      "resolved_outcome": null,
+      "exit_price": 0.0,
+      "close_reason": null,
+      "closed_at": null
+    },
+    {
+      "market_id": "7456090",
+      "asset": "bnb",
+      "outcome": "UP",
+      "shares": 14.218009,
+      "entry_price": 0.422,
+      "stake_usd": 6.0,
+      "opened_at": "2026-11-30T18:16:27.584345+00:00",
+      "entry_mid": 0.43,
+      "end_time": "2026-11-30T18:30:00+00:00",
+      "settled": false,
+      "won": null,
+      "payout_usd": 0.0,
+      "pnl_usd": 0.0,
+      "resolved_outcome": null,
+      "exit_price": 0.0,
+      "close_reason": null,
+      "closed_at": null
+    }
+  ],
   "recent_settled": [
     {
       "market_id": "7456009",
@@ -397,5 +436,5 @@
       "closed_at": "2026-11-30T18:16:05.643117+00:00"
     }
   ],
-  "updated_at": "2026-11-30T18:16:05.896877+00:00"
+  "updated_at": "2026-11-30T18:16:27.852199+00:00"
 }
