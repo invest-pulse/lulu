@@ -1,5 +1,5 @@
 {
- "balance": 5.41301028333146,
+ "balance": 4.6411595023307815,
  "starting_balance": 21.09,
  "positions": {
   "TAOUSD": {
@@ -9,8 +9,8 @@
    "notional": 4.98,
    "opened_at": "2026-11-29T21:57:57.685434+00:00",
    "slope": 0.98,
-   "mark": 184.0581,
-   "pnl_usd": 0.0318
+   "mark": 183.61,
+   "pnl_usd": 0.0196
   },
   "XDGUSD": {
    "side": "LONG",
@@ -19,28 +19,28 @@
    "notional": 2.73,
    "opened_at": "2026-11-29T21:57:57.685434+00:00",
    "slope": 0.58,
-   "mark": 0.057074,
-   "pnl_usd": 0.0127
-  },
-  "HYPEUSD": {
-   "side": "LONG",
-   "entry": 65.41,
-   "volume": 0.05809509,
-   "notional": 3.8,
-   "opened_at": "2026-11-29T23:46:20.430517+00:00",
-   "slope": 0.81,
-   "mark": 64.43,
-   "pnl_usd": -0.0569
+   "mark": 0.0569576,
+   "pnl_usd": 0.0071
   },
   "ZECUSD": {
    "side": "LONG",
-   "entry": 767.42,
-   "volume": 0.00577259,
-   "notional": 4.43,
-   "opened_at": "2026-11-30T01:02:00.009101+00:00",
-   "slope": 2.54,
-   "mark": 756.22,
-   "pnl_usd": -0.0647
+   "entry": 752.33,
+   "volume": 0.00664602,
+   "notional": 5.0,
+   "opened_at": "2026-11-30T01:39:19.278628+00:00",
+   "slope": 2.84,
+   "mark": 750.58,
+   "pnl_usd": -0.0116
+  },
+  "HYPEUSD": {
+   "side": "LONG",
+   "entry": 64.19,
+   "volume": 0.05919925,
+   "notional": 3.8,
+   "opened_at": "2026-11-30T01:39:19.278628+00:00",
+   "slope": 1.54,
+   "mark": 64.14,
+   "pnl_usd": -0.003
   }
  },
  "closed": [
@@ -70,8 +70,26 @@
    "pnl": 0.1017,
    "reason": "TP",
    "closed_at": "2026-11-30T01:02:00.009101+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 65.41,
+   "exit": 64.19,
+   "pnl": -0.0806,
+   "reason": "SL",
+   "closed_at": "2026-11-30T01:39:19.278628+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 767.42,
+   "exit": 752.33,
+   "pnl": -0.0984,
+   "reason": "SL",
+   "closed_at": "2026-11-30T01:39:19.278628+00:00"
   }
  ],
- "realized": 0.3418689437314595,
- "fees": 0.11726070456854
+ "realized": 0.16289730803078,
+ "fees": 0.16112794736922
 }

@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T01:38:16.549687+00:00",
+ "updated_at": "2026-11-30T01:40:17.113960+00:00",
  "mode": "scalp-1m",
- "balance": 100.1152,
- "equity": 100.3754,
- "open": 6,
- "closed": 57,
- "wins": 25,
- "winrate": 43.9,
- "realized": 0.1152,
- "fees": 1.3766,
- "profit_factor": 1.04,
+ "balance": 100.3989,
+ "equity": 100.7214,
+ "open": 5,
+ "closed": 59,
+ "wins": 27,
+ "winrate": 45.8,
+ "realized": 0.3989,
+ "fees": 1.4246,
+ "profit_factor": 1.16,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
@@ -18,32 +18,12 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "TAO",
-   "side": "SHORT",
-   "entry": 184.879,
-   "mark": 184.0581,
-   "notional": 23.97,
-   "pnl_usd": 0.1064,
-   "slope": -0.318,
-   "opened_at": "2026-11-30T01:30:13.169657+00:00"
-  },
-  {
-   "coin": "HYPE",
-   "side": "SHORT",
-   "entry": 64.66,
-   "mark": 64.43,
-   "notional": 24.03,
-   "pnl_usd": 0.0855,
-   "slope": -0.446,
-   "opened_at": "2026-11-30T01:35:45.828705+00:00"
-  },
-  {
    "coin": "XRP",
    "side": "SHORT",
    "entry": 0.93234,
-   "mark": 0.93139,
+   "mark": 0.93008,
    "notional": 24.03,
-   "pnl_usd": 0.0245,
+   "pnl_usd": 0.0582,
    "slope": -0.32,
    "opened_at": "2026-11-30T01:35:45.828705+00:00"
   },
@@ -51,9 +31,9 @@
    "coin": "NEAR",
    "side": "SHORT",
    "entry": 2.9449,
-   "mark": 2.9385,
+   "mark": 2.9285,
    "notional": 24.03,
-   "pnl_usd": 0.0522,
+   "pnl_usd": 0.1338,
    "slope": -0.5,
    "opened_at": "2026-11-30T01:35:45.828705+00:00"
   },
@@ -61,9 +41,9 @@
    "coin": "ETH",
    "side": "SHORT",
    "entry": 1645.4,
-   "mark": 1645.84,
+   "mark": 1644.27,
    "notional": 24.06,
-   "pnl_usd": -0.0064,
+   "pnl_usd": 0.0165,
    "slope": -0.446,
    "opened_at": "2026-11-30T01:36:16.105806+00:00"
   },
@@ -71,36 +51,24 @@
    "coin": "LINK",
    "side": "SHORT",
    "entry": 9.06948,
-   "mark": 9.07024,
+   "mark": 9.04418,
    "notional": 24.06,
-   "pnl_usd": -0.002,
+   "pnl_usd": 0.0671,
    "slope": -0.362,
    "opened_at": "2026-11-30T01:36:46.213224+00:00"
+  },
+  {
+   "coin": "ZEC",
+   "side": "SHORT",
+   "entry": 752.33,
+   "mark": 750.87,
+   "notional": 24.15,
+   "pnl_usd": 0.0469,
+   "slope": -0.584,
+   "opened_at": "2026-11-30T01:39:16.764329+00:00"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "HYPEUSD",
-   "side": "LONG",
-   "entry": 65.97,
-   "exit": 66.39,
-   "pnl": 0.1302,
-   "reason": "TP",
-   "slope": 0.167,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T00:11:15.560883+00:00"
-  },
-  {
-   "pair": "TAOUSD",
-   "side": "LONG",
-   "entry": 185.482,
-   "exit": 185.4778,
-   "pnl": -0.0248,
-   "reason": "TIME",
-   "slope": 0.17,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T00:17:17.067384+00:00"
-  },
   {
    "pair": "NEARUSD",
    "side": "LONG",
@@ -518,6 +486,28 @@
    "slope": -0.433,
    "lev": 3.0,
    "closed_at": "2026-11-30T01:36:46.213224+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "side": "SHORT",
+   "entry": 64.66,
+   "exit": 64.16,
+   "pnl": 0.1618,
+   "reason": "TP",
+   "slope": -0.446,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:39:16.764329+00:00"
+  },
+  {
+   "pair": "TAOUSD",
+   "side": "SHORT",
+   "entry": 184.879,
+   "exit": 183.7536,
+   "pnl": 0.1219,
+   "reason": "TP",
+   "slope": -0.318,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:39:46.908712+00:00"
   }
  ]
 }
