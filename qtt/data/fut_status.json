@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T03:46:14.405110+00:00",
+ "updated_at": "2026-11-30T03:48:15.406021+00:00",
  "mode": "scalp-1m",
- "balance": 98.3392,
- "equity": 98.2731,
- "open": 1,
- "closed": 86,
+ "balance": 98.1858,
+ "equity": 98.0012,
+ "open": 3,
+ "closed": 87,
  "wins": 33,
- "winrate": 38.4,
- "realized": -1.6608,
- "fees": 2.0675,
- "profit_factor": 0.67,
+ "winrate": 37.9,
+ "realized": -1.8142,
+ "fees": 2.0911,
+ "profit_factor": 0.65,
  "leverage": 3.0,
  "max_open": 6,
  "tp": 0.6,
@@ -18,28 +18,37 @@
  "interval_min": 1,
  "positions": [
   {
-   "coin": "ZEC",
-   "side": "SHORT",
-   "entry": 768.8,
-   "mark": 770.95,
-   "notional": 23.64,
-   "pnl_usd": -0.0661,
-   "slope": -0.344,
-   "opened_at": "2026-11-30T03:36:09.028276+00:00"
+   "coin": "ETH",
+   "side": "LONG",
+   "entry": 1682.84,
+   "mark": 1675.66,
+   "notional": 23.55,
+   "pnl_usd": -0.1005,
+   "slope": 0.868,
+   "opened_at": "2026-11-30T03:46:44.621569+00:00"
+  },
+  {
+   "coin": "HYPE",
+   "side": "LONG",
+   "entry": 67.61,
+   "mark": 67.56,
+   "notional": 23.55,
+   "pnl_usd": -0.0174,
+   "slope": 0.64,
+   "opened_at": "2026-11-30T03:46:44.621569+00:00"
+  },
+  {
+   "coin": "NEAR",
+   "side": "LONG",
+   "entry": 3.003,
+   "mark": 2.9945,
+   "notional": 23.55,
+   "pnl_usd": -0.0667,
+   "slope": 0.752,
+   "opened_at": "2026-11-30T03:46:44.621569+00:00"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "NEARUSD",
-   "side": "LONG",
-   "entry": 2.9763,
-   "exit": 3.0046,
-   "pnl": 0.2047,
-   "reason": "TP",
-   "slope": 0.462,
-   "lev": 3.0,
-   "closed_at": "2026-11-30T01:16:07.291036+00:00"
-  },
   {
    "pair": "LINKUSD",
    "side": "LONG",
@@ -468,6 +477,17 @@
    "slope": -0.567,
    "lev": 3.0,
    "closed_at": "2026-11-30T03:41:41.716278+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "SHORT",
+   "entry": 768.8,
+   "exit": 773.02,
+   "pnl": -0.1534,
+   "reason": "SL",
+   "slope": -0.344,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T03:46:44.621569+00:00"
   }
  ]
 }
