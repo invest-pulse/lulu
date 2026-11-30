@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-11-30T13:46:18.457821+00:00",
+ "updated_at": "2026-11-30T13:48:19.222804+00:00",
  "mode": "jupiter-multi",
- "balance": 100.0,
- "equity": 100.0,
+ "balance": 109.0384,
+ "equity": 109.0384,
  "open": 2,
- "closed": 0,
- "wins": 0,
- "winrate": 0.0,
- "realized": 0.0,
- "fees": 0.0,
- "profit_factor": 0,
+ "closed": 2,
+ "wins": 2,
+ "winrate": 100.0,
+ "realized": 9.0384,
+ "fees": 0.0912,
+ "profit_factor": 9.04,
  "leverage": 1,
  "max_open": 2,
  "tp": 1.0,
@@ -18,27 +18,54 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "SOL · 5د",
+   "coin": "ETH · 15د",
    "side": "DOWN",
-   "entry": 70.83,
-   "mark": 70.76,
-   "stake": 5.0,
-   "notional": 5.0,
-   "pnl_usd": 0.009,
-   "slope": 2.415,
-   "opened_at": "2026-11-30T13:42:17.531918+00:00"
+   "entry": 1645.29,
+   "mark": 1646.23,
+   "stake": 5.45,
+   "notional": 5.45,
+   "pnl_usd": -0.006,
+   "slope": 1.896,
+   "opened_at": "2026-11-30T13:47:18.535748+00:00"
   },
   {
-   "coin": "ETH · 5د",
+   "coin": "SOL · 15د",
    "side": "DOWN",
-   "entry": 1647.27,
-   "mark": 1645.21,
-   "stake": 5.0,
-   "notional": 5.0,
-   "pnl_usd": 0.011,
-   "slope": 2.287,
-   "opened_at": "2026-11-30T13:42:17.531918+00:00"
+   "entry": 70.8,
+   "mark": 70.82,
+   "stake": 5.45,
+   "notional": 5.45,
+   "pnl_usd": -0.003,
+   "slope": 1.843,
+   "opened_at": "2026-11-30T13:47:18.535748+00:00"
   }
  ],
- "closed_trades": []
+ "closed_trades": [
+  {
+   "pair": "SOLUSD",
+   "coin": "SOL",
+   "h": 5,
+   "side": "DOWN",
+   "entry": 70.83,
+   "exit": 70.8,
+   "pnl": 4.5192,
+   "reason": "WIN",
+   "slope": 2.415,
+   "stake": 5.0,
+   "closed_at": "2026-11-30T13:47:18.535748+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "DOWN",
+   "entry": 1647.27,
+   "exit": 1645.29,
+   "pnl": 4.5192,
+   "reason": "WIN",
+   "slope": 2.287,
+   "stake": 5.0,
+   "closed_at": "2026-11-30T13:47:18.535748+00:00"
+  }
+ ]
 }

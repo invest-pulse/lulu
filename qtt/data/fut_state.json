@@ -1,23 +1,19 @@
 {
  "mode": "multi",
- "balance": 100.0,
- "closed": [],
- "fees": 0.0,
- "open": [
+ "balance": 109.0384,
+ "closed": [
   {
    "pair": "SOLUSD",
    "coin": "SOL",
    "h": 5,
    "side": "DOWN",
    "entry": 70.83,
-   "mark": 70.76,
+   "exit": 70.8,
+   "pnl": 4.5192,
+   "reason": "WIN",
+   "slope": 2.415,
    "stake": 5.0,
-   "score": 2.415,
-   "flip": false,
-   "mode": "book",
-   "opened_at": "2026-11-30T13:42:17.531918+00:00",
-   "expires_at": "2026-11-30T13:47:17.531918+00:00",
-   "pnl_usd": 0.009
+   "closed_at": "2026-11-30T13:47:18.535748+00:00"
   },
   {
    "pair": "ETHUSD",
@@ -25,14 +21,45 @@
    "h": 5,
    "side": "DOWN",
    "entry": 1647.27,
-   "mark": 1645.21,
+   "exit": 1645.29,
+   "pnl": 4.5192,
+   "reason": "WIN",
+   "slope": 2.287,
    "stake": 5.0,
-   "score": 2.287,
+   "closed_at": "2026-11-30T13:47:18.535748+00:00"
+  }
+ ],
+ "fees": 0.0912,
+ "open": [
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 15,
+   "side": "DOWN",
+   "entry": 1645.29,
+   "mark": 1646.23,
+   "stake": 5.45,
+   "score": 1.896,
    "flip": false,
    "mode": "book",
-   "opened_at": "2026-11-30T13:42:17.531918+00:00",
-   "expires_at": "2026-11-30T13:47:17.531918+00:00",
-   "pnl_usd": 0.011
+   "opened_at": "2026-11-30T13:47:18.535748+00:00",
+   "expires_at": "2026-11-30T14:02:18.535748+00:00",
+   "pnl_usd": -0.006
+  },
+  {
+   "pair": "SOLUSD",
+   "coin": "SOL",
+   "h": 15,
+   "side": "DOWN",
+   "entry": 70.8,
+   "mark": 70.82,
+   "stake": 5.45,
+   "score": 1.843,
+   "flip": false,
+   "mode": "book",
+   "opened_at": "2026-11-30T13:47:18.535748+00:00",
+   "expires_at": "2026-11-30T14:02:18.535748+00:00",
+   "pnl_usd": -0.003
   }
  ]
 }
