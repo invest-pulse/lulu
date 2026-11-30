@@ -1,17 +1,7 @@
 {
- "balance": 99.9566,
+ "balance": 100.2887,
  "starting": 100.0,
  "positions": {
-  "NEARUSD": {
-   "side": "LONG",
-   "entry": 2.9763,
-   "notional": 24.06,
-   "margin": 8.02,
-   "opened_at": "2026-11-30T01:08:04.429896+00:00",
-   "mom": 0.462,
-   "mark": 2.9875,
-   "pnl_usd": 0.0905
-  },
   "LINKUSD": {
    "side": "LONG",
    "entry": 9.14013,
@@ -19,8 +9,8 @@
    "margin": 8.01,
    "opened_at": "2026-11-30T01:09:35.018673+00:00",
    "mom": 0.363,
-   "mark": 9.13699,
-   "pnl_usd": -0.0083
+   "mark": 9.17228,
+   "pnl_usd": 0.0845
   },
   "XDGUSD": {
    "side": "LONG",
@@ -29,18 +19,48 @@
    "margin": 8.01,
    "opened_at": "2026-11-30T01:10:05.189792+00:00",
    "mom": 0.417,
-   "mark": 0.0575209,
-   "pnl_usd": -0.0092
+   "mark": 0.0576596,
+   "pnl_usd": 0.0487
   },
-  "ZECUSD": {
+  "HYPEUSD": {
    "side": "LONG",
-   "entry": 774.15,
-   "notional": 24.03,
-   "margin": 8.01,
-   "opened_at": "2026-11-30T01:11:35.623932+00:00",
-   "mom": 0.534,
-   "mark": 777.58,
-   "pnl_usd": 0.1065
+   "entry": 65.78,
+   "notional": 24.06,
+   "margin": 8.02,
+   "opened_at": "2026-11-30T01:15:06.931505+00:00",
+   "mom": 0.443,
+   "mark": 65.98,
+   "pnl_usd": 0.0732
+  },
+  "SOLUSD": {
+   "side": "LONG",
+   "entry": 71.88,
+   "notional": 24.12,
+   "margin": 8.04,
+   "opened_at": "2026-11-30T01:16:07.291036+00:00",
+   "mom": 0.405,
+   "mark": 71.88,
+   "pnl_usd": 0.0
+  },
+  "XRPUSD": {
+   "side": "LONG",
+   "entry": 0.94421,
+   "notional": 24.12,
+   "margin": 8.04,
+   "opened_at": "2026-11-30T01:16:07.291036+00:00",
+   "mom": 0.34,
+   "mark": 0.94421,
+   "pnl_usd": 0.0
+  },
+  "TAOUSD": {
+   "side": "LONG",
+   "entry": 186.8091,
+   "notional": 24.12,
+   "margin": 8.04,
+   "opened_at": "2026-11-30T01:16:07.291036+00:00",
+   "mom": 0.515,
+   "mark": 186.8091,
+   "pnl_usd": 0.0
   }
  },
  "closed": [
@@ -538,17 +558,39 @@
    "slope": -0.22,
    "lev": 3.0,
    "closed_at": "2026-11-30T01:13:06.134370+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 774.15,
+   "exit": 779.03,
+   "pnl": 0.1274,
+   "reason": "TP",
+   "slope": 0.534,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:15:37.112140+00:00"
+  },
+  {
+   "pair": "NEARUSD",
+   "side": "LONG",
+   "entry": 2.9763,
+   "exit": 3.0046,
+   "pnl": 0.2047,
+   "reason": "TP",
+   "slope": 0.462,
+   "lev": 3.0,
+   "closed_at": "2026-11-30T01:16:07.291036+00:00"
   }
  ],
- "fees": 1.0884,
+ "fees": 1.1365,
  "cooldown": {
-  "ZECUSD": 1796000975.018673,
+  "ZECUSD": 1796001337.11214,
   "SOLUSD": 1796000492.411502,
   "HYPEUSD": 1796000733.442368,
   "XBTUSD": 1795998260.086257,
   "ETHUSD": 1796001125.744156,
   "XRPUSD": 1795998952.985615,
-  "NEARUSD": 1796000733.442368,
+  "NEARUSD": 1796001367.291036,
   "TAOUSD": 1796001186.13437,
   "ADAUSD": 1796001005.189792,
   "XDGUSD": 1795999949.042093,
