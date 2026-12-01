@@ -1,17 +1,7 @@
 {
- "balance": 3.2445802155916996,
+ "balance": 3.790929153362006,
  "starting_balance": 21.09,
  "positions": {
-  "XDGUSD": {
-   "side": "LONG",
-   "entry": 0.0589258,
-   "volume": 64.31817642,
-   "notional": 3.79,
-   "opened_at": "2026-11-30T22:54:34.235535+00:00",
-   "slope": 1.08,
-   "mark": 0.060356,
-   "pnl_usd": 0.092
-  },
   "ETHUSD": {
    "side": "LONG",
    "entry": 1665.71,
@@ -19,18 +9,8 @@
    "notional": 4.33,
    "opened_at": "2026-11-30T23:45:01.989635+00:00",
    "slope": 0.55,
-   "mark": 1688.72,
-   "pnl_usd": 0.0598
-  },
-  "ZECUSD": {
-   "side": "LONG",
-   "entry": 836.81,
-   "volume": 0.00555682,
-   "notional": 4.65,
-   "opened_at": "2026-12-01T02:17:15.735935+00:00",
-   "slope": 6.04,
-   "mark": 852.59,
-   "pnl_usd": 0.0877
+   "mark": 1697.46,
+   "pnl_usd": 0.0825
   },
   "SOLUSD": {
    "side": "LONG",
@@ -39,8 +19,8 @@
    "notional": 2.55,
    "opened_at": "2026-12-01T02:17:15.735935+00:00",
    "slope": 1.32,
-   "mark": 73.5,
-   "pnl_usd": 0.021
+   "mark": 73.89,
+   "pnl_usd": 0.0346
   },
   "HYPEUSD": {
    "side": "LONG",
@@ -49,8 +29,28 @@
    "notional": 2.66,
    "opened_at": "2026-12-01T02:18:16.339393+00:00",
    "slope": 2.6,
-   "mark": 69.02,
-   "pnl_usd": 0.0383
+   "mark": 69.31,
+   "pnl_usd": 0.0497
+  },
+  "ZECUSD": {
+   "side": "LONG",
+   "entry": 862.71,
+   "volume": 0.00579569,
+   "notional": 5.0,
+   "opened_at": "2026-12-01T02:50:30.707818+00:00",
+   "slope": 6.98,
+   "mark": 865.12,
+   "pnl_usd": 0.014
+  },
+  "XRPUSD": {
+   "side": "LONG",
+   "entry": 0.95432,
+   "volume": 3.24838629,
+   "notional": 3.1,
+   "opened_at": "2026-12-01T02:50:30.707818+00:00",
+   "slope": 0.93,
+   "mark": 0.95568,
+   "pnl_usd": 0.0044
   }
  },
  "closed": [
@@ -395,8 +395,26 @@
    "pnl": 0.0496,
    "reason": "TIME",
    "closed_at": "2026-12-01T02:18:16.339393+00:00"
+  },
+  {
+   "pair": "XDGUSD",
+   "side": "LONG",
+   "entry": 0.0589258,
+   "exit": 0.060601,
+   "pnl": 0.0976,
+   "reason": "TP",
+   "closed_at": "2026-12-01T02:50:30.707818+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 836.81,
+   "exit": 862.41,
+   "pnl": 0.1298,
+   "reason": "TP",
+   "closed_at": "2026-12-01T02:50:30.707818+00:00"
   }
  ],
- "realized": 0.6201689282855083,
- "fees": 0.9265389097258255
+ "realized": 0.8475753217661786,
+ "fees": 0.9701929173839393
 }
