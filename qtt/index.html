@@ -1865,6 +1865,13 @@ async function loadTradesLog(){
     var d = await freshestJSON('jup_live_trades.json');
     if (!d) return;
     _tlAll = d.trades || [];
+    var _m = document.getElementById('tl_meta');
+    if (_m && d.updated_at) {
+      var _age = Math.max(0, Math.round((Date.now() - Date.parse(d.updated_at)) / 1000));
+      var _ageTxt = _age < 60 ? ('قبل ' + _age + 'ث') : ('قبل ' + Math.round(_age / 60) + 'د');
+      _m.textContent = _tlAll.length + ' صفقة · ' + _ageTxt;
+      _m.style.color = _age < 120 ? '#57f5a1' : '#f0c257';
+    }
     renderTradesLog();
   }catch(e){}
 }
@@ -1888,7 +1895,7 @@ if(_csv) _csv.addEventListener('click', function(){
   a.download = 'kraken-trades-' + new Date().toISOString().slice(0,10) + '.csv';
   a.click(); URL.revokeObjectURL(a.href);
 });
-loadTradesLog(); setInterval(loadTradesLog, 60000);
+loadTradesLog(); setInterval(loadTradesLog, 15000);
 
 /* ===== صحة البوت + الإحصاءات ===== */
 function _ago(iso){
