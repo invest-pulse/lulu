@@ -1,60 +1,21 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 1013.87,
-  "realized_pnl": 19.87,
+  "current_balance": 1018.84,
+  "realized_pnl": 18.84,
   "withdrawn": 0.0,
-  "net_profit": 19.87,
-  "roi_pct": 1.99,
-  "trades_settled": 444,
-  "trades_open": 1,
+  "net_profit": 18.84,
+  "roi_pct": 1.88,
+  "trades_settled": 445,
+  "trades_open": 0,
   "wins": 254,
-  "losses": 190,
+  "losses": 191,
   "take_profit_exits": 254,
-  "stop_loss_exits": 190,
-  "win_rate_pct": 57.21,
-  "total_staked_usd": 2664.0,
-  "avg_pnl_per_trade": 0.0448,
-  "open_positions": [
-    {
-      "market_id": "7490796",
-      "asset": "bnb",
-      "outcome": "UP",
-      "shares": 19.86755,
-      "entry_price": 0.302,
-      "stake_usd": 6.0,
-      "opened_at": "2026-12-01T23:19:33.043042+00:00",
-      "entry_mid": 0.31,
-      "end_time": "2026-12-02T00:00:00+00:00",
-      "settled": false,
-      "won": null,
-      "payout_usd": 0.0,
-      "pnl_usd": 0.0,
-      "resolved_outcome": null,
-      "exit_price": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    }
-  ],
+  "stop_loss_exits": 191,
+  "win_rate_pct": 57.08,
+  "total_staked_usd": 2670.0,
+  "avg_pnl_per_trade": 0.0423,
+  "open_positions": [],
   "recent_settled": [
-    {
-      "market_id": "7490944",
-      "asset": "doge",
-      "outcome": "UP",
-      "shares": 15.706806,
-      "entry_price": 0.382,
-      "stake_usd": 6.0,
-      "opened_at": "2026-12-01T23:18:20.666981+00:00",
-      "entry_mid": 0.395,
-      "end_time": "2026-12-01T23:30:00+00:00",
-      "settled": true,
-      "won": true,
-      "payout_usd": 7.2251,
-      "pnl_usd": 1.2251,
-      "resolved_outcome": "EXIT_TP",
-      "exit_price": 0.46,
-      "close_reason": "TP",
-      "closed_at": "2026-12-01T23:18:33.759398+00:00"
-    },
     {
       "market_id": "7490948",
       "asset": "eth",
@@ -206,6 +167,25 @@
       "exit_price": 0.36,
       "close_reason": "SL",
       "closed_at": "2026-12-01T23:19:33.032709+00:00"
+    },
+    {
+      "market_id": "7490796",
+      "asset": "bnb",
+      "outcome": "UP",
+      "shares": 19.86755,
+      "entry_price": 0.302,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-01T23:19:33.043042+00:00",
+      "entry_mid": 0.31,
+      "end_time": "2026-12-02T00:00:00+00:00",
+      "settled": true,
+      "won": false,
+      "payout_usd": 4.9669,
+      "pnl_usd": -1.0331,
+      "resolved_outcome": "EXIT_SL",
+      "exit_price": 0.25,
+      "close_reason": "SL",
+      "closed_at": "2026-12-01T23:21:59.853880+00:00"
     },
     {
       "market_id": "7490946",
@@ -417,5 +397,5 @@
       "closed_at": "2026-12-01T23:20:23.688279+00:00"
     }
   ],
-  "updated_at": "2026-12-01T23:20:42.842865+00:00"
+  "updated_at": "2026-12-01T23:21:59.868106+00:00"
 }
