@@ -1922,12 +1922,146 @@ function drawCurve(canvasId, pts, rgb){
   var t0=(pts[0].t||'').slice(11,16), t1=(pts[pts.length-1].t||'').slice(11,16);
   ctx.fillText(t0 + '→' + t1, W-78, H-4);
 }
+
+// ===== مخطط حقوق جوبتر التفاعلي (مؤشر + علامات صفقات) =====
+var _jupPts = [], _jupTrd = [], _jupHi = -1;
+
+function _jupX(i, W, padL, padR){ return padL + (i / Math.max(1, _jupPts.length - 1)) * (W - padL - padR); }
+
+function drawJupEquity(){
+  var ch = _curveCharts['jupEq'] || (_curveCharts['jupEq'] = setupCanvas('jupEq'));
+  if (!ch || _jupPts.length < 2) return;
+  var ctx = ch.ctx, W = ch.w, H = ch.h, padL = 8, padR = 8, padT = 16, padB = 14;
+  var vals = _jupPts.map(function(p){ return Number(p.v); });
+  var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+  if (hi - lo < 0.01) { hi += 0.5; lo -= 0.5; }
+  var span = hi - lo, lo2 = lo - span*0.12, hi2 = hi + span*0.12;
+  function X(i){ return _jupX(i, W, padL, padR); }
+  function Y(v){ return padT + (1 - (v - lo2) / (hi2 - lo2)) * (H - padT - padB); }
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(56,225,255,.08)'; ctx.lineWidth = 1;
+  for (var gy = 0; gy <= 3; gy++){
+    var yy = padT + gy * (H - padT - padB) / 3;
+    ctx.beginPath(); ctx.moveTo(0, yy); ctx.lineTo(W, yy); ctx.stroke();
+  }
+
+  // منطقة متدرجة
+  var g = ctx.createLinearGradient(0, padT, 0, H);
+  g.addColorStop(0, 'rgba(56,225,255,.28)');
+  g.addColorStop(1, 'rgba(56,225,255,0)');
+  ctx.beginPath(); ctx.moveTo(X(0), Y(vals[0]));
+  for (var i = 1; i < vals.length; i++) ctx.lineTo(X(i), Y(vals[i]));
+  ctx.lineTo(X(vals.length-1), H - padB); ctx.lineTo(X(0), H - padB); ctx.closePath();
+  ctx.fillStyle = g; ctx.fill();
+
+  // الخط
+  var up = vals[vals.length-1] >= vals[0];
+  ctx.beginPath(); ctx.moveTo(X(0), Y(vals[0]));
+  for (var j = 1; j < vals.length; j++) ctx.lineTo(X(j), Y(vals[j]));
+  ctx.strokeStyle = up ? '#57f5a1' : '#ff5d6c'; ctx.lineWidth = 1.8;
+  ctx.shadowColor = up ? 'rgba(87,245,161,.6)' : 'rgba(255,93,108,.6)'; ctx.shadowBlur = 8;
+  ctx.stroke(); ctx.shadowBlur = 0;
+
+  // علامات الصفقات (كسب/خسارة)
+  _jupMarks = [];
+  _jupTrd.forEach(function(t){
+    var tt = Date.parse(t.closed_at);
+    if (!isFinite(tt)) return;
+    var bi = 0, bd = Infinity;
+    _jupPts.forEach(function(p, k){
+      var d2 = Math.abs(Date.parse(p.t) - tt);
+      if (d2 < bd) { bd = d2; bi = k; }
+    });
+    _jupMarks.push({ i: bi, t: t });
+  });
+  _jupMarks.forEach(function(m){
+    var win = m.t.reason === 'WIN';
+    ctx.beginPath(); ctx.arc(X(m.i), Y(Number(_jupPts[m.i].v)), 3.4, 0, Math.PI * 2);
+    ctx.fillStyle = win ? '#00ff88' : '#ff4d5e';
+    ctx.strokeStyle = 'rgba(10,8,14,.9)'; ctx.lineWidth = 1.4;
+    ctx.fill(); ctx.stroke();
+  });
+
+  // المؤشر
+  if (_jupHi >= 0 && _jupHi < _jupPts.length){
+    var hx = X(_jupHi), hv = Number(_jupPts[_jupHi].v), hy = Y(hv);
+    ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, H - padB);
+    ctx.strokeStyle = 'rgba(240,194,87,.55)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.beginPath(); ctx.arc(hx, hy, 4.2, 0, Math.PI * 2);
+    ctx.fillStyle = '#f0c257'; ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
+  }
+}
+
+function _jupTooltip(i, ch){
+  var el = document.getElementById('jupTip');
+  if (!el){
+    el = document.createElement('div'); el.id = 'jupTip';
+    el.style.cssText = 'position:absolute;z-index:5;pointer-events:none;background:rgba(22,15,29,.96);' +
+      'border:1px solid rgba(240,194,87,.45);border-radius:8px;padding:5px 8px;font-size:.66rem;' +
+      'color:#f7e7c2;direction:rtl;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.55)';
+    ch.parentNode.appendChild(el);
+  }
+  var p = _jupPts[i];
+  var mk = _jupMarks.filter(function(m){ return m.i === i; })[0];
+  var when = new Date(p.t);
+  var hh = String(when.getHours()).padStart(2,'0'), mm = String(when.getMinutes()).padStart(2,'0');
+  var txt = '<b style="color:#38e1ff">$' + Number(p.v).toFixed(2) + '</b> · ' + hh + ':' + mm;
+  if (mk){
+    var w = mk.t.reason === 'WIN';
+    txt += '<br><b style="color:' + (w ? '#57f5a1' : '#ff5d6c') + '">' +
+      (w ? 'كسب' : 'خسارة') + ' ' + (mk.t.pnl >= 0 ? '+' : '') + Number(mk.t.pnl).toFixed(2) + '$ · ' + mk.t.pair + '</b>';
+  }
+  el.innerHTML = txt;
+  el.style.display = 'block';
+  var x = _jupX(i, ch.w, 8, 8);
+  el.style.left = Math.max(4, Math.min(x - 40, ch.w - 130)) + 'px';
+  el.style.top = '2px';
+}
+
+function _jupBind(){
+  var ch = _curveCharts['jupEq'] || (_curveCharts['jupEq'] = setupCanvas('jupEq'));
+  var c = document.getElementById('jupEq');
+  if (!c || c._bound) return;
+  c._bound = 1;
+  c.style.cursor = 'crosshair';
+  c.addEventListener('pointermove', function(e){
+    if (_jupPts.length < 2) return;
+    var r = c.getBoundingClientRect();
+    var x = e.clientX - r.left;
+    var idx = Math.round((x - 8) / Math.max(1, (r.width - 16)) * (_jupPts.length - 1));
+    idx = Math.max(0, Math.min(_jupPts.length - 1, idx));
+    if (idx === _jupHi) return;
+    _jupHi = idx; drawJupEquity(); _jupTooltip(idx, ch);
+  });
+  c.addEventListener('pointerleave', function(){
+    _jupHi = -1; drawJupEquity();
+    var el = document.getElementById('jupTip'); if (el) el.style.display = 'none';
+  });
+  c.addEventListener('click', function(e){
+    var r = c.getBoundingClientRect();
+    var x = e.clientX - r.left;
+    var idx = Math.round((x - 8) / Math.max(1, (r.width - 16)) * (_jupPts.length - 1));
+    idx = Math.max(0, Math.min(_jupPts.length - 1, idx));
+    _jupHi = idx; drawJupEquity(); _jupTooltip(idx, ch);
+  });
+}
+
 async function loadJupEquity(){
   try{
     var r = await fetch(DATA_BASE + 'data/jup_live_equity.json?t=' + Date.now(), {cache:'no-store'});
-    if(!r.ok) return;
+    if (!r.ok) return;
     var d = await r.json();
-    if(Array.isArray(d) && d.length > 1) drawCurve('jupEq', d, '56,225,255');
+    if (!Array.isArray(d) || d.length < 2) return;
+    _jupPts = d;
+    try{
+      var r2 = await fetch(DATA_BASE + 'data/jup_live_trades.json?t=' + Date.now(), {cache:'no-store'});
+      if (r2.ok){ var tj = await r2.json(); _jupTrd = tj.trades || []; }
+    }catch(_e){}
+    _jupBind();
+    drawJupEquity();
+    if (_jupHi >= 0) _jupTooltip(Math.min(_jupHi, _jupPts.length - 1), _curveCharts['jupEq']);
   }catch(e){}
 }
 loadJupEquity();
