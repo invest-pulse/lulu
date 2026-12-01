@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-01T02:15:14.939857+00:00",
+ "updated_at": "2026-12-01T02:17:16.004809+00:00",
  "mode": "dry",
- "balance": 5.28,
- "equity": 21.29,
- "realized": 0.52,
- "open": 4,
- "closed": 36,
- "winrate": 50.0,
- "fee_total": 0.88,
- "cycles": 72,
+ "balance": 3.11,
+ "equity": 21.32,
+ "realized": 0.57,
+ "open": 5,
+ "closed": 37,
+ "winrate": 51.4,
+ "fee_total": 0.912,
+ "cycles": 75,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "ZECUSD",
-   "pair": "ZECUSD",
-   "side": "LONG",
-   "entry": 825.75,
-   "mark": 830.87,
-   "notional": 5.0,
-   "pnl_usd": 0.031,
-   "opened_at": "2026-11-30T22:17:14.825064+00:00"
-  },
-  {
    "coin": "HYPEUSD",
    "pair": "HYPEUSD",
    "side": "LONG",
    "entry": 66.66,
-   "mark": 67.87,
+   "mark": 67.97,
    "notional": 2.75,
-   "pnl_usd": 0.0499,
+   "pnl_usd": 0.054,
    "opened_at": "2026-11-30T22:18:15.454042+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "XDGUSD",
    "side": "LONG",
    "entry": 0.0589258,
-   "mark": 0.0596618,
+   "mark": 0.0598293,
    "notional": 3.79,
-   "pnl_usd": 0.0473,
+   "pnl_usd": 0.0581,
    "opened_at": "2026-11-30T22:54:34.235535+00:00"
   },
   {
@@ -54,23 +44,33 @@
    "pair": "ETHUSD",
    "side": "LONG",
    "entry": 1665.71,
-   "mark": 1670.21,
+   "mark": 1675.35,
    "notional": 4.33,
-   "pnl_usd": 0.0117,
+   "pnl_usd": 0.0251,
    "opened_at": "2026-11-30T23:45:01.989635+00:00"
+  },
+  {
+   "coin": "ZECUSD",
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 836.81,
+   "mark": null,
+   "notional": 4.65,
+   "pnl_usd": null,
+   "opened_at": "2026-12-01T02:17:15.735935+00:00"
+  },
+  {
+   "coin": "SOLUSD",
+   "pair": "SOLUSD",
+   "side": "LONG",
+   "entry": 72.9,
+   "mark": null,
+   "notional": 2.55,
+   "pnl_usd": null,
+   "opened_at": "2026-12-01T02:17:15.735935+00:00"
   }
  ],
  "recent_closed": [
-  {
-   "coin": "XDGUSD",
-   "pair": "XDGUSD",
-   "side": "LONG",
-   "entry": 0.0583481,
-   "exit": 0.0576536,
-   "pnl_usd": -0.0573,
-   "close_reason": "TIME",
-   "closed_at": "2026-11-30T14:52:51.181249+00:00"
-  },
   {
    "coin": "ZECUSD",
    "pair": "ZECUSD",
@@ -180,6 +180,16 @@
    "pnl_usd": 0.1189,
    "close_reason": "TP",
    "closed_at": "2026-11-30T23:45:01.989635+00:00"
+  },
+  {
+   "coin": "ZECUSD",
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 825.75,
+   "exit": 836.81,
+   "pnl_usd": 0.0538,
+   "close_reason": "TIME",
+   "closed_at": "2026-12-01T02:17:15.735935+00:00"
   }
  ]
 }
