@@ -1,93 +1,46 @@
 {
- "updated_at": "2026-12-01T03:25:30.954334+00:00",
+ "updated_at": "2026-12-01T03:27:31.046651+00:00",
  "mode": "jupiter-multi",
- "balance": 3176.9359,
- "equity": 3176.9359,
- "open": 0,
+ "balance": 3176.0976,
+ "equity": 3176.0976,
+ "open": 2,
  "closed": 2000,
- "wins": 1216,
- "winrate": 60.8,
- "realized": 3076.9359,
+ "wins": 1214,
+ "winrate": 60.7,
+ "realized": 3076.0976,
  "fees": 0.0912,
- "profit_factor": 2.01,
+ "profit_factor": 2.0,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
+ "positions": [
+  {
+   "coin": "SOL · 5د",
+   "side": "UP",
+   "entry": 73.7,
+   "mark": 73.7,
+   "stake": 15.0,
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T03:27:18.717623+00:00"
+  },
+  {
+   "coin": "XRP · 5د",
+   "side": "UP",
+   "entry": 0.95389,
+   "mark": 0.95389,
+   "stake": 15.0,
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T03:27:22.911271+00:00"
+  }
+ ],
  "closed_trades": [
-  {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 5,
-   "side": "UP",
-   "entry": 1688.04,
-   "exit": 0.0,
-   "pnl": 0.0,
-   "reason": "MATCH",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T03:02:08.182579+00:00",
-   "pm_id": "7468023"
-  },
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 5,
-   "side": "DOWN",
-   "entry": 73.66,
-   "exit": 0.4,
-   "pnl": 4.2307,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T03:02:57.173300+00:00",
-   "pm_id": "7467994"
-  },
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 5,
-   "side": "DOWN",
-   "entry": 73.66,
-   "exit": 0.4,
-   "pnl": 4.2307,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T03:03:05.343643+00:00",
-   "pm_id": "7467994"
-  },
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 5,
-   "side": "DOWN",
-   "entry": 73.66,
-   "exit": 0.4,
-   "pnl": 4.2307,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T03:03:11.417215+00:00",
-   "pm_id": "7467994"
-  },
-  {
-   "pair": "XDGUSD",
-   "coin": "XDG",
-   "h": 5,
-   "side": "UP",
-   "entry": 0.0604032,
-   "exit": 0.4,
-   "pnl": 3.6335,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T03:05:09.259806+00:00",
-   "pm_id": "7468011"
-  },
   {
    "pair": "XRPUSD",
    "coin": "XRP",
@@ -577,6 +530,76 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T03:16:33.896599+00:00",
    "pm_id": "7468085"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 5,
+   "side": "UP",
+   "entry": 68.77,
+   "exit": 0.39,
+   "pnl": -2.863,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T03:27:08.361912+00:00",
+   "pm_id": "7468167"
+  },
+  {
+   "pair": "XDGUSD",
+   "coin": "XDG",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.0601322,
+   "exit": 0.31,
+   "pnl": -3.981,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T03:27:12.526877+00:00",
+   "pm_id": "7468168"
+  },
+  {
+   "pair": "XRPUSD",
+   "coin": "XRP",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.95502,
+   "exit": 0.48,
+   "pnl": 2.0615,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T03:27:18.717623+00:00",
+   "pm_id": "7468078"
+  },
+  {
+   "pair": "XDGUSD",
+   "coin": "XDG",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.0601322,
+   "exit": 0.44,
+   "pnl": 2.2775,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T03:27:22.911271+00:00",
+   "pm_id": "7468087"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 1696.94,
+   "exit": 0.48,
+   "pnl": 1.6667,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T03:27:22.911271+00:00",
+   "pm_id": "7468208"
   }
  ],
  "by_h": {
@@ -587,8 +610,8 @@
   },
   "5m": {
    "n": 2000,
-   "wr": 60.8,
-   "pnl": 1593.25
+   "wr": 60.7,
+   "pnl": 1579.29
   },
   "15m": {
    "n": 0,
@@ -596,7 +619,7 @@
    "pnl": 0
   }
  },
- "day_pnl": 3078.4375,
+ "day_pnl": 3077.5992,
  "halted": false,
  "daily_loss_limit": 30.0
 }
