@@ -1,17 +1,7 @@
 {
- "balance": 4.055025201921601,
+ "balance": 4.045856297806801,
  "starting_balance": 21.09,
  "positions": {
-  "XBTUSD": {
-   "side": "LONG",
-   "entry": 61252.7,
-   "volume": 5.469e-05,
-   "notional": 3.35,
-   "opened_at": "2026-12-01T11:29:45.046047+00:00",
-   "slope": 1.84,
-   "mark": 60865.3,
-   "pnl_usd": -0.0212
-  },
   "ETHUSD": {
    "side": "LONG",
    "entry": 1709.93,
@@ -19,8 +9,8 @@
    "notional": 3.53,
    "opened_at": "2026-12-01T11:46:53.645889+00:00",
    "slope": 1.85,
-   "mark": 1695.92,
-   "pnl_usd": -0.0289
+   "mark": 1696.53,
+   "pnl_usd": -0.0277
   },
   "ZECUSD": {
    "side": "LONG",
@@ -29,8 +19,8 @@
    "notional": 3.54,
    "opened_at": "2026-12-01T14:18:32.308985+00:00",
    "slope": 2.94,
-   "mark": 843.14,
-   "pnl_usd": 0.0166
+   "mark": 841.77,
+   "pnl_usd": 0.0108
   },
   "SOLUSD": {
    "side": "LONG",
@@ -39,8 +29,8 @@
    "notional": 3.45,
    "opened_at": "2026-12-01T14:19:33.179364+00:00",
    "slope": 0.95,
-   "mark": 73.13,
-   "pnl_usd": 0.0071
+   "mark": 73.15,
+   "pnl_usd": 0.008
   },
   "HYPEUSD": {
    "side": "LONG",
@@ -49,8 +39,16 @@
    "notional": 3.32,
    "opened_at": "2026-12-01T15:14:06.796349+00:00",
    "slope": 2.45,
-   "mark": 69.46,
-   "pnl_usd": 0.0134
+   "mark": 69.41,
+   "pnl_usd": 0.011
+  },
+  "XBTUSD": {
+   "side": "LONG",
+   "entry": 60837.5,
+   "volume": 5.457e-05,
+   "notional": 3.32,
+   "opened_at": "2026-12-01T15:30:17.324250+00:00",
+   "slope": 0.88
   }
  },
  "closed": [
@@ -557,8 +555,17 @@
    "pnl": -0.0705,
    "reason": "SL",
    "closed_at": "2026-12-01T15:14:06.796349+00:00"
+  },
+  {
+   "pair": "XBTUSD",
+   "side": "LONG",
+   "entry": 61252.7,
+   "exit": 60854.2,
+   "pnl": -0.0304,
+   "reason": "TIME",
+   "closed_at": "2026-12-01T15:30:17.324250+00:00"
   }
  ],
- "realized": 0.8063367221529723,
- "fees": 1.2605986219420457
+ "realized": 0.7758896550381722,
+ "fees": 1.2778837240568457
 }
