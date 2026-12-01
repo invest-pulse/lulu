@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-01T04:23:30.861952+00:00",
+ "updated_at": "2026-12-01T04:25:30.502386+00:00",
  "mode": "jupiter-multi",
- "balance": 3385.4475,
- "equity": 3385.4475,
- "open": 0,
+ "balance": 3387.1142,
+ "equity": 3387.1142,
+ "open": 1,
  "closed": 2000,
- "wins": 1246,
- "winrate": 62.3,
- "realized": 3285.4475,
+ "wins": 1247,
+ "winrate": 62.4,
+ "realized": 3287.1142,
  "fees": 0.0912,
  "profit_factor": 2.07,
  "leverage": 1,
@@ -16,22 +16,20 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
- "closed_trades": [
+ "positions": [
   {
-   "pair": "XDGUSD",
-   "coin": "XDG",
-   "h": 5,
+   "coin": "HYPE · 5د",
    "side": "UP",
-   "entry": 0.0602907,
-   "exit": 0.36,
-   "pnl": 4.149,
-   "reason": "TP",
-   "slope": 0.3,
+   "entry": 69.01,
+   "mark": 69.01,
    "stake": 15.0,
-   "closed_at": "2026-12-01T04:12:20.333816+00:00",
-   "pm_id": "7468433"
-  },
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T04:25:26.428346+00:00"
+  }
+ ],
+ "closed_trades": [
   {
    "pair": "XBTUSD",
    "coin": "XBT",
@@ -577,6 +575,20 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T04:22:01.767393+00:00",
    "pm_id": "7468618"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 5,
+   "side": "UP",
+   "entry": 68.94,
+   "exit": 0.48,
+   "pnl": 1.6667,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T04:24:55.980649+00:00",
+   "pm_id": "7468618"
   }
  ],
  "by_h": {
@@ -587,8 +599,8 @@
   },
   "5m": {
    "n": 2000,
-   "wr": 62.3,
-   "pnl": 1656.35
+   "wr": 62.4,
+   "pnl": 1659.14
   },
   "15m": {
    "n": 0,
@@ -596,7 +608,7 @@
    "pnl": 0
   }
  },
- "day_pnl": 3286.9491,
+ "day_pnl": 3288.6158,
  "halted": false,
  "daily_loss_limit": 30.0
 }
