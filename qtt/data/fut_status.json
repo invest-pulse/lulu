@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-12-01T15:03:30.481581+00:00",
+ "updated_at": "2026-12-01T15:05:29.491750+00:00",
  "mode": "jupiter-multi",
- "balance": 5166.3766,
- "equity": 5166.3766,
+ "balance": 5151.3766,
+ "equity": 5151.3766,
  "open": 2,
  "closed": 2000,
- "wins": 1417,
- "winrate": 70.9,
- "realized": 5066.3766,
+ "wins": 1416,
+ "winrate": 70.8,
+ "realized": 5051.3766,
  "fees": 0.0912,
- "profit_factor": 2.14,
+ "profit_factor": 2.12,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
@@ -17,17 +17,6 @@
  "stake_pct": 0.05,
  "price_cents": 0.52,
  "positions": [
-  {
-   "coin": "DOGE · 5د",
-   "side": "UP",
-   "entry": 0.38,
-   "mark": 0.38,
-   "stake": 15.0,
-   "notional": 15.0,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-01T15:00:01.816920+00:00"
-  },
   {
    "coin": "BTC · 14د",
    "side": "DOWN",
@@ -38,23 +27,20 @@
    "pnl_usd": 0.0,
    "slope": 0.3,
    "opened_at": "2026-12-01T15:00:42.227679+00:00"
+  },
+  {
+   "coin": "XRP · 10د",
+   "side": "UP",
+   "entry": 0.24,
+   "mark": 0.24,
+   "stake": 15.0,
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T15:05:03.721407+00:00"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "XBTUSD",
-   "coin": "XBT",
-   "h": 5,
-   "side": "UP",
-   "entry": 60611.9,
-   "exit": 0.46,
-   "pnl": 1.3508,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T13:56:39.014447+00:00",
-   "pm_id": "7475880"
-  },
   {
    "pair": "ZECUSD",
    "coin": "ZEC",
@@ -588,6 +574,20 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T15:00:01.816920+00:00",
    "pm_id": "7476226"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.38,
+   "exit": 0.0589499,
+   "pnl": -15.0,
+   "reason": "DOWN",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T15:05:03.721407+00:00",
+   "pm_id": "7476370"
   }
  ],
  "by_h": {
@@ -598,8 +598,8 @@
   },
   "5m": {
    "n": 1983,
-   "wr": 70.9,
-   "pnl": 1705.41
+   "wr": 70.8,
+   "pnl": 1688.74
   },
   "15m": {
    "n": 1,
@@ -607,7 +607,7 @@
    "pnl": -15.0
   }
  },
- "day_pnl": 24.2031,
+ "day_pnl": 9.2031,
  "halted": false,
  "daily_loss_limit": 30.0
 }
