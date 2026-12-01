@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-12-01T14:49:31.169302+00:00",
+ "updated_at": "2026-12-01T14:51:30.911768+00:00",
  "mode": "jupiter-multi",
- "balance": 5167.2936,
- "equity": 5167.2936,
+ "balance": 5163.1557,
+ "equity": 5163.1557,
  "open": 2,
  "closed": 2000,
- "wins": 1420,
+ "wins": 1419,
  "winrate": 71.0,
- "realized": 5067.2936,
+ "realized": 5063.1557,
  "fees": 0.0912,
- "profit_factor": 2.18,
+ "profit_factor": 2.16,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
@@ -18,57 +18,29 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "DOGE · 5د",
+   "coin": "ETH · 5د",
    "side": "UP",
-   "entry": 0.58,
-   "mark": 0.58,
+   "entry": 0.52,
+   "mark": 0.52,
    "stake": 15.0,
    "notional": 15.0,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-01T14:45:01.478271+00:00"
+   "opened_at": "2026-12-01T14:50:00.501034+00:00"
   },
   {
-   "coin": "ADA · 5د",
+   "coin": "DOGE · 5د",
    "side": "DOWN",
-   "entry": 0.45,
-   "mark": 0.45,
+   "entry": 0.46,
+   "mark": 0.46,
    "stake": 15.0,
    "notional": 15.0,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-01T14:45:23.373831+00:00"
+   "opened_at": "2026-12-01T14:50:00.501034+00:00"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "HYPEUSD",
-   "coin": "HYPE",
-   "h": 5,
-   "side": "UP",
-   "entry": 69.34,
-   "exit": 0.61,
-   "pnl": 4.3855,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T13:55:30.458138+00:00",
-   "pm_id": "7475804"
-  },
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 5,
-   "side": "UP",
-   "entry": 73.17,
-   "exit": 0.36,
-   "pnl": -2.7828,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T13:55:59.508028+00:00",
-   "pm_id": "7475795"
-  },
   {
    "pair": "XRPUSD",
    "coin": "XRP",
@@ -588,6 +560,34 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T14:45:01.478271+00:00",
    "pm_id": "7476145"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.58,
+   "exit": 0.059271,
+   "pnl": 10.8621,
+   "reason": "UP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T14:50:00.501034+00:00",
+   "pm_id": "7476182"
+  },
+  {
+   "pair": "ADAUSD",
+   "coin": "ADA",
+   "h": 5,
+   "side": "DOWN",
+   "entry": 0.45,
+   "exit": 0.151182,
+   "pnl": -15.0,
+   "reason": "DOWN",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T14:50:00.501034+00:00",
+   "pm_id": "7476202"
   }
  ],
  "by_h": {
@@ -599,7 +599,7 @@
   "5m": {
    "n": 1984,
    "wr": 71.0,
-   "pnl": 1736.64
+   "pnl": 1726.49
   },
   "15m": {
    "n": 1,
@@ -607,7 +607,7 @@
    "pnl": -15.0
   }
  },
- "day_pnl": 25.1201,
+ "day_pnl": 20.9822,
  "halted": false,
  "daily_loss_limit": 30.0
 }
