@@ -902,6 +902,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 <script>
 /* مصدر البيانات: محلياً من نفس المجلد، وعلى الإنترنت من فرع data عبر raw.githubusercontent
    (تحديث كل دقيقة بدون انتظار بناء GitHub Pages) */
+var LIVE_BASE = '';
 var DATA_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:')
   ? ''
   : 'https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/';
@@ -1708,7 +1709,7 @@ async function updateOrbits() {
     // عُقد الثقب الأول = صفقات جوبتر الحيّة المفتوحة فقط (لا إشارات ولا أسعار)
     var lv = {};
     try {
-      lv = await (await fetch(DATA_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      lv = await (await fetch(LIVE_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' })).json();
     } catch (e) { lv = {}; }
     var items = ((lv && lv.open_positions) || []).map(function (p) {
       return {
@@ -1755,7 +1756,7 @@ async function loadFutHub(){
       el.style.color = pnl >= 0 ? '#39f5a1' : '#ff5d6c';
     }
     try{
-      var L = await (await fetch(DATA_BASE + 'data/jup_live_status.json?t='+Date.now(),{cache:'no-store'})).json();
+      var L = await (await fetch(LIVE_BASE + 'data/jup_live_status.json?t='+Date.now(),{cache:'no-store'})).json();
       var lv = document.getElementById('futLive');
       if(lv){
         var rp = Number(L.realized_usd||0);
@@ -1861,7 +1862,7 @@ function renderTradesLog(){
 }
 async function loadTradesLog(){
   try{
-    var d = await (await fetch(DATA_BASE + 'data/jup_live_trades.json?t='+Date.now(),{cache:'no-store'})).json();
+    var d = await (await fetch(LIVE_BASE + 'data/jup_live_trades.json?t='+Date.now(),{cache:'no-store'})).json();
     _tlAll = d.trades || [];
     renderTradesLog();
   }catch(e){}
@@ -2151,13 +2152,13 @@ function _jupBind(){
 
 async function loadJupEquity(){
   try{
-    var r = await fetch(DATA_BASE + 'data/jup_live_equity.json?t=' + Date.now(), {cache:'no-store'});
+    var r = await fetch(LIVE_BASE + 'data/jup_live_equity.json?t=' + Date.now(), {cache:'no-store'});
     if (!r.ok) return;
     var d = await r.json();
     if (!Array.isArray(d) || d.length < 2) return;
     _jupPts = d;
     try{
-      var r2 = await fetch(DATA_BASE + 'data/jup_live_trades.json?t=' + Date.now(), {cache:'no-store'});
+      var r2 = await fetch(LIVE_BASE + 'data/jup_live_trades.json?t=' + Date.now(), {cache:'no-store'});
       if (r2.ok){ var tj = await r2.json(); _jupTrd = tj.trades || []; }
     }catch(_e){}
     _jupBind();
@@ -2170,7 +2171,7 @@ setInterval(loadJupEquity, 60000);
 
 async function loadKrakenEquity(){
   try{
-    var r = await fetch(DATA_BASE + 'data/jup_live_equity.json?t=' + Date.now(), {cache:'no-store'});
+    var r = await fetch(LIVE_BASE + 'data/jup_live_equity.json?t=' + Date.now(), {cache:'no-store'});
     if(!r.ok) return;
     var d = await r.json();
     if(Array.isArray(d) && d.length > 1) drawCurve('krakenEq', d, '56,225,255');
@@ -2183,7 +2184,7 @@ window.addEventListener('resize', function(){ loadKrakenEquity(); });
 /* ============ Kraken block on the main page ============ */
 async function loadHL() {
   try {
-    var res = await fetch(DATA_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' });
+    var res = await fetch(LIVE_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     var d = await res.json();
     window.hlState = d;
@@ -2247,7 +2248,7 @@ async function loadHL() {
     }).join('') : '<tr><td colspan="4" style="color:#8b8ba7">لا صفقات</td></tr>';
 
     try {
-      var s = await (await fetch(DATA_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' })).json();
+      var s = await (await fetch(LIVE_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' })).json();
       window.hlOpenCount = Number(s.open || 0);
       /* البطاقة العلوية = كراكن فقط */
       var cs = s.candidates || [];
@@ -2666,7 +2667,7 @@ async function loadMonitor(){
   var hl = await getJSON(DATA_BASE + 'data/hl_results.json');
   var hs = await getJSON(DATA_BASE + 'data/hl_state.json');
   var status = await getJSON(DATA_BASE + 'data/status.json');
-  var hls = await getJSON(DATA_BASE + 'data/live_view.json');
+  var hls = await getJSON(LIVE_BASE + 'data/live_view.json');
   var state = await getJSON('/api/state');
   var learn = await getJSON(DATA_BASE + 'data/hl_learning.json');
 
