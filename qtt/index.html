@@ -1440,9 +1440,7 @@ function renderSideThreads(items, ghostMode, hub) {
       cdp.setAttribute('data-dl', String(_dl));
       cdp.setAttribute('data-total', String(_total));
       cdp.style.cssText = 'position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);' +
-        'background:rgba(18,12,24,.94);border:1px solid rgba(240,194,87,.55);border-radius:7px;' +
-        'padding:2px 7px;font-size:.6rem;font-weight:800;color:#ffe6a6;white-space:nowrap;' +
-        'box-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none';
+        'white-space:nowrap;pointer-events:none';
       cdp.textContent = Math.floor((_dl - Math.floor(Date.now() / 1000)) / 60) + ':' +
         String((_dl - Math.floor(Date.now() / 1000)) % 60).padStart(2, '0');
       node.appendChild(cdp);
