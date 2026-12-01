@@ -1744,9 +1744,14 @@ async function loadFutHub(){
   try{
     var d = await (await fetch(DATA_BASE + 'data/fut_status.json?t='+Date.now(),{cache:'no-store'})).json();
     var items = (d.positions || []).map(function(p){
+      var ct = p.expires_at || p.end_time || null;
+      var dl = ct ? Math.floor(Date.parse(ct) / 1000) : 0;
       return {label: p.coin, coin: p.coin, side: p.side,
+              up: String(p.side).toUpperCase() === 'UP',
+              price: Number(p.entry || 0),
               state: (Number(p.pnl_usd||0) >= 0 ? 'up' : 'down'),
-              px: Number(p.entry||0), pnl: Number(p.pnl_usd||0)};
+              px: Number(p.entry||0), pnl: Number(p.pnl_usd||0),
+              pos: dl ? {close_time: dl} : null};
     });
     renderSideThreads(items, false, 'C');
     var el = document.getElementById('futPnl');
