@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-01T15:12:05.874001+00:00",
+ "updated_at": "2026-12-01T15:16:08.252261+00:00",
  "mode": "dry",
- "balance": 4.09,
- "equity": 21.25,
- "realized": 0.88,
+ "balance": 4.06,
+ "equity": 21.17,
+ "realized": 0.81,
  "open": 5,
- "closed": 55,
- "winrate": 54.5,
- "fee_total": 1.243,
- "cycles": 111,
+ "closed": 56,
+ "winrate": 53.6,
+ "fee_total": 1.261,
+ "cycles": 113,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -24,9 +24,9 @@
    "pair": "XBTUSD",
    "side": "LONG",
    "entry": 61252.7,
-   "mark": 60768.6,
+   "mark": 60561.5,
    "notional": 3.35,
-   "pnl_usd": -0.0265,
+   "pnl_usd": -0.0378,
    "opened_at": "2026-12-01T11:29:45.046047+00:00"
   },
   {
@@ -34,9 +34,9 @@
    "pair": "ETHUSD",
    "side": "LONG",
    "entry": 1709.93,
-   "mark": 1697.46,
+   "mark": 1693.51,
    "notional": 3.53,
-   "pnl_usd": -0.0257,
+   "pnl_usd": -0.0339,
    "opened_at": "2026-12-01T11:46:53.645889+00:00"
   },
   {
@@ -44,9 +44,9 @@
    "pair": "ZECUSD",
    "side": "LONG",
    "entry": 839.2,
-   "mark": 843.53,
+   "mark": 840.79,
    "notional": 3.54,
-   "pnl_usd": 0.0183,
+   "pnl_usd": 0.0067,
    "opened_at": "2026-12-01T14:18:32.308985+00:00"
   },
   {
@@ -54,33 +54,23 @@
    "pair": "SOLUSD",
    "side": "LONG",
    "entry": 72.98,
-   "mark": 73.18,
+   "mark": 72.94,
    "notional": 3.45,
-   "pnl_usd": 0.0095,
+   "pnl_usd": -0.0019,
    "opened_at": "2026-12-01T14:19:33.179364+00:00"
   },
   {
    "coin": "HYPEUSD",
    "pair": "HYPEUSD",
    "side": "LONG",
-   "entry": 70.48,
-   "mark": 69.42,
-   "notional": 3.36,
-   "pnl_usd": -0.0505,
-   "opened_at": "2026-12-01T14:51:53.979818+00:00"
+   "entry": 69.18,
+   "mark": 69.11,
+   "notional": 3.32,
+   "pnl_usd": -0.0034,
+   "opened_at": "2026-12-01T15:14:06.796349+00:00"
   }
  ],
  "recent_closed": [
-  {
-   "coin": "HYPEUSD",
-   "pair": "HYPEUSD",
-   "side": "LONG",
-   "entry": 68.04,
-   "exit": 69.08,
-   "pnl_usd": 0.0336,
-   "close_reason": "TIME",
-   "closed_at": "2026-12-01T06:19:04.795804+00:00"
-  },
   {
    "coin": "XRPUSD",
    "pair": "XRPUSD",
@@ -190,6 +180,16 @@
    "pnl_usd": 0.0161,
    "close_reason": "TIME",
    "closed_at": "2026-12-01T14:51:53.979818+00:00"
+  },
+  {
+   "coin": "HYPEUSD",
+   "pair": "HYPEUSD",
+   "side": "LONG",
+   "entry": 70.48,
+   "exit": 69.18,
+   "pnl_usd": -0.0705,
+   "close_reason": "SL",
+   "closed_at": "2026-12-01T15:14:06.796349+00:00"
   }
  ]
 }
