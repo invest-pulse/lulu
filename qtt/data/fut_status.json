@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-12-01T16:33:30.028187+00:00",
+ "updated_at": "2026-12-01T16:35:29.594004+00:00",
  "mode": "jupiter-multi",
- "balance": 5118.827,
- "equity": 5118.827,
- "open": 1,
+ "balance": 5124.6603,
+ "equity": 5124.6603,
+ "open": 2,
  "closed": 2000,
  "wins": 1409,
  "winrate": 70.5,
- "realized": 5018.827,
+ "realized": 5024.6603,
  "fees": 0.0912,
- "profit_factor": 1.98,
+ "profit_factor": 1.99,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
@@ -18,34 +18,35 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "BTC · 4د",
+   "coin": "BTC · 10د",
    "side": "DOWN",
-   "entry": 0.72,
-   "mark": 0.72,
+   "entry": 0.78,
+   "mark": 0.78,
    "stake": 15.0,
    "notional": 15.0,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-01T16:30:34.298392+00:00",
-   "expires_at": "2026-12-01T16:35:00+00:00",
-   "h": 4,
+   "opened_at": "2026-12-01T16:35:01.840696+00:00",
+   "expires_at": "2026-12-01T16:45:00+00:00",
+   "h": 10,
    "side_raw": "DOWN"
+  },
+  {
+   "coin": "SOL · 10د",
+   "side": "UP",
+   "entry": 0.63,
+   "mark": 0.63,
+   "stake": 15.0,
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T16:35:12.025195+00:00",
+   "expires_at": "2026-12-01T16:45:00+00:00",
+   "h": 10,
+   "side_raw": "UP"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "HYPEUSD",
-   "coin": "HYPE",
-   "h": 1,
-   "side": "DOWN",
-   "entry": 70.76,
-   "exit": 70.71,
-   "pnl": -5.2567,
-   "reason": "SL",
-   "slope": 0.979,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T14:06:41.481348+00:00"
-  },
   {
    "pair": "ADAUSD",
    "coin": "ADA",
@@ -586,6 +587,20 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T16:30:00.367621+00:00",
    "pm_id": "7477067"
+  },
+  {
+   "pair": "BTCUSD",
+   "coin": "BTC",
+   "h": 4,
+   "side": "DOWN",
+   "entry": 0.72,
+   "exit": 60605.3,
+   "pnl": 5.8333,
+   "reason": "UP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T16:35:01.840696+00:00",
+   "pm_id": "7477314"
   }
  ],
  "by_h": {
@@ -595,9 +610,9 @@
    "pnl": 59.49
   },
   "5m": {
-   "n": 1967,
+   "n": 1966,
    "wr": 70.7,
-   "pnl": 1658.55
+   "pnl": 1657.16
   },
   "15m": {
    "n": 5,
@@ -605,7 +620,7 @@
    "pnl": -15.8
   }
  },
- "day_pnl": -23.3465,
+ "day_pnl": -17.5132,
  "halted": false,
  "daily_loss_limit": 30.0
 }
