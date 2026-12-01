@@ -1,27 +1,7 @@
 {
- "balance": 4.567231753387219,
+ "balance": 4.100804959871519,
  "starting_balance": 21.09,
  "positions": {
-  "ZECUSD": {
-   "side": "LONG",
-   "entry": 841.3,
-   "volume": 0.00406514,
-   "notional": 3.42,
-   "opened_at": "2026-12-01T06:18:04.237305+00:00",
-   "slope": 5.47,
-   "mark": 840.59,
-   "pnl_usd": -0.0029
-  },
-  "SOLUSD": {
-   "side": "LONG",
-   "entry": 73.2,
-   "volume": 0.04221311,
-   "notional": 3.09,
-   "opened_at": "2026-12-01T06:19:04.795804+00:00",
-   "slope": 1.91,
-   "mark": 73.41,
-   "pnl_usd": 0.0089
-  },
   "HYPEUSD": {
    "side": "LONG",
    "entry": 68.95,
@@ -29,8 +9,8 @@
    "notional": 3.08,
    "opened_at": "2026-12-01T06:51:19.645969+00:00",
    "slope": 3.52,
-   "mark": 69.75,
-   "pnl_usd": 0.0357
+   "mark": 69.77,
+   "pnl_usd": 0.0366
   },
   "XBTUSD": {
    "side": "LONG",
@@ -39,8 +19,8 @@
    "notional": 3.45,
    "opened_at": "2026-12-01T07:29:36.904173+00:00",
    "slope": 1.34,
-   "mark": 61038.6,
-   "pnl_usd": 0.0305
+   "mark": 61032.2,
+   "pnl_usd": 0.0301
   },
   "ETHUSD": {
    "side": "LONG",
@@ -49,8 +29,26 @@
    "notional": 3.74,
    "opened_at": "2026-12-01T07:46:44.704178+00:00",
    "slope": 1.81,
-   "mark": 1707.04,
-   "pnl_usd": 0.0197
+   "mark": 1706.59,
+   "pnl_usd": 0.0187
+  },
+  "ZECUSD": {
+   "side": "LONG",
+   "entry": 841.44,
+   "volume": 0.0042665,
+   "notional": 3.59,
+   "opened_at": "2026-12-01T10:18:05.537078+00:00",
+   "slope": 3.78,
+   "mark": 839.99,
+   "pnl_usd": -0.0062
+  },
+  "SOLUSD": {
+   "side": "LONG",
+   "entry": 73.38,
+   "volume": 0.04578904,
+   "notional": 3.36,
+   "opened_at": "2026-12-01T10:19:06.325332+00:00",
+   "slope": 1.42
   }
  },
  "closed": [
@@ -476,8 +474,26 @@
    "pnl": -0.0266,
    "reason": "TIME",
    "closed_at": "2026-12-01T07:46:44.704178+00:00"
+  },
+  {
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 841.3,
+   "exit": 841.44,
+   "pnl": -0.0083,
+   "reason": "TIME",
+   "closed_at": "2026-12-01T10:18:05.537078+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "side": "LONG",
+   "entry": 73.2,
+   "exit": 73.39,
+   "pnl": -0.0,
+   "reason": "TIME",
+   "closed_at": "2026-12-01T10:19:06.325332+00:00"
   }
  ],
- "realized": 0.8285183615185914,
- "fees": 1.1016170067764255
+ "realized": 0.8201596340028916,
+ "fees": 1.1366353447921256
 }
