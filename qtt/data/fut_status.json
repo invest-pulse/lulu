@@ -1,12 +1,12 @@
 {
- "updated_at": "2026-12-01T01:23:30.204673+00:00",
+ "updated_at": "2026-12-01T01:25:30.177747+00:00",
  "mode": "jupiter-multi",
  "balance": 2751.2406,
  "equity": 2751.2406,
- "open": 0,
+ "open": 3,
  "closed": 2000,
- "wins": 1227,
- "winrate": 61.4,
+ "wins": 1225,
+ "winrate": 61.3,
  "realized": 2651.2406,
  "fees": 0.0912,
  "profit_factor": 2.08,
@@ -16,36 +16,42 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
- "closed_trades": [
+ "positions": [
   {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 5,
+   "coin": "ETH · 5د",
    "side": "UP",
-   "entry": 1658.47,
-   "exit": 0.47,
-   "pnl": 4.4752,
-   "reason": "TP",
-   "slope": 0.3,
+   "entry": 1657.0,
+   "mark": 1657.0,
    "stake": 15.0,
-   "closed_at": "2026-12-01T01:06:28.403496+00:00",
-   "pm_id": "7467432"
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T01:25:28.064725+00:00"
   },
   {
-   "pair": "XDGUSD",
-   "coin": "XDG",
-   "h": 5,
-   "side": "DOWN",
-   "entry": 0.0591845,
-   "exit": 0.33,
-   "pnl": 1.952,
-   "reason": "TP",
-   "slope": 0.3,
+   "coin": "XBT · 5د",
+   "side": "UP",
+   "entry": 59312.7,
+   "mark": 59312.7,
    "stake": 15.0,
-   "closed_at": "2026-12-01T01:06:55.024740+00:00",
-   "pm_id": "7467334"
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T01:25:28.064725+00:00"
   },
+  {
+   "coin": "HYPE · 5د",
+   "side": "UP",
+   "entry": 67.16,
+   "mark": 67.16,
+   "stake": 15.0,
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T01:25:28.064725+00:00"
+  }
+ ],
+ "closed_trades": [
   {
    "pair": "XRPUSD",
    "coin": "XRP",
@@ -577,6 +583,34 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T01:16:56.799620+00:00",
    "pm_id": "7467486"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 1657.0,
+   "exit": 0.0,
+   "pnl": 0.0,
+   "reason": "MATCH",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T01:25:25.914253+00:00",
+   "pm_id": "7467558"
+  },
+  {
+   "pair": "XBTUSD",
+   "coin": "XBT",
+   "h": 5,
+   "side": "UP",
+   "entry": 59316.9,
+   "exit": 0.0,
+   "pnl": 0.0,
+   "reason": "MATCH",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T01:25:25.914253+00:00",
+   "pm_id": "7467556"
   }
  ],
  "by_h": {
@@ -587,8 +621,8 @@
   },
   "5m": {
    "n": 2000,
-   "wr": 61.4,
-   "pnl": 1621.72
+   "wr": 61.3,
+   "pnl": 1618.47
   },
   "15m": {
    "n": 0,
