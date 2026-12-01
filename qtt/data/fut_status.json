@@ -1,38 +1,38 @@
 {
- "updated_at": "2026-12-01T21:43:29.957919+00:00",
+ "updated_at": "2026-12-01T21:45:29.640233+00:00",
  "mode": "jupiter-multi",
- "balance": 100.0,
- "equity": 100.0,
- "open": 1,
- "closed": 0,
- "wins": 0,
- "winrate": 0.0,
- "realized": 0.0,
+ "balance": 104.0909,
+ "equity": 104.0909,
+ "open": 0,
+ "closed": 1,
+ "wins": 1,
+ "winrate": 100.0,
+ "realized": 4.0909,
  "fees": 0.0,
- "profit_factor": 0,
+ "profit_factor": 4.09,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
+ "positions": [],
+ "closed_trades": [
   {
-   "coin": "BNB · 14د",
+   "pair": "BNBUSD",
+   "coin": "BNB",
+   "h": 14,
    "side": "UP",
    "entry": 0.55,
-   "mark": 0.55,
-   "stake": 5.0,
-   "notional": 5.0,
-   "pnl_usd": 0.0,
+   "exit": 568.89,
+   "pnl": 4.0909,
+   "reason": "UP",
    "slope": 0.3,
-   "opened_at": "2026-12-01T21:30:51.970631+00:00",
-   "expires_at": "2026-12-01T21:45:00+00:00",
-   "h": 14,
-   "side_raw": "UP"
+   "stake": 5.0,
+   "closed_at": "2026-12-01T21:45:01.397195+00:00",
+   "pm_id": "7489167"
   }
  ],
- "closed_trades": [],
  "by_h": {
   "1m": {
    "n": 0,
@@ -50,7 +50,7 @@
    "pnl": 0
   }
  },
- "day_pnl": 0.0,
+ "day_pnl": 4.0909,
  "halted": false,
  "daily_loss_limit": 30.0
 }
