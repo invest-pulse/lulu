@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-12-01T17:03:29.790564+00:00",
+ "updated_at": "2026-12-01T17:05:30.841128+00:00",
  "mode": "jupiter-multi",
- "balance": 5103.7187,
- "equity": 5103.7187,
+ "balance": 5088.7187,
+ "equity": 5088.7187,
  "open": 2,
  "closed": 2000,
  "wins": 1406,
  "winrate": 70.3,
- "realized": 5003.7187,
+ "realized": 4988.7187,
  "fees": 0.0912,
- "profit_factor": 1.94,
+ "profit_factor": 1.93,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
@@ -17,20 +17,6 @@
  "stake_pct": 0.05,
  "price_cents": 0.52,
  "positions": [
-  {
-   "coin": "BTC · 4د",
-   "side": "DOWN",
-   "entry": 0.75,
-   "mark": 0.75,
-   "stake": 15.0,
-   "notional": 15.0,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-01T17:00:55.141224+00:00",
-   "expires_at": "2026-12-01T17:05:00+00:00",
-   "h": 4,
-   "side_raw": "DOWN"
-  },
   {
    "coin": "ETH · 12د",
    "side": "UP",
@@ -44,23 +30,23 @@
    "expires_at": "2026-12-01T17:15:00+00:00",
    "h": 12,
    "side_raw": "UP"
+  },
+  {
+   "coin": "SOL · 10د",
+   "side": "DOWN",
+   "entry": 0.58,
+   "mark": 0.58,
+   "stake": 15.0,
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T17:05:00.809805+00:00",
+   "expires_at": "2026-12-01T17:15:00+00:00",
+   "h": 10,
+   "side_raw": "DOWN"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "BTCUSD",
-   "coin": "BTC",
-   "h": 8,
-   "side": "UP",
-   "entry": 0.44,
-   "exit": 60437.2,
-   "pnl": -15.0,
-   "reason": "DOWN",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T14:15:00.067345+00:00",
-   "pm_id": "7475894"
-  },
   {
    "pair": "ETHUSD",
    "coin": "ETH",
@@ -606,6 +592,20 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T17:00:01.082527+00:00",
    "pm_id": "7477695"
+  },
+  {
+   "pair": "BTCUSD",
+   "coin": "BTC",
+   "h": 4,
+   "side": "DOWN",
+   "entry": 0.75,
+   "exit": 60716.9,
+   "pnl": -15.0,
+   "reason": "DOWN",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T17:05:00.809805+00:00",
+   "pm_id": "7478043"
   }
  ],
  "by_h": {
@@ -615,8 +615,8 @@
    "pnl": 59.49
   },
   "5m": {
-   "n": 1961,
-   "wr": 70.6,
+   "n": 1960,
+   "wr": 70.7,
    "pnl": 1646.39
   },
   "15m": {
@@ -625,7 +625,7 @@
    "pnl": -15.8
   }
  },
- "day_pnl": -38.4548,
+ "day_pnl": -53.4548,
  "halted": false,
  "daily_loss_limit": 30.0
 }
