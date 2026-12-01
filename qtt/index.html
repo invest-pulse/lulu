@@ -216,6 +216,8 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
 .side-node.partial{color:var(--magenta);border-color:rgba(240,194,87,.6)}
 .side-node .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;
   margin-right:5px;box-shadow:0 0 8px currentColor;animation:pulse 1.8s ease-in-out infinite}
+.side-node .cd{font-size:.5rem;font-weight:800;color:#f0c257;margin-inline-start:4px;letter-spacing:.3px}
+.side-node .cd.hot{color:#ff5d6c}
 .side-node .px{opacity:.7;margin-right:4px}
 .shell-line{margin-top:8px;font-size:.68rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1247,6 +1249,22 @@ function orbitPhase(){
 }
 
 
+
+function _tickCountdowns(){
+  var now = Math.floor(Date.now() / 1000);
+  var els = document.querySelectorAll('.side-node .cd');
+  for (var i = 0; i < els.length; i++) {
+    var dl = Number(els[i].getAttribute('data-dl') || 0);
+    if (!dl) continue;
+    var left = dl - now;
+    if (left <= 0) { els[i].textContent = 'انتهى'; els[i].classList.add('hot'); continue; }
+    var m = Math.floor(left / 60), sec = left % 60;
+    els[i].textContent = m + ':' + String(sec).padStart(2, '0');
+    if (left <= 60) els[i].classList.add('hot');
+  }
+}
+setInterval(_tickCountdowns, 1000);
+
 function _niRow(k, v){
   return '<div style="display:flex;justify-content:space-between;gap:10px;margin:3px 0"><span style="opacity:.7">'+k+'</span><b class="mono">'+v+'</b></div>';
 }
@@ -1269,7 +1287,14 @@ function showNodeInfo(p, el){
     _niRow('العقود', Number(p.contracts || 0).toFixed(2)) +
     '<div style="display:flex;justify-content:space-between;margin:5px 0 0"><span style="opacity:.7">الربح/الخسارة</span>' +
       '<b class="mono" style="color:' + cls + '">' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + '$</b></div>' +
-    _niRow('السوق', String(p.marketId || '—').replace('POLY-', '#'));
+    _niRow('السوق', String(p.marketId || '—').replace('POLY-', '#')) +
+    (p.close_time ? _niRow('ينتهي', (function(){
+      var dl = Number(p.close_time); if (dl > 1e12) dl = Math.floor(dl / 1000);
+      var left = dl - Math.floor(Date.now()/1000);
+      if (left <= 0) return 'منتهي';
+      var mm = Math.floor(left/60), ss = left%60;
+      return mm + ':' + String(ss).padStart(2,'0') + ' متبقي';
+    })()) : '');
   document.body.appendChild(d);
   var r = el.getBoundingClientRect();
   var top = r.bottom + 10, left = Math.min(Math.max(8, r.left - 70), window.innerWidth - 240);
@@ -1371,8 +1396,18 @@ function renderSideThreads(items, ghostMode, hub) {
 
     var icon = it.kind === 'pump' ? '◆' : (it.up ? '▲' : '▼');
     var badge = it.partial ? ' ½' : '';
+    var _dl = it.pos && it.pos.close_time ? Number(it.pos.close_time) : 0;
+    if (_dl > 1e12) _dl = Math.floor(_dl / 1000);
+    var cdTxt = '';
+    if (_dl > 0) {
+      var _left = _dl - Math.floor(Date.now() / 1000);
+      if (_left > 0) {
+        var _m = Math.floor(_left / 60), _sx = _left % 60;
+        cdTxt = '<span class="cd" data-dl="' + _dl + '">' + _m + ':' + String(_sx).padStart(2, '0') + '</span>';
+      }
+    }
     node.innerHTML = '<span class="sym">' + icon + ' ' + String(it.label).slice(0, 5) + '</span>' +
-      '<span class="px">' + priceTxt + '</span>' + badge;
+      '<span class="px">' + priceTxt + '</span>' + badge + cdTxt;
     if (it.pos) {
       node.style.cursor = 'pointer';
       node.style.pointerEvents = 'auto';
