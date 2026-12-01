@@ -1,15 +1,15 @@
 {
- "updated_at": "2026-12-01T14:29:31.559130+00:00",
+ "updated_at": "2026-12-01T14:31:30.008351+00:00",
  "mode": "jupiter-multi",
- "balance": 5167.2758,
- "equity": 5167.2758,
+ "balance": 5164.5485,
+ "equity": 5164.5485,
  "open": 2,
  "closed": 2000,
- "wins": 1419,
+ "wins": 1420,
  "winrate": 71.0,
- "realized": 5067.2758,
+ "realized": 5064.5485,
  "fees": 0.0912,
- "profit_factor": 2.2,
+ "profit_factor": 2.19,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
@@ -18,57 +18,29 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "DOGE · 15د",
+   "coin": "DOGE · 5د",
    "side": "UP",
-   "entry": 0.57,
-   "mark": 0.57,
+   "entry": 0.51,
+   "mark": 0.51,
    "stake": 15.0,
    "notional": 15.0,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-01T14:15:00.067345+00:00"
+   "opened_at": "2026-12-01T14:30:01.031924+00:00"
   },
   {
-   "coin": "BTC · 10د",
+   "coin": "BNB · 5د",
    "side": "DOWN",
-   "entry": 0.55,
-   "mark": 0.55,
+   "entry": 0.5,
+   "mark": 0.5,
    "stake": 15.0,
    "notional": 15.0,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-01T14:20:01.630143+00:00"
+   "opened_at": "2026-12-01T14:30:01.031924+00:00"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 5,
-   "side": "UP",
-   "entry": 73.2,
-   "exit": 0.36,
-   "pnl": -2.7828,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T13:55:09.417576+00:00",
-   "pm_id": "7475795"
-  },
-  {
-   "pair": "XRPUSD",
-   "coin": "XRP",
-   "h": 5,
-   "side": "UP",
-   "entry": 0.94986,
-   "exit": 0.52,
-   "pnl": 1.1825,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T13:55:19.938752+00:00",
-   "pm_id": "7475848"
-  },
   {
    "pair": "SOLUSD",
    "coin": "SOL",
@@ -588,6 +560,34 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T14:20:01.630143+00:00",
    "pm_id": "7475992"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 15,
+   "side": "UP",
+   "entry": 0.57,
+   "exit": 0.0586973,
+   "pnl": -15.0,
+   "reason": "DOWN",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T14:30:01.031924+00:00",
+   "pm_id": "7475977"
+  },
+  {
+   "pair": "BTCUSD",
+   "coin": "BTC",
+   "h": 10,
+   "side": "DOWN",
+   "entry": 0.55,
+   "exit": 60397.6,
+   "pnl": 12.2727,
+   "reason": "UP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T14:30:01.031924+00:00",
+   "pm_id": "7475994"
   }
  ],
  "by_h": {
@@ -597,17 +597,17 @@
    "pnl": 59.49
   },
   "5m": {
-   "n": 1988,
-   "wr": 70.9,
-   "pnl": 1728.95
+   "n": 1986,
+   "wr": 71.0,
+   "pnl": 1731.4
   },
   "15m": {
-   "n": 0,
+   "n": 1,
    "wr": 0.0,
-   "pnl": 0
+   "pnl": -15.0
   }
  },
- "day_pnl": 25.1023,
+ "day_pnl": 22.375,
  "halted": false,
  "daily_loss_limit": 30.0
 }
