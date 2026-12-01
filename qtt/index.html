@@ -1862,7 +1862,8 @@ function renderTradesLog(){
 }
 async function loadTradesLog(){
   try{
-    var d = await (await fetch(LIVE_BASE + 'data/jup_live_trades.json?t='+Date.now(),{cache:'no-store'})).json();
+    var d = await freshestJSON('jup_live_trades.json');
+    if (!d) return;
     _tlAll = d.trades || [];
     renderTradesLog();
   }catch(e){}
@@ -2182,11 +2183,29 @@ setInterval(loadKrakenEquity, 60000);
 window.addEventListener('resize', function(){ loadKrakenEquity(); });
 
 /* ============ Kraken block on the main page ============ */
+
+// اجلب أحدث نسخة من مصدرين (الموقع + GitHub raw) واختر الأحدث
+var RAW_BASE = 'https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/';
+async function freshestJSON(file) {
+  var urls = [LIVE_BASE + 'data/' + file + '?t=' + Date.now(),
+              RAW_BASE + 'data/' + file + '?t=' + Date.now()];
+  var results = await Promise.all(urls.map(function(u){
+    return fetch(u, { cache: 'no-store' }).then(function(r){ return r.ok ? r.json() : null; }).catch(function(){ return null; });
+  }));
+  var best = null, bestT = -1;
+  results.forEach(function(d){
+    if (!d) return;
+    var t = Date.parse(d.updated_at || 0) || 0;
+    if (!Array.isArray(d) && t > bestT) { bestT = t; best = d; }
+    if (Array.isArray(d) && !best) best = d;
+  });
+  return best;
+}
+
 async function loadHL() {
   try {
-    var res = await fetch(LIVE_BASE + 'data/live_view.json?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return;
-    var d = await res.json();
+    var d = await freshestJSON('live_view.json');
+    if (!d) return;
     window.hlState = d;
 
     var equity = Number(d.equity || d.current_balance || 1000);
