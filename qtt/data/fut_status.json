@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-01T10:13:30.836059+00:00",
+ "updated_at": "2026-12-01T10:15:30.970719+00:00",
  "mode": "jupiter-multi",
- "balance": 4277.775,
- "equity": 4277.775,
- "open": 0,
+ "balance": 4280.5058,
+ "equity": 4280.5058,
+ "open": 1,
  "closed": 2000,
- "wins": 1337,
- "winrate": 66.8,
- "realized": 4177.775,
+ "wins": 1339,
+ "winrate": 67.0,
+ "realized": 4180.5058,
  "fees": 0.0912,
  "profit_factor": 1.98,
  "leverage": 1,
@@ -16,36 +16,20 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
+ "positions": [
+  {
+   "coin": "XBT · 5د",
+   "side": "UP",
+   "entry": 60977.7,
+   "mark": 60977.7,
+   "stake": 15.0,
+   "notional": 15.0,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-01T10:15:04.059960+00:00"
+  }
+ ],
  "closed_trades": [
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 5,
-   "side": "UP",
-   "entry": 73.43,
-   "exit": 0.5,
-   "pnl": -2.1135,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T10:07:07.533214+00:00",
-   "pm_id": "7472720"
-  },
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 5,
-   "side": "UP",
-   "entry": 73.42,
-   "exit": 0.5,
-   "pnl": -2.1135,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 15.0,
-   "closed_at": "2026-12-01T10:07:50.275991+00:00",
-   "pm_id": "7472720"
-  },
   {
    "pair": "XRPUSD",
    "coin": "XRP",
@@ -577,6 +561,34 @@
    "stake": 15.0,
    "closed_at": "2026-12-01T10:12:44.173378+00:00",
    "pm_id": "7472777"
+  },
+  {
+   "pair": "XRPUSD",
+   "coin": "XRP",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.95807,
+   "exit": 0.53,
+   "pnl": 1.4938,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T10:15:18.607710+00:00",
+   "pm_id": "7472862"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 1705.49,
+   "exit": 0.63,
+   "pnl": 1.237,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 15.0,
+   "closed_at": "2026-12-01T10:15:22.760352+00:00",
+   "pm_id": "7472885"
   }
  ],
  "by_h": {
@@ -587,8 +599,8 @@
   },
   "5m": {
    "n": 2000,
-   "wr": 66.8,
-   "pnl": 1526.53
+   "wr": 67.0,
+   "pnl": 1529.27
   },
   "15m": {
    "n": 0,
@@ -596,7 +608,7 @@
    "pnl": 0
   }
  },
- "day_pnl": 4179.2766,
+ "day_pnl": 4182.0074,
  "halted": false,
  "daily_loss_limit": 30.0
 }
