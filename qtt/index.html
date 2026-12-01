@@ -216,8 +216,31 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
 .side-node.partial{color:var(--magenta);border-color:rgba(240,194,87,.6)}
 .side-node .dot{display:inline-block;width:5px;height:5px;border-radius:50%;background:currentColor;
   margin-right:5px;box-shadow:0 0 8px currentColor;animation:pulse 1.8s ease-in-out infinite}
-.side-node .cd{font-size:.5rem;font-weight:800;color:#f0c257;margin-inline-start:4px;letter-spacing:.3px}
-.side-node .cd.hot{color:#ff5d6c;border-color:rgba(255,93,108,.8)}
+/* شارة العدّاد — تصميم احترافي */
+.side-node .cd{
+  font-family:ui-monospace,"SF Mono",Menlo,monospace;
+  font-size:.5rem;font-weight:700;letter-spacing:.04em;
+  color:#ffe6a6;
+  background:linear-gradient(180deg,rgba(46,33,18,.97),rgba(24,17,10,.97));
+  border:1px solid rgba(240,194,87,.55);
+  border-radius:999px;padding:2px 6px;
+  box-shadow:0 2px 10px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  transition:color .25s,border-color .25s,box-shadow .25s}
+.side-node .cd::before{content:'T−';opacity:.55;margin-inline-end:2px;font-size:.44rem}
+.side-node .cd.hot{
+  color:#ffd9de;border-color:rgba(255,93,108,.9);
+  background:linear-gradient(180deg,rgba(62,18,26,.98),rgba(32,10,14,.98));
+  box-shadow:0 2px 14px rgba(255,93,108,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  animation:cdPulse 1s ease-in-out infinite}
+@keyframes cdPulse{0%,100%{opacity:1}50%{opacity:.55}}
+/* حلقة تقدّم رقيقة حول العُقدة */
+.side-node.timed::after{
+  content:'';position:absolute;inset:-5px;border-radius:50%;
+  background:conic-gradient(rgba(240,194,87,.85) var(--p,0%),rgba(255,255,255,.06) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);
+  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);
+  pointer-events:none;opacity:.9}
 .side-node .px{opacity:.7;margin-right:4px}
 .shell-line{margin-top:8px;font-size:.68rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -1261,6 +1284,11 @@ function _tickCountdowns(){
     var m = Math.floor(left / 60), sec = left % 60;
     els[i].textContent = m + ':' + String(sec).padStart(2, '0');
     if (left <= 60) els[i].classList.add('hot');
+    var tot = Number(els[i].getAttribute('data-total') || 0);
+    var parent = els[i].parentNode;
+    if (tot > 0 && parent && parent.style) {
+      parent.style.setProperty('--p', Math.max(0, Math.min(100, (left / tot) * 100)).toFixed(0) + '%');
+    }
   }
 }
 setInterval(_tickCountdowns, 1000);
@@ -1403,9 +1431,14 @@ function renderSideThreads(items, ghostMode, hub) {
     var _dl = it.pos && it.pos.close_time ? Number(it.pos.close_time) : 0;
     if (_dl > 1e12) _dl = Math.floor(_dl / 1000);
     if (_dl > 0 && _dl - Math.floor(Date.now() / 1000) > 0) {
+      node.classList.add('timed');
+      var _rem = _dl - Math.floor(Date.now() / 1000);
+      var _total = Number(it.pos.close_time) > 0 ? Math.max(_rem, 60) : 900;
+      node.style.setProperty('--p', Math.max(0, Math.min(100, (_rem / _total) * 100)).toFixed(0) + '%');
       var cdp = document.createElement('span');
       cdp.className = 'cd';
       cdp.setAttribute('data-dl', String(_dl));
+      cdp.setAttribute('data-total', String(_total));
       cdp.style.cssText = 'position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);' +
         'background:rgba(18,12,24,.94);border:1px solid rgba(240,194,87,.55);border-radius:7px;' +
         'padding:1px 5px;font-size:.46rem;font-weight:800;color:#f0c257;white-space:nowrap;' +
