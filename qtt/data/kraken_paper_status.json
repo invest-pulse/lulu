@@ -1,14 +1,14 @@
 {
- "updated_at": "2026-12-01T14:16:31.341626+00:00",
+ "updated_at": "2026-12-01T14:18:32.716381+00:00",
  "mode": "dry",
- "balance": 4.3,
- "equity": 21.28,
- "realized": 0.91,
+ "balance": 4.32,
+ "equity": 21.25,
+ "realized": 0.89,
  "open": 5,
- "closed": 52,
- "winrate": 55.8,
- "fee_total": 1.19,
- "cycles": 105,
+ "closed": 53,
+ "winrate": 54.7,
+ "fee_total": 1.208,
+ "cycles": 107,
  "pid": 130571,
  "started_at": null,
  "uptime_s": 0,
@@ -20,23 +20,13 @@
  "max_open": 5,
  "positions": [
   {
-   "coin": "ZECUSD",
-   "pair": "ZECUSD",
-   "side": "LONG",
-   "entry": 841.44,
-   "mark": 838.92,
-   "notional": 3.59,
-   "pnl_usd": -0.0108,
-   "opened_at": "2026-12-01T10:18:05.537078+00:00"
-  },
-  {
    "coin": "SOLUSD",
    "pair": "SOLUSD",
    "side": "LONG",
    "entry": 73.38,
-   "mark": 72.97,
+   "mark": 72.94,
    "notional": 3.36,
-   "pnl_usd": -0.0188,
+   "pnl_usd": -0.0201,
    "opened_at": "2026-12-01T10:19:06.325332+00:00"
   },
   {
@@ -44,9 +34,9 @@
    "pair": "HYPEUSD",
    "side": "LONG",
    "entry": 69.95,
-   "mark": 70.03,
+   "mark": 69.9,
    "notional": 3.25,
-   "pnl_usd": 0.0037,
+   "pnl_usd": -0.0023,
    "opened_at": "2026-12-01T10:51:25.468572+00:00"
   },
   {
@@ -54,9 +44,9 @@
    "pair": "XBTUSD",
    "side": "LONG",
    "entry": 61252.7,
-   "mark": 60441.4,
+   "mark": 60404.3,
    "notional": 3.35,
-   "pnl_usd": -0.0444,
+   "pnl_usd": -0.0464,
    "opened_at": "2026-12-01T11:29:45.046047+00:00"
   },
   {
@@ -64,23 +54,23 @@
    "pair": "ETHUSD",
    "side": "LONG",
    "entry": 1709.93,
-   "mark": 1695.07,
+   "mark": 1695.48,
    "notional": 3.53,
-   "pnl_usd": -0.0307,
+   "pnl_usd": -0.0298,
    "opened_at": "2026-12-01T11:46:53.645889+00:00"
-  }
- ],
- "recent_closed": [
+  },
   {
    "coin": "ZECUSD",
    "pair": "ZECUSD",
    "side": "LONG",
-   "entry": 862.71,
-   "exit": 847.02,
-   "pnl_usd": -0.1037,
-   "close_reason": "SL",
-   "closed_at": "2026-12-01T03:28:47.430815+00:00"
-  },
+   "entry": 839.2,
+   "mark": null,
+   "notional": 3.54,
+   "pnl_usd": null,
+   "opened_at": "2026-12-01T14:18:32.308985+00:00"
+  }
+ ],
+ "recent_closed": [
   {
    "coin": "ETHUSD",
    "pair": "ETHUSD",
@@ -190,6 +180,16 @@
    "pnl_usd": 0.0163,
    "close_reason": "TIME",
    "closed_at": "2026-12-01T11:46:53.645889+00:00"
+  },
+  {
+   "coin": "ZECUSD",
+   "pair": "ZECUSD",
+   "side": "LONG",
+   "entry": 841.44,
+   "exit": 839.2,
+   "pnl_usd": -0.0189,
+   "close_reason": "TIME",
+   "closed_at": "2026-12-01T14:18:32.308985+00:00"
   }
  ]
 }
