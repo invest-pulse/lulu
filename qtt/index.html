@@ -219,15 +219,15 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
 /* شارة العدّاد — تصميم احترافي */
 .side-node .cd{
   font-family:ui-monospace,"SF Mono",Menlo,monospace;
-  font-size:.5rem;font-weight:700;letter-spacing:.04em;
+  font-size:.62rem;font-weight:700;letter-spacing:.03em;
   color:#ffe6a6;
   background:linear-gradient(180deg,rgba(46,33,18,.97),rgba(24,17,10,.97));
   border:1px solid rgba(240,194,87,.55);
-  border-radius:999px;padding:2px 6px;
+  border-radius:999px;padding:3px 8px;
   box-shadow:0 2px 10px rgba(0,0,0,.75),inset 0 1px 0 rgba(255,255,255,.08);
   backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   transition:color .25s,border-color .25s,box-shadow .25s}
-.side-node .cd::before{content:'T−';opacity:.55;margin-inline-end:2px;font-size:.44rem}
+.side-node .cd::before{content:'T−';opacity:.6;margin-inline-end:3px;font-size:.52rem}
 .side-node .cd.hot{
   color:#ffd9de;border-color:rgba(255,93,108,.9);
   background:linear-gradient(180deg,rgba(62,18,26,.98),rgba(32,10,14,.98));
@@ -236,10 +236,10 @@ header{background:linear-gradient(180deg,rgba(38,28,48,.96),rgba(22,16,30,.78));
 @keyframes cdPulse{0%,100%{opacity:1}50%{opacity:.55}}
 /* حلقة تقدّم رقيقة حول العُقدة */
 .side-node.timed::after{
-  content:'';position:absolute;inset:-5px;border-radius:50%;
+  content:'';position:absolute;inset:-7px;border-radius:50%;
   background:conic-gradient(rgba(240,194,87,.85) var(--p,0%),rgba(255,255,255,.06) 0);
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);
-  mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 0);
   pointer-events:none;opacity:.9}
 .side-node .px{opacity:.7;margin-right:4px}
 .shell-line{margin-top:8px;font-size:.68rem;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap}
@@ -1439,9 +1439,9 @@ function renderSideThreads(items, ghostMode, hub) {
       cdp.className = 'cd';
       cdp.setAttribute('data-dl', String(_dl));
       cdp.setAttribute('data-total', String(_total));
-      cdp.style.cssText = 'position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);' +
+      cdp.style.cssText = 'position:absolute;top:calc(100% + 7px);left:50%;transform:translateX(-50%);' +
         'background:rgba(18,12,24,.94);border:1px solid rgba(240,194,87,.55);border-radius:7px;' +
-        'padding:1px 5px;font-size:.46rem;font-weight:800;color:#f0c257;white-space:nowrap;' +
+        'padding:2px 7px;font-size:.6rem;font-weight:800;color:#ffe6a6;white-space:nowrap;' +
         'box-shadow:0 2px 8px rgba(0,0,0,.6);pointer-events:none';
       cdp.textContent = Math.floor((_dl - Math.floor(Date.now() / 1000)) / 60) + ':' +
         String((_dl - Math.floor(Date.now() / 1000)) % 60).padStart(2, '0');
