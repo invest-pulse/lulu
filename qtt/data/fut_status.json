@@ -1,53 +1,23 @@
 {
- "updated_at": "2026-12-02T15:40:30.460554+00:00",
+ "updated_at": "2026-12-02T15:42:30.578576+00:00",
  "mode": "jupiter-multi",
- "balance": 43.4421,
- "equity": 43.4421,
- "open": 1,
- "closed": 383,
- "wins": 180,
- "winrate": 47.0,
- "realized": -56.5579,
+ "balance": 46.3948,
+ "equity": 46.3948,
+ "open": 0,
+ "closed": 384,
+ "wins": 181,
+ "winrate": 47.1,
+ "realized": -53.6052,
  "fees": 0.0,
- "profit_factor": 0.75,
+ "profit_factor": 0.76,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
-  {
-   "coin": "SOL · 5د",
-   "side": "UP",
-   "entry": 0.22,
-   "mark": 0.22,
-   "stake": 2.24,
-   "notional": 2.24,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-02T15:39:46.798731+00:00",
-   "expires_at": "2026-12-02T15:45:00+00:00",
-   "h": 5,
-   "side_raw": "UP"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "XRPUSD",
-   "coin": "XRP",
-   "h": 10,
-   "side": "UP",
-   "entry": 0.59,
-   "exit": 0.51,
-   "pnl": -0.3797,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 2.8,
-   "rsi": null,
-   "opened_at": "2026-12-02T15:34:50.189855+00:00",
-   "closed_at": "2026-12-02T15:35:16.995675+00:00"
-  },
   {
    "pair": "HYPEUSD",
    "coin": "HYPE",
@@ -632,6 +602,21 @@
    "rsi": null,
    "opened_at": "2026-12-02T15:39:56.529580+00:00",
    "closed_at": "2026-12-02T15:40:22.802768+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "coin": "SOL",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.22,
+   "exit": 0.51,
+   "pnl": 2.9527,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 2.24,
+   "rsi": null,
+   "opened_at": "2026-12-02T15:39:46.798731+00:00",
+   "closed_at": "2026-12-02T15:40:41.093194+00:00"
   }
  ],
  "by_h": {
@@ -641,9 +626,9 @@
    "pnl": -38.73
   },
   "5m": {
-   "n": 12,
-   "wr": 50.0,
-   "pnl": 1.61
+   "n": 13,
+   "wr": 53.8,
+   "pnl": 4.56
   },
   "15m": {
    "n": 12,
@@ -651,7 +636,7 @@
    "pnl": 2.54
   }
  },
- "day_pnl": -56.5579,
+ "day_pnl": -53.6052,
  "halted": false,
  "daily_loss_limit": 30.0
 }
