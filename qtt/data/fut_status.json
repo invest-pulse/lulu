@@ -1,22 +1,37 @@
 {
- "updated_at": "2026-12-02T12:04:30.011672+00:00",
+ "updated_at": "2026-12-02T12:06:30.777880+00:00",
  "mode": "jupiter-multi",
- "balance": 82.7311,
- "equity": 82.7311,
- "open": 0,
- "closed": 23,
+ "balance": 82.2042,
+ "equity": 82.2042,
+ "open": 1,
+ "closed": 24,
  "wins": 9,
- "winrate": 39.1,
- "realized": -17.2689,
+ "winrate": 37.5,
+ "realized": -17.7958,
  "fees": 0.0,
- "profit_factor": 0.45,
+ "profit_factor": 0.44,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
+ "positions": [
+  {
+   "coin": "BTC · 9د",
+   "side": "UP",
+   "entry": 0.55,
+   "mark": 0.55,
+   "stake": 4.11,
+   "notional": 4.11,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-02T12:06:29.104751+00:00",
+   "expires_at": "2026-12-02T12:15:00+00:00",
+   "h": 9,
+   "side_raw": "UP"
+  }
+ ],
  "closed_trades": [
   {
    "pair": "BNBUSD",
@@ -356,6 +371,21 @@
    "rsi": 81.9,
    "opened_at": "2026-12-02T11:56:06.896950+00:00",
    "closed_at": "2026-12-02T11:59:45.971218+00:00"
+  },
+  {
+   "pair": "ADAUSD",
+   "coin": "ADA",
+   "h": 10,
+   "side": "UP",
+   "entry": 0.55,
+   "exit": 0.48,
+   "pnl": -0.5269,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 4.14,
+   "rsi": 73.4,
+   "opened_at": "2026-12-02T12:05:06.103333+00:00",
+   "closed_at": "2026-12-02T12:05:36.719382+00:00"
   }
  ],
  "by_h": {
@@ -375,7 +405,7 @@
    "pnl": -1.84
   }
  },
- "day_pnl": -17.2689,
+ "day_pnl": -17.7958,
  "halted": false,
  "daily_loss_limit": 30.0
 }
