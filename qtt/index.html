@@ -151,8 +151,8 @@ tbody tr td:last-child{border-radius:9px 0 0 9px}
   tbody td,thead th{padding:7px 6px;font-size:.74rem}
 }
 
-.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;justify-items:center}
-.hole{position:relative;width:100%;max-width:330px;aspect-ratio:1/1;padding:14px;border-radius:24px;border:1px solid var(--line);
+.holes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;justify-items:center}
+.hole{position:relative;width:100%;max-width:268px;aspect-ratio:1/1;padding:14px;border-radius:24px;border:1px solid var(--line);
   background:radial-gradient(circle at 50% 50%,rgba(240,199,106,.07),rgba(255,255,255,.012) 55%,rgba(0,0,0,.18));
   overflow:hidden;display:grid;place-items:center}
 .hole .ring{position:absolute;inset:12%;border-radius:50%;border:1px dashed rgba(240,199,106,.18)}
@@ -171,7 +171,7 @@ tbody tr td:last-child{border-radius:9px 0 0 9px}
 .hole .core .sub{font-size:.68rem;color:var(--muted);margin-top:4px;font-weight:700}
 .hole .node{position:absolute;transform:translate(-50%,-50%);z-index:3;
   display:flex;flex-direction:column;align-items:center;gap:2px;cursor:default}
-.hole .node .pill{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+.hole .node .pill{display:flex;align-items:center;gap:3px;padding:2px 7px;font-size:.6rem;border-radius:999px;
   font-size:.66rem;font-weight:900;letter-spacing:.3px;white-space:nowrap;
   background:rgba(18,14,22,.92);border:1px solid var(--line-hi);color:#f2ead8;
   box-shadow:0 8px 18px -12px rgba(0,0,0,.9)}
@@ -179,8 +179,12 @@ tbody tr td:last-child{border-radius:9px 0 0 9px}
 .hole .node.down .pill{border-color:rgba(255,98,115,.45);color:#ffa7b0}
 .hole .node .t{font-size:.58rem;font-weight:800;color:#c8bda7;font-variant-numeric:tabular-nums;letter-spacing:.4px}
 .hole .node .t.hot{color:#ff8b95}
+.hole .node.done{opacity:.62}
+.hole .node.done .pill{border-color:rgba(240,199,106,.22)}
+.hole .lastlbl{position:absolute;bottom:8%;font-size:.6rem;letter-spacing:1px;text-transform:uppercase;color:#8b8172;font-weight:800}
 .hole .empty{position:absolute;bottom:14%;font-size:.66rem;color:var(--muted);font-weight:700}
-@media(max-width:900px){.holes{grid-template-columns:1fr}}
+@media(max-width:900px){.holes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.holes{grid-template-columns:1fr}.hole{max-width:230px}}
 </style>
 </head>
 <body>
@@ -215,6 +219,18 @@ tbody tr td:last-child{border-radius:9px 0 0 9px}
       <div class="stat"><div class="k">صفقات مفتوحة</div><b class="mono" id="openN" dir="ltr">0</b></div>
       <div class="stat"><div class="k">PnL محقق</div><b class="mono red" id="realized" dir="ltr">$0.00</b></div>
       <div class="stat"><div class="k">نسبة النجاح</div><b class="mono" id="winrate" dir="ltr">—</b></div>
+    </div>
+  </div>
+
+  <!-- المنحنى -->
+  <div class="card">
+    <div class="head">
+      <h2>المنحنى الزمني — حقوق الملكية</h2>
+      <span class="hint" id="eqMeta">—</span>
+    </div>
+    <div class="chart-wrap">
+      <canvas id="eq"></canvas>
+      <div class="tip" id="tip"></div>
     </div>
   </div>
 
@@ -531,23 +547,33 @@ function renderHealth(){
 
 
 /* ================= الثقوب الثلاثة ================= */
-function hubsFromData(live, paper, pm){
+function hubsFromData(live, paper, pm, tr){
   var out = [];
 
   var lp = (live && live.positions) || [];
-  out.push({ title:'جوبتر حيّ', sub:'أموال حقيقية', accent:'#3fe39b', items: lp.map(function(p){
+  var lt = ((tr && tr.trades) || []).slice(-3).map(function(t){
+    return { label:String(t.pair||'').replace('USD',''), side:(t.side==='SHORT'?'DOWN':'UP'),
+             price:t.entry, pnl:t.pnl, done:true };
+  });
+  out.push({ title:'جوبتر حيّ', sub:'أموال حقيقية', items: lp.map(function(p){
     return { label:(p.asset||'?'), side:p.side, price:p.price, end:p.closeTime, pnl:p.pnl };
-  })});
+  }), last: lt });
 
   var pp = (paper && paper.positions) || [];
-  out.push({ title:'جوبتر ورقي', sub:'محاكاة', accent:'#f0c76a', items: pp.map(function(p){
+  var pt = ((paper && paper.closed_trades) || (paper && paper.closed) || []).slice(-3).map(function(c){
+    return { label:String(c.coin||'').replace('USD',''), side:c.side, price:c.entry, pnl:c.pnl, done:true };
+  });
+  out.push({ title:'جوبتر ورقي', sub:'محاكاة', items: pp.map(function(p){
     return { label:(p.coin||'?'), side:p.side, price:p.entry, end:p.expires_at, pnl:p.pnl_usd };
-  })});
+  }), last: pt });
 
   var mp = ((pm && pm.positions) || []).filter(function(x){ return !x.settled; });
-  out.push({ title:'بوليماركت ورقي', sub:'محاكاة', accent:'#a78bfa', items: mp.map(function(p){
+  var mt = ((pm && pm.positions) || []).filter(function(x){ return x.settled; }).slice(-3).map(function(x){
+    return { label:String(x.asset||'?').toUpperCase(), side:x.outcome, price:x.entry_price, pnl:x.pnl_usd, done:true };
+  });
+  out.push({ title:'بوليماركت ورقي', sub:'محاكاة', items: mp.map(function(p){
     return { label:String(p.asset||'?').toUpperCase(), side:p.outcome, price:p.entry_price, end:p.end_time, pnl:p.pnl_usd };
-  })});
+  }), last: mt });
 
   return out;
 }
@@ -555,29 +581,34 @@ function hubsFromData(live, paper, pm){
 function renderHoles(live, paper, pm){
   var box = document.getElementById('holes');
   if (!box) return;
-  var hubs = hubsFromData(live, paper, pm);
-  box.innerHTML = hubs.map(function(h, hi){
-    var n = h.items.length;
-    var nodes = h.items.slice(0, 8).map(function(it, i){
-      var ang = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI/2;
-      var R = 33;
+  var tr = CACHE['trades'] ? CACHE['trades'].data : null;
+  var hubs = hubsFromData(live, paper, pm, tr);
+
+  box.innerHTML = hubs.map(function(h){
+    var open = h.items.length;
+    var list = open ? h.items.slice(0, 8) : (h.last || []).slice(-3);
+    var total = list.length;
+    var nodes = list.map(function(it, i){
+      var ang = (i / Math.max(1, total)) * Math.PI * 2 - Math.PI/2;
+      var R = 31;
       var x = 50 + R * Math.cos(ang), y = 50 + R * Math.sin(ang);
       var side = String(it.side||'').toUpperCase();
       var up = side === 'UP' || side === 'LONG' || side === 'YES';
-      var arrow = up ? '▲' : '▼';
       var endTs = it.end ? Date.parse(it.end) : 0;
-      return '<div class="node ' + (up?'up':'down') + '" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%" ' +
-             'data-end="' + (endTs || '') + '">' +
-        '<span class="pill">' + String(it.label).slice(0,6) + ' ' + arrow +
+      var cls = it.done ? (Number(it.pnl||0) >= 0 ? 'up done' : 'down done') : (up ? 'up' : 'down');
+      return '<div class="node ' + cls + '" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%" data-end="' + (endTs||'') + '">' +
+        '<span class="pill">' + String(it.label).slice(0,6) + ' ' + (up?'▲':'▼') +
           (it.price ? ' ' + Number(it.price).toFixed(2) : '') + '</span>' +
-        '<span class="t" data-timer="1">' + (endTs ? timerTxt(endTs) : '') + '</span>' +
+        '<span class="t" dir="ltr" data-timer="1">' + (it.done ? (Number(it.pnl||0) >= 0 ? '+' : '') + Number(it.pnl||0).toFixed(2) + '$'
+                                                 : (endTs ? timerTxt(endTs) : '')) + '</span>' +
       '</div>';
     }).join('');
 
     return '<div class="hole">' +
       '<div class="ring r2"></div><div class="ring"></div><div class="spin"></div>' +
-      '<div class="core"><div class="n">' + n + '</div><div class="lbl">' + h.title + '</div>' +
-      '<div class="sub">' + (n ? h.sub : 'لا مراكز مفتوحة') + '</div></div>' +
+      '<div class="core"><div class="n">' + open + '</div><div class="lbl">' + h.title + '</div>' +
+      '<div class="sub">' + (open ? 'مركز مفتوح' : 'لا مراكز') + '</div></div>' +
+      (!open && h.last && h.last.length ? '<div class="lastlbl">' + h.last.length + ' صفقة أخيرة</div>' : '') +
       nodes +
     '</div>';
   }).join('');
