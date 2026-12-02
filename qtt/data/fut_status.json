@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-02T16:54:30.888455+00:00",
+ "updated_at": "2026-12-02T16:56:30.217511+00:00",
  "mode": "jupiter-multi",
- "balance": 52.4804,
- "equity": 52.4804,
+ "balance": 52.9566,
+ "equity": 52.9566,
  "open": 1,
- "closed": 630,
- "wins": 313,
- "winrate": 49.7,
- "realized": -47.5196,
+ "closed": 631,
+ "wins": 314,
+ "winrate": 49.8,
+ "realized": -47.0434,
  "fees": 0.0,
  "profit_factor": 0.84,
  "leverage": 1,
@@ -18,36 +18,21 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "DOGE · 6د",
-   "side": "DOWN",
-   "entry": 0.693,
-   "mark": 0.68,
-   "stake": 2.64,
-   "notional": 2.64,
+   "coin": "DOGE · 9د",
+   "side": "UP",
+   "entry": 0.52,
+   "mark": 0.52,
+   "stake": 2.65,
+   "notional": 2.65,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-02T16:53:55.893887+00:00",
-   "expires_at": "2026-12-02T17:00:00+00:00",
-   "h": 6,
-   "side_raw": "DOWN"
+   "opened_at": "2026-12-02T16:56:19.804842+00:00",
+   "expires_at": "2026-12-02T17:05:00+00:00",
+   "h": 9,
+   "side_raw": "UP"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 6,
-   "side": "UP",
-   "entry": 0.24,
-   "exit": 0.2,
-   "pnl": -0.39,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 2.34,
-   "rsi": null,
-   "opened_at": "2026-12-02T16:39:23.749911+00:00",
-   "closed_at": "2026-12-02T16:39:49.434937+00:00"
-  },
   {
    "pair": "BTCUSD",
    "coin": "BTC",
@@ -632,6 +617,21 @@
    "rsi": null,
    "opened_at": "2026-12-02T16:53:55.893887+00:00",
    "closed_at": "2026-12-02T16:54:28.353930+00:00"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 6,
+   "side": "DOWN",
+   "entry": 0.693,
+   "exit": 0.818,
+   "pnl": 0.4762,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 2.64,
+   "rsi": null,
+   "opened_at": "2026-12-02T16:53:55.893887+00:00",
+   "closed_at": "2026-12-02T16:55:16.419126+00:00"
   }
  ],
  "by_h": {
@@ -651,7 +651,7 @@
    "pnl": 2.54
   }
  },
- "day_pnl": -47.5196,
+ "day_pnl": -47.0434,
  "halted": false,
  "daily_loss_limit": 30.0
 }
