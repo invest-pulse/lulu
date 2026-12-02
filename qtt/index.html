@@ -609,6 +609,32 @@ button:hover{transform:translateY(-1px)}
 .freshbar .fb.ok i{background:#43e8a0;box-shadow:0 0 10px #43e8a0}
 .freshbar .fb.warn i{background:#f2c96b;box-shadow:0 0 10px #f2c96b}
 .freshbar .fb.bad i{background:#ff6172;box-shadow:0 0 10px #ff6172}
+
+.hero{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;
+  margin-top:16px;padding:18px 20px;border-radius:18px;
+  background:linear-gradient(120deg, rgba(240,194,87,.10), rgba(255,255,255,.015) 42%, rgba(240,194,87,.05));
+  border:1px solid rgba(240,194,87,.22);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;inset:auto 0 0 0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(240,194,87,.55),transparent)}
+.hero-label{font-size:.66rem;letter-spacing:1.6px;text-transform:uppercase;color:#b9ad99;font-weight:800}
+.hero-value{font-size:2.5rem;font-weight:900;line-height:1.08;margin-top:6px;
+  background:linear-gradient(92deg,#fff7e2,#f2c96b 52%,#c79433);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 2px 18px rgba(240,194,87,.25));font-variant-numeric:tabular-nums}
+.hero-sub{display:flex;gap:18px;margin-top:9px;flex-wrap:wrap}
+.hero-sub .seg{display:flex;align-items:center;gap:7px;font-size:.86rem;font-variant-numeric:tabular-nums}
+.hero-sub em{font-style:normal;color:#a99c86;font-size:.68rem;letter-spacing:.8px;text-transform:uppercase;font-weight:700}
+.hero-sub b{color:#ffe6a6;font-weight:800}
+.hero-side{display:flex;gap:10px}
+.hero-side .mini{min-width:112px;padding:12px 14px;border-radius:14px;
+  background:rgba(255,255,255,.022);border:1px solid rgba(240,194,87,.18);text-align:center}
+.hero-side .mini span{display:block;font-size:.62rem;letter-spacing:1px;text-transform:uppercase;color:#a99c86;font-weight:700}
+.hero-side .mini b{display:block;margin-top:6px;font-size:1.22rem;color:#f7f1e6;font-weight:900}
+@media(max-width:760px){
+  .hero{grid-template-columns:1fr;gap:14px;padding:15px}
+  .hero-value{font-size:2rem}
+  .hero-side .mini{flex:1;min-width:0}
+}
 </style>
 </head>
 <body>
@@ -659,12 +685,19 @@ button:hover{transform:translateY(-1px)}
     </div>
 
     <div id="freshBar" class="freshbar"></div>
-    <div class="metrics">
-      <div class="metric"><div class="k">PnL JUPITER (حقيقي)</div><div class="v mono" id="pnl">$0.00</div></div>
-      <div class="metric"><div class="k">حقوق الملكية — JUPITER</div><div class="v mono" id="balance">$1,000.00</div></div>
-      <div class="metric"><div class="k">رصيد JupUSD</div><div class="v mono" id="jupusd" style="color:#38e1ff">—</div></div>
-      <div class="metric"><div class="k">صفقات مفتوحة</div><div class="v mono" id="open">0</div></div>
-      <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="winrate">—</div></div>
+    <div class="hero">
+      <div class="hero-main">
+        <div class="hero-label">حقوق الملكية — JUPITER حيّ</div>
+        <div class="hero-value mono" id="balance">$0.00</div>
+        <div class="hero-sub">
+          <span class="seg"><em>محقق</em> <b class="mono" id="pnl">$0.00</b></span>
+          <span class="seg"><em>JupUSD</em> <b class="mono" id="jupusd">—</b></span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="mini"><span>صفقات مفتوحة</span><b class="mono" id="open">0</b></div>
+        <div class="mini"><span>نسبة النجاح</span><b class="mono" id="winrate">—</b></div>
+      </div>
     </div>
 
     <div class="canvas-box" style="height:150px;margin-top:10px;position:relative">
