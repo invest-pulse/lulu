@@ -1,8 +1,8 @@
 {
   "run_started_at": "2026-12-01T20:57:21.623146+00:00",
-  "updated_at": "2026-12-02T03:39:28.716312+00:00",
+  "updated_at": "2026-12-02T03:41:29.357535+00:00",
   "stop_at_utc": "2026-12-02T08:00:00+00:00",
-  "cycle": 3709,
+  "cycle": 3728,
   "paused": false,
   "paper": {
     "starting_balance": 1000.0,
@@ -403,147 +403,198 @@
         "closed_at": "2026-12-02T03:35:09.807737+00:00"
       }
     ],
-    "updated_at": "2026-12-02T03:39:28.716295+00:00"
+    "updated_at": "2026-12-02T03:41:29.357520+00:00"
   },
-  "signals": [],
-  "markets": [
-    {
-      "asset": "bnb",
-      "price": 0.855,
-      "spread": 0.05,
-      "ttl": 0.6
-    },
-    {
-      "asset": "btc",
-      "price": 0.525,
-      "spread": 0.01,
-      "ttl": 0.6
-    },
+  "signals": [
     {
       "asset": "doge",
-      "price": 0.52,
-      "spread": 0.2,
-      "ttl": 0.6
-    },
-    {
-      "asset": "eth",
-      "price": 0.865,
-      "spread": 0.01,
-      "ttl": 0.6
-    },
-    {
-      "asset": "hype",
-      "price": 0.765,
-      "spread": 0.0,
-      "ttl": 0.6
-    },
-    {
-      "asset": "sol",
-      "price": 0.77,
-      "spread": 0.0,
-      "ttl": 0.6
+      "market_id": "7493330",
+      "recommendation": "BUY_UP",
+      "p_up": 0.5325,
+      "p_down": 0.4675,
+      "score_s": 0.11061,
+      "entry_cost": 0.302,
+      "ttl_min": 3.53
     },
     {
       "asset": "xrp",
-      "price": 0.015,
+      "market_id": "7493315",
+      "recommendation": "BUY_UP",
+      "p_up": 0.5325,
+      "p_down": 0.4675,
+      "score_s": 0.10593,
+      "entry_cost": 0.312,
+      "ttl_min": 3.53
+    },
+    {
+      "asset": "sol",
+      "market_id": "7493320",
+      "recommendation": "BUY_UP",
+      "p_up": 0.5325,
+      "p_down": 0.4675,
+      "score_s": 0.06319,
+      "entry_cost": 0.373,
+      "ttl_min": 3.53
+    },
+    {
+      "asset": "btc",
+      "market_id": "7493333",
+      "recommendation": "BUY_UP",
+      "p_up": 0.5325,
+      "p_down": 0.4675,
+      "score_s": 0.01253,
+      "entry_cost": 0.492,
+      "ttl_min": 3.53
+    },
+    {
+      "asset": "sol",
+      "market_id": "7493136",
+      "recommendation": "BUY_UP",
+      "p_up": 0.5368,
+      "p_down": 0.4632,
+      "score_s": 0.01217,
+      "entry_cost": 0.372,
+      "ttl_min": 18.53
+    }
+  ],
+  "markets": [
+    {
+      "asset": "bnb",
+      "price": 0.97,
+      "spread": 0.02,
+      "ttl": 3.5
+    },
+    {
+      "asset": "btc",
+      "price": 0.925,
       "spread": 0.01,
-      "ttl": 0.6
+      "ttl": 3.5
+    },
+    {
+      "asset": "doge",
+      "price": 0.96,
+      "spread": 0.02,
+      "ttl": 3.5
+    },
+    {
+      "asset": "eth",
+      "price": 0.965,
+      "spread": 0.01,
+      "ttl": 3.5
+    },
+    {
+      "asset": "hype",
+      "price": 0.895,
+      "spread": 0.01,
+      "ttl": 3.5
+    },
+    {
+      "asset": "sol",
+      "price": 0.915,
+      "spread": 0.01,
+      "ttl": 3.5
+    },
+    {
+      "asset": "xrp",
+      "price": 0.935,
+      "spread": 0.01,
+      "ttl": 3.5
     },
     {
       "asset": "zec",
       "price": 0.5,
       "spread": 0.86,
-      "ttl": 0.6
+      "ttl": 3.5
     },
     {
       "asset": "bnb",
-      "price": 0.18,
-      "spread": 0.02,
-      "ttl": 5.5
+      "price": 0.735,
+      "spread": 0.03,
+      "ttl": 3.5
     },
     {
       "asset": "btc",
-      "price": 0.165,
+      "price": 0.495,
       "spread": 0.01,
-      "ttl": 5.5
+      "ttl": 3.5
     },
     {
       "asset": "doge",
-      "price": 0.07,
-      "spread": 0.019,
-      "ttl": 5.5
+      "price": 0.307,
+      "spread": 0.015,
+      "ttl": 3.5
     },
     {
       "asset": "eth",
-      "price": 0.065,
+      "price": 0.275,
       "spread": 0.01,
-      "ttl": 5.5
+      "ttl": 3.5
     },
     {
       "asset": "hype",
-      "price": 0.041,
-      "spread": 0.023,
-      "ttl": 5.5
+      "price": 0.094,
+      "spread": 0.05,
+      "ttl": 3.5
     },
     {
       "asset": "sol",
-      "price": 0.084,
-      "spread": 0.016,
-      "ttl": 5.5
+      "price": 0.38,
+      "spread": 0.018,
+      "ttl": 3.5
     },
     {
       "asset": "xrp",
-      "price": 0.065,
-      "spread": 0.01,
-      "ttl": 5.5
+      "price": 0.325,
+      "spread": 0.03,
+      "ttl": 3.5
     },
     {
       "asset": "zec",
-      "price": 0.07,
-      "spread": 0.12,
-      "ttl": 5.5
+      "price": 0.05,
+      "spread": 0.23,
+      "ttl": 3.5
     },
     {
       "asset": "bnb",
-      "price": 0.06,
-      "spread": 0.02,
-      "ttl": 20.5
+      "price": 0.155,
+      "spread": 0.05,
+      "ttl": 18.5
     },
     {
       "asset": "btc",
-      "price": 0.255,
-      "spread": 0.01,
-      "ttl": 20.5
+      "price": 0.44,
+      "spread": 0.02,
+      "ttl": 18.5
     },
     {
       "asset": "doge",
-      "price": 0.2,
-      "spread": 0.08,
-      "ttl": 20.5
+      "price": 0.43,
+      "spread": 0.06,
+      "ttl": 18.5
     },
     {
       "asset": "eth",
-      "price": 0.195,
+      "price": 0.445,
       "spread": 0.01,
-      "ttl": 20.5
+      "ttl": 18.5
     },
     {
       "asset": "hype",
-      "price": 0.06,
+      "price": 0.08,
       "spread": 0.06,
-      "ttl": 20.5
+      "ttl": 18.5
     },
     {
       "asset": "sol",
-      "price": 0.18,
-      "spread": 0.02,
-      "ttl": 20.5
+      "price": 0.375,
+      "spread": 0.01,
+      "ttl": 18.5
     },
     {
       "asset": "xrp",
-      "price": 0.07,
+      "price": 0.19,
       "spread": 0.02,
-      "ttl": 20.5
+      "ttl": 18.5
     }
   ]
 }
