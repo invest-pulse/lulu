@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-02T22:25:31.568580+00:00",
+ "updated_at": "2026-12-02T22:27:30.490279+00:00",
  "mode": "jupiter-multi",
- "balance": 51.1877,
- "equity": 51.1877,
- "open": 1,
- "closed": 1538,
+ "balance": 49.6944,
+ "equity": 49.6944,
+ "open": 0,
+ "closed": 1539,
  "wins": 793,
- "winrate": 51.6,
- "realized": -48.8123,
+ "winrate": 51.5,
+ "realized": -50.3056,
  "fees": 0.0,
  "profit_factor": 0.92,
  "leverage": 1,
@@ -16,40 +16,8 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
-  {
-   "coin": "HYPE · 5د",
-   "side": "UP",
-   "entry": 0.45,
-   "mark": 0.41,
-   "stake": 2.4,
-   "notional": 2.4,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-02T22:24:51.533468+00:00",
-   "expires_at": "2026-12-02T22:30:00+00:00",
-   "h": 5,
-   "side_raw": "UP"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "XRPUSD",
-   "coin": "XRP",
-   "h": 6,
-   "side": "UP",
-   "entry": 0.31,
-   "exit": 0.37,
-   "pnl": 0.5439,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 2.81,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-02T21:54:26.662709+00:00",
-   "closed_at": "2026-12-02T21:54:52.963771+00:00"
-  },
   {
    "pair": "BNBUSD",
    "coin": "BNB",
@@ -712,6 +680,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-02T22:24:57.057787+00:00",
    "closed_at": "2026-12-02T22:25:17.628197+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.45,
+   "exit": 0.17,
+   "pnl": -1.4933,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 2.4,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-02T22:24:51.533468+00:00",
+   "closed_at": "2026-12-02T22:26:15.160470+00:00"
   }
  ],
  "by_h": {
@@ -721,9 +706,9 @@
    "pnl": -38.73
   },
   "5m": {
-   "n": 62,
-   "wr": 59.7,
-   "pnl": 18.65
+   "n": 63,
+   "wr": 58.7,
+   "pnl": 17.16
   },
   "15m": {
    "n": 40,
@@ -731,7 +716,7 @@
    "pnl": -11.93
   }
  },
- "day_pnl": -48.8123,
+ "day_pnl": -50.3056,
  "halted": false,
  "daily_loss_limit": 30.0
 }
