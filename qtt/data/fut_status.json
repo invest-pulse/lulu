@@ -1,37 +1,22 @@
 {
- "updated_at": "2026-12-02T12:08:29.757309+00:00",
+ "updated_at": "2026-12-02T12:10:27.355078+00:00",
  "mode": "jupiter-multi",
- "balance": 82.2042,
- "equity": 82.2042,
- "open": 1,
- "closed": 24,
- "wins": 9,
- "winrate": 37.5,
- "realized": -17.7958,
+ "balance": 81.9742,
+ "equity": 81.9742,
+ "open": 0,
+ "closed": 26,
+ "wins": 10,
+ "winrate": 38.5,
+ "realized": -18.0258,
  "fees": 0.0,
- "profit_factor": 0.44,
+ "profit_factor": 0.45,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
-  {
-   "coin": "BTC · 9د",
-   "side": "UP",
-   "entry": 0.55,
-   "mark": 0.51,
-   "stake": 4.11,
-   "notional": 4.11,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-02T12:06:29.104751+00:00",
-   "expires_at": "2026-12-02T12:15:00+00:00",
-   "h": 9,
-   "side_raw": "UP"
-  }
- ],
+ "positions": [],
  "closed_trades": [
   {
    "pair": "BNBUSD",
@@ -386,6 +371,36 @@
    "rsi": 73.4,
    "opened_at": "2026-12-02T12:05:06.103333+00:00",
    "closed_at": "2026-12-02T12:05:36.719382+00:00"
+  },
+  {
+   "pair": "BTCUSD",
+   "coin": "BTC",
+   "h": 9,
+   "side": "UP",
+   "entry": 0.55,
+   "exit": 0.44,
+   "pnl": -0.822,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 4.11,
+   "rsi": 77.5,
+   "opened_at": "2026-12-02T12:06:29.104751+00:00",
+   "closed_at": "2026-12-02T12:08:50.128268+00:00"
+  },
+  {
+   "pair": "NEARUSD",
+   "coin": "NEAR",
+   "h": 6,
+   "side": "UP",
+   "entry": 0.55,
+   "exit": 0.63,
+   "pnl": 0.592,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 4.07,
+   "rsi": 78.0,
+   "opened_at": "2026-12-02T12:08:50.128268+00:00",
+   "closed_at": "2026-12-02T12:09:37.574042+00:00"
   }
  ],
  "by_h": {
@@ -405,7 +420,7 @@
    "pnl": -1.84
   }
  },
- "day_pnl": -17.7958,
+ "day_pnl": -18.0258,
  "halted": false,
  "daily_loss_limit": 30.0
 }
