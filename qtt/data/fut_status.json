@@ -1,22 +1,37 @@
 {
- "updated_at": "2026-12-02T12:24:31.278066+00:00",
+ "updated_at": "2026-12-02T12:26:30.715063+00:00",
  "mode": "jupiter-multi",
- "balance": 81.9742,
- "equity": 81.9742,
- "open": 0,
- "closed": 26,
- "wins": 10,
- "winrate": 38.5,
- "realized": -18.0258,
+ "balance": 82.496,
+ "equity": 82.496,
+ "open": 1,
+ "closed": 27,
+ "wins": 11,
+ "winrate": 40.7,
+ "realized": -17.504,
  "fees": 0.0,
- "profit_factor": 0.45,
+ "profit_factor": 0.47,
  "leverage": 1,
  "max_open": 5,
  "tp": 1.0,
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
+ "positions": [
+  {
+   "coin": "ETH · 4د",
+   "side": "UP",
+   "entry": 0.55,
+   "mark": 0.52,
+   "stake": 4.12,
+   "notional": 4.12,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-02T12:26:11.254208+00:00",
+   "expires_at": "2026-12-02T12:30:00+00:00",
+   "h": 4,
+   "side_raw": "UP"
+  }
+ ],
  "closed_trades": [
   {
    "pair": "BNBUSD",
@@ -401,6 +416,21 @@
    "rsi": 78.0,
    "opened_at": "2026-12-02T12:08:50.128268+00:00",
    "closed_at": "2026-12-02T12:09:37.574042+00:00"
+  },
+  {
+   "pair": "NEARUSD",
+   "coin": "NEAR",
+   "h": 4,
+   "side": "UP",
+   "entry": 0.55,
+   "exit": 0.62,
+   "pnl": 0.5218,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 4.1,
+   "rsi": 74.2,
+   "opened_at": "2026-12-02T12:25:37.372134+00:00",
+   "closed_at": "2026-12-02T12:26:11.254208+00:00"
   }
  ],
  "by_h": {
@@ -420,7 +450,7 @@
    "pnl": -1.84
   }
  },
- "day_pnl": -18.0258,
+ "day_pnl": -17.504,
  "halted": false,
  "daily_loss_limit": 30.0
 }
