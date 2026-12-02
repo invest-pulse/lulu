@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-02T21:15:31.425870+00:00",
+ "updated_at": "2026-12-02T21:17:29.856939+00:00",
  "mode": "jupiter-multi",
- "balance": 65.6599,
- "equity": 65.6599,
- "open": 0,
- "closed": 1446,
+ "balance": 64.989,
+ "equity": 64.989,
+ "open": 2,
+ "closed": 1447,
  "wins": 746,
  "winrate": 51.6,
- "realized": -34.3401,
+ "realized": -35.011,
  "fees": 0.0,
  "profit_factor": 0.94,
  "leverage": 1,
@@ -16,25 +16,37 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
- "closed_trades": [
+ "positions": [
   {
-   "pair": "DOGEUSD",
-   "coin": "DOGE",
-   "h": 17,
+   "coin": "HYPE · 13د",
    "side": "UP",
-   "entry": 0.26,
-   "exit": 0.22,
-   "pnl": -0.7092,
-   "reason": "SL",
+   "entry": 0.35,
+   "mark": 0.35,
+   "stake": 3.25,
+   "notional": 3.25,
+   "pnl_usd": 0.0,
    "slope": 0.3,
-   "stake": 4.61,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-02T20:42:44.612027+00:00",
-   "closed_at": "2026-12-02T20:43:38.074118+00:00"
+   "opened_at": "2026-12-02T21:17:01.289268+00:00",
+   "expires_at": "2026-12-02T21:30:00+00:00",
+   "h": 13,
+   "side_raw": "UP"
   },
+  {
+   "coin": "BNB · 13د",
+   "side": "UP",
+   "entry": 0.49,
+   "mark": 0.49,
+   "stake": 3.25,
+   "notional": 3.25,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-02T21:17:23.711427+00:00",
+   "expires_at": "2026-12-02T21:30:00+00:00",
+   "h": 13,
+   "side_raw": "UP"
+  }
+ ],
+ "closed_trades": [
   {
    "pair": "DOGEUSD",
    "coin": "DOGE",
@@ -697,6 +709,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-02T21:14:19.569816+00:00",
    "closed_at": "2026-12-02T21:14:49.432337+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 13,
+   "side": "UP",
+   "entry": 0.44,
+   "exit": 0.35,
+   "pnl": -0.6709,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 3.28,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-02T21:16:35.997104+00:00",
+   "closed_at": "2026-12-02T21:17:01.289268+00:00"
   }
  ],
  "by_h": {
@@ -716,7 +745,7 @@
    "pnl": -10.21
   }
  },
- "day_pnl": -34.3401,
+ "day_pnl": -35.011,
  "halted": false,
  "daily_loss_limit": 30.0
 }
