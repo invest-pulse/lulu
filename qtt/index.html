@@ -150,6 +150,37 @@ tbody tr td:last-child{border-radius:9px 0 0 9px}
   .head h2{font-size:.7rem}
   tbody td,thead th{padding:7px 6px;font-size:.74rem}
 }
+
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;justify-items:center}
+.hole{position:relative;width:100%;max-width:330px;aspect-ratio:1/1;padding:14px;border-radius:24px;border:1px solid var(--line);
+  background:radial-gradient(circle at 50% 50%,rgba(240,199,106,.07),rgba(255,255,255,.012) 55%,rgba(0,0,0,.18));
+  overflow:hidden;display:grid;place-items:center}
+.hole .ring{position:absolute;inset:12%;border-radius:50%;border:1px dashed rgba(240,199,106,.18)}
+.hole .ring.r2{inset:26%;border-style:solid;border-color:rgba(240,199,106,.10)}
+.hole .spin{position:absolute;inset:12%;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(240,199,106,.30),transparent 32%,transparent 68%,rgba(240,199,106,.18));
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 0);
+          mask:radial-gradient(farthest-side,transparent calc(100% - 1.5px),#000 0);
+  animation:spin 22s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hole .core{position:relative;z-index:2;text-align:center;padding:10px}
+.hole .core .n{font-size:2.1rem;font-weight:900;line-height:1;
+  background:linear-gradient(180deg,#fff6df,#f0c76a 60%,#b07d21);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hole .core .lbl{font-size:.62rem;letter-spacing:1.6px;text-transform:uppercase;color:#a99c86;font-weight:800;margin-top:6px}
+.hole .core .sub{font-size:.68rem;color:var(--muted);margin-top:4px;font-weight:700}
+.hole .node{position:absolute;transform:translate(-50%,-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:2px;cursor:default}
+.hole .node .pill{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;
+  font-size:.66rem;font-weight:900;letter-spacing:.3px;white-space:nowrap;
+  background:rgba(18,14,22,.92);border:1px solid var(--line-hi);color:#f2ead8;
+  box-shadow:0 8px 18px -12px rgba(0,0,0,.9)}
+.hole .node.up .pill{border-color:rgba(63,227,155,.45);color:#9dffd0}
+.hole .node.down .pill{border-color:rgba(255,98,115,.45);color:#ffa7b0}
+.hole .node .t{font-size:.58rem;font-weight:800;color:#c8bda7;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+.hole .node .t.hot{color:#ff8b95}
+.hole .empty{position:absolute;bottom:14%;font-size:.66rem;color:var(--muted);font-weight:700}
+@media(max-width:900px){.holes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -197,6 +228,15 @@ tbody tr td:last-child{border-radius:9px 0 0 9px}
       <canvas id="eq"></canvas>
       <div class="tip" id="tip"></div>
     </div>
+  </div>
+
+  <!-- الثقوب الثلاثة -->
+  <div class="card">
+    <div class="head">
+      <h2>الثقوب الثلاثة</h2>
+      <span class="hint">مراكز مفتوحة · عدّ تنازلي</span>
+    </div>
+    <div class="holes" id="holes"></div>
   </div>
 
   <!-- سجل الصفقات -->
@@ -489,12 +529,87 @@ function renderHealth(){
   el.innerHTML = out.join('');
 }
 
+
+/* ================= الثقوب الثلاثة ================= */
+function hubsFromData(live, paper, pm){
+  var out = [];
+
+  var lp = (live && live.positions) || [];
+  out.push({ title:'جوبتر حيّ', sub:'أموال حقيقية', accent:'#3fe39b', items: lp.map(function(p){
+    return { label:(p.asset||'?'), side:p.side, price:p.price, end:p.closeTime, pnl:p.pnl };
+  })});
+
+  var pp = (paper && paper.positions) || [];
+  out.push({ title:'جوبتر ورقي', sub:'محاكاة', accent:'#f0c76a', items: pp.map(function(p){
+    return { label:(p.coin||'?'), side:p.side, price:p.entry, end:p.expires_at, pnl:p.pnl_usd };
+  })});
+
+  var mp = ((pm && pm.positions) || []).filter(function(x){ return !x.settled; });
+  out.push({ title:'بوليماركت ورقي', sub:'محاكاة', accent:'#a78bfa', items: mp.map(function(p){
+    return { label:String(p.asset||'?').toUpperCase(), side:p.outcome, price:p.entry_price, end:p.end_time, pnl:p.pnl_usd };
+  })});
+
+  return out;
+}
+
+function renderHoles(live, paper, pm){
+  var box = document.getElementById('holes');
+  if (!box) return;
+  var hubs = hubsFromData(live, paper, pm);
+  box.innerHTML = hubs.map(function(h, hi){
+    var n = h.items.length;
+    var nodes = h.items.slice(0, 8).map(function(it, i){
+      var ang = (i / Math.max(1, n)) * Math.PI * 2 - Math.PI/2;
+      var R = 33;
+      var x = 50 + R * Math.cos(ang), y = 50 + R * Math.sin(ang);
+      var side = String(it.side||'').toUpperCase();
+      var up = side === 'UP' || side === 'LONG' || side === 'YES';
+      var arrow = up ? '▲' : '▼';
+      var endTs = it.end ? Date.parse(it.end) : 0;
+      return '<div class="node ' + (up?'up':'down') + '" style="left:' + x.toFixed(1) + '%;top:' + y.toFixed(1) + '%" ' +
+             'data-end="' + (endTs || '') + '">' +
+        '<span class="pill">' + String(it.label).slice(0,6) + ' ' + arrow +
+          (it.price ? ' ' + Number(it.price).toFixed(2) : '') + '</span>' +
+        '<span class="t" data-timer="1">' + (endTs ? timerTxt(endTs) : '') + '</span>' +
+      '</div>';
+    }).join('');
+
+    return '<div class="hole">' +
+      '<div class="ring r2"></div><div class="ring"></div><div class="spin"></div>' +
+      '<div class="core"><div class="n">' + n + '</div><div class="lbl">' + h.title + '</div>' +
+      '<div class="sub">' + (n ? h.sub : 'لا مراكز مفتوحة') + '</div></div>' +
+      nodes +
+    '</div>';
+  }).join('');
+}
+
+function timerTxt(endTs){
+  var left = Math.max(0, Math.round((endTs - Date.now())/1000));
+  var m = Math.floor(left/60), s = left % 60;
+  return 'T−' + m + ':' + ('0'+s).slice(-2);
+}
+
+function tickTimers(){
+  document.querySelectorAll('.hole .node').forEach(function(nd){
+    var end = Number(nd.getAttribute('data-end') || 0);
+    var el = nd.querySelector('[data-timer]');
+    if (!end || !el) return;
+    var left = (end - Date.now())/1000;
+    el.textContent = left > 0 ? timerTxt(end) : 'انتهى';
+    if (left > 0 && left < 60) el.classList.add('hot'); else el.classList.remove('hot');
+  });
+}
+setInterval(tickTimers, 1000);
+
 /* ================= التحديث ================= */
 async function tick(){
   try{ var st = await load('status'); var tr = await load('trades'); renderHero(st, tr); renderTrades(tr); }catch(e){ console.warn(e); }
   try{ var eq = await load('equity'); EQ = Array.isArray(eq) ? eq : (eq.points || []); document.getElementById('eqMeta').textContent = EQ.length + ' نقطة'; drawEq(); }catch(e){}
   try{ var pa = await load('paper'); var pm = await load('pm'); renderEngines(pa, pm); }catch(e){}
-  try{ await load('live'); }catch(e){}
+  try{
+    var lv = await load('live'), pa2 = CACHE['paper'] ? CACHE['paper'].data : null, pm2 = CACHE['pm'] ? CACHE['pm'].data : null;
+    renderHoles(lv, pa2, pm2);
+  }catch(e){}
   renderHealth();
 }
 
