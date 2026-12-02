@@ -595,7 +595,7 @@ function renderHoles(live, paper, pm){
     return '<div class="hole">' +
       '<div class="ring r2"></div><div class="ring"></div><div class="spin"></div>' +
       '<div class="core"><div class="n">' + open + '</div><div class="lbl">' + h.title + '</div>' +
-      '<div class="sub">' + (open ? 'مركز مفتوح' : 'لا مراكز') + '</div></div>' +
+      (open ? '<div class="sub">مركز مفتوح</div>' : '') + '</div>' +
       (!open && h.last && h.last.length ? '<div class="lastlbl">' + h.last.length + ' صفقة أخيرة</div>' : '') +
       nodes +
     '</div>';
