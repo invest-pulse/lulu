@@ -477,6 +477,139 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
   .torus::after{transform:rotateY(74deg);transform-origin:50% 50%}
   .torus .ring.two{transform:rotateY(74deg) rotate(12deg)}
   </style>
+<style id="premium">
+/* ================= PREMIUM LAYER v2 ================= */
+:root{
+  --bg:#0b0910; --bg2:#120e17;
+  --panel-grad: linear-gradient(165deg, rgba(38,30,44,.92) 0%, rgba(22,17,27,.92) 55%, rgba(17,13,22,.95) 100%);
+  --line: rgba(240,194,87,.16);
+  --line-strong: rgba(240,194,87,.34);
+  --gold:#f2c96b; --gold-hi:#ffe6a6; --gold-deep:#b8862a;
+  --ink:#f7f1e6; --ink-dim:#c8bfae; --muted:#8d8478;
+  --green:#43e8a0; --red:#ff6172;
+  --r-lg:20px; --r-md:14px; --r-sm:10px;
+  --shadow: 0 18px 48px -24px rgba(0,0,0,.9), 0 0 0 1px rgba(240,194,87,.06) inset;
+}
+html,body{
+  background:var(--bg) !important; color:var(--ink);
+  font-family:"Segoe UI Variable","Segoe UI",Tahoma,-apple-system,"Noto Naskh Arabic",sans-serif;
+  -webkit-font-smoothing:antialiased; letter-spacing:.1px;
+}
+body{
+  background-image:
+    radial-gradient(1100px 520px at 78% -8%, rgba(240,194,87,.13), transparent 62%),
+    radial-gradient(900px 480px at 6% 4%, rgba(120,90,255,.055), transparent 60%),
+    radial-gradient(1000px 600px at 50% 112%, rgba(240,194,87,.07), transparent 62%),
+    linear-gradient(180deg,#12101a 0%, #0c0a11 55%, #09070d 100%) !important;
+}
+body::before{opacity:.30 !important; animation-duration:14s !important}
+.wrap{max-width:1560px; padding:0 4px}
+::selection{background:rgba(240,194,87,.28); color:#fff}
+
+/* شريط علوي */
+header{
+  background:linear-gradient(180deg, rgba(46,36,52,.86), rgba(20,16,26,.72)) !important;
+  border:1px solid var(--line-strong) !important; border-radius:var(--r-lg) !important;
+  padding:16px 18px !important; margin-bottom:16px !important;
+  box-shadow:0 24px 60px -34px rgba(0,0,0,.95), 0 0 34px -18px rgba(240,194,87,.5), inset 0 1px 0 rgba(255,255,255,.06) !important;
+  backdrop-filter:blur(14px); position:relative; overflow:hidden;
+}
+header::after{content:''; position:absolute; inset:0 0 auto 0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,230,166,.65),transparent)}
+.title{font-size:1.16rem !important; font-weight:800 !important; letter-spacing:.2px;
+  background:linear-gradient(92deg,#fff6dc,#f2c96b 55%,#c79433);
+  -webkit-background-clip:text; background-clip:text; color:transparent !important;
+  filter:drop-shadow(0 1px 10px rgba(240,194,87,.25))}
+.subtitle{color:var(--muted) !important; font-size:.68rem !important; letter-spacing:2.2px !important; margin-top:3px}
+.clock{color:var(--gold) !important; font-size:.8rem !important; padding:7px 12px;
+  border:1px solid var(--line); border-radius:999px; background:rgba(240,194,87,.05)}
+
+/* بطاقات المقاييس */
+.metrics{gap:10px !important; margin-top:14px !important}
+.metric{
+  background:var(--panel-grad) !important; border:1px solid var(--line) !important;
+  border-radius:var(--r-md) !important; padding:13px 14px !important;
+  position:relative; overflow:hidden; transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+.metric::before{content:''; position:absolute; inset-inline-start:0; top:12%; bottom:12%; width:2px;
+  background:linear-gradient(180deg,transparent,var(--gold),transparent); opacity:.75}
+.metric:hover{transform:translateY(-2px); border-color:var(--line-strong) !important;
+  box-shadow:0 16px 34px -22px rgba(0,0,0,.9), 0 0 22px -14px rgba(240,194,87,.7)}
+.metric .k{font-size:.66rem !important; letter-spacing:1.1px; text-transform:uppercase;
+  color:#b9ad99 !important; font-weight:700}
+.metric .v{font-size:1.42rem !important; font-weight:800 !important; margin-top:6px;
+  font-variant-numeric:tabular-nums; color:var(--gold-hi) !important; letter-spacing:.3px;
+  text-shadow:0 0 22px rgba(240,194,87,.22)}
+
+/* الألواح */
+.panel{
+  background:var(--panel-grad) !important;
+  border:1px solid var(--line) !important;
+  border-radius:var(--r-lg) !important;
+  padding:18px !important; margin-bottom:16px !important;
+  box-shadow:var(--shadow) !important;
+  position:relative; backdrop-filter:blur(10px);
+}
+.panel::before{content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.045), transparent 32%)}
+.panel:hover{border-color:rgba(240,194,87,.26) !important}
+.panel h2,.panel h3{
+  font-size:.84rem !important; font-weight:800 !important; letter-spacing:1.3px;
+  color:#e9d6b0 !important; text-transform:uppercase;
+  display:flex; align-items:center; gap:9px; margin-bottom:14px !important;
+  padding-bottom:9px; border-bottom:1px solid rgba(240,194,87,.12);
+}
+.panel h2::before,.panel h3::before{content:''; width:4px; height:15px; border-radius:2px;
+  background:linear-gradient(180deg,var(--gold-hi),var(--gold-deep)); box-shadow:0 0 12px rgba(240,194,87,.7)}
+
+/* الجداول */
+table{width:100%; border-collapse:separate !important; border-spacing:0 3px !important;
+  font-variant-numeric:tabular-nums}
+thead th{
+  font-size:.66rem !important; letter-spacing:1px; text-transform:uppercase;
+  color:#a99c86 !important; font-weight:700; padding:8px 10px !important;
+  border-bottom:1px solid rgba(240,194,87,.16) !important; background:transparent !important;
+}
+tbody tr{background:rgba(255,255,255,.018); transition:background .15s ease, transform .15s ease}
+tbody tr:hover{background:rgba(240,194,87,.07) !important}
+tbody td{padding:9px 10px !important; font-size:.82rem; border-bottom:1px solid rgba(255,255,255,.035)}
+tbody tr td:first-child{border-start-start-radius:var(--r-sm); border-end-start-radius:var(--r-sm)}
+tbody tr td:last-child{border-start-end-radius:var(--r-sm); border-end-end-radius:var(--r-sm)}
+
+/* شرائح وحالات */
+.badge,.pill,.chip{border-radius:999px !important; font-weight:700; letter-spacing:.6px}
+.live,.badge-live{background:rgba(67,232,160,.12) !important; color:#6bffb8 !important;
+  border:1px solid rgba(67,232,160,.4) !important; box-shadow:0 0 16px -6px rgba(67,232,160,.8)}
+.up,.pos,.green{color:var(--green) !important; text-shadow:0 0 18px rgba(67,232,160,.25)}
+.down,.neg,.red{color:var(--red) !important; text-shadow:0 0 18px rgba(255,97,114,.22)}
+
+/* أزرار */
+button,a.btn{border-radius:999px !important; font-weight:700;
+  transition:transform .16s ease, box-shadow .16s ease, background .16s ease}
+button:hover{transform:translateY(-1px)}
+
+/* شرائط تمرير */
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:rgba(255,255,255,.03); border-radius:10px}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#b8862a,#6d4d13); border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:#d9a63f}
+
+/* تحسين الشبكة على الجوال */
+@media(max-width:760px){
+  .panel{padding:14px !important; border-radius:16px !important}
+  .metric .v{font-size:1.2rem !important}
+  header{padding:13px !important}
+}
+
+.freshbar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+.freshbar .fb{display:flex;align-items:center;gap:7px;font-size:.68rem;letter-spacing:.4px;
+  padding:6px 11px;border-radius:999px;border:1px solid rgba(240,194,87,.18);
+  background:rgba(255,255,255,.022);color:#c9bfae;font-weight:700}
+.freshbar .fb i{width:7px;height:7px;border-radius:50%;background:#8d8478;display:inline-block}
+.freshbar .fb.ok i{background:#43e8a0;box-shadow:0 0 10px #43e8a0}
+.freshbar .fb.warn i{background:#f2c96b;box-shadow:0 0 10px #f2c96b}
+.freshbar .fb.bad i{background:#ff6172;box-shadow:0 0 10px #ff6172}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -525,6 +658,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
       <a href="https://pro.kraken.com" target="_blank" style="text-decoration:none;border:1px solid rgba(167,139,250,.55);color:#c4b5fd;padding:8px 12px;border-radius:9px;font-size:.78rem">Kraken ↗</a>
     </div>
 
+    <div id="freshBar" class="freshbar"></div>
     <div class="metrics">
       <div class="metric"><div class="k">PnL JUPITER (حقيقي)</div><div class="v mono" id="pnl">$0.00</div></div>
       <div class="metric"><div class="k">حقوق الملكية — JUPITER</div><div class="v mono" id="balance">$1,000.00</div></div>
@@ -3009,5 +3143,42 @@ updateOrbits();
 setInterval(updateOrbits, 5000);
 setTimeout(function(){ initChart(); drawPriceChart(); updateOrbits(); }, 600);
 </script>
+
+<script>
+(function(){
+  var SRC = [
+    ["الحي", "data/live_view.json"],
+    ["جوبتر حيّ", "data/jup_live_status.json"],
+    ["الورقي", "data/fut_status.json"],
+    ["سجل الصفقات", "data/jup_live_trades.json"]
+  ];
+  function ageTxt(sec){
+    if (sec < 90) return Math.round(sec) + "ث";
+    if (sec < 5400) return Math.round(sec/60) + "د";
+    return Math.round(sec/3600) + "س";
+  }
+  async function tick(){
+    var out = [];
+    for (var i=0;i<SRC.length;i++){
+      var name = SRC[i][0], url = SRC[i][1];
+      try{
+        var r = await fetch(url + "?t=" + Date.now(), {cache:"no-store"});
+        var d = await r.json();
+        var ts = d.updated_at || d.ts || d.t || null;
+        if (!ts) throw new Error("no ts");
+        var sec = (Date.now() - Date.parse(ts)) / 1000;
+        var cls = sec < 90 ? "ok" : (sec < 300 ? "warn" : "bad");
+        out.push('<span class="fb ' + cls + '"><i></i>' + name + ' · ' + ageTxt(sec) + '</span>');
+      }catch(e){
+        out.push('<span class="fb bad"><i></i>' + name + ' · —</span>');
+      }
+    }
+    var el = document.getElementById("freshBar");
+    if (el) el.innerHTML = out.join("");
+  }
+  tick(); setInterval(tick, 15000);
+})();
+</script>
+
 </body>
 </html>
