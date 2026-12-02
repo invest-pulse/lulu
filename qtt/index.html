@@ -701,7 +701,7 @@ button:hover{transform:translateY(-1px)}
     </div>
 
     <div class="canvas-box" style="height:150px;margin-top:10px;position:relative">
-      <div style="position:absolute;top:4px;left:10px;font-size:.7rem;color:#38e1ff;font-weight:800;z-index:2">EQUITY — JUPITER حيّ</div>
+      <div style="position:absolute;top:4px;left:10px;font-size:.7rem;color:#38e1ff;font-weight:800;z-index:2">المنحنى الزمني — حقوق الملكية</div>
       <canvas id="jupEq"></canvas>
     </div>
 
@@ -1021,7 +1021,7 @@ button:hover{transform:translateY(-1px)}
         <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="h_wr">—</div></div>
       </div>
       <div class="canvas-box" style="height:180px;margin-top:12px;position:relative">
-        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">EQUITY — JUPITER حيّ</div>
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#a78bfa;font-weight:800;z-index:2">المنحنى الزمني — حقوق الملكية</div>
         <canvas id="krakenEq"></canvas>
       </div>
       <div class="stats-grid" id="krakenStats">
@@ -3195,7 +3195,8 @@ setTimeout(function(){ initChart(); drawPriceChart(); updateOrbits(); }, 600);
     for (var i=0;i<SRC.length;i++){
       var name = SRC[i][0], url = SRC[i][1];
       try{
-        var r = await fetch(url + "?t=" + Date.now(), {cache:"no-store"});
+        var base = (typeof DATA_BASE !== "undefined" && DATA_BASE) ? DATA_BASE : "";
+        var r = await fetch(base + url + "?t=" + Date.now(), {cache:"no-store"});
         var d = await r.json();
         var ts = d.updated_at || d.ts || d.t || null;
         if (!ts) throw new Error("no ts");
