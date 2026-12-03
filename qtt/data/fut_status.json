@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-03T07:49:30.087248+00:00",
+ "updated_at": "2026-12-03T07:51:30.674809+00:00",
  "mode": "jupiter-multi",
- "balance": 43.2096,
- "equity": 43.2096,
- "open": 2,
- "closed": 2187,
- "wins": 1112,
+ "balance": 42.6172,
+ "equity": 42.6172,
+ "open": 0,
+ "closed": 2190,
+ "wins": 1113,
  "winrate": 50.8,
- "realized": -56.7904,
+ "realized": -57.3828,
  "fees": 0.0,
  "profit_factor": 0.94,
  "leverage": 1,
@@ -16,88 +16,8 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
-  {
-   "coin": "BNB · 12د",
-   "side": "DOWN",
-   "entry": 0.33,
-   "mark": 0.32,
-   "stake": 2.16,
-   "notional": 2.16,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-03T07:48:18.880226+00:00",
-   "expires_at": "2026-12-03T08:00:00+00:00",
-   "h": 12,
-   "side_raw": "DOWN"
-  },
-  {
-   "coin": "DOGE · 6د",
-   "side": "UP",
-   "entry": 0.54,
-   "mark": 0.51,
-   "stake": 2.16,
-   "notional": 2.16,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-03T07:48:51.950976+00:00",
-   "expires_at": "2026-12-03T07:55:00+00:00",
-   "h": 6,
-   "side_raw": "UP"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 6,
-   "side": "UP",
-   "entry": 0.25,
-   "exit": 0.16,
-   "pnl": -0.792,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 2.2,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T07:08:53.550414+00:00",
-   "closed_at": "2026-12-03T07:09:19.460178+00:00"
-  },
-  {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 6,
-   "side": "UP",
-   "entry": 0.16,
-   "exit": 0.11,
-   "pnl": -0.65,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 2.08,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T07:09:19.460178+00:00",
-   "closed_at": "2026-12-03T07:10:12.679362+00:00"
-  },
-  {
-   "pair": "DOGEUSD",
-   "coin": "DOGE",
-   "h": 14,
-   "side": "UP",
-   "entry": 0.53,
-   "exit": 0.73,
-   "pnl": 0.834,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 2.21,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T07:05:58.950582+00:00",
-   "closed_at": "2026-12-03T07:14:56.116122+00:00"
-  },
   {
    "pair": "HYPEUSD",
    "coin": "HYPE",
@@ -726,6 +646,57 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-03T07:42:57.799668+00:00",
    "closed_at": "2026-12-03T07:45:13.967780+00:00"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 6,
+   "side": "UP",
+   "entry": 0.54,
+   "exit": 0.47,
+   "pnl": -0.28,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 2.16,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T07:48:51.950976+00:00",
+   "closed_at": "2026-12-03T07:49:47.899362+00:00"
+  },
+  {
+   "pair": "BNBUSD",
+   "coin": "BNB",
+   "h": 12,
+   "side": "DOWN",
+   "entry": 0.33,
+   "exit": 0.45,
+   "pnl": 0.7855,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 2.16,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T07:48:18.880226+00:00",
+   "closed_at": "2026-12-03T07:50:03.936469+00:00"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.47,
+   "exit": 0.23,
+   "pnl": -1.0979,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 2.15,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T07:49:47.899362+00:00",
+   "closed_at": "2026-12-03T07:50:18.114645+00:00"
   }
  ],
  "by_h": {
@@ -735,9 +706,9 @@
    "pnl": -38.73
   },
   "5m": {
-   "n": 116,
-   "wr": 50.9,
-   "pnl": 8.87
+   "n": 117,
+   "wr": 50.4,
+   "pnl": 7.78
   },
   "15m": {
    "n": 65,
@@ -745,7 +716,7 @@
    "pnl": -14.73
   }
  },
- "day_pnl": -56.7904,
+ "day_pnl": -57.3828,
  "halted": false,
  "daily_loss_limit": 30.0
 }
