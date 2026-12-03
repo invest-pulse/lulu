@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-03T05:43:29.552491+00:00",
+ "updated_at": "2026-12-03T05:45:31.282868+00:00",
  "mode": "jupiter-multi",
- "balance": 53.4061,
- "equity": 53.4061,
+ "balance": 53.7726,
+ "equity": 53.7726,
  "open": 1,
- "closed": 2037,
- "wins": 1043,
+ "closed": 2038,
+ "wins": 1044,
  "winrate": 51.2,
- "realized": -46.5939,
+ "realized": -46.2274,
  "fees": 0.0,
  "profit_factor": 0.94,
  "leverage": 1,
@@ -18,38 +18,21 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "BNB · 17د",
+   "coin": "BNB · 15د",
    "side": "UP",
-   "entry": 0.51,
-   "mark": 0.52,
-   "stake": 2.67,
-   "notional": 2.67,
+   "entry": 0.43,
+   "mark": 0.43,
+   "stake": 2.69,
+   "notional": 2.69,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-03T05:42:38.475622+00:00",
+   "opened_at": "2026-12-03T05:45:21.506872+00:00",
    "expires_at": "2026-12-03T06:00:00+00:00",
-   "h": 17,
+   "h": 15,
    "side_raw": "UP"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "BNBUSD",
-   "coin": "BNB",
-   "h": 14,
-   "side": "UP",
-   "entry": 0.46,
-   "exit": 0.35,
-   "pnl": -0.6026,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 2.52,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T05:15:35.937046+00:00",
-   "closed_at": "2026-12-03T05:16:02.242381+00:00"
-  },
   {
    "pair": "DOGEUSD",
    "coin": "DOGE",
@@ -712,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-03T05:39:53.479456+00:00",
    "closed_at": "2026-12-03T05:40:19.955976+00:00"
+  },
+  {
+   "pair": "BNBUSD",
+   "coin": "BNB",
+   "h": 17,
+   "side": "UP",
+   "entry": 0.51,
+   "exit": 0.58,
+   "pnl": 0.3665,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 2.67,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T05:42:38.475622+00:00",
+   "closed_at": "2026-12-03T05:44:55.301175+00:00"
   }
  ],
  "by_h": {
@@ -731,7 +731,7 @@
    "pnl": -15.46
   }
  },
- "day_pnl": -46.5939,
+ "day_pnl": -46.2274,
  "halted": false,
  "daily_loss_limit": 30.0
 }
