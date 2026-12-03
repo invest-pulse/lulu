@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-03T03:21:31.202964+00:00",
+ "updated_at": "2026-12-03T03:23:29.703601+00:00",
  "mode": "jupiter-multi",
- "balance": 81.7759,
- "equity": 81.7759,
- "open": 0,
- "closed": 1884,
- "wins": 985,
+ "balance": 82.3212,
+ "equity": 82.3212,
+ "open": 1,
+ "closed": 1885,
+ "wins": 986,
  "winrate": 52.3,
- "realized": -18.2241,
+ "realized": -17.6788,
  "fees": 0.0,
  "profit_factor": 0.98,
  "leverage": 1,
@@ -16,25 +16,23 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
- "closed_trades": [
+ "positions": [
   {
-   "pair": "XRPUSD",
-   "coin": "XRP",
-   "h": 12,
+   "coin": "XRP · 7د",
    "side": "UP",
-   "entry": 0.52,
-   "exit": 0.64,
-   "pnl": 0.9438,
-   "reason": "TP",
+   "entry": 0.51,
+   "mark": 0.51,
+   "stake": 4.12,
+   "notional": 4.12,
+   "pnl_usd": 0.0,
    "slope": 0.3,
-   "stake": 4.09,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T02:48:29.775447+00:00",
-   "closed_at": "2026-12-03T02:49:51.797342+00:00"
-  },
+   "opened_at": "2026-12-03T03:23:27.073199+00:00",
+   "expires_at": "2026-12-03T03:30:00+00:00",
+   "h": 7,
+   "side_raw": "UP"
+  }
+ ],
+ "closed_trades": [
   {
    "pair": "SOLUSD",
    "coin": "SOL",
@@ -697,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-03T03:18:50.805594+00:00",
    "closed_at": "2026-12-03T03:19:46.232142+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "coin": "XRP",
+   "h": 7,
+   "side": "UP",
+   "entry": 0.45,
+   "exit": 0.51,
+   "pnl": 0.5453,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 4.09,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T03:23:00.521607+00:00",
+   "closed_at": "2026-12-03T03:23:27.073199+00:00"
   }
  ],
  "by_h": {
@@ -716,7 +731,7 @@
    "pnl": -10.92
   }
  },
- "day_pnl": -18.2241,
+ "day_pnl": -17.6788,
  "halted": false,
  "daily_loss_limit": 30.0
 }
