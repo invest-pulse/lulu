@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-03T11:27:31.345410+00:00",
+ "updated_at": "2026-12-03T11:29:29.793208+00:00",
  "mode": "jupiter-multi",
- "balance": 29.0461,
- "equity": 29.0461,
- "open": 0,
- "closed": 2487,
+ "balance": 28.8819,
+ "equity": 28.8819,
+ "open": 1,
+ "closed": 2488,
  "wins": 1250,
- "winrate": 50.3,
- "realized": -70.9539,
+ "winrate": 50.2,
+ "realized": -71.1181,
  "fees": 0.0,
  "profit_factor": 0.93,
  "leverage": 1,
@@ -16,25 +16,23 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
- "closed_trades": [
+ "positions": [
   {
-   "pair": "BTCUSD",
-   "coin": "BTC",
-   "h": 6,
-   "side": "UP",
-   "entry": 0.22,
-   "exit": 0.24,
-   "pnl": 0.1236,
-   "reason": "TP",
+   "coin": "DOGE · 6د",
+   "side": "DOWN",
+   "entry": 0.47,
+   "mark": 0.47,
+   "stake": 1.44,
+   "notional": 1.44,
+   "pnl_usd": 0.0,
    "slope": 0.3,
-   "stake": 1.36,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T10:54:22.586101+00:00",
-   "closed_at": "2026-12-03T10:54:51.333534+00:00"
-  },
+   "opened_at": "2026-12-03T11:29:21.104360+00:00",
+   "expires_at": "2026-12-03T11:35:00+00:00",
+   "h": 6,
+   "side_raw": "DOWN"
+  }
+ ],
+ "closed_trades": [
   {
    "pair": "HYPEUSD",
    "coin": "HYPE",
@@ -697,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-03T11:24:46.893109+00:00",
    "closed_at": "2026-12-03T11:25:39.646373+00:00"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 7,
+   "side": "DOWN",
+   "entry": 0.53,
+   "exit": 0.47,
+   "pnl": -0.1642,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 1.45,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T11:28:01.306743+00:00",
+   "closed_at": "2026-12-03T11:29:21.104360+00:00"
   }
  ],
  "by_h": {
@@ -716,7 +731,7 @@
    "pnl": -12.79
   }
  },
- "day_pnl": -70.9539,
+ "day_pnl": -71.1181,
  "halted": false,
  "daily_loss_limit": 30.0
 }
