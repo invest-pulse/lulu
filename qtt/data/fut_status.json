@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-03T06:13:30.085908+00:00",
+ "updated_at": "2026-12-03T06:15:26.369925+00:00",
  "mode": "jupiter-multi",
- "balance": 51.118,
- "equity": 51.118,
+ "balance": 51.9452,
+ "equity": 51.9452,
  "open": 2,
- "closed": 2073,
- "wins": 1062,
- "winrate": 51.2,
- "realized": -48.882,
+ "closed": 2074,
+ "wins": 1063,
+ "winrate": 51.3,
+ "realized": -48.0548,
  "fees": 0.0,
  "profit_factor": 0.94,
  "leverage": 1,
@@ -18,24 +18,10 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "DOGE · 13د",
-   "side": "DOWN",
-   "entry": 0.53,
-   "mark": 0.5,
-   "stake": 2.74,
-   "notional": 2.74,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-03T06:06:53.862409+00:00",
-   "expires_at": "2026-12-03T06:20:00+00:00",
-   "h": 13,
-   "side_raw": "DOWN"
-  },
-  {
    "coin": "BNB · 18د",
    "side": "UP",
    "entry": 0.51,
-   "mark": 0.51,
+   "mark": 0.5,
    "stake": 2.56,
    "notional": 2.56,
    "pnl_usd": 0.0,
@@ -44,26 +30,23 @@
    "expires_at": "2026-12-03T06:30:00+00:00",
    "h": 18,
    "side_raw": "UP"
+  },
+  {
+   "coin": "DOGE · 15د",
+   "side": "UP",
+   "entry": 0.42,
+   "mark": 0.42,
+   "stake": 2.6,
+   "notional": 2.6,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-03T06:15:25.968065+00:00",
+   "expires_at": "2026-12-03T06:30:00+00:00",
+   "h": 15,
+   "side_raw": "UP"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 6,
-   "side": "DOWN",
-   "entry": 0.42,
-   "exit": 0.56,
-   "pnl": 0.86,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 2.58,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T05:38:28.326163+00:00",
-   "closed_at": "2026-12-03T05:39:53.479456+00:00"
-  },
   {
    "pair": "SOLUSD",
    "coin": "SOL",
@@ -726,6 +709,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-03T06:09:26.002861+00:00",
    "closed_at": "2026-12-03T06:10:25.228922+00:00"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 13,
+   "side": "DOWN",
+   "entry": 0.53,
+   "exit": 0.69,
+   "pnl": 0.8272,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 2.74,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T06:06:53.862409+00:00",
+   "closed_at": "2026-12-03T06:15:25.968065+00:00"
   }
  ],
  "by_h": {
@@ -745,7 +745,7 @@
    "pnl": -14.45
   }
  },
- "day_pnl": -48.882,
+ "day_pnl": -48.0548,
  "halted": false,
  "daily_loss_limit": 30.0
 }
