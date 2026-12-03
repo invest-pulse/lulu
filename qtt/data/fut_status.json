@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-03T05:31:27.839171+00:00",
+ "updated_at": "2026-12-03T05:33:30.305953+00:00",
  "mode": "jupiter-multi",
- "balance": 48.8574,
- "equity": 48.8574,
- "open": 1,
- "closed": 2021,
- "wins": 1034,
+ "balance": 49.205,
+ "equity": 49.205,
+ "open": 2,
+ "closed": 2022,
+ "wins": 1035,
  "winrate": 51.2,
- "realized": -51.1426,
+ "realized": -50.795,
  "fees": 0.0,
  "profit_factor": 0.94,
  "leverage": 1,
@@ -18,38 +18,35 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "XRP · 14د",
+   "coin": "ETH · 12د",
    "side": "UP",
-   "entry": 0.55,
-   "mark": 0.55,
-   "stake": 2.39,
-   "notional": 2.39,
+   "entry": 0.54,
+   "mark": 0.54,
+   "stake": 2.46,
+   "notional": 2.46,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-03T05:31:09.442879+00:00",
+   "opened_at": "2026-12-03T05:33:27.920135+00:00",
    "expires_at": "2026-12-03T05:45:00+00:00",
-   "h": 14,
+   "h": 12,
+   "side_raw": "UP"
+  },
+  {
+   "coin": "XRP · 12د",
+   "side": "UP",
+   "entry": 0.48,
+   "mark": 0.48,
+   "stake": 2.46,
+   "notional": 2.46,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-03T05:33:27.920135+00:00",
+   "expires_at": "2026-12-03T05:45:00+00:00",
+   "h": 12,
    "side_raw": "UP"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 13,
-   "side": "UP",
-   "entry": 0.44,
-   "exit": 0.39,
-   "pnl": -0.3295,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 2.9,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T05:02:04.625182+00:00",
-   "closed_at": "2026-12-03T05:03:02.065763+00:00"
-  },
   {
    "pair": "BNBUSD",
    "coin": "BNB",
@@ -712,6 +709,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-03T05:30:48.766519+00:00",
    "closed_at": "2026-12-03T05:31:15.310367+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "coin": "XRP",
+   "h": 14,
+   "side": "UP",
+   "entry": 0.55,
+   "exit": 0.63,
+   "pnl": 0.3476,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 2.39,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T05:31:09.442879+00:00",
+   "closed_at": "2026-12-03T05:31:39.432584+00:00"
   }
  ],
  "by_h": {
@@ -731,7 +745,7 @@
    "pnl": -15.46
   }
  },
- "day_pnl": -51.1426,
+ "day_pnl": -50.795,
  "halted": false,
  "daily_loss_limit": 30.0
 }
