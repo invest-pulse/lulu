@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-03T05:51:30.337776+00:00",
+ "updated_at": "2026-12-03T05:53:31.224574+00:00",
  "mode": "jupiter-multi",
- "balance": 54.2076,
- "equity": 54.2076,
- "open": 0,
- "closed": 2051,
- "wins": 1050,
+ "balance": 55.1109,
+ "equity": 55.1109,
+ "open": 2,
+ "closed": 2052,
+ "wins": 1051,
  "winrate": 51.2,
- "realized": -45.7924,
+ "realized": -44.8891,
  "fees": 0.0,
  "profit_factor": 0.95,
  "leverage": 1,
@@ -16,25 +16,37 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
- "closed_trades": [
+ "positions": [
   {
-   "pair": "HYPEUSD",
-   "coin": "HYPE",
-   "h": 12,
+   "coin": "BTC · 7د",
    "side": "UP",
-   "entry": 0.26,
-   "exit": 0.15,
-   "pnl": -0.9815,
-   "reason": "SL",
+   "entry": 0.17,
+   "mark": 0.17,
+   "stake": 2.71,
+   "notional": 2.71,
+   "pnl_usd": 0.0,
    "slope": 0.3,
-   "stake": 2.32,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-03T05:17:59.769925+00:00",
-   "closed_at": "2026-12-03T05:18:26.781254+00:00"
+   "opened_at": "2026-12-03T05:53:00.589436+00:00",
+   "expires_at": "2026-12-03T06:00:00+00:00",
+   "h": 7,
+   "side_raw": "UP"
   },
+  {
+   "coin": "SOL · 6د",
+   "side": "UP",
+   "entry": 0.2,
+   "mark": 0.2,
+   "stake": 2.76,
+   "notional": 2.76,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-03T05:53:30.830688+00:00",
+   "expires_at": "2026-12-03T06:00:00+00:00",
+   "h": 6,
+   "side_raw": "UP"
+  }
+ ],
+ "closed_trades": [
   {
    "pair": "HYPEUSD",
    "coin": "HYPE",
@@ -697,6 +709,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-03T05:49:38.111925+00:00",
    "closed_at": "2026-12-03T05:50:03.858361+00:00"
+  },
+  {
+   "pair": "SOLUSD",
+   "coin": "SOL",
+   "h": 7,
+   "side": "UP",
+   "entry": 0.15,
+   "exit": 0.2,
+   "pnl": 0.9033,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 2.71,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-03T05:53:00.589436+00:00",
+   "closed_at": "2026-12-03T05:53:30.830688+00:00"
   }
  ],
  "by_h": {
@@ -716,7 +745,7 @@
    "pnl": -14.83
   }
  },
- "day_pnl": -45.7924,
+ "day_pnl": -44.8891,
  "halted": false,
  "daily_loss_limit": 30.0
 }
