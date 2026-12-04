@@ -860,6 +860,23 @@ button:hover{transform:translateY(-1px)}
     <!-- ===== Kraken (live) on the main page ===== -->
         
 
+    <!-- ===== LIMITLESS (paper) ===== -->
+    <section class="panel" style="grid-column:1/-1" id="lmtsSec">
+      <h3>LIMITLESS — سجل الصفقات <small id="lmts_meta">ورقي · 5د/15د · نسخ بوليماركت</small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="lm_eq">$—</div></div>
+        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="lm_pnl">—</div></div>
+        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="lm_wr">—</div></div>
+        <div class="metric"><div class="k">صفقات مغلقة</div><div class="v mono" id="lm_n">0</div></div>
+      </div>
+      <div class="positions" style="margin-top:12px;max-height:320px;overflow:auto">
+        <table>
+          <thead><tr><th>الوقت</th><th>الأصل</th><th>الإطار</th><th>الاتجاه</th><th>دخول</th><th>خروج</th><th>السبب</th><th>النتيجة</th></tr></thead>
+          <tbody id="lm_trades"><tr><td colspan="8" style="color:#8b8ba7">لا صفقات بعد</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="panel" style="grid-column:1/-1" id="futSec">
       <h3>JUPITER UP/DOWN — ورقي <small id="fut_params">نسخة بوليماركت: فيد + Scoreₛ · TP 4% / SL 12% · أقصى 4 دقائق · سقف 15€</small></h3>
       <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
@@ -1911,6 +1928,43 @@ async function updateOrbits() {
 
 
 
+
+function lmtsTime(iso){
+  try{
+    var d = new Date(iso);
+    return ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2);
+  }catch(e){ return '—'; }
+}
+function renderLmtsLog(d){
+  var n = Number(d.closed||0), wr = Number(d.winrate||0), pnl = Number(d.realized||0);
+  var e1=document.getElementById('lm_eq'), e2=document.getElementById('lm_pnl'),
+      e3=document.getElementById('lm_wr'), e4=document.getElementById('lm_n');
+  if(e1) e1.textContent = '$' + Number(d.equity||0).toFixed(2);
+  if(e2){ e2.textContent = (pnl>=0?'+':'-') + '$' + Math.abs(pnl).toFixed(2);
+          e2.style.color = pnl>=0 ? '#39f5a1' : '#ff5d6c'; }
+  if(e3) e3.textContent = n ? wr.toFixed(0)+'%' : '—';
+  if(e4) e4.textContent = n;
+  var tb = document.getElementById('lm_trades');
+  if(!tb) return;
+  var rows = d.closed_trades || [];
+  if(!rows.length){ tb.innerHTML = '<tr><td colspan="8" style="color:#8b8ba7">لا صفقات بعد</td></tr>'; return; }
+  tb.innerHTML = rows.map(function(t){
+    var p = Number(t.pnl||0);
+    var cls = p>0 ? '#39f5a1' : '#ff5d6c';
+    var reason = t.reason==='TP' ? 'ربح سريع' : (t.reason==='SL' ? 'وقف' : (t.reason==='انتهى' ? 'انتهى' : 'تسوية'));
+    return '<tr>' +
+      '<td class="mono">' + lmtsTime(t.closed_at) + '</td>' +
+      '<td>' + t.asset + '</td>' +
+      '<td class="mono">' + t.h + 'د</td>' +
+      '<td style="color:' + (t.side==='UP'?'#39f5a1':'#ff5d6c') + '">' + (t.side==='UP'?'▲ صعود':'▼ هبوط') + '</td>' +
+      '<td class="mono">' + Number(t.entry||0).toFixed(3) + '</td>' +
+      '<td class="mono">' + Number(t.exit||0).toFixed(3) + '</td>' +
+      '<td>' + reason + '</td>' +
+      '<td class="mono" style="color:' + cls + ';text-align:left" dir="ltr">' + (p>=0?'+':'') + '$' + p.toFixed(2) + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
 /* ===== الثقب الرابع: LIMITLESS ===== */
 window.__lmtItems = [];
 async function loadLmtHub(){
@@ -1937,6 +1991,7 @@ async function loadLmtHub(){
       el.innerHTML = '<span class="lbl">PnL</span>' + (pnl>=0?'+':'-') + '$' + Math.abs(pnl).toFixed(2);
       el.style.color = pnl >= 0 ? '#39f5a1' : '#ff5d6c';
     }
+    renderLmtsLog(d);
     var lv = document.getElementById('lmtLive');
     if(lv) lv.textContent = 'رصيد $' + Number(d.balance||0).toFixed(2) +
       ' · حقوق $' + Number(d.equity||0).toFixed(2) +
