@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-04T12:01:29.739442+00:00",
+ "updated_at": "2026-12-04T12:03:31.359358+00:00",
  "mode": "jupiter-multi",
- "balance": 99.3955,
- "equity": 99.3955,
+ "balance": 98.6707,
+ "equity": 98.6707,
  "open": 1,
- "closed": 2655,
+ "closed": 2656,
  "wins": 1318,
  "winrate": 49.6,
- "realized": -0.6045,
+ "realized": -1.3293,
  "fees": 0.0,
  "profit_factor": 0.92,
  "leverage": 1,
@@ -18,38 +18,21 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "ETH · 14د",
+   "coin": "ETH · 13د",
    "side": "UP",
-   "entry": 0.48,
-   "mark": 0.48,
-   "stake": 4.97,
-   "notional": 4.97,
+   "entry": 0.41,
+   "mark": 0.43,
+   "stake": 4.93,
+   "notional": 4.93,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-04T12:01:18.908834+00:00",
+   "opened_at": "2026-12-04T12:02:09.701346+00:00",
    "expires_at": "2026-12-04T12:15:00+00:00",
-   "h": 14,
+   "h": 13,
    "side_raw": "UP"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 12,
-   "side": "UP",
-   "entry": 0.33,
-   "exit": 0.37,
-   "pnl": 0.5648,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 4.66,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T10:48:24.228284+00:00",
-   "closed_at": "2026-12-04T10:48:36.494305+00:00"
-  },
   {
    "pair": "HYPEUSD",
    "coin": "HYPE",
@@ -712,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-04T11:54:21.826941+00:00",
    "closed_at": "2026-12-04T11:54:48.873738+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 14,
+   "side": "UP",
+   "entry": 0.48,
+   "exit": 0.41,
+   "pnl": -0.7248,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 4.97,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T12:01:18.908834+00:00",
+   "closed_at": "2026-12-04T12:02:09.701346+00:00"
   }
  ],
  "by_h": {
@@ -731,7 +731,7 @@
    "pnl": -8.83
   }
  },
- "day_pnl": -0.6045,
+ "day_pnl": -1.3293,
  "halted": false,
  "daily_loss_limit": 30.0
 }
