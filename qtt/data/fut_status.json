@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-04T20:29:29.438722+00:00",
+ "updated_at": "2026-12-04T20:31:30.960623+00:00",
  "mode": "jupiter-multi",
- "balance": 96.3047,
- "equity": 96.3047,
- "open": 0,
- "closed": 2902,
- "wins": 1435,
- "winrate": 49.4,
- "realized": -3.6953,
+ "balance": 97.3758,
+ "equity": 97.3758,
+ "open": 1,
+ "closed": 2903,
+ "wins": 1436,
+ "winrate": 49.5,
+ "realized": -2.6242,
  "fees": 0.0,
  "profit_factor": 0.93,
  "leverage": 1,
@@ -16,25 +16,23 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
- "closed_trades": [
+ "positions": [
   {
-   "pair": "HYPEUSD",
-   "coin": "HYPE",
-   "h": 12,
+   "coin": "XRP · 14د",
    "side": "DOWN",
-   "entry": 0.36,
-   "exit": 0.41,
-   "pnl": 0.6389,
-   "reason": "TP",
+   "entry": 0.5,
+   "mark": 0.5,
+   "stake": 4.82,
+   "notional": 4.82,
+   "pnl_usd": 0.0,
    "slope": 0.3,
-   "stake": 4.6,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T18:17:46.015645+00:00",
-   "closed_at": "2026-12-04T18:18:13.316370+00:00"
-  },
+   "opened_at": "2026-12-04T20:31:22.056864+00:00",
+   "expires_at": "2026-12-04T20:45:00+00:00",
+   "h": 14,
+   "side_raw": "DOWN"
+  }
+ ],
+ "closed_trades": [
   {
    "pair": "BNBUSD",
    "coin": "BNB",
@@ -697,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-04T20:03:19.624048+00:00",
    "closed_at": "2026-12-04T20:03:46.412491+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 14,
+   "side": "DOWN",
+   "entry": 0.36,
+   "exit": 0.44,
+   "pnl": 1.0711,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 4.82,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T20:30:55.609817+00:00",
+   "closed_at": "2026-12-04T20:31:24.352810+00:00"
   }
  ],
  "by_h": {
@@ -716,7 +731,7 @@
    "pnl": -1.06
   }
  },
- "day_pnl": -3.6953,
+ "day_pnl": -2.6242,
  "halted": false,
  "daily_loss_limit": 30.0
 }
