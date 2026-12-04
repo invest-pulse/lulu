@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-04T11:17:29.505508+00:00",
+ "updated_at": "2026-12-04T11:19:30.134856+00:00",
  "mode": "jupiter-multi",
- "balance": 102.0829,
- "equity": 102.0829,
- "open": 1,
- "closed": 2635,
+ "balance": 101.1385,
+ "equity": 101.1385,
+ "open": 0,
+ "closed": 2636,
  "wins": 1309,
  "winrate": 49.7,
- "realized": 2.0829,
+ "realized": 1.1385,
  "fees": 0.0,
  "profit_factor": 0.92,
  "leverage": 1,
@@ -16,40 +16,8 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
-  {
-   "coin": "XRP · 14د",
-   "side": "DOWN",
-   "entry": 0.27,
-   "mark": 0.25,
-   "stake": 5.1,
-   "notional": 5.1,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-04T11:16:15.771947+00:00",
-   "expires_at": "2026-12-04T11:30:00+00:00",
-   "h": 14,
-   "side_raw": "DOWN"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "DOGEUSD",
-   "coin": "DOGE",
-   "h": 14,
-   "side": "UP",
-   "entry": 0.33,
-   "exit": 0.49,
-   "pnl": 2.4582,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 5.07,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T10:30:43.581166+00:00",
-   "closed_at": "2026-12-04T10:32:32.157051+00:00"
-  },
   {
    "pair": "BNBUSD",
    "coin": "BNB",
@@ -712,6 +680,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-04T11:15:20.771945+00:00",
    "closed_at": "2026-12-04T11:16:15.771947+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "coin": "XRP",
+   "h": 14,
+   "side": "DOWN",
+   "entry": 0.27,
+   "exit": 0.22,
+   "pnl": -0.9444,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 5.1,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T11:16:15.771947+00:00",
+   "closed_at": "2026-12-04T11:17:35.685735+00:00"
   }
  ],
  "by_h": {
@@ -731,7 +716,7 @@
    "pnl": -8.83
   }
  },
- "day_pnl": 2.0829,
+ "day_pnl": 1.1385,
  "halted": false,
  "daily_loss_limit": 30.0
 }
