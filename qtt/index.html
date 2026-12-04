@@ -341,6 +341,7 @@ footer{text-align:center;color:var(--muted);font-size:.7rem;margin:18px 0 6px;li
 .hub .ring{opacity:.55}
 .hub-pnl{margin-top:4px;text-align:center;font-family:ui-monospace,monospace;font-size:.78rem;
   font-weight:700;letter-spacing:.2px;color:var(--muted);text-shadow:0 0 12px currentColor}
+.hdot.lmt{background:#8ef0c0;box-shadow:0 0 10px #8ef0c0}
 .hub-live{margin-top:2px;text-align:center;font-family:ui-monospace,monospace;font-size:.62rem;color:#8fe3ff;opacity:.9}
 .hub-live b{color:#39f5a1;font-weight:800}
 .hub-live i{color:#ff8b96;font-style:normal;font-weight:800}
@@ -823,6 +824,26 @@ button:hover{transform:translateY(-1px)}
           </div>
           <div class="hub-pnl" id="futPnl"><span class="lbl">PnL</span>—</div>
           <div class="hub-live" id="futLive">—</div>
+        </div>
+        <div class="hub hub-lmts">
+          <div class="hub-title"><span class="hdot lmt"></span>LIMITLESS <b class="mono" id="lmtCount">0</b></div>
+          <div class="torus" id="torusD">
+            <div class="ring three" id="ring3D"></div>
+            <div class="ring" id="ring1D"></div>
+            <div class="ring two" id="ring2D"></div>
+            <div class="orbit" id="orbitD"></div>
+            <svg class="thread-layer" id="threadsD" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+            <canvas class="holo" id="holoD"></canvas>
+            <div class="side-nodes" id="sideNodesD"></div>
+            <div class="core" id="coreD">
+              <div class="wheel" id="wheelD"></div>
+              <div class="disk"></div><div class="disk two"></div><div class="disk edge"></div>
+              <div class="wave"></div><div class="wave d2"></div><div class="wave d3"></div><div class="wave d4"></div>
+              <div class="horizon"></div>
+            </div>
+          </div>
+          <div class="hub-pnl" id="lmtPnl"><span class="lbl">PnL</span>—</div>
+          <div class="hub-live" id="lmtLive">—</div>
         </div>
         
           </div>
@@ -1513,12 +1534,12 @@ function showNodeInfo(p, el){
 }
 
 function renderSideThreads(items, ghostMode, hub) {
-  var sfx = hub === 'B' ? 'B' : (hub === 'C' ? 'C' : '');
+  var sfx = hub === 'B' ? 'B' : (hub === 'C' ? 'C' : (hub === 'D' ? 'D' : ''));
   var svg = document.getElementById('threads' + sfx);
   var box = document.getElementById('sideNodes' + sfx);
   if (!svg || !box) return;
   svg.innerHTML = svgDefs();
-  var _cntEl = document.getElementById(hub === 'B' ? 'pmCount' : (hub === 'C' ? 'futCount' : 'hlCount'));
+  var _cntEl = document.getElementById(hub === 'B' ? 'pmCount' : (hub === 'C' ? 'futCount' : (hub === 'D' ? 'lmtCount' : 'hlCount')));
   if (_cntEl) _cntEl.textContent = (items || []).length;
   var _phase = orbitPhase();
   svg.style.animationDelay = _phase;
@@ -1888,6 +1909,43 @@ async function updateOrbits() {
 
 
 
+
+
+/* ===== الثقب الرابع: LIMITLESS ===== */
+window.__lmtItems = [];
+async function loadLmtHub(){
+  try{
+    var d = await (await fetch(DATA_BASE + 'data/limitless_status.json?t='+Date.now(),{cache:'no-store'})).json();
+    var items = (d.positions || []).map(function(p){
+      var dl = p.end ? Math.floor(Number(p.end)) : 0;
+      return {label: p.asset, coin: p.asset, side: p.side,
+              up: String(p.side).toUpperCase() === 'UP',
+              price: Number(p.entry || 0),
+              pos: dl ? {close_time: dl} : null};
+    });
+    // عند الفراغ: اعرض أسواق Limitless المتاحة حول المركز
+    if(!items.length && d.markets && d.markets.length){
+      items = d.markets.slice(0,4).map(function(m){
+        return {label: m.asset, up: Number(m.up) >= 0.5, price: Number(m.up),
+                kind:'ghost', pos: m.end ? {close_time: Number(m.end)} : null};
+      });
+    }
+    renderSideThreads(items, false, 'D');
+    var el = document.getElementById('lmtPnl');
+    if(el){
+      var pnl = Number(d.realized||0);
+      el.innerHTML = '<span class="lbl">PnL</span>' + (pnl>=0?'+':'-') + '$' + Math.abs(pnl).toFixed(2);
+      el.style.color = pnl >= 0 ? '#39f5a1' : '#ff5d6c';
+    }
+    var lv = document.getElementById('lmtLive');
+    if(lv) lv.textContent = 'رصيد $' + Number(d.balance||0).toFixed(2) +
+      ' · حقوق $' + Number(d.equity||0).toFixed(2) +
+      ' · نجاح ' + Number(d.winrate||0).toFixed(0) + '%' +
+      ' (5د/15د)';
+  }catch(e){ /* تجاهل */ }
+}
+loadLmtHub();
+setInterval(loadLmtHub, 30000);
 
 /* ===== الثقب الثالث: Jupiter ===== */
 async function loadFutHub(){
@@ -3139,6 +3197,7 @@ buildWheelInto('wheelB', true);
 initHolo('holoA', { color: [201,164,255], speed: 0.22, size: 0.235, glow: 13, tilt: 78 });
 initHolo('holoB', { color: [240,194,135], speed: 0.17, size: 0.235, glow: 11, tilt: 78 });
 initHolo('holoC', { color: [120,215,255], speed: 0.20, size: 0.235, glow: 12, tilt: 78 });
+initHolo('holoD', { color: [142,240,192], speed: 0.24, size: 0.235, glow: 12, tilt: 78 });
 initGauges();
 initChart();
 drawPriceChart();
