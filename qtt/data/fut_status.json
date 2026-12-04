@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-04T12:03:31.359358+00:00",
+ "updated_at": "2026-12-04T12:05:29.646381+00:00",
  "mode": "jupiter-multi",
- "balance": 98.6707,
- "equity": 98.6707,
- "open": 1,
- "closed": 2656,
- "wins": 1318,
+ "balance": 98.8899,
+ "equity": 98.8899,
+ "open": 0,
+ "closed": 2658,
+ "wins": 1319,
  "winrate": 49.6,
- "realized": -1.3293,
+ "realized": -1.1101,
  "fees": 0.0,
  "profit_factor": 0.92,
  "leverage": 1,
@@ -16,57 +16,8 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
-  {
-   "coin": "ETH · 13د",
-   "side": "UP",
-   "entry": 0.41,
-   "mark": 0.43,
-   "stake": 4.93,
-   "notional": 4.93,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-04T12:02:09.701346+00:00",
-   "expires_at": "2026-12-04T12:15:00+00:00",
-   "h": 13,
-   "side_raw": "UP"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "HYPEUSD",
-   "coin": "HYPE",
-   "h": 12,
-   "side": "UP",
-   "entry": 0.41,
-   "exit": 0.36,
-   "pnl": -0.5768,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 4.73,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T10:48:09.133602+00:00",
-   "closed_at": "2026-12-04T10:48:40.870046+00:00"
-  },
-  {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 11,
-   "side": "UP",
-   "entry": 0.16,
-   "exit": 0.24,
-   "pnl": 2.355,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 4.71,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T10:48:36.494305+00:00",
-   "closed_at": "2026-12-04T10:48:49.363953+00:00"
-  },
   {
    "pair": "ETHUSD",
    "coin": "ETH",
@@ -712,6 +663,40 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-04T12:01:18.908834+00:00",
    "closed_at": "2026-12-04T12:02:09.701346+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 13,
+   "side": "UP",
+   "entry": 0.41,
+   "exit": 0.48,
+   "pnl": 0.8417,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 4.93,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T12:02:09.701346+00:00",
+   "closed_at": "2026-12-04T12:03:54.445636+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 11,
+   "side": "UP",
+   "entry": 0.48,
+   "exit": 0.42,
+   "pnl": -0.6225,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 4.98,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T12:03:54.445636+00:00",
+   "closed_at": "2026-12-04T12:04:44.980650+00:00"
   }
  ],
  "by_h": {
@@ -731,7 +716,7 @@
    "pnl": -8.83
   }
  },
- "day_pnl": -1.3293,
+ "day_pnl": -1.1101,
  "halted": false,
  "daily_loss_limit": 30.0
 }
