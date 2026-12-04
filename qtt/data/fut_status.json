@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-04T14:13:29.151169+00:00",
+ "updated_at": "2026-12-04T14:15:31.143529+00:00",
  "mode": "jupiter-multi",
- "balance": 88.9949,
- "equity": 88.9949,
+ "balance": 87.7968,
+ "equity": 87.7968,
  "open": 1,
- "closed": 2767,
+ "closed": 2768,
  "wins": 1367,
  "winrate": 49.4,
- "realized": -11.0051,
+ "realized": -12.2032,
  "fees": 0.0,
  "profit_factor": 0.92,
  "leverage": 1,
@@ -18,38 +18,21 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "DOGE · 19د",
+   "coin": "DOGE · 15د",
    "side": "UP",
-   "entry": 0.52,
-   "mark": 0.52,
-   "stake": 4.45,
-   "notional": 4.45,
+   "entry": 0.38,
+   "mark": 0.38,
+   "stake": 4.39,
+   "notional": 4.39,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-04T14:11:13.156128+00:00",
+   "opened_at": "2026-12-04T14:15:20.235877+00:00",
    "expires_at": "2026-12-04T14:30:00+00:00",
-   "h": 19,
+   "h": 15,
    "side_raw": "UP"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "BTCUSD",
-   "coin": "BTC",
-   "h": 7,
-   "side": "UP",
-   "entry": 0.45,
-   "exit": 0.52,
-   "pnl": 0.7171,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 4.61,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T13:23:01.334825+00:00",
-   "closed_at": "2026-12-04T13:23:53.902196+00:00"
-  },
   {
    "pair": "HYPEUSD",
    "coin": "HYPE",
@@ -712,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-04T14:03:15.942612+00:00",
    "closed_at": "2026-12-04T14:04:39.773332+00:00"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 19,
+   "side": "UP",
+   "entry": 0.52,
+   "exit": 0.38,
+   "pnl": -1.1981,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 4.45,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T14:11:13.156128+00:00",
+   "closed_at": "2026-12-04T14:15:20.235877+00:00"
   }
  ],
  "by_h": {
@@ -731,7 +731,7 @@
    "pnl": -3.11
   }
  },
- "day_pnl": -11.0051,
+ "day_pnl": -12.2032,
  "halted": false,
  "daily_loss_limit": 30.0
 }
