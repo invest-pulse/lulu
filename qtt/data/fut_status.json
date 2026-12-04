@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-04T19:45:29.709091+00:00",
+ "updated_at": "2026-12-04T19:47:30.167744+00:00",
  "mode": "jupiter-multi",
- "balance": 101.8837,
- "equity": 101.8837,
- "open": 0,
- "closed": 2891,
- "wins": 1431,
+ "balance": 101.6301,
+ "equity": 101.6301,
+ "open": 1,
+ "closed": 2893,
+ "wins": 1432,
  "winrate": 49.5,
- "realized": 1.8837,
+ "realized": 1.6301,
  "fees": 0.0,
  "profit_factor": 0.93,
  "leverage": 1,
@@ -16,42 +16,23 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
+ "positions": [
+  {
+   "coin": "HYPE · 13د",
+   "side": "UP",
+   "entry": 0.42,
+   "mark": 0.42,
+   "stake": 5.08,
+   "notional": 5.08,
+   "pnl_usd": 0.0,
+   "slope": 0.3,
+   "opened_at": "2026-12-04T19:47:15.941844+00:00",
+   "expires_at": "2026-12-04T20:00:00+00:00",
+   "h": 13,
+   "side_raw": "UP"
+  }
+ ],
  "closed_trades": [
-  {
-   "pair": "ETHUSD",
-   "coin": "ETH",
-   "h": 14,
-   "side": "DOWN",
-   "entry": 0.5,
-   "exit": 0.44,
-   "pnl": -0.5628,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 4.69,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T18:15:27.488088+00:00",
-   "closed_at": "2026-12-04T18:16:24.787956+00:00"
-  },
-  {
-   "pair": "BNBUSD",
-   "coin": "BNB",
-   "h": 14,
-   "side": "DOWN",
-   "entry": 0.47,
-   "exit": 0.41,
-   "pnl": -0.5987,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 4.69,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T18:15:48.113083+00:00",
-   "closed_at": "2026-12-04T18:16:44.229912+00:00"
-  },
   {
    "pair": "DOGEUSD",
    "coin": "DOGE",
@@ -697,6 +678,40 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-04T19:32:26.418460+00:00",
    "closed_at": "2026-12-04T19:33:18.500180+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 14,
+   "side": "UP",
+   "entry": 0.54,
+   "exit": 0.6,
+   "pnl": 0.5656,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 5.09,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T19:45:54.302382+00:00",
+   "closed_at": "2026-12-04T19:46:23.245540+00:00"
+  },
+  {
+   "pair": "HYPEUSD",
+   "coin": "HYPE",
+   "h": 13,
+   "side": "UP",
+   "entry": 0.5,
+   "exit": 0.42,
+   "pnl": -0.8192,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 5.12,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T19:46:50.423938+00:00",
+   "closed_at": "2026-12-04T19:47:15.941844+00:00"
   }
  ],
  "by_h": {
@@ -716,7 +731,7 @@
    "pnl": 0.34
   }
  },
- "day_pnl": 1.8837,
+ "day_pnl": 1.6301,
  "halted": false,
  "daily_loss_limit": 30.0
 }
