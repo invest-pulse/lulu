@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-04T11:51:30.582178+00:00",
+ "updated_at": "2026-12-04T11:53:30.120153+00:00",
  "mode": "jupiter-multi",
- "balance": 90.7835,
- "equity": 90.7835,
- "open": 0,
- "closed": 2652,
- "wins": 1315,
+ "balance": 92.1188,
+ "equity": 92.1188,
+ "open": 1,
+ "closed": 2653,
+ "wins": 1316,
  "winrate": 49.6,
- "realized": -9.2165,
+ "realized": -7.8812,
  "fees": 0.0,
  "profit_factor": 0.91,
  "leverage": 1,
@@ -16,25 +16,23 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [],
- "closed_trades": [
+ "positions": [
   {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 12,
+   "coin": "ETH · 6د",
    "side": "UP",
-   "entry": 0.4,
-   "exit": 0.33,
-   "pnl": -0.8348,
-   "reason": "SL",
+   "entry": 0.22,
+   "mark": 0.22,
+   "stake": 4.61,
+   "notional": 4.61,
+   "pnl_usd": 0.0,
    "slope": 0.3,
-   "stake": 4.77,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T10:47:45.865850+00:00",
-   "closed_at": "2026-12-04T10:48:09.133602+00:00"
-  },
+   "opened_at": "2026-12-04T11:53:29.863997+00:00",
+   "expires_at": "2026-12-04T12:00:00+00:00",
+   "h": 6,
+   "side_raw": "UP"
+  }
+ ],
+ "closed_trades": [
   {
    "pair": "ETHUSD",
    "coin": "ETH",
@@ -697,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-04T11:48:43.882609+00:00",
    "closed_at": "2026-12-04T11:50:27.130590+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 7,
+   "side": "UP",
+   "entry": 0.17,
+   "exit": 0.22,
+   "pnl": 1.3353,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 4.54,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T11:53:00.757192+00:00",
+   "closed_at": "2026-12-04T11:53:29.863997+00:00"
   }
  ],
  "by_h": {
@@ -716,7 +731,7 @@
    "pnl": -8.83
   }
  },
- "day_pnl": -9.2165,
+ "day_pnl": -7.8812,
  "halted": false,
  "daily_loss_limit": 30.0
 }
