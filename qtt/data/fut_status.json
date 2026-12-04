@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-04T11:25:30.170299+00:00",
+ "updated_at": "2026-12-04T11:27:30.512348+00:00",
  "mode": "jupiter-multi",
- "balance": 101.1385,
- "equity": 101.1385,
- "open": 1,
- "closed": 2636,
+ "balance": 99.4518,
+ "equity": 99.4518,
+ "open": 0,
+ "closed": 2637,
  "wins": 1309,
- "winrate": 49.7,
- "realized": 1.1385,
+ "winrate": 49.6,
+ "realized": -0.5482,
  "fees": 0.0,
  "profit_factor": 0.92,
  "leverage": 1,
@@ -16,40 +16,8 @@
  "sl": 1.0,
  "stake_pct": 0.05,
  "price_cents": 0.52,
- "positions": [
-  {
-   "coin": "ETH · 5د",
-   "side": "UP",
-   "entry": 0.51,
-   "mark": 0.48,
-   "stake": 5.06,
-   "notional": 5.06,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-04T11:24:58.805401+00:00",
-   "expires_at": "2026-12-04T11:30:00+00:00",
-   "h": 5,
-   "side_raw": "UP"
-  }
- ],
+ "positions": [],
  "closed_trades": [
-  {
-   "pair": "BNBUSD",
-   "coin": "BNB",
-   "h": 13,
-   "side": "UP",
-   "entry": 0.31,
-   "exit": 0.47,
-   "pnl": 2.6065,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 5.05,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-04T10:31:58.892666+00:00",
-   "closed_at": "2026-12-04T10:32:32.157051+00:00"
-  },
   {
    "pair": "ETHUSD",
    "coin": "ETH",
@@ -712,6 +680,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-04T11:16:15.771947+00:00",
    "closed_at": "2026-12-04T11:17:35.685735+00:00"
+  },
+  {
+   "pair": "ETHUSD",
+   "coin": "ETH",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.51,
+   "exit": 0.34,
+   "pnl": -1.6867,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 5.06,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-04T11:24:58.805401+00:00",
+   "closed_at": "2026-12-04T11:25:52.445476+00:00"
   }
  ],
  "by_h": {
@@ -721,9 +706,9 @@
    "pnl": -38.73
   },
   "5m": {
-   "n": 142,
-   "wr": 48.6,
-   "pnl": 5.37
+   "n": 143,
+   "wr": 48.3,
+   "pnl": 3.68
   },
   "15m": {
    "n": 84,
@@ -731,7 +716,7 @@
    "pnl": -8.83
   }
  },
- "day_pnl": 1.1385,
+ "day_pnl": -0.5482,
  "halted": false,
  "daily_loss_limit": 30.0
 }
