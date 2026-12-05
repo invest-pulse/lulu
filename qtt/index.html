@@ -1977,13 +1977,6 @@ async function loadLmtHub(){
               price: Number(p.entry || 0),
               pos: dl ? {close_time: dl} : null};
     });
-    // عند الفراغ: اعرض أسواق Limitless المتاحة حول المركز
-    if(!items.length && d.markets && d.markets.length){
-      items = d.markets.slice(0,4).map(function(m){
-        return {label: m.asset, up: Number(m.up) >= 0.5, price: Number(m.up),
-                kind:'ghost', pos: m.end ? {close_time: Number(m.end)} : null};
-      });
-    }
     renderSideThreads(items, false, 'D');
     var el = document.getElementById('lmtPnl');
     if(el){
