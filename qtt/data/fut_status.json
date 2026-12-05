@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-05T01:13:31.557539+00:00",
+ "updated_at": "2026-12-05T01:15:28.595548+00:00",
  "mode": "jupiter-multi",
- "balance": 84.8656,
- "equity": 84.8656,
+ "balance": 85.5056,
+ "equity": 85.5056,
  "open": 2,
- "closed": 3183,
- "wins": 1586,
+ "closed": 3184,
+ "wins": 1587,
  "winrate": 49.8,
- "realized": -15.1344,
+ "realized": -14.4944,
  "fees": 0.0,
  "profit_factor": 0.93,
  "leverage": 1,
@@ -21,7 +21,7 @@
    "coin": "DOGE · 14د",
    "side": "UP",
    "entry": 0.53,
-   "mark": 0.53,
+   "mark": 0.54,
    "stake": 4.24,
    "notional": 4.24,
    "pnl_usd": 0.0,
@@ -32,38 +32,21 @@
    "side_raw": "UP"
   },
   {
-   "coin": "BNB · 7د",
-   "side": "DOWN",
+   "coin": "BNB · 5د",
+   "side": "UP",
    "entry": 0.53,
-   "mark": 0.53,
-   "stake": 4.24,
-   "notional": 4.24,
+   "mark": 0.48,
+   "stake": 4.28,
+   "notional": 4.28,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-05T01:13:00.665567+00:00",
+   "opened_at": "2026-12-05T01:14:48.582090+00:00",
    "expires_at": "2026-12-05T01:20:00+00:00",
-   "h": 7,
-   "side_raw": "DOWN"
+   "h": 5,
+   "side_raw": "UP"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 14,
-   "side": "UP",
-   "entry": 0.67,
-   "exit": 0.73,
-   "pnl": 0.36,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 4.02,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-05T00:46:23.643513+00:00",
-   "closed_at": "2026-12-05T00:46:53.580213+00:00"
-  },
   {
    "pair": "ETHUSD",
    "coin": "ETH",
@@ -726,6 +709,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-05T01:09:27.245793+00:00",
    "closed_at": "2026-12-05T01:10:50.845507+00:00"
+  },
+  {
+   "pair": "BNBUSD",
+   "coin": "BNB",
+   "h": 7,
+   "side": "DOWN",
+   "entry": 0.53,
+   "exit": 0.61,
+   "pnl": 0.64,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 4.24,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-05T01:13:00.665567+00:00",
+   "closed_at": "2026-12-05T01:14:48.582090+00:00"
   }
  ],
  "by_h": {
@@ -745,7 +745,7 @@
    "pnl": -0.14
   }
  },
- "day_pnl": -15.1344,
+ "day_pnl": -14.4944,
  "halted": false,
  "daily_loss_limit": 30.0
 }
