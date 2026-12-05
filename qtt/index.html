@@ -864,15 +864,15 @@ button:hover{transform:translateY(-1px)}
     <section class="panel" style="grid-column:1/-1" id="lmtsSec">
       <h3>LIMITLESS — سجل الصفقات <small id="lmts_meta">ورقي · 5د/15د · نسخ بوليماركت</small></h3>
       <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
-        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="lm_eq">$—</div></div>
+        <div class="metric"><div class="k">حقوق الملكية (مع الأرباح المحققة)</div><div class="v mono" id="lm_eq">$—</div></div>
         <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="lm_pnl">—</div></div>
         <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="lm_wr">—</div></div>
         <div class="metric"><div class="k">صفقات مغلقة</div><div class="v mono" id="lm_n">0</div></div>
       </div>
       <div class="positions" style="margin-top:12px;max-height:320px;overflow:auto">
         <table>
-          <thead><tr><th>الوقت</th><th>الأصل</th><th>الإطار</th><th>الاتجاه</th><th>دخول</th><th>خروج</th><th>السبب</th><th>النتيجة</th></tr></thead>
-          <tbody id="lm_trades"><tr><td colspan="8" style="color:#8b8ba7">لا صفقات بعد</td></tr></tbody>
+          <thead><tr><th>الوقت</th><th>الأصل</th><th>الإطار</th><th>الاتجاه</th><th>دخول</th><th>خروج</th><th>السبب</th><th>النتيجة</th><th>الرصيد بعد</th></tr></thead>
+          <tbody id="lm_trades"><tr><td colspan="9" style="color:#8b8ba7">لا صفقات بعد</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -1947,8 +1947,21 @@ function renderLmtsLog(d){
   var tb = document.getElementById('lm_trades');
   if(!tb) return;
   var rows = d.closed_trades || [];
-  if(!rows.length){ tb.innerHTML = '<tr><td colspan="8" style="color:#8b8ba7">لا صفقات بعد</td></tr>'; return; }
+  if(!rows.length){ tb.innerHTML = '<tr><td colspan="9" style="color:#8b8ba7">لا صفقات بعد</td></tr>'; return; }
+  // الرصيد التراكمي: نبدأ من رأس المال ثم نجمع الأرباح المحققة بالترتيب الزمني
+  var start = Number(d.equity||0) - Number(d.realized||0);
+  var chrono = rows.slice().reverse();
+  var run = start, running = {};
+  chrono.forEach(function(t, i){
+    var key = (t.closed_at || '') + '|' + i;
+    run += Number(t.pnl||0);
+    running[key] = run;
+  });
+  var idx = 0;
   tb.innerHTML = rows.map(function(t){
+    idx++;
+    var rk = (t.closed_at || '') + '|' + (rows.length - idx);
+    var after = running[rk];
     var p = Number(t.pnl||0);
     var cls = p>0 ? '#39f5a1' : '#ff5d6c';
     var reason = t.reason==='TP' ? 'ربح سريع' : (t.reason==='SL' ? 'وقف' : (t.reason==='انتهى' ? 'انتهى' : 'تسوية'));
@@ -1961,6 +1974,7 @@ function renderLmtsLog(d){
       '<td class="mono">' + Number(t.exit||0).toFixed(3) + '</td>' +
       '<td>' + reason + '</td>' +
       '<td class="mono" style="color:' + cls + ';text-align:left" dir="ltr">' + (p>=0?'+':'') + '$' + p.toFixed(2) + '</td>' +
+      '<td class="mono" style="text-align:left" dir="ltr">' + (after!=null ? '$' + after.toFixed(2) : '—') + '</td>' +
     '</tr>';
   }).join('');
 }
