@@ -1,12 +1,12 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 4881.24,
+  "current_balance": 4875.24,
   "realized_pnl": 6770.42,
   "withdrawn": 2889.18,
   "net_profit": 3881.24,
   "roi_pct": 677.04,
   "trades_settled": 18535,
-  "trades_open": 0,
+  "trades_open": 1,
   "wins": 11967,
   "losses": 6568,
   "take_profit_exits": 11965,
@@ -14,7 +14,27 @@
   "win_rate_pct": 64.56,
   "total_staked_usd": 111210.0,
   "avg_pnl_per_trade": 0.3653,
-  "open_positions": [],
+  "open_positions": [
+    {
+      "market_id": "7580807",
+      "asset": "doge",
+      "outcome": "UP",
+      "shares": 15.306122,
+      "entry_price": 0.392,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-05T17:25:27.438355+00:00",
+      "entry_mid": 0.41000000000000003,
+      "end_time": "2026-12-05T17:30:00+00:00",
+      "settled": false,
+      "won": null,
+      "payout_usd": 0.0,
+      "pnl_usd": 0.0,
+      "resolved_outcome": null,
+      "exit_price": 0.0,
+      "close_reason": null,
+      "closed_at": null
+    }
+  ],
   "recent_settled": [
     {
       "market_id": "7580703",
@@ -397,5 +417,5 @@
       "closed_at": "2026-12-05T17:22:00.933354+00:00"
     }
   ],
-  "updated_at": "2026-12-05T17:22:01.332832+00:00"
+  "updated_at": "2026-12-05T17:25:27.842506+00:00"
 }
