@@ -1,6 +1,6 @@
 {
  "mode": "multi",
- "balance": 61.1218,
+ "balance": 61.2243,
  "closed": [
   {
    "pair": "BNBUSD",
@@ -54605,32 +54605,44 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-05T03:18:32.850461+00:00",
    "closed_at": "2026-12-05T03:19:27.266613+00:00"
-  }
- ],
- "fees": 0.0,
- "open": [
+  },
   {
-   "pm_id": "7569829",
-   "jup_market": "POLY-7569838-0",
    "pair": "DOGEUSD",
    "coin": "DOGE",
    "h": 6,
    "side": "UP",
    "entry": 0.59,
-   "mark": 0.59,
-   "spot": 0.0453956,
+   "exit": 0.7,
+   "pnl": 0.5425,
+   "reason": "TP",
+   "slope": 0.3,
    "stake": 2.91,
    "rsi": null,
-   "score": 0.3,
-   "mode": "pm_mirror",
-   "odds": 0.59,
    "src": "pm",
-   "pm_entry": 0.302,
-   "pm_won": false,
+   "mode": "pm_mirror",
    "opened_at": "2026-12-05T03:19:21.645962+00:00",
-   "expires_at": "2026-12-05T03:25:00+00:00"
+   "closed_at": "2026-12-05T03:19:48.141886+00:00"
+  },
+  {
+   "pair": "DOGEUSD",
+   "coin": "DOGE",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.7,
+   "exit": 0.6,
+   "pnl": -0.44,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 3.08,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-05T03:19:48.141886+00:00",
+   "closed_at": "2026-12-05T03:20:15.159042+00:00"
   }
  ],
+ "fees": 0.0,
+ "open": [],
  "halted": false,
  "day_start_balance": 100.0,
  "reset_at": "2026-12-01T20:52:55.732387+00:00",
