@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-05T04:25:29.423495+00:00",
+ "updated_at": "2026-12-05T04:27:31.130383+00:00",
  "mode": "jupiter-multi",
- "balance": 52.6812,
- "equity": 52.6812,
+ "balance": 55.1514,
+ "equity": 55.1514,
  "open": 1,
- "closed": 3455,
- "wins": 1712,
+ "closed": 3456,
+ "wins": 1713,
  "winrate": 49.6,
- "realized": -47.3188,
+ "realized": -44.8486,
  "fees": 0.0,
  "profit_factor": 0.91,
  "leverage": 1,
@@ -18,38 +18,21 @@
  "price_cents": 0.52,
  "positions": [
   {
-   "coin": "XRP · 5د",
-   "side": "UP",
-   "entry": 0.47,
-   "mark": 0.48,
-   "stake": 2.58,
-   "notional": 2.58,
+   "coin": "DOGE · 18د",
+   "side": "DOWN",
+   "entry": 0.54,
+   "mark": 0.54,
+   "stake": 2.76,
+   "notional": 2.76,
    "pnl_usd": 0.0,
    "slope": 0.3,
-   "opened_at": "2026-12-05T04:24:53.698299+00:00",
-   "expires_at": "2026-12-05T04:30:00+00:00",
-   "h": 5,
-   "side_raw": "UP"
+   "opened_at": "2026-12-05T04:26:39.754012+00:00",
+   "expires_at": "2026-12-05T04:45:00+00:00",
+   "h": 18,
+   "side_raw": "DOWN"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "SOLUSD",
-   "coin": "SOL",
-   "h": 11,
-   "side": "DOWN",
-   "entry": 0.33,
-   "exit": 0.25,
-   "pnl": -0.6885,
-   "reason": "SL",
-   "slope": 0.3,
-   "stake": 2.84,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-05T04:03:39.314266+00:00",
-   "closed_at": "2026-12-05T04:04:08.621137+00:00"
-  },
   {
    "pair": "DOGEUSD",
    "coin": "DOGE",
@@ -712,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-05T04:24:55.947804+00:00",
    "closed_at": "2026-12-05T04:25:22.897405+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "coin": "XRP",
+   "h": 5,
+   "side": "UP",
+   "entry": 0.47,
+   "exit": 0.92,
+   "pnl": 2.4702,
+   "reason": "TP",
+   "slope": 0.3,
+   "stake": 2.58,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-05T04:24:53.698299+00:00",
+   "closed_at": "2026-12-05T04:25:47.419596+00:00"
   }
  ],
  "by_h": {
@@ -721,9 +721,9 @@
    "pnl": -38.73
   },
   "5m": {
-   "n": 204,
-   "wr": 45.1,
-   "pnl": -28.19
+   "n": 205,
+   "wr": 45.4,
+   "pnl": -25.72
   },
   "15m": {
    "n": 125,
@@ -731,7 +731,7 @@
    "pnl": -0.84
   }
  },
- "day_pnl": -47.3188,
+ "day_pnl": -44.8486,
  "halted": false,
  "daily_loss_limit": 30.0
 }
