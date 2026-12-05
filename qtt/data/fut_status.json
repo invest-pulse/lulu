@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-05T04:09:31.459432+00:00",
+ "updated_at": "2026-12-05T04:11:30.598515+00:00",
  "mode": "jupiter-multi",
- "balance": 53.7464,
- "equity": 53.7464,
- "open": 2,
- "closed": 3425,
+ "balance": 51.9196,
+ "equity": 51.9196,
+ "open": 1,
+ "closed": 3426,
  "wins": 1697,
  "winrate": 49.5,
- "realized": -46.2536,
+ "realized": -48.0804,
  "fees": 0.0,
  "profit_factor": 0.91,
  "leverage": 1,
@@ -30,40 +30,9 @@
    "expires_at": "2026-12-05T04:20:00+00:00",
    "h": 13,
    "side_raw": "DOWN"
-  },
-  {
-   "coin": "XRP · 6د",
-   "side": "DOWN",
-   "entry": 0.19,
-   "mark": 0.19,
-   "stake": 2.67,
-   "notional": 2.67,
-   "pnl_usd": 0.0,
-   "slope": 0.3,
-   "opened_at": "2026-12-05T04:09:18.530064+00:00",
-   "expires_at": "2026-12-05T04:15:00+00:00",
-   "h": 6,
-   "side_raw": "DOWN"
   }
  ],
  "closed_trades": [
-  {
-   "pair": "BTCUSD",
-   "coin": "BTC",
-   "h": 13,
-   "side": "DOWN",
-   "entry": 0.31,
-   "exit": 0.41,
-   "pnl": 0.8645,
-   "reason": "TP",
-   "slope": 0.3,
-   "stake": 2.68,
-   "rsi": null,
-   "src": "pm",
-   "mode": "pm_mirror",
-   "opened_at": "2026-12-05T03:46:48.438860+00:00",
-   "closed_at": "2026-12-05T03:47:19.476310+00:00"
-  },
   {
    "pair": "SOLUSD",
    "coin": "SOL",
@@ -726,6 +695,23 @@
    "mode": "pm_mirror",
    "opened_at": "2026-12-05T04:08:58.996955+00:00",
    "closed_at": "2026-12-05T04:09:24.616034+00:00"
+  },
+  {
+   "pair": "XRPUSD",
+   "coin": "XRP",
+   "h": 6,
+   "side": "DOWN",
+   "entry": 0.19,
+   "exit": 0.06,
+   "pnl": -1.8268,
+   "reason": "SL",
+   "slope": 0.3,
+   "stake": 2.67,
+   "rsi": null,
+   "src": "pm",
+   "mode": "pm_mirror",
+   "opened_at": "2026-12-05T04:09:18.530064+00:00",
+   "closed_at": "2026-12-05T04:09:48.252313+00:00"
   }
  ],
  "by_h": {
@@ -745,7 +731,7 @@
    "pnl": -1.19
   }
  },
- "day_pnl": -46.2536,
+ "day_pnl": -48.0804,
  "halted": false,
  "daily_loss_limit": 30.0
 }
