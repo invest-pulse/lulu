@@ -1949,7 +1949,8 @@ function renderLmtsLog(d){
   var rows = d.closed_trades || [];
   if(!rows.length){ tb.innerHTML = '<tr><td colspan="9" style="color:#8b8ba7">لا صفقات بعد</td></tr>'; return; }
   // الرصيد التراكمي: نبدأ من رأس المال ثم نجمع الأرباح المحققة بالترتيب الزمني
-  var start = Number(d.equity||0) - Number(d.realized||0);
+  var windowPnl = rows.reduce(function(a,t){ return a + Number(t.pnl||0); }, 0);
+  var start = Number(d.equity||0) - windowPnl;   // رصيد ما قبل أول صفقة في هذه النافذة
   var chrono = rows.slice().reverse();
   var run = start, running = {};
   chrono.forEach(function(t, i){
