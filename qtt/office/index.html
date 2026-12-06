@@ -5,60 +5,63 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>TURNOVER CAPITAL — المقر</title>
 <style>
-  :root{--gold:#f0c257;--bg:#07050b;--line:rgba(240,194,87,.28);--txt:#efe3c8;--ok:#39f5a1;--bad:#ff5d6c}
+  :root{--gold:#b98a2e;--ink:#141018;--bg:#eae5dc;--line:rgba(20,16,24,.14);--txt:#f4efe6;--ok:#1f9d63;--bad:#d0454f}
   *{box-sizing:border-box}
-  html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);overflow:hidden;
+  html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;
     font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,sans-serif}
   canvas{display:block;touch-action:none}
-  #top{position:fixed;inset:0 0 auto 0;padding:12px 16px;display:flex;justify-content:space-between;
+  #top{position:fixed;inset:0 0 auto 0;padding:14px 18px;display:flex;justify-content:space-between;
     align-items:flex-start;z-index:20;pointer-events:none}
-  #brand b{display:block;font-size:1rem;letter-spacing:.16em;color:var(--gold);
-    text-shadow:0 0 20px rgba(240,194,87,.6);pointer-events:auto}
-  #brand span{font-size:.62rem;color:#8b8071;letter-spacing:.05em}
-  #totals{display:flex;gap:14px;align-items:center;pointer-events:auto;
-    background:linear-gradient(180deg,rgba(28,20,38,.94),rgba(14,10,20,.94));
-    border:1px solid var(--line);border-radius:13px;padding:7px 13px;
-    box-shadow:0 10px 30px rgba(0,0,0,.55)}
-  #totals .k{font-size:.55rem;color:#8b8071;display:block}
-  #totals .v{font-size:.86rem;font-weight:800;font-variant-numeric:tabular-nums}
-  #panel{position:fixed;top:0;left:0;height:100%;width:372px;max-width:88vw;
+  #brand{background:rgba(16,13,20,.86);backdrop-filter:blur(14px);border-radius:14px;
+    padding:10px 16px;border:1px solid rgba(255,255,255,.08);pointer-events:auto}
+  #brand b{display:block;font-size:.92rem;letter-spacing:.17em;color:#f2e3c2}
+  #brand span{font-size:.58rem;color:#a49a8c;letter-spacing:.05em}
+  #totals{display:flex;gap:16px;align-items:center;pointer-events:auto;
+    background:rgba(16,13,20,.88);backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:9px 16px;
+    box-shadow:0 14px 40px rgba(30,22,14,.28)}
+  #totals .k{font-size:.54rem;color:#a49a8c;display:block}
+  #totals .v{font-size:.88rem;font-weight:800;font-variant-numeric:tabular-nums;color:#f7f1e6}
+  #panel{position:fixed;top:0;left:0;height:100%;width:376px;max-width:88vw;
     transform:translateX(-102%);transition:transform .36s cubic-bezier(.2,.8,.2,1);
-    background:linear-gradient(180deg,#191122,#0c0812);border-left:1px solid var(--line);
-    z-index:30;display:flex;flex-direction:column;box-shadow:24px 0 60px rgba(0,0,0,.65)}
+    background:linear-gradient(180deg,#191420,#100c16);border-left:1px solid rgba(255,255,255,.07);
+    z-index:30;display:flex;flex-direction:column;box-shadow:26px 0 70px rgba(20,14,8,.35)}
   #panel.open{transform:translateX(0)}
-  #panel header{padding:15px 16px 11px;border-bottom:1px solid rgba(255,255,255,.07);position:relative}
-  #panel h2{margin:0;font-size:.98rem;color:var(--gold);display:flex;align-items:center;gap:8px}
-  #panel .role{font-size:.62rem;color:#8b8071;margin-top:4px}
-  #close{position:absolute;top:12px;left:12px;background:none;border:1px solid var(--line);
-    color:var(--gold);width:27px;height:27px;border-radius:8px;cursor:pointer;font-size:1rem;line-height:1}
-  .body{padding:13px 16px;overflow:auto;flex:1}
+  #panel header{padding:16px 16px 12px;border-bottom:1px solid rgba(255,255,255,.07);position:relative}
+  #panel h2{margin:0;font-size:.96rem;color:#f2e3c2;display:flex;align-items:center;gap:8px}
+  #panel .role{font-size:.62rem;color:#a49a8c;margin-top:5px}
+  #close{position:absolute;top:12px;left:12px;background:none;border:1px solid rgba(255,255,255,.16);
+    color:#f2e3c2;width:27px;height:27px;border-radius:8px;cursor:pointer;font-size:1rem;line-height:1}
+  .body{padding:13px 16px;overflow:auto;flex:1;color:#efe6d8}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:12px}
-  .cell{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:9px;padding:7px 9px}
-  .cell .k{font-size:.56rem;color:#8b8071}
-  .cell .v{font-size:.86rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
-  h3{font-size:.68rem;color:#b9a98a;margin:14px 0 7px;letter-spacing:.04em}
+  .cell{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:10px;padding:8px 10px}
+  .cell .k{font-size:.55rem;color:#a49a8c}
+  .cell .v{font-size:.86rem;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px;color:#f7f1e6}
+  h3{font-size:.66rem;color:#c8b692;margin:14px 0 7px;letter-spacing:.04em}
   .task{display:flex;justify-content:space-between;align-items:center;gap:8px;
-    background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
-    border-radius:8px;padding:7px 9px;margin-bottom:5px;font-size:.7rem}
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);
+    border-radius:9px;padding:8px 10px;margin-bottom:5px;font-size:.7rem}
   .task.done{opacity:.4;text-decoration:line-through}
-  .task button{background:none;border:none;color:var(--ok);cursor:pointer;font-size:.9rem}
+  .task button{background:none;border:none;color:#57d99b;cursor:pointer;font-size:.9rem}
   #addTask{display:flex;gap:6px;margin-top:8px}
-  #addTask input{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;
-    padding:9px;color:var(--txt);font-size:.74rem;font-family:inherit}
-  #addTask input:focus{outline:none;border-color:var(--gold)}
-  #addTask button{background:linear-gradient(180deg,#f0c257,#c99b2f);border:none;border-radius:8px;
-    padding:0 13px;color:#160f1d;font-weight:900;cursor:pointer;font-family:inherit}
-  .hint{font-size:.58rem;color:#75695c;line-height:1.7;margin-top:9px}
-  #auto{width:100%;margin-top:9px;background:rgba(240,194,87,.1);border:1px solid var(--line);
-    color:var(--gold);border-radius:9px;padding:9px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit}
-  #tip{position:fixed;bottom:14px;right:14px;font-size:.58rem;color:#75695c;z-index:20;
-    background:rgba(10,7,15,.72);border:1px solid rgba(255,255,255,.06);border-radius:9px;padding:7px 11px}
+  #addTask input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);
+    border-radius:9px;padding:9px;color:#f4efe6;font-size:.74rem;font-family:inherit}
+  #addTask input:focus{outline:none;border-color:#c8a45c}
+  #addTask button{background:linear-gradient(180deg,#e6c98b,#c8a45c);border:none;border-radius:9px;
+    padding:0 14px;color:#221808;font-weight:900;cursor:pointer;font-family:inherit}
+  .hint{font-size:.58rem;color:#8d8477;line-height:1.7;margin-top:9px}
+  #auto{width:100%;margin-top:9px;background:rgba(230,201,139,.1);border:1px solid rgba(230,201,139,.3);
+    color:#e6c98b;border-radius:9px;padding:9px;font-size:.7rem;font-weight:700;cursor:pointer;font-family:inherit}
+  #tip{position:fixed;bottom:14px;right:14px;font-size:.58rem;color:#4a4136;z-index:20;
+    background:rgba(255,255,255,.7);backdrop-filter:blur(10px);border:1px solid rgba(20,16,24,.08);
+    border-radius:9px;padding:7px 11px}
   #load{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:var(--bg);
-    z-index:50;color:var(--gold);font-size:.78rem;letter-spacing:.22em;transition:opacity .6s}
+    z-index:50;color:#6b5a3a;font-size:.78rem;letter-spacing:.22em;transition:opacity .6s}
   @media(max-width:600px){
-    #totals{gap:9px;padding:5px 9px}#totals .v{font-size:.72rem}#brand b{font-size:.8rem}
+    #totals{gap:9px;padding:6px 10px}#totals .v{font-size:.72rem}#brand b{font-size:.76rem}
+    #brand{padding:7px 11px}
     #panel{width:100%;height:60%;top:auto;bottom:0;border-radius:16px 16px 0 0;transform:translateY(102%);
-      border-left:none;border-top:1px solid var(--line)}
+      border-left:none;border-top:1px solid rgba(255,255,255,.08)}
     #panel.open{transform:translateY(0)}
     #tip{display:none}
   }
@@ -72,7 +75,7 @@
   <div id="totals">
     <div><span class="k">حقوق الشركة</span><span class="v" id="tEq" dir="ltr">—</span></div>
     <div><span class="k">الموظفون</span><span class="v" id="tStaff" dir="ltr">—</span></div>
-    <div><span class="k">المهام المفتوحة</span><span class="v" id="tTasks" dir="ltr">—</span></div>
+    <div><span class="k">مهام مفتوحة</span><span class="v" id="tTasks" dir="ltr">—</span></div>
     <div><span class="k">الوقت</span><span class="v" id="tTime" dir="ltr">—</span></div>
   </div>
 </div>
@@ -93,7 +96,7 @@
   </div>
 </div>
 
-<div id="tip">اسحب للتدوير · عجلة للتقريب · اضغط على شخص أو مكتب</div>
+<div id="tip">اسحب للتدوير · عجلة للتقريب · اضغط على موظف</div>
 
 <script type="importmap">
 { "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
@@ -108,108 +111,88 @@ const RAW = 'https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/';
 
 /* ================= الفريق ================= */
 const STAFF = [
-  {id:'hyper', name:'HYPERLIQUID', role:'نائب الرئيس — العمليات', dept:'التداول', color:0x38e1ff,
+  {id:'hyper', name:'HYPERLIQUID', role:'نائب الرئيس — العمليات', dept:'التداول', color:0x2f7fa8,
    pos:[-9,-3.4], data:'data/hl_copy_status.json', type:'desk'},
-  {id:'limit', name:'LIMITLESS', role:'رئيس قسم الرهانات', dept:'التداول', color:0x8ef0c0,
+  {id:'limit', name:'LIMITLESS', role:'رئيس قسم الرهانات', dept:'التداول', color:0x2e8b6b,
    pos:[-3,-3.4], data:'data/limitless_status.json', type:'desk'},
-  {id:'pm', name:'POLYMARKET', role:'مدير البيانات والإشارات', dept:'التداول', color:0xf0c257,
+  {id:'pm', name:'POLYMARKET', role:'مدير البيانات والإشارات', dept:'التداول', color:0xb98a2e,
    pos:[3,-3.4], data:'data/pm_mirror.json', type:'desk'},
-  {id:'jup', name:'JUPITER', role:'مدير التنفيذ — سولانا', dept:'التداول', color:0xa78bfa,
+  {id:'jup', name:'JUPITER', role:'مدير التنفيذ — سولانا', dept:'التداول', color:0x6b4fa8,
    pos:[9,-3.4], data:'data/jup_live_status.json', type:'desk'},
-  {id:'yt', name:'YOUTUBE', role:'مدير المحتوى والنمو', dept:'الإعلام', color:0xff8f6b,
+  {id:'yt', name:'YOUTUBE', role:'مدير المحتوى والنمو', dept:'الإعلام', color:0xc2553f,
    pos:[-12.5,2.2], type:'desk'},
-  {id:'stocks', name:'STOCKS', role:'محلل أول — الأسهم', dept:'الأبحاث', color:0x7dd3fc,
+  {id:'stocks', name:'STOCKS', role:'محلل أول — الأسهم', dept:'الأبحاث', color:0x3b6fa8,
    pos:[-6.5,2.2], type:'desk'},
-  {id:'crypto', name:'CRYPTO', role:'محلل الكريبتو والشبكات', dept:'الأبحاث', color:0xc4b5fd,
+  {id:'crypto', name:'CRYPTO', role:'محلل الكريبتو والشبكات', dept:'الأبحاث', color:0x5c4fa8,
    pos:[6.5,2.2], type:'desk'},
-  {id:'dom', name:'DOMAINS', role:'مدير الاستثمار الرقمي', dept:'الاستثمار', color:0xf5b3c8,
+  {id:'dom', name:'DOMAINS', role:'مدير الاستثمار الرقمي', dept:'الاستثمار', color:0xa84f79,
    pos:[12.5,2.2], type:'desk'},
-  {id:'lulu', name:'LULU', role:'المدير التنفيذي', dept:'الإدارة', color:0xffd166, pos:[0,-10.2], type:'boss'},
-  {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xffc6e0, pos:[-7,9.6], type:'reception'},
-  {id:'hr', name:'NADIA', role:'مديرة الموارد البشرية', dept:'الموارد البشرية', color:0x9be7c4, pos:[11,-10], type:'hr'},
-  {id:'x', name:'X / SOCIAL', role:'مدير التواصل الاجتماعي', dept:'الإعلام', color:0x60a5fa,
+  {id:'lulu', name:'LULU', role:'المدير التنفيذي', dept:'الإدارة', color:0x8a6b2e, pos:[0,-10.2], type:'boss'},
+  {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xa84f6b, pos:[-7,9.6], type:'reception'},
+  {id:'hr', name:'NADIA', role:'مديرة الموارد البشرية', dept:'الموارد البشرية', color:0x2e7d5b, pos:[11,-10], type:'hr'},
+  {id:'x', name:'X / SOCIAL', role:'مدير التواصل الاجتماعي', dept:'الإعلام', color:0x2f6fa8,
    pos:[12.8,5.8], type:'desk'},
 ];
 
 /* ================= المشهد ================= */
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x07050b);
-scene.fog = new THREE.Fog(0x07050b, 34, 70);
+scene.background = new THREE.Color(0xe8e2d7);
 
-const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, .1, 260);
-camera.position.set(0, 17.5, 24.5);
+const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, .1, 300);
+camera.position.set(0, 18, 25);
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.45;
+renderer.toneMappingExposure = 1.06;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .07;
-controls.minDistance = 8; controls.maxDistance = 46;
+controls.minDistance = 8; controls.maxDistance = 48;
 controls.maxPolarAngle = Math.PI * .47;
-controls.target.set(0, 1.4, 0);
+controls.target.set(0, 1.2, 0);
 
-scene.add(new THREE.AmbientLight(0x9c8cb8, 1.9));
-scene.add(new THREE.HemisphereLight(0xffe9c4, 0x2c2340, 1.3));
-const key = new THREE.DirectionalLight(0xfff0d0, 2.1);
-key.position.set(16, 28, 14); key.castShadow = true;
-key.shadow.mapSize.set(2048,2048);
-const sc = key.shadow.camera; sc.left=-24; sc.right=24; sc.top=24; sc.bottom=-24; sc.far=80;
-scene.add(key);
-const l1 = new THREE.PointLight(0x38e1ff, 34, 38); l1.position.set(-14,7,-6); scene.add(l1);
-const l2 = new THREE.PointLight(0xf0c257, 28, 38); l2.position.set(13,7,9); scene.add(l2);
-
-/* أضواء سقف */
-[[-9,-3],[9,-3],[-13,9],[13,9],[0,-9]].forEach(([x,z])=>{
-  const pl = new THREE.PointLight(0xfff4e0, 26, 18, 2);
-  pl.position.set(x, 6.4, z); scene.add(pl);
-});
+/* إضاءة نهارية */
+scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cbb4, 1.75));
+scene.add(new THREE.AmbientLight(0xffffff, .55));
+const sun = new THREE.DirectionalLight(0xfff6e2, 2.5);
+sun.position.set(18, 30, 16); sun.castShadow = true;
+sun.shadow.mapSize.set(2048,2048);
+const sc = sun.shadow.camera; sc.left=-26; sc.right=26; sc.top=26; sc.bottom=-26; sc.far=90;
+sun.shadow.bias = -0.0004;
+scene.add(sun);
 
 /* أرضية */
-const floor = new THREE.Mesh(new THREE.BoxGeometry(38, .4, 32),
-  new THREE.MeshStandardMaterial({color:0x2d2440, roughness:.68, metalness:.3}));
+const floor = new THREE.Mesh(new THREE.BoxGeometry(40, .4, 34),
+  new THREE.MeshStandardMaterial({color:0xdccdb5, roughness:.62, metalness:.05}));
 floor.position.y = -.2; floor.receiveShadow = true; scene.add(floor);
 
-const grid = new THREE.GridHelper(38, 38, 0x4a3a66, 0x2a2038);
-grid.position.y = .01; scene.add(grid);
-
-/* جدران */
-const glassMat = new THREE.MeshStandardMaterial({color:0x1d2a3d, transparent:true, opacity:.18,
-  roughness:.08, metalness:.95, side:THREE.DoubleSide});
-const frameMat = new THREE.LineBasicMaterial({color:0xf0c257, transparent:true, opacity:.25});
-function wall(w,h,x,z,ry){
-  const p = new THREE.PlaneGeometry(w,h);
-  const m = new THREE.Mesh(p, glassMat); m.position.set(x,h/2,z); m.rotation.y = ry; scene.add(m);
-  const e = new THREE.LineSegments(new THREE.EdgesGeometry(p), frameMat);
-  e.position.copy(m.position); e.rotation.copy(m.rotation); scene.add(e);
+/* شرائح باركيه */
+for (let i=-19;i<=19;i+=1.1){
+  const strip = new THREE.Mesh(new THREE.PlaneGeometry(.035, 33),
+    new THREE.MeshBasicMaterial({color:0xc9b89c, transparent:true, opacity:.35}));
+  strip.rotation.x = -Math.PI/2; strip.position.set(i, .005, 0); scene.add(strip);
 }
-wall(38, 9, 0, -16, 0);
-wall(32, 9, -19, 0, Math.PI/2);
-wall(32, 9, 19, 0, -Math.PI/2);
-wall(14, 9, -12, 16, 0); wall(14, 9, 12, 16, 0);
 
-/* ================= أدوات ================= */
+/* ================= نصوص ================= */
 function makeLabel(text, sub, color, w=520, h=190){
   const c = document.createElement('canvas'); c.width=w; c.height=h;
   const x = c.getContext('2d');
-  x.fillStyle = 'rgba(11,8,16,.94)';
-  x.strokeStyle = '#'+color.toString(16).padStart(6,'0'); x.lineWidth = 5;
-  x.beginPath();
-  x.roundRect ? x.roundRect(6,6,w-12,h-12,24) : x.rect(6,6,w-12,h-12);
+  x.fillStyle = 'rgba(255,255,255,.97)';
+  x.strokeStyle = '#'+color.toString(16).padStart(6,'0'); x.lineWidth = 4;
+  x.beginPath(); x.roundRect ? x.roundRect(6,6,w-12,h-12,22) : x.rect(6,6,w-12,h-12);
   x.fill(); x.stroke();
   x.direction='rtl'; x.textAlign='center';
-  x.fillStyle='#fff6e0'; x.font='800 52px -apple-system,"SF Arabic",Tahoma,sans-serif';
-  x.fillText(text, w/2, h*.44);
-  x.fillStyle='rgba(240,194,87,.85)'; x.font='400 28px -apple-system,"SF Arabic",Tahoma,sans-serif';
+  x.fillStyle='#1a1620'; x.font='800 50px -apple-system,"SF Arabic",Tahoma,sans-serif';
+  x.fillText(text, w/2, h*.43);
+  x.fillStyle='#6b6255'; x.font='500 26px -apple-system,"SF Arabic",Tahoma,sans-serif';
   x.fillText(sub, w/2, h*.72);
   const t = new THREE.CanvasTexture(c); t.anisotropy=4; return t;
 }
-
 function makeCard(){
   const c = document.createElement('canvas'); c.width=512; c.height=300;
   return {canvas:c, ctx:c.getContext('2d'), tex:new THREE.CanvasTexture(c)};
@@ -217,158 +200,179 @@ function makeCard(){
 function drawCard(card, staff, m, status){
   const x = card.ctx, W=512, H=300, col='#'+staff.color.toString(16).padStart(6,'0');
   x.clearRect(0,0,W,H);
-  x.fillStyle='rgba(9,7,14,.9)'; x.strokeStyle=col; x.lineWidth=3;
-  x.beginPath(); x.roundRect ? x.roundRect(4,4,W-8,H-8,20) : x.rect(4,4,W-8,H-8);
+  x.fillStyle='rgba(18,14,22,.9)'; x.strokeStyle=col; x.lineWidth=3;
+  x.beginPath(); x.roundRect ? x.roundRect(4,4,W-8,H-8,18) : x.rect(4,4,W-8,H-8);
   x.fill(); x.stroke();
   x.direction='rtl'; x.textAlign='right';
-  x.fillStyle=col; x.font='800 34px -apple-system,"SF Arabic",Tahoma,sans-serif';
-  x.fillText(staff.name, W-24, 52);
-  x.textAlign='left'; x.fillStyle= status.ok ? '#39f5a1' : '#ff5d6c';
-  x.font='700 21px -apple-system,Tahoma,sans-serif';
-  x.fillText('● '+status.txt, 22, 50);
+  x.fillStyle='#f6efe2'; x.font='800 33px -apple-system,"SF Arabic",Tahoma,sans-serif';
+  x.fillText(staff.name, W-24, 50);
+  x.textAlign='left'; x.fillStyle= status.ok ? '#57d99b' : '#ff6b74';
+  x.font='700 20px -apple-system,Tahoma,sans-serif';
+  x.fillText('● '+status.txt, 22, 48);
   x.textAlign='right';
   if (m.eq != null){
-    x.fillStyle='#fff6e0'; x.font='800 46px -apple-system,Tahoma,sans-serif';
-    x.fillText('$'+Number(m.eq).toFixed(2), W-24, 116);
-    x.fillStyle='#8b8071'; x.font='400 20px -apple-system,"SF Arabic",Tahoma,sans-serif';
-    x.fillText('حقوق القسم', W-24, 144);
+    x.fillStyle='#fbf6ec'; x.font='800 46px -apple-system,Tahoma,sans-serif';
+    x.fillText('$'+Number(m.eq).toFixed(2), W-24, 114);
+    x.fillStyle='#9d9385'; x.font='400 20px -apple-system,"SF Arabic",Tahoma,sans-serif';
+    x.fillText('حقوق القسم', W-24, 142);
     const rows=[['مراكز',m.open??'—'],['صفقات',m.closed??'—'],['نجاح',m.wr?Number(m.wr).toFixed(0)+'%':'—']];
     rows.forEach((r,i)=>{
-      const yy=192+i*30;
-      x.fillStyle='#8b8071'; x.font='400 20px -apple-system,"SF Arabic",Tahoma,sans-serif';
+      const yy=188+i*30;
+      x.fillStyle='#9d9385'; x.font='400 20px -apple-system,"SF Arabic",Tahoma,sans-serif';
       x.fillText(r[0], W-24, yy);
-      x.fillStyle='#efe3c8'; x.font='700 23px -apple-system,Tahoma,sans-serif';
+      x.fillStyle='#f0e8da'; x.font='700 23px -apple-system,Tahoma,sans-serif';
       x.fillText(String(r[1]), W-140, yy);
     });
-    x.strokeStyle='rgba(255,255,255,.1)'; x.beginPath();
-    x.moveTo(W-24,166); x.lineTo(W-150,166); x.stroke();
+    x.strokeStyle='rgba(255,255,255,.12)'; x.beginPath();
+    x.moveTo(W-24,162); x.lineTo(W-150,162); x.stroke();
   } else {
-    x.fillStyle='#efe3c8'; x.font='700 28px -apple-system,"SF Arabic",Tahoma,sans-serif';
-    x.fillText(staff.role.split('—')[0].trim(), W-24, 112);
-    x.fillStyle='#8b8071'; x.font='400 20px -apple-system,"SF Arabic",Tahoma,sans-serif';
-    x.fillText(status.txt, W-24, 150);
+    x.fillStyle='#f0e8da'; x.font='700 26px -apple-system,"SF Arabic",Tahoma,sans-serif';
+    x.fillText(staff.role.split('—')[0].trim(), W-24, 108);
+    x.fillStyle='#9d9385'; x.font='400 20px -apple-system,"SF Arabic",Tahoma,sans-serif';
+    x.fillText(status.txt, W-24, 146);
   }
   card.tex.needsUpdate = true;
 }
 
 /* ================= الإنسان ================= */
-const SKIN = [0xe8b78f, 0xd79b6d, 0xb97a4f, 0xe9c6a4];
-function makeHuman(color, seed){
+const SKIN = [0xf0c9a8, 0xdcae86, 0xc08a5c, 0xe8c3a0];
+const HAIR = [0x2b2118, 0x3d2a1c, 0x1d1712, 0x4a3524];
+function makeHuman(accent, seed){
   const g = new THREE.Group();
-  const suit = new THREE.MeshStandardMaterial({color, roughness:.55, metalness:.25});
-  const skin = new THREE.MeshStandardMaterial({color: SKIN[seed % SKIN.length], roughness:.8});
-  const dark = new THREE.MeshStandardMaterial({color:0x1a1622, roughness:.85});
+  const shirt = new THREE.MeshStandardMaterial({color:0xf7f4ee, roughness:.7});
+  const accentMat = new THREE.MeshStandardMaterial({color:accent, roughness:.5, metalness:.15});
+  const skin = new THREE.MeshStandardMaterial({color: SKIN[seed % SKIN.length], roughness:.75});
+  const hairMat = new THREE.MeshStandardMaterial({color: HAIR[seed % HAIR.length], roughness:.85});
+  const trouser = new THREE.MeshStandardMaterial({color:0x35323c, roughness:.8});
 
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.26,.5,6,12), suit);
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.26,.5,6,12), shirt);
   torso.position.y = 1.02; torso.castShadow = true; g.add(torso);
 
   const head = new THREE.Mesh(new THREE.SphereGeometry(.2,20,16), skin);
   head.position.y = 1.56; head.castShadow = true; g.add(head);
 
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(.205,18,14,0,Math.PI*2,0,Math.PI*.55), dark);
+  const hair = new THREE.Mesh(new THREE.SphereGeometry(.207,18,14,0,Math.PI*2,0,Math.PI*.5), hairMat);
   hair.position.y = 1.585; g.add(hair);
 
   const armGeo = new THREE.CapsuleGeometry(.068,.42,4,8);
-  const armL = new THREE.Mesh(armGeo, suit); armL.position.set(-.32,1.1,0); armL.rotation.z = .28; g.add(armL);
-  const armR = new THREE.Mesh(armGeo, suit); armR.position.set(.32,1.1,0); armR.rotation.z = -.28; g.add(armR);
+  const armL = new THREE.Mesh(armGeo, shirt); armL.position.set(-.32,1.1,0); armL.rotation.z = .28; g.add(armL);
+  const armR = new THREE.Mesh(armGeo, shirt); armR.position.set(.32,1.1,0); armR.rotation.z = -.28; g.add(armR);
 
   const legGeo = new THREE.CapsuleGeometry(.085,.52,4,8);
-  const legL = new THREE.Mesh(legGeo, dark); legL.position.set(-.11,.42,0); g.add(legL);
-  const legR = new THREE.Mesh(legGeo, dark); legR.position.set(.11,.42,0); g.add(legR);
+  const legL = new THREE.Mesh(legGeo, trouser); legL.position.set(-.11,.42,0); g.add(legL);
+  const legR = new THREE.Mesh(legGeo, trouser); legR.position.set(.11,.42,0); g.add(legR);
 
-  const tie = new THREE.Mesh(new THREE.BoxGeometry(.06,.24,.02),
-    new THREE.MeshStandardMaterial({color, emissive:color, emissiveIntensity:.55}));
-  tie.position.set(0,1.14,.24); g.add(tie);
+  const tie = new THREE.Mesh(new THREE.BoxGeometry(.07,.22,.02), accentMat);
+  tie.position.set(0,1.15,.24); g.add(tie);
+  const badge = new THREE.Mesh(new THREE.BoxGeometry(.09,.05,.01), accentMat);
+  badge.position.set(-.14,1.24,.24); g.add(badge);
 
   g.userData.anim = {armL, armR, head, phase: Math.random()*6.28, speed:1};
   return g;
 }
 
-/* ================= الأثاث ================= */
-const woodMat = new THREE.MeshStandardMaterial({color:0x2a2036, roughness:.55, metalness:.25});
-const metalMat = new THREE.MeshStandardMaterial({color:0x4a3f5c, roughness:.3, metalness:.9});
+/* ================= أثاث ================= */
+const deskTopMat = new THREE.MeshStandardMaterial({color:0xfbf8f2, roughness:.42, metalness:.06});
+const deskLegMat = new THREE.MeshStandardMaterial({color:0x2b2b31, roughness:.35, metalness:.75});
+const woodMat = new THREE.MeshStandardMaterial({color:0xc7a97e, roughness:.55});
 
 function makeDesk(color){
   const g = new THREE.Group();
-  const top = new THREE.Mesh(new THREE.BoxGeometry(2.6,.12,1.3), woodMat);
-  top.position.y = .98; top.castShadow = true; top.receiveShadow = true; g.add(top);
-  [[-1.15,-.52],[1.15,-.52],[-1.15,.52],[1.15,.52]].forEach(([x,z])=>{
-    const l = new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,.94,8), metalMat);
-    l.position.set(x,.47,z); g.add(l);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(2.6,.09,1.3), deskTopMat);
+  top.position.y = .99; top.castShadow = true; top.receiveShadow = true; g.add(top);
+  [[-1.18,-.55],[1.18,-.55],[-1.18,.55],[1.18,.55]].forEach(([x,z])=>{
+    const l = new THREE.Mesh(new THREE.BoxGeometry(.05,.96,.05), deskLegMat);
+    l.position.set(x,.48,z); l.castShadow = true; g.add(l);
   });
   const edge = new THREE.LineSegments(
-    new THREE.EdgesGeometry(new THREE.BoxGeometry(2.62,.12,1.32)),
-    new THREE.LineBasicMaterial({color, transparent:true, opacity:.8}));
-  edge.position.y = .98; g.add(edge);
+    new THREE.EdgesGeometry(new THREE.BoxGeometry(2.62,.09,1.32)),
+    new THREE.LineBasicMaterial({color, transparent:true, opacity:.85}));
+  edge.position.y = .99; g.add(edge);
 
-  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.0,.58),
-    new THREE.MeshBasicMaterial({color:0x0b1a26, side:THREE.DoubleSide}));
-  scr.position.set(0,1.42,-.28); g.add(scr);
-  const bar = new THREE.Mesh(new THREE.PlaneGeometry(1.0,.045),
-    new THREE.MeshBasicMaterial({color, transparent:true, opacity:.6, side:THREE.DoubleSide}));
-  bar.position.set(0,1.71,-.28); g.add(bar);
+  const stand = new THREE.Mesh(new THREE.BoxGeometry(.3,.02,.16), deskLegMat);
+  stand.position.set(0,1.05,-.32); g.add(stand);
+  const scr = new THREE.Mesh(new THREE.BoxGeometry(1.05,.62,.03),
+    new THREE.MeshStandardMaterial({color:0x1a1c22, roughness:.3, metalness:.4}));
+  scr.position.set(0,1.4,-.34); g.add(scr);
+  const glow = new THREE.Mesh(new THREE.PlaneGeometry(.98,.55),
+    new THREE.MeshBasicMaterial({color:0x2a3a4a}));
+  glow.position.set(0,1.4,-.322); g.add(glow);
 
-  const seat = new THREE.Mesh(new THREE.BoxGeometry(.8,.1,.8), metalMat);
-  seat.position.set(0,.55,.95); g.add(seat);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(.8,.75,.09), metalMat);
-  back.position.set(0,.95,1.33); g.add(back);
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(.78,.1,.76),
+    new THREE.MeshStandardMaterial({color, roughness:.7}));
+  seat.position.set(0,.52,.92); seat.castShadow = true; g.add(seat);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(.78,.72,.08),
+    new THREE.MeshStandardMaterial({color, roughness:.7}));
+  back.position.set(0,.9,1.28); back.rotation.x = -.06; g.add(back);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.42,8), deskLegMat);
+  pole.position.set(0,.3,.92); g.add(pole);
+  const wheel = new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.04,16), deskLegMat);
+  wheel.position.set(0,.06,.92); g.add(wheel);
+
+  const side = new THREE.Mesh(new THREE.BoxGeometry(.6,.4,.6), deskTopMat);
+  side.position.set(1.55,0,.35); side.castShadow = true; g.add(side);
+
   return g;
 }
 
 function makeSofa(){
   const g = new THREE.Group();
-  const base = new THREE.Mesh(new THREE.BoxGeometry(3.2,.45,1.2),
-    new THREE.MeshStandardMaterial({color:0x2b2236, roughness:.95}));
-  base.position.y=.35; base.castShadow=true; g.add(base);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(3.2,.75,.3),
-    new THREE.MeshStandardMaterial({color:0x332842, roughness:.95}));
-  back.position.set(0,.72,-.45); g.add(back);
+  const fabric = new THREE.MeshStandardMaterial({color:0xd9cfc0, roughness:.95});
+  const base = new THREE.Mesh(new THREE.BoxGeometry(3.2,.42,1.2), fabric);
+  base.position.y=.34; base.castShadow=true; g.add(base);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(3.2,.7,.28), fabric);
+  back.position.set(0,.7,-.46); g.add(back);
   [-1.3,1.3].forEach(x=>{
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(.3,.55,1.2),
-      new THREE.MeshStandardMaterial({color:0x332842, roughness:.95}));
-    arm.position.set(x,.5,0); g.add(arm);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(.28,.5,1.2), fabric);
+    arm.position.set(x,.48,0); g.add(arm);
   });
+  const cushion = new THREE.Mesh(new THREE.BoxGeometry(1.2,.14,.7),
+    new THREE.MeshStandardMaterial({color:0x8a9f8a, roughness:.95}));
+  cushion.position.set(-.6,.58,.1); g.add(cushion);
   return g;
 }
 
 function makePoolTable(){
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(2.6,1.4,1.4),
-    new THREE.MeshStandardMaterial({color:0x3a2b1c, roughness:.7}));
-  body.position.y=.7; body.castShadow=true; g.add(body);
-  const felt = new THREE.Mesh(new THREE.BoxGeometry(2.35,.1,1.15),
-    new THREE.MeshStandardMaterial({color:0x14532d, roughness:.95}));
-  felt.position.y=1.43; g.add(felt);
-  const ballMat = [0xffffff,0xf0c257,0xff5d6c,0x38e1ff,0x39f5a1];
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2.6,1.2,1.4), woodMat);
+  body.position.y=.6; body.castShadow=true; g.add(body);
+  const felt = new THREE.Mesh(new THREE.BoxGeometry(2.35,.08,1.15),
+    new THREE.MeshStandardMaterial({color:0x2f6b4f, roughness:.95}));
+  felt.position.y=1.22; g.add(felt);
+  const ballMat = [0xffffff,0xe8c26a,0xc2553f,0x2f7fa8,0x2e8b6b];
   for(let i=0;i<7;i++){
-    const b = new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),
+    const b = new THREE.Mesh(new THREE.SphereGeometry(.05,10,8),
       new THREE.MeshStandardMaterial({color:ballMat[i%5]}));
-    b.position.set((Math.random()-.5)*1.6,1.5,(Math.random()-.5)*.7); g.add(b);
+    b.position.set((Math.random()-.5)*1.6,1.29,(Math.random()-.5)*.7); g.add(b);
   }
   return g;
 }
 
 function makeArcade(color){
   const g = new THREE.Group();
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(.9,1.8,.8),
-    new THREE.MeshStandardMaterial({color:0x1b1526, roughness:.5, metalness:.4}));
-  cab.position.y=.9; cab.castShadow=true; g.add(cab);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(.9,1.75,.75),
+    new THREE.MeshStandardMaterial({color:0xf3efe7, roughness:.5}));
+  cab.position.y=.87; cab.castShadow=true; g.add(cab);
   const scr = new THREE.Mesh(new THREE.PlaneGeometry(.62,.5),
-    new THREE.MeshBasicMaterial({color, transparent:true, opacity:.9}));
-  scr.position.set(0,1.28,.41); g.add(scr);
+    new THREE.MeshBasicMaterial({color}));
+  scr.position.set(0,1.24,.385); g.add(scr);
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(.86,.1,.5),
+    new THREE.MeshStandardMaterial({color:0x2b2b31, roughness:.5}));
+  panel.position.set(0,1.0,.42); g.add(panel);
   return g;
 }
 
 function makePlant(){
   const g = new THREE.Group();
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(.22,.16,.36,12),
-    new THREE.MeshStandardMaterial({color:0x3b2f2a, roughness:.9}));
-  pot.position.y=.18; g.add(pot);
-  const leafMat = new THREE.MeshStandardMaterial({color:0x2f6b45, roughness:.85});
-  for(let i=0;i<5;i++){
-    const l = new THREE.Mesh(new THREE.ConeGeometry(.16,.7,7), leafMat);
-    l.position.set(Math.cos(i)*.12,.72+Math.random()*.2,Math.sin(i)*.12);
-    l.rotation.set(Math.random()*.4, i, Math.random()*.4); g.add(l);
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(.24,.18,.4,14),
+    new THREE.MeshStandardMaterial({color:0xf1ece2, roughness:.8}));
+  pot.position.y=.2; pot.castShadow = true; g.add(pot);
+  const leafMat = new THREE.MeshStandardMaterial({color:0x3f7d54, roughness:.85});
+  for(let i=0;i<7;i++){
+    const l = new THREE.Mesh(new THREE.ConeGeometry(.15,.85,7), leafMat);
+    l.position.set(Math.cos(i)*.14,.78+Math.random()*.25,Math.sin(i)*.14);
+    l.rotation.set(Math.random()*.45, i, Math.random()*.45);
+    l.castShadow = true; g.add(l);
   }
   return g;
 }
@@ -382,78 +386,78 @@ function placeStaff(s){
   if (s.type === 'desk'){
     g.add(makeDesk(s.color));
     const human = makeHuman(s.color, s.name.length);
-    human.position.set(0,0,.95); human.rotation.y = Math.PI; g.add(human);
+    human.position.set(0,0,.92); human.rotation.y = Math.PI; g.add(human);
     s._human = human;
 
-    const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.7,.62),
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.55,.56),
       new THREE.MeshBasicMaterial({map:makeLabel(s.name, s.role.split('—')[0].trim(), s.color, 420, 160),
         transparent:true, side:THREE.DoubleSide}));
-    plate.position.set(0,1.0,-.45); plate.rotation.x = -Math.PI/2.8; g.add(plate);
+    plate.position.set(0,1.02,-.5); plate.rotation.x = -Math.PI/2.7; g.add(plate);
 
-    const mug = new THREE.Mesh(new THREE.CylinderGeometry(.07,.06,.12,10),
-      new THREE.MeshStandardMaterial({color:0x9a8f7c}));
-    mug.position.set(1.0,1.06,.35); g.add(mug);
+    const mug = new THREE.Mesh(new THREE.CylinderGeometry(.065,.055,.11,10),
+      new THREE.MeshStandardMaterial({color:0xf1ece2}));
+    mug.position.set(.95,1.05,.34); g.add(mug);
 
     if (s.data){
       const card = makeCard();
-      const cp = new THREE.Mesh(new THREE.PlaneGeometry(2.1,1.23),
+      const cp = new THREE.Mesh(new THREE.PlaneGeometry(2.0,1.17),
         new THREE.MeshBasicMaterial({map:card.tex, transparent:true, side:THREE.DoubleSide}));
-      cp.position.set(0,2.85,.15); g.add(cp);
+      cp.position.set(0,2.72,.15); g.add(cp);
       s._card = card; s._plane = cp;
     }
+
+    const p = makePlant(); p.scale.setScalar(.55); p.position.set(-1.65,0,.5); g.add(p);
   }
 
   if (s.type === 'boss'){
-    const top = new THREE.Mesh(new THREE.CylinderGeometry(1.75,1.85,.16,48),
-      new THREE.MeshStandardMaterial({color:0x2c2138, roughness:.45, metalness:.5}));
+    const top = new THREE.Mesh(new THREE.BoxGeometry(3.4,.09,1.6), woodMat);
     top.position.y=1.0; top.castShadow=true; g.add(top);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.78,.02,10,64),
-      new THREE.MeshBasicMaterial({color:0xf0c257}));
-    ring.rotation.x=Math.PI/2; ring.position.y=1.09; g.add(ring);
-    const human = makeHuman(s.color, 1); human.position.set(0,0,1.5); human.rotation.y=Math.PI; g.add(human);
+    [[-1.5,-.65],[1.5,-.65],[-1.5,.65],[1.5,.65]].forEach(([x,z])=>{
+      const l = new THREE.Mesh(new THREE.BoxGeometry(.06,1.0,.06), deskLegMat);
+      l.position.set(x,.5,z); g.add(l);
+    });
+    const human = makeHuman(s.color, 1); human.position.set(0,0,1.3); human.rotation.y=Math.PI; g.add(human);
     s._human = human;
-    const plate = new THREE.Mesh(new THREE.PlaneGeometry(2.2,.78),
-      new THREE.MeshBasicMaterial({map:makeLabel('LULU','المدير التنفيذي',s.color), transparent:true, side:THREE.DoubleSide}));
-    plate.position.set(0,1.8,.2); g.add(plate);
-    for (let i=0;i<3;i++){
-      const r = new THREE.Mesh(new THREE.TorusGeometry(1.2+i*.3,.01,8,64),
-        new THREE.MeshBasicMaterial({color:0xf0c257, transparent:true, opacity:.3-i*.07}));
-      r.rotation.x = Math.PI/2 + i*.14; r.position.y = 1.35+i*.2; g.add(r);
-    }
-    [-2.3,2.3].forEach(x=>{
-      const ch = new THREE.Mesh(new THREE.BoxGeometry(.7,.9,.7), metalMat);
-      ch.position.set(x,.5,1.1); g.add(ch);
+
+    const lamp = new THREE.Mesh(new THREE.ConeGeometry(.28,.26,20,1,true), deskLegMat);
+    lamp.position.set(-1.2,1.9,0); g.add(lamp);
+    const bulb = new THREE.PointLight(0xffe9c4, 8, 6); bulb.position.set(-1.2,1.72,0); g.add(bulb);
+
+    [-2.4,2.4].forEach(x=>{
+      const ch = new THREE.Mesh(new THREE.BoxGeometry(.66,.85,.66),
+        new THREE.MeshStandardMaterial({color:0x8a7f6d, roughness:.85}));
+      ch.position.set(x,.45,1.5); g.add(ch);
     });
   }
 
   if (s.type === 'reception'){
-    const counter = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.5,1.6,.95,32,1,true,-Math.PI*.75,Math.PI*1.5),
-      new THREE.MeshStandardMaterial({color:0x2a2036, roughness:.5, metalness:.35, side:THREE.DoubleSide}));
-    counter.position.y=.5; g.add(counter);
-    const counterTop = new THREE.Mesh(new THREE.TorusGeometry(1.55,.06,10,48,Math.PI*1.5),
-      new THREE.MeshStandardMaterial({color:0x3a2d4a, roughness:.4, metalness:.6}));
-    counterTop.rotation.x = Math.PI/2; counterTop.rotation.z = Math.PI*.75; counterTop.position.y=.98; g.add(counterTop);
-    const human = makeHuman(s.color, 3); human.position.set(0,0,-.3); g.add(human);
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(3.6,1.05,.8), deskTopMat);
+    counter.position.set(0,.53,0); counter.castShadow = true; g.add(counter);
+    const cTop = new THREE.Mesh(new THREE.BoxGeometry(3.7,.07,.9), woodMat);
+    cTop.position.set(0,1.08,0); g.add(cTop);
+    const human = makeHuman(s.color, 3); human.position.set(0,0,-.55); g.add(human);
     s._human = human;
-    const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.9,.7),
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.8,.66),
       new THREE.MeshBasicMaterial({map:makeLabel('SARA','السكرتيرة التنفيذية',s.color,460,170),
         transparent:true, side:THREE.DoubleSide}));
-    plate.position.set(0,1.7,0); g.add(plate);
-    const plant = makePlant(); plant.position.set(2.2,0,-.4); g.add(plant);
+    plate.position.set(0,1.72,0); g.add(plate);
+    const p = makePlant(); p.position.set(2.5,0,-.3); g.add(p);
+    const logo = new THREE.Mesh(new THREE.PlaneGeometry(2.4,.5),
+      new THREE.MeshBasicMaterial({map:makeLabel('TURNOVER','مقر الشركة',0x8a6b2e,520,140),
+        transparent:true, side:THREE.DoubleSide}));
+    logo.position.set(0,2.9,-1.2); g.add(logo);
   }
 
   if (s.type === 'hr'){
     g.add(makeDesk(s.color));
-    const human = makeHuman(s.color, 4); human.position.set(0,0,.95); human.rotation.y=Math.PI; g.add(human);
+    const human = makeHuman(s.color, 4); human.position.set(0,0,.92); human.rotation.y=Math.PI; g.add(human);
     s._human = human;
-    const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.8,.66),
+    const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.7,.6),
       new THREE.MeshBasicMaterial({map:makeLabel('NADIA','الموارد البشرية',s.color,440,165),
         transparent:true, side:THREE.DoubleSide}));
-    plate.position.set(0,1.0,-.45); plate.rotation.x=-Math.PI/2.8; g.add(plate);
-    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.2,1.6,.5),
-      new THREE.MeshStandardMaterial({color:0x241c2f, roughness:.6}));
-    cab.position.set(-1.9,.8,-.4); g.add(cab);
+    plate.position.set(0,1.02,-.5); plate.rotation.x=-Math.PI/2.7; g.add(plate);
+    const cab = new THREE.Mesh(new THREE.BoxGeometry(1.4,1.5,.42), deskTopMat);
+    cab.position.set(-1.95,.75,-.5); g.add(cab);
   }
 
   const hit = new THREE.Mesh(new THREE.BoxGeometry(3.0,3.2,2.6),
@@ -471,73 +475,87 @@ STAFF.forEach(placeStaff);
 /* غرفة المدير */
 (() => {
   const g = new THREE.Group(); g.position.set(0,0,-10.2); scene.add(g);
-  const pMat = new THREE.MeshStandardMaterial({color:0x1b2b3d, transparent:true, opacity:.13,
-    roughness:.05, metalness:.9, side:THREE.DoubleSide});
-  const fMat = new THREE.LineBasicMaterial({color:0xf0c257, transparent:true, opacity:.3});
-  [[-4.8,0,Math.PI/2],[4.8,0,Math.PI/2],[0,3.4,0]].forEach(([x,z,ry])=>{
-    const p = new THREE.PlaneGeometry(8,3.6);
-    const m = new THREE.Mesh(p,pMat); m.position.set(x,1.8,z); m.rotation.y=ry; g.add(m);
-    const e = new THREE.LineSegments(new THREE.EdgesGeometry(p), fMat);
-    e.position.copy(m.position); e.rotation.copy(m.rotation); g.add(e);
-  });
-  const carpet = new THREE.Mesh(new THREE.PlaneGeometry(9,6.4),
-    new THREE.MeshStandardMaterial({color:0x231a30, roughness:.95}));
-  carpet.rotation.x=-Math.PI/2; carpet.position.y=.02; g.add(carpet);
+  const glass = new THREE.MeshStandardMaterial({color:0xdfe8ec, transparent:true, opacity:.16,
+    roughness:.04, metalness:.1, side:THREE.DoubleSide});
+  const frame = new THREE.MeshStandardMaterial({color:0x24242a, roughness:.4, metalness:.6});
+  const mkWall = (w,x,z,ry)=>{
+    const p = new THREE.Mesh(new THREE.BoxGeometry(w,3.3,.05), glass);
+    p.position.set(x,1.65,z); p.rotation.y = ry; g.add(p);
+    const f1 = new THREE.Mesh(new THREE.BoxGeometry(w,.07,.07), frame);
+    f1.position.set(x,3.3,z); f1.rotation.y = ry; g.add(f1);
+  };
+  mkWall(8,-4,0,Math.PI/2);
+  mkWall(8,4,0,Math.PI/2);
+  mkWall(8,0,3.4,0);
+
+  const carpet = new THREE.Mesh(new THREE.BoxGeometry(9,.03,6.2),
+    new THREE.MeshStandardMaterial({color:0xd8d0c2, roughness:.95}));
+  carpet.position.y=.02; g.add(carpet);
 })();
 
 /* الاستراحة */
 (() => {
   const g = new THREE.Group(); g.position.set(13,0,9.4); scene.add(g);
-  const rug = new THREE.Mesh(new THREE.CircleGeometry(3.2,32),
-    new THREE.MeshStandardMaterial({color:0x2a1f38, roughness:.95}));
-  rug.rotation.x=-Math.PI/2; rug.position.y=.02; g.add(rug);
-  const sofa = makeSofa(); sofa.position.set(0,0,-1.5); g.add(sofa);
-  const table = new THREE.Mesh(new THREE.CylinderGeometry(.62,.56,.1,24),
-    new THREE.MeshStandardMaterial({color:0x3a2d4a, roughness:.4, metalness:.6}));
-  table.position.set(0,.45,0); g.add(table);
-  const tv = new THREE.Mesh(new THREE.PlaneGeometry(2.2,1.25),
-    new THREE.MeshBasicMaterial({color:0x0e2a3a, side:THREE.DoubleSide}));
-  tv.position.set(0,2.0,2.0); g.add(tv);
-  const glow = new THREE.PointLight(0x38e1ff, 12, 9); glow.position.set(0,1.9,1.7); g.add(glow);
-  const p1 = makePlant(); p1.position.set(2.4,0,.4); g.add(p1);
+  const rug = new THREE.Mesh(new THREE.BoxGeometry(6.4,.03,6),
+    new THREE.MeshStandardMaterial({color:0xded4c4, roughness:.95}));
+  rug.position.y=.02; g.add(rug);
+  const sofa = makeSofa(); sofa.position.set(0,0,-1.6); g.add(sofa);
+  const table = new THREE.Mesh(new THREE.BoxGeometry(1.4,.07,.9), woodMat);
+  table.position.set(0,.44,0); g.add(table);
+  [[-.55,-.35],[.55,-.35],[-.55,.35],[.55,.35]].forEach(([x,z])=>{
+    const l = new THREE.Mesh(new THREE.BoxGeometry(.05,.44,.05), deskLegMat);
+    l.position.set(x,.22,z); g.add(l);
+  });
+  const tv = new THREE.Mesh(new THREE.BoxGeometry(2.3,1.3,.06),
+    new THREE.MeshStandardMaterial({color:0x16181d, roughness:.35, metalness:.5}));
+  tv.position.set(0,1.9,2.1); g.add(tv);
+  const p1 = makePlant(); p1.position.set(2.6,0,.5); g.add(p1);
   const lbl = new THREE.Mesh(new THREE.PlaneGeometry(1.7,.58),
-    new THREE.MeshBasicMaterial({map:makeLabel('الاستراحة','غرفة الراحة',0x8ef0c0,430,155),
+    new THREE.MeshBasicMaterial({map:makeLabel('الاستراحة','غرفة الراحة',0x2e8b6b,430,155),
       transparent:true, side:THREE.DoubleSide}));
-  lbl.position.set(0,2.95,-1.3); g.add(lbl);
+  lbl.position.set(0,2.85,-1.5); g.add(lbl);
 })();
 
 /* الألعاب */
 (() => {
   const g = new THREE.Group(); g.position.set(-13,0,9.4); scene.add(g);
-  const rug = new THREE.Mesh(new THREE.CircleGeometry(3.2,32),
-    new THREE.MeshStandardMaterial({color:0x231a30, roughness:.95}));
-  rug.rotation.x=-Math.PI/2; rug.position.y=.02; g.add(rug);
-  const pool = makePoolTable(); pool.position.set(-.4,0,1.2); pool.rotation.y=.3; g.add(pool);
-  const a1 = makeArcade(0xff5d6c); a1.position.set(2.0,0,-1.5); a1.rotation.y=-Math.PI/3; g.add(a1);
-  const a2 = makeArcade(0x38e1ff); a2.position.set(2.7,0,-.3); a2.rotation.y=-Math.PI/2.4; g.add(a2);
-  const l = new THREE.PointLight(0xff5d6c, 9, 8); l.position.set(1.7,1.6,-.8); g.add(l);
+  const rug = new THREE.Mesh(new THREE.BoxGeometry(6.4,.03,6),
+    new THREE.MeshStandardMaterial({color:0xded4c4, roughness:.95}));
+  rug.position.y=.02; g.add(rug);
+  const pool = makePoolTable(); pool.position.set(-.5,0,1.3); pool.rotation.y=.28; g.add(pool);
+  const a1 = makeArcade(0xc2553f); a1.position.set(2.1,0,-1.4); a1.rotation.y=-Math.PI/3; g.add(a1);
+  const a2 = makeArcade(0x2f7fa8); a2.position.set(2.8,0,-.2); a2.rotation.y=-Math.PI/2.4; g.add(a2);
   const lbl = new THREE.Mesh(new THREE.PlaneGeometry(1.8,.6),
-    new THREE.MeshBasicMaterial({map:makeLabel('الألعاب','بلياردو وأركيد',0xff8f6b,440,160),
+    new THREE.MeshBasicMaterial({map:makeLabel('الألعاب','بلياردو وأركيد',0xc2553f,440,160),
       transparent:true, side:THREE.DoubleSide}));
-  lbl.position.set(0,2.95,-1.7); g.add(lbl);
+  lbl.position.set(0,2.85,-1.6); g.add(lbl);
 })();
 
-[[-16,0],[16,0],[-16,13],[16,13]].forEach(([x,z])=>{
-  const p = makePlant(); p.position.set(x,0,z); p.scale.setScalar(1.4); scene.add(p);
+[[-17,0],[17,0],[-17,14],[17,14],[0,14.5]].forEach(([x,z])=>{
+  const p = makePlant(); p.position.set(x,0,z); p.scale.setScalar(1.5); scene.add(p);
 });
 
-const aisle = new THREE.Mesh(new THREE.PlaneGeometry(5,29),
-  new THREE.MeshBasicMaterial({color:0xf0c257, transparent:true, opacity:.045}));
-aisle.rotation.x=-Math.PI/2; aisle.position.y=.015; scene.add(aisle);
+/* جدران بيضاء + شرائح زجاجية خلفية */
+(() => {
+  const wallMat = new THREE.MeshStandardMaterial({color:0xf6f2ea, roughness:.9});
+  const back = new THREE.Mesh(new THREE.BoxGeometry(40,8,.12), wallMat);
+  back.position.set(0,4,-19); scene.add(back);
+  const left = new THREE.Mesh(new THREE.BoxGeometry(.12,8,34), wallMat);
+  left.position.set(-21,4,0); scene.add(left);
+  const right = new THREE.Mesh(new THREE.BoxGeometry(.12,8,34), wallMat);
+  right.position.set(21,4,0); scene.add(right);
+  for (let i=-3;i<=3;i++){
+    const w = new THREE.Mesh(new THREE.BoxGeometry(3.4,3.2,.06),
+      new THREE.MeshStandardMaterial({color:0x9fb6c4, transparent:true, opacity:.22,
+        roughness:.05, metalness:.2}));
+    w.position.set(i*4.6,4.6,-18.9); scene.add(w);
+  }
+})();
 
-const PC = 500, pos = new Float32Array(PC*3);
-for (let i=0;i<PC;i++){
-  pos[i*3]=(Math.random()-.5)*40; pos[i*3+1]=Math.random()*11; pos[i*3+2]=(Math.random()-.5)*32;
-}
-const pg = new THREE.BufferGeometry();
-pg.setAttribute('position', new THREE.BufferAttribute(pos,3));
-const dust = new THREE.Points(pg, new THREE.PointsMaterial({color:0xf0c257, size:.03, transparent:true, opacity:.45}));
-scene.add(dust);
+/* سجادة الممر */
+const aisle = new THREE.Mesh(new THREE.BoxGeometry(5,.02,28),
+  new THREE.MeshStandardMaterial({color:0xcfc4b2, roughness:.95}));
+aisle.position.y=.015; scene.add(aisle);
 
 /* ================= البيانات ================= */
 const live = {};
@@ -550,7 +568,7 @@ function mapData(id, d){
   }
   return null;
 }
-function statusOf(id, m, d){
+function statusOf(id, m){
   if (id==='pm') return 'مصدر الإشارات';
   if (id==='jup') return m.eq >= 5 ? 'مموّل' : 'عاطل';
   if (m && m.open > 0) return 'يعمل';
@@ -565,7 +583,7 @@ async function refresh(){
       const r = await fetch(RAW + s.data + '?t=' + Date.now(), {cache:'no-store'});
       const d = await r.json();
       const m = mapData(s.id, d) || {};
-      const st = statusOf(s.id, m, d);
+      const st = statusOf(s.id, m);
       live[s.id] = {m, st, ok:true};
       if (m.eq) total += m.eq;
       if (s._card) drawCard(s._card, s, m, {ok:true, txt:st});
@@ -581,18 +599,16 @@ async function refresh(){
   if (selected) renderPanel(selected);
 }
 
-/* ================= الخادم والمهام ================= */
-let API = null;
-let tasks = [];
-let selected = null;
+/* ================= المهام ================= */
+let API = null, tasks = [], selected = null;
 
 async function initAPI(){
+  const note = document.getElementById('syncNote');
   try{
     const r = await fetch(RAW + 'data/office_api.json?t=' + Date.now(), {cache:'no-store'});
     const j = await r.json();
     if (j && j.base) API = String(j.base).replace(/\/$/, '');
   }catch(e){ API = null; }
-  const note = document.getElementById('syncNote');
   if (!API){
     tasks = JSON.parse(localStorage.getItem('turnover_tasks') || '[]');
     note.textContent = 'وضع محلي — المهام محفوظة في هذا الجهاز فقط.';
@@ -632,8 +648,7 @@ async function apiTask(payload){
 }
 
 function updateTaskCount(){
-  const open = tasks.filter(t=>!t.done).length;
-  document.getElementById('tTasks').textContent = String(open);
+  document.getElementById('tTasks').textContent = String(tasks.filter(t=>!t.done).length);
   actors.forEach(a=>{
     const s = a.userData.staff;
     const n = tasks.filter(t=>t.bot===s.id && !t.done).length;
@@ -641,7 +656,7 @@ function updateTaskCount(){
   });
 }
 
-/* ================= الواجهة ================= */
+/* ================= تفاعل ================= */
 const ray = new THREE.Raycaster(); const ptr = new THREE.Vector2();
 let downAt = null;
 renderer.domElement.addEventListener('pointerdown', e=> downAt = {x:e.clientX, y:e.clientY});
@@ -671,8 +686,8 @@ function renderPanel(s){
   document.getElementById('pRole').textContent = s.role + ' · ' + s.dept;
   const col = '#'+s.color.toString(16).padStart(6,'0');
   const dot = document.getElementById('pDot');
-  dot.style.background = L.ok ? col : '#ff5d6c';
-  dot.style.boxShadow = '0 0 10px ' + (L.ok ? col : '#ff5d6c');
+  dot.style.background = L.ok ? col : '#d0454f';
+  dot.style.boxShadow = '0 0 10px ' + (L.ok ? col : '#d0454f');
   const cells = s.data ? [
     ['حقوق القسم', m.eq!=null ? '$'+Number(m.eq).toFixed(2) : '—'],
     ['PnL', m.pnl!=null ? (m.pnl>=0?'+':'-')+'$'+Math.abs(m.pnl).toFixed(2) : '—'],
@@ -689,7 +704,6 @@ function renderPanel(s){
   document.getElementById('pMetrics').innerHTML = cells.map(([k,v])=>
     `<div class="cell"><div class="k">${k}</div><div class="v" dir="ltr" style="text-align:right">${v}</div></div>`).join('');
 }
-
 function renderTasks(){
   if (!selected) return;
   const list = tasks.filter(t=>t.bot===selected.id);
@@ -706,7 +720,7 @@ function renderTasks(){
 
 document.getElementById('close').onclick = ()=>{
   document.getElementById('panel').classList.remove('open');
-  selected = null; controls.target.set(0,1.4,0);
+  selected = null; controls.target.set(0,1.2,0);
 };
 document.getElementById('addBtn').onclick = async ()=>{
   const inp = document.getElementById('taskInput');
@@ -725,10 +739,8 @@ const clock = new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate);
   const t = clock.getElapsedTime();
-  dust.rotation.y = t*.01;
   actors.forEach((a,i)=>{
-    const u = a.userData.staff;
-    const h = u._human;
+    const s = a.userData.staff, h = s._human;
     if (h){
       const an = h.userData.anim;
       h.position.y = Math.sin(t*1.1 + an.phase)*.012;
@@ -737,9 +749,7 @@ function animate(){
       an.armR.rotation.x = Math.sin(t*2.2*an.speed + an.phase + 1.2)*.28 - .1;
       an.head.rotation.y = Math.sin(t*.6 + an.phase)*.22;
     }
-    if (u._plane){
-      u._plane.position.y = 2.85 + Math.sin(t*.9 + i)*.05;
-    }
+    if (s._plane) s._plane.position.y = 2.72 + Math.sin(t*.9 + i)*.05;
   });
   controls.update();
   renderer.render(scene, camera);
