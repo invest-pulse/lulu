@@ -152,6 +152,14 @@ const STAFF = [
   {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xa84f6b, pos:[-12.5,11], type:'reception', gender:'f'},
   {id:'hr', name:'NADIA', role:'مديرة الموارد البشرية', dept:'الموارد البشرية', color:0x2e7d5b, pos:[12.5,-10], type:'hr', gender:'f'},
   {id:'x', name:'X / SOCIAL', role:'مدير التواصل الاجتماعي', dept:'التواصل', color:0x2f6fa8, pos:[0,10.6], type:'desk', gender:'m'},
+
+  /* توظيفات نادية */
+  {id:'fin', name:'FINANCE', role:'المدير المالي والمحاسب', dept:'المالية', color:0x2e7da8, type:'desk', gender:'m'},
+  {id:'legal', name:'LEGAL', role:'المستشار القانوني', dept:'القانون', color:0x5a5f8f, type:'desk', gender:'f'},
+  {id:'sec', name:'SECURITY', role:'مسؤول الأمن السيبراني', dept:'الأمن', color:0x8f2e2e, type:'desk', gender:'m'},
+  {id:'ops', name:'OPS', role:'مدير المشاريع والعمليات', dept:'العمليات', color:0x8f6b2e, type:'desk', gender:'m'},
+  {id:'mkt', name:'MARKETING', role:'مدير التسويق والنمو', dept:'التسويق', color:0xc25f8a, type:'desk', gender:'f'},
+  {id:'support', name:'SUPPORT', role:'دعم العملاء والتذاكر', dept:'الدعم', color:0x2e8f7a, type:'desk', gender:'f'},
 ];
 
 
@@ -165,6 +173,8 @@ const ROOMS = [
   {id:'reception',name:'الاستقبال',       sub:'Reception',        color:0xa84f6b, x:0,    z:-0.5,w:8,  d:5.4},
   {id:'hr',      name:'الموارد البشرية',  sub:'HR',               color:0x2e7d5b, x:0,    z:6.6, w:8,  d:5.2},
   {id:'lounge',  name:'الاستراحة والألعاب',sub:'Lounge & Games',   color:0x2e8b6b, x:0,    z:13.4,w:16, d:4.6},
+  {id:'fin',     name:'المالية والقانون',  sub:'Finance & Legal',   color:0x2e6f8f, x:-16,  z:11.6,w:8,  d:5},
+  {id:'ops',     name:'العمليات والأمن',   sub:'Ops & Security',    color:0x8f2e2e, x:16,   z:11.6,w:9,  d:5.2},
 ];
 
 /* توزيع الموظفين داخل غرفهم */
@@ -172,6 +182,7 @@ const ROOM_BY_ID = {
   hyper:'trade', limit:'trade', pm:'trade', jup:'trade',
   yt:'research', stocks:'research', crypto:'research', dom:'research',
   design:'creative', prod:'creative', script:'creative', x:'creative',
+  fin:'fin', legal:'fin', sec:'ops', ops:'ops', mkt:'ops', support:'ops',
   lulu:'mgmt', ea:'mgmt', sara:'reception', hr:'hr', data:'research',
   nadia:'hr'
 };
@@ -833,10 +844,19 @@ async function refresh(){
 }
 
 /* ================= المهام ================= */
-let API=null, tasks=[], staffStats={}, selected=null, meeting={active:false,topic:''};
+let API=null, tasks=[], staffStats={}, selected=null, meeting={active:false,topic:''}, skills={};
 const SEATS=[[-2.2,-10.2],[-1.1,-10.2],[0,-10.2],[1.1,-10.2],[2.2,-10.2],
              [-2.2,-7.8],[-1.1,-7.8],[1.1,-7.8],[2.2,-7.8],[0,-11.4],[-3.4,-9],[3.4,-9]];
 
+async function loadSkills(){
+  try{
+    const j = await (await fetch(RAW+'data/staff_skills.json?t='+Date.now(),{cache:'no-store'})).json();
+    const days = Object.keys(j.days||{}).sort();
+    const last = days[days.length-1];
+    skills = {day:last, all:(j.days||{})[last]||{}, total:days.length};
+    if (selected) renderProfile(selected);
+  }catch(e){}
+}
 async function pollMeeting(){
   if (!API) return;
   try{
@@ -935,7 +955,23 @@ function renderProfile(s){
         <span>${st.done||0} منجزة</span><span>${st.open||0} مفتوحة</span><span>${st.to_next||5} للمستوى القادم</span>
       </div>
       <div style="margin-top:7px">${badges}</div>
-    </div>`;
+    </div>
+    ${(()=>{
+      const list=(skills.all||{})[s.id]||[];
+      if(!list.length) return '';
+      return `<div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+        border-radius:11px;padding:9px 12px;margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+          <span style="font-size:.66rem;font-weight:800;color:#f0dfb6">مهارات اليوم · ${list.length}/10</span>
+          <span style="font-size:.54rem;color:#8d8477" dir="ltr">${skills.day||''}</span>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:4px">
+          ${list.map(x=>`<span style="font-size:.54rem;padding:2px 7px;border-radius:20px;
+            background:rgba(120,180,255,.12);border:1px solid rgba(120,180,255,.3);color:#cfe3ff">${x.skill}</span>`).join('')}
+        </div>
+        <div style="font-size:.52rem;color:#8d8477;margin-top:6px">منهج نادية: 10 مهارات كل يوم · ${skills.total||0} يوم مسجّل</div>
+      </div>`;
+    })()}`;
 }
 function renderTasks(){
   if(!selected) return;
@@ -1076,8 +1112,8 @@ addEventListener('resize',()=>{
 });
 
 (async()=>{
-  await initAPI(); await refresh(); pollMeeting();
-  setInterval(refresh,30000); setInterval(pollMeeting,12000);
+  await initAPI(); await refresh(); await loadSkills(); pollMeeting();
+  setInterval(refresh,30000); setInterval(pollMeeting,12000); setInterval(loadSkills,600000);
   setTimeout(()=>{ const l=document.getElementById('load'); l.style.opacity=0; setTimeout(()=>l.remove(),700); },400);
 })();
 </script>
