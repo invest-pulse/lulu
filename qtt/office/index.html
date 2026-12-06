@@ -526,6 +526,74 @@ const glassMat = new THREE.MeshStandardMaterial({color:0xdfe8ec, transparent:tru
   roughness:.04, metalness:.1, side:THREE.DoubleSide});
 const frameMat3 = new THREE.MeshStandardMaterial({color:0x24242a, roughness:.4, metalness:.6});
 
+/* ===== أرضيات مميزة لكل غرفة ===== */
+const FLOOR_STYLES = {
+  trade:    {color:0x2f3d4d, pattern:'tile'},
+  research: {color:0xd9c3a0, pattern:'plank'},
+  creative: {color:0xefe6f2, pattern:'terrazzo'},
+  mgmt:     {color:0x4a2230, pattern:'carpet'},
+  meeting:  {color:0x3c4149, pattern:'carpet'},
+  reception:{color:0xf1ece3, pattern:'marble'},
+  hr:       {color:0x2f4a3a, pattern:'carpet'},
+  lounge:   {color:0xb9895c, pattern:'plank'},
+};
+
+function paintFloor(g, r, w, d){
+  const st = FLOOR_STYLES[r.id] || {color:0xe8e2d7, pattern:'plain'};
+  const base = new THREE.Mesh(new THREE.BoxGeometry(w,.05,d),
+    new THREE.MeshStandardMaterial({color:st.color, roughness: st.pattern==='marble'?.25:.9,
+      metalness: st.pattern==='marble'?.15:.02}));
+  base.position.y = .035; base.receiveShadow = true; g.add(base);
+
+  const lineMat = new THREE.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.12});
+
+  if (st.pattern === 'plank'){
+    for (let z=-d/2+1; z<d/2; z+=1.1){
+      const l = new THREE.Mesh(new THREE.PlaneGeometry(w-.1,.03),
+        new THREE.MeshBasicMaterial({color:0x8a6a44, transparent:true, opacity:.35}));
+      l.rotation.x = -Math.PI/2; l.position.set(0,.062,z); g.add(l);
+    }
+  }
+  if (st.pattern === 'tile'){
+    for (let x=-w/2+1; x<w/2; x+=1.4){
+      const l = new THREE.Mesh(new THREE.PlaneGeometry(.04,d-.1), lineMat);
+      l.rotation.x = -Math.PI/2; l.position.set(x,.062,0); g.add(l);
+    }
+    for (let z=-d/2+1; z<d/2; z+=1.4){
+      const l = new THREE.Mesh(new THREE.PlaneGeometry(w-.1,.04), lineMat);
+      l.rotation.x = -Math.PI/2; l.position.set(0,.062,z); g.add(l);
+    }
+  }
+  if (st.pattern === 'terrazzo'){
+    const cols = [0xc46b8a, 0x6b8ac4, 0xc4a86b, 0x6bc49a];
+    for (let i=0;i<70;i++){
+      const chip = new THREE.Mesh(new THREE.CircleGeometry(.04+Math.random()*.07, 6),
+        new THREE.MeshBasicMaterial({color:cols[i%4], transparent:true, opacity:.65}));
+      chip.rotation.x = -Math.PI/2;
+      chip.position.set((Math.random()-.5)*(w-.4), .063, (Math.random()-.5)*(d-.4));
+      g.add(chip);
+    }
+  }
+  if (st.pattern === 'marble'){
+    for (let i=0;i<9;i++){
+      const vein = new THREE.Mesh(new THREE.PlaneGeometry(w*.7,.02),
+        new THREE.MeshBasicMaterial({color:0x9aa0a6, transparent:true, opacity:.25}));
+      vein.rotation.x = -Math.PI/2; vein.rotation.z = Math.random()*Math.PI;
+      vein.position.set((Math.random()-.5)*1.6, .062, (Math.random()-.5)*(d-.5));
+      g.add(vein);
+    }
+  }
+  if (st.pattern === 'carpet'){
+    for (let i=0;i<90;i++){
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(.05,5),
+        new THREE.MeshBasicMaterial({color:0xffffff, transparent:true, opacity:.05}));
+      dot.rotation.x = -Math.PI/2;
+      dot.position.set((Math.random()-.5)*(w-.3), .062, (Math.random()-.5)*(d-.3));
+      g.add(dot);
+    }
+  }
+}
+
 /* ===== بناء الغرف ===== */
 function buildRoom(r){
   const g = new THREE.Group();
@@ -548,10 +616,8 @@ function buildRoom(r){
   panel(seg,.05,-(door/2 + seg/2), halfD);
   panel(seg,.05, (door/2 + seg/2), halfD);
 
-  // أرضية الغرفة بلونها
-  const rug = new THREE.Mesh(new THREE.BoxGeometry(r.w-.3,.03,r.d-.3),
-    new THREE.MeshStandardMaterial({color:r.color, roughness:.92, transparent:true, opacity:.14}));
-  rug.position.y=.02; g.add(rug);
+  // أرضية الغرفة الخاصة
+  paintFloor(g, r, r.w-.2, r.d-.2);
 
   // لافتة الغرفة فوق الباب
   const lbl = new THREE.Mesh(new THREE.PlaneGeometry(2.4,.7),
@@ -595,9 +661,7 @@ ROOMS.filter(r=>r.id!=='lounge').forEach(buildRoom);
 (() => {
   const r = ROOMS.find(x=>x.id==='lounge');
   const g = new THREE.Group(); g.position.set(r.x,0,r.z); scene.add(g);
-  const carpet = new THREE.Mesh(new THREE.BoxGeometry(15,.03,4.2),
-    new THREE.MeshStandardMaterial({color:0xded4c4, roughness:.95}));
-  carpet.position.y=.02; g.add(carpet);
+  paintFloor(g, r, 15.6, 4.3);
 
   const fabric = new THREE.MeshStandardMaterial({color:0xd9cfc0, roughness:.95});
   [-4.6, 0].forEach(x=>{
