@@ -2079,8 +2079,11 @@ async function loadFutHub(){
               price: ent, px: mk, mark: mk,
               cost: stake, value: stake + upnl,
               contracts: ent ? stake / ent : 0,
-              pnl: upnl, marketId: 'HL-' + p.asset,
-              pos: dl ? {close_time: dl} : null};
+              pos: {coin: p.asset, side: p.side, price: ent, mark: mk,
+                    cost: stake, value: stake + upnl,
+                    contracts: ent ? stake / ent : 0, pnl: upnl,
+                    marketId: 'HL-' + p.asset,
+                    close_time: dl || null}};
     });
     renderSideThreads(items, false, 'C');
     var el = document.getElementById('futPnl');
