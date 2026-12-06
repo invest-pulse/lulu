@@ -154,12 +154,43 @@ const STAFF = [
   {id:'x', name:'X / SOCIAL', role:'مدير التواصل الاجتماعي', dept:'التواصل', color:0x2f6fa8, pos:[0,10.6], type:'desk', gender:'m'},
 ];
 
+
+/* ================= الغرف ================= */
+const ROOMS = [
+  {id:'trade',   name:'قسم البوتات',      sub:'Trading Floor',    color:0x2f7fa8, x:11.5, z:-9,  w:12, d:7.6},
+  {id:'research',name:'قسم المساعدين',    sub:'Research Floor',   color:0x5c4fa8, x:-11.5,z:-9,  w:12, d:7.6},
+  {id:'creative',name:'الاستوديو الإبداعي',sub:'Creative Studio',  color:0xc25f8a, x:11.5, z:3.4, w:12, d:7.6},
+  {id:'mgmt',    name:'الإدارة العامة',   sub:'General Management',color:0x8a6b2e, x:-11.5,z:3.4, w:12, d:7.6},
+  {id:'meeting', name:'قاعة الاجتماعات',  sub:'Meeting Room',     color:0x7a1f26, x:0,    z:-9,  w:9,  d:7},
+  {id:'reception',name:'الاستقبال',       sub:'Reception',        color:0xa84f6b, x:0,    z:-0.5,w:8,  d:5.4},
+  {id:'hr',      name:'الموارد البشرية',  sub:'HR',               color:0x2e7d5b, x:0,    z:6.6, w:8,  d:5.2},
+  {id:'lounge',  name:'الاستراحة والألعاب',sub:'Lounge & Games',   color:0x2e8b6b, x:0,    z:13.4,w:16, d:4.6},
+];
+
+/* توزيع الموظفين داخل غرفهم */
+const ROOM_BY_ID = {
+  hyper:'trade', limit:'trade', pm:'trade', jup:'trade',
+  yt:'research', stocks:'research', crypto:'research', dom:'research',
+  design:'creative', prod:'creative', script:'creative', x:'creative',
+  lulu:'mgmt', ea:'mgmt', sara:'reception', hr:'hr', data:'research',
+  nadia:'hr'
+};
+const SLOTS = [[-3.1,-1.7],[0,-1.7],[-3.1,1.7],[0,1.7],[-1.6,0]];
+STAFF.forEach(s=>{
+  const r = ROOMS.find(x=>x.id === (ROOM_BY_ID[s.id] || 'mgmt'));
+  if (!r) return;
+  const used = s._slot = (STAFF.filter(o=>o._assigned && (ROOM_BY_ID[o.id]===r.id)).length);
+  const slot = SLOTS[used % SLOTS.length];
+  s._assigned = true;
+  s.pos = [r.x + slot[0], r.z + slot[1]];
+});
+
 /* ================= المشهد ================= */
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xece7de);
 
 const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, .1, 300);
-camera.position.set(0, 17, 24);
+camera.position.set(0, 21, 30);
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth, innerHeight);
@@ -172,7 +203,7 @@ document.body.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .07;
-controls.minDistance = 7; controls.maxDistance = 50;
+controls.minDistance = 7; controls.maxDistance = 60;
 controls.maxPolarAngle = Math.PI * .47;
 controls.target.set(0, 1.0, 0);
 
@@ -185,11 +216,11 @@ const sc = sun.shadow.camera; sc.left=-26; sc.right=26; sc.top=26; sc.bottom=-26
 scene.add(sun);
 
 /* أرضية */
-const floor = new THREE.Mesh(new THREE.BoxGeometry(36, .4, 30),
+const floor = new THREE.Mesh(new THREE.BoxGeometry(44, .4, 36),
   new THREE.MeshStandardMaterial({color:0xdfd1ba, roughness:.6, metalness:.05}));
 floor.position.y = -.2; floor.receiveShadow = true; scene.add(floor);
-for (let i=-17;i<=17;i+=1.1){
-  const strip = new THREE.Mesh(new THREE.PlaneGeometry(.03, 29),
+for (let i=-21;i<=21;i+=1.1){
+  const strip = new THREE.Mesh(new THREE.PlaneGeometry(.03, 35),
     new THREE.MeshBasicMaterial({color:0xcbb99c, transparent:true, opacity:.3}));
   strip.rotation.x = -Math.PI/2; strip.position.set(i,.005,0); scene.add(strip);
 }
@@ -337,9 +368,12 @@ function tintOf(hex, mix=.82){   // لون المكتب: لمسة من لون ا
   return new THREE.MeshStandardMaterial({color:c, roughness:.45, metalness:.08});
 }
 
-function makeDesk(color){
+function makeDesk(color, style){
   const g = new THREE.Group();
-  const top = new THREE.Mesh(new THREE.BoxGeometry(2.6,.09,1.3), tintOf(color,.86));
+  // ثلاثة تصاميم اختارها مصمم الجرافيك
+  const tops = [tintOf(color,.88), woodMat, tintOf(color,.55)];
+  const topMat = tops[(style||0) % 3];
+  const top = new THREE.Mesh(new THREE.BoxGeometry(2.6,.09,1.3), topMat);
   top.position.y = .99; top.castShadow = true; top.receiveShadow = true; g.add(top);
   [[-1.18,-.55],[1.18,-.55],[-1.18,.55],[1.18,.55]].forEach(([x,z])=>{
     const l = new THREE.Mesh(new THREE.BoxGeometry(.05,.96,.05), deskLegMat);
@@ -412,7 +446,7 @@ function placeStaff(s){
   scene.add(pg);
 
   if (s.type === 'desk'){
-    g.add(makeDesk(s.color));
+    g.add(makeDesk(s.color, s.name.length + s.id.length));
 
     const h = makeHuman(s.color, s.name.length, s.gender);
     h.rotation.y = Math.PI; pg.add(h);
@@ -463,7 +497,7 @@ function placeStaff(s){
   }
 
   if (s.type === 'hr'){
-    g.add(makeDesk(s.color));
+    g.add(makeDesk(s.color, 2));
     const h = makeHuman(s.color, 4, 'f'); h.rotation.y = Math.PI; pg.add(h);
     s._human = h;
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.7,.6),
@@ -492,88 +526,116 @@ const glassMat = new THREE.MeshStandardMaterial({color:0xdfe8ec, transparent:tru
   roughness:.04, metalness:.1, side:THREE.DoubleSide});
 const frameMat3 = new THREE.MeshStandardMaterial({color:0x24242a, roughness:.4, metalness:.6});
 
-/* قاعة الاجتماعات */
+/* ===== بناء الغرف ===== */
+function buildRoom(r){
+  const g = new THREE.Group();
+  const door = 2.4, halfW = r.w/2, halfD = r.d/2;
+
+  const panel = (w,d,x,z)=>{
+    const p = new THREE.Mesh(new THREE.BoxGeometry(w,3.3,d), glassMat);
+    p.position.set(x,1.65,z); g.add(p);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(w,.07,d), frameMat3);
+    rail.position.set(x,3.3,z); g.add(rail);
+  };
+
+  // خلفي كامل + جانبان كاملان
+  panel(r.w,.05,0,-halfD);
+  panel(.05,r.d,-halfW,0);
+  panel(.05,r.d, halfW,0);
+
+  // أمامي بفتحة باب في المنتصف
+  const seg = (r.w - door)/2;
+  panel(seg,.05,-(door/2 + seg/2), halfD);
+  panel(seg,.05, (door/2 + seg/2), halfD);
+
+  // أرضية الغرفة بلونها
+  const rug = new THREE.Mesh(new THREE.BoxGeometry(r.w-.3,.03,r.d-.3),
+    new THREE.MeshStandardMaterial({color:r.color, roughness:.92, transparent:true, opacity:.14}));
+  rug.position.y=.02; g.add(rug);
+
+  // لافتة الغرفة فوق الباب
+  const lbl = new THREE.Mesh(new THREE.PlaneGeometry(2.4,.7),
+    new THREE.MeshBasicMaterial({map:makeLabel(r.name, r.sub, r.color, 540,165),
+      transparent:true, side:THREE.DoubleSide}));
+  lbl.position.set(0,3.8,halfD); g.add(lbl);
+
+  // نباتات الزوايا
+  [[-halfW+.65,-halfD+.65],[halfW-.65,-halfD+.65],[-halfW+.65,halfD-.8],[halfW-.65,halfD-.8]].forEach(([x,z])=>{
+    const p = makePlant(.6); p.position.set(x,0,z); g.add(p);
+  });
+
+  g.position.set(r.x,0,r.z);
+  scene.add(g);
+  return g;
+}
+ROOMS.filter(r=>r.id!=='lounge').forEach(buildRoom);
+
+/* قاعة الاجتماعات: طاولة وكأنها محادثة */
 (() => {
-  const g = new THREE.Group(); g.position.set(0,0,-10.6); scene.add(g);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(11,3.2,.06), glassMat);
-  back.position.set(0,1.6,-2.6); g.add(back);
-  [-5.5,5.5].forEach(x=>{
-    const side = new THREE.Mesh(new THREE.BoxGeometry(.06,3.2,5.2), glassMat);
-    side.position.set(x,1.6,0); g.add(side);
-  });
-  [[0,-2.6],[0,2.6]].forEach(([x,z])=>{
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(11,.07,.07), frameMat3);
-    rail.position.set(x,3.2,z); g.add(rail);
-  });
-  const table = new THREE.Mesh(new THREE.BoxGeometry(6.4,.1,2.2), woodMat);
+  const r = ROOMS.find(x=>x.id==='meeting');
+  const g = new THREE.Group(); g.position.set(r.x,0,r.z); scene.add(g);
+  const table = new THREE.Mesh(new THREE.BoxGeometry(5.4,.1,1.9), woodMat);
   table.position.y=.78; table.castShadow=true; g.add(table);
-  const tl = new THREE.Mesh(new THREE.BoxGeometry(1.2,.72,1.2), frameMat3);
+  const tl = new THREE.Mesh(new THREE.BoxGeometry(1.1,.72,1.1), frameMat3);
   tl.position.y=.38; g.add(tl);
   const chairMat = new THREE.MeshStandardMaterial({color:0x3a3f4a, roughness:.8});
   for (let i=-2;i<=2;i++){
-    [-1.4,1.4].forEach(z=>{
-      const c = new THREE.Mesh(new THREE.BoxGeometry(.55,.08,.55), chairMat);
-      c.position.set(i*1.3,.46,z); g.add(c);
+    [-1.25,1.25].forEach(z=>{
+      const c = new THREE.Mesh(new THREE.BoxGeometry(.5,.08,.5), chairMat);
+      c.position.set(i*1.15,.46,z); g.add(c);
     });
   }
-  const screen = new THREE.Mesh(new THREE.BoxGeometry(3.2,1.8,.06),
+  const screen = new THREE.Mesh(new THREE.BoxGeometry(2.8,1.6,.06),
     new THREE.MeshStandardMaterial({color:0x14181f, roughness:.3, metalness:.5}));
-  screen.position.set(0,2.1,-2.5); g.add(screen);
-  const light = new THREE.PointLight(0xfff0d6, 12, 12); light.position.set(0,2.9,0); g.add(light);
-  const lbl = new THREE.Mesh(new THREE.PlaneGeometry(2.4,.72),
-    new THREE.MeshBasicMaterial({map:makeLabel('قاعة الاجتماعات','Meeting Room',0x8a6b2e,520,160),
-      transparent:true, side:THREE.DoubleSide}));
-  lbl.position.set(0,3.9,0); g.add(lbl);
-})();
-
-/* مكتب الإدارة العامة (لولو + المساعد الشخصي) */
-(() => {
-  const g = new THREE.Group(); g.position.set(0,0,-10); scene.add(g);
-  const mkWall = (w,x,z,ry)=>{
-    const p = new THREE.Mesh(new THREE.BoxGeometry(w,3.4,.05), glassMat);
-    p.position.set(x,1.7,z); p.rotation.y=ry; g.add(p);
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(w,.07,.07), frameMat3);
-    rail.position.set(x,3.4,z); rail.rotation.y=ry; g.add(rail);
-  };
-  mkWall(9,0,-3.2,0);
-  mkWall(6.4,-4.5,0,Math.PI/2);
-  mkWall(6.4,4.5,0,Math.PI/2);
-  const carpet = new THREE.Mesh(new THREE.BoxGeometry(9.4,.03,6.6),
-    new THREE.MeshStandardMaterial({color:0xd6cbb8, roughness:.95}));
-  carpet.position.y=.02; g.add(carpet);
-  const lbl = new THREE.Mesh(new THREE.PlaneGeometry(2.6,.8),
-    new THREE.MeshBasicMaterial({map:makeLabel('الإدارة العامة','General Management',0x8a6b2e,540,170),
-      transparent:true, side:THREE.DoubleSide}));
-  lbl.position.set(0,3.95,-1.2); g.add(lbl);
+  screen.position.set(0,2.0,-2.9); g.add(screen);
+  const light = new THREE.PointLight(0xfff0d6, 14, 14); light.position.set(0,2.9,0); g.add(light);
 })();
 
 /* الاستراحة والألعاب */
-function lounge(x){
-  const g = new THREE.Group(); g.position.set(x,0,12); scene.add(g);
-  const rug = new THREE.Mesh(new THREE.BoxGeometry(6,.03,5.4),
-    new THREE.MeshStandardMaterial({color:0xe0d6c6, roughness:.95}));
-  rug.position.y=.02; g.add(rug);
+(() => {
+  const r = ROOMS.find(x=>x.id==='lounge');
+  const g = new THREE.Group(); g.position.set(r.x,0,r.z); scene.add(g);
+  const carpet = new THREE.Mesh(new THREE.BoxGeometry(15,.03,4.2),
+    new THREE.MeshStandardMaterial({color:0xded4c4, roughness:.95}));
+  carpet.position.y=.02; g.add(carpet);
+
   const fabric = new THREE.MeshStandardMaterial({color:0xd9cfc0, roughness:.95});
-  const sofa = new THREE.Mesh(new THREE.BoxGeometry(3.2,.45,1.2), fabric);
-  sofa.position.y=.35; sofa.castShadow=true; g.add(sofa);
-  const back = new THREE.Mesh(new THREE.BoxGeometry(3.2,.7,.28), fabric);
-  back.position.set(0,.72,-.46); g.add(back);
-  const table = new THREE.Mesh(new THREE.BoxGeometry(1.5,.07,.9), woodMat);
-  table.position.set(0,.44,.3); g.add(table);
-  g.add(makePlant(1.1));
-  return g;
-}
-lounge(-13); lounge(13);
+  [-4.6, 0].forEach(x=>{
+    const sofa = new THREE.Mesh(new THREE.BoxGeometry(3.2,.45,1.1), fabric);
+    sofa.position.set(x,.35,-1.1); sofa.castShadow=true; g.add(sofa);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(3.2,.7,.26), fabric);
+    back.position.set(x,.72,-1.56); g.add(back);
+  });
+  const tbl = new THREE.Mesh(new THREE.BoxGeometry(2.4,.07,1.0), woodMat);
+  tbl.position.set(-2.3,.44,0); g.add(tbl);
+
+  const pool = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(2.4,1.1,1.3), woodMat);
+  body.position.y=.55; body.castShadow=true; pool.add(body);
+  const felt = new THREE.Mesh(new THREE.BoxGeometry(2.15,.07,1.05),
+    new THREE.MeshStandardMaterial({color:0x2f6b4f, roughness:.95}));
+  felt.position.y=1.12; pool.add(felt);
+  pool.position.set(4.4,0,.2); g.add(pool);
+
+  [[5.6,-1.4,0x2f7fa8],[6.4,-.4,0xc2553f]].forEach(([x,z,c])=>{
+    const arc = new THREE.Mesh(new THREE.BoxGeometry(.8,1.6,.7),
+      new THREE.MeshStandardMaterial({color:0xf3efe7, roughness:.5}));
+    arc.position.set(x,.8,z); g.add(arc);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(.55,.42),
+      new THREE.MeshBasicMaterial({color:c}));
+    scr.position.set(x,1.15,z+.36); g.add(scr);
+  });
+})();
 
 /* ================= الجدران الملوّنة ================= */
 (() => {
   const wallMat = new THREE.MeshStandardMaterial({color:0xf7f3ea, roughness:.92});
-  const back = new THREE.Mesh(new THREE.BoxGeometry(36,8,.12), wallMat);
-  back.position.set(0,4,-15); scene.add(back);
-  const left = new THREE.Mesh(new THREE.BoxGeometry(.12,8,30), wallMat);
-  left.position.set(-18,4,0); scene.add(left);
+  const back = new THREE.Mesh(new THREE.BoxGeometry(44,8,.12), wallMat);
+  back.position.set(0,4,-18); scene.add(back);
+  const left = new THREE.Mesh(new THREE.BoxGeometry(.12,8,36), wallMat);
+  left.position.set(-22,4,0); scene.add(left);
   const right = new THREE.Mesh(new THREE.BoxGeometry(.12,8,30), wallMat);
-  right.position.set(18,4,0); scene.add(right);
+  right.position.set(22,4,0); scene.add(right);
 
   // ألواح ملوّنة على الجدار الخلفي (كل قسم بلونه)
   const palette = [0x2f7fa8, 0x2e8b6b, 0xb98a2e, 0x6b4fa8, 0xc2553f, 0xc25f8a];
@@ -602,29 +664,33 @@ lounge(-13); lounge(13);
   }
 })();
 
-/* لافتات المناطق */
-(() => {
-  const mk = (txt, sub, col, x, z)=>{
-    const p = new THREE.Mesh(new THREE.PlaneGeometry(3.4,.95),
-      new THREE.MeshBasicMaterial({map:makeLabel(txt, sub, col, 520,150),
-        transparent:true, side:THREE.DoubleSide}));
-    p.position.set(x,.05,z); p.rotation.x = -Math.PI/2; scene.add(p);
-  };
-  mk('قسم البوتات','Trading Floor',0x2f7fa8,8,-6.6);
-  mk('قسم المساعدين','Research Floor',0x5c4fa8,-8,-6.6);
-})();
-
 /* نباتات ونقاط تجوّل */
 const WAYPOINTS = [
-  new THREE.Vector3(0,0,4.6), new THREE.Vector3(0,0,-4.2),
-  new THREE.Vector3(-13,0,9.2), new THREE.Vector3(13,0,9.2),
-  new THREE.Vector3(-8,0,-6.2), new THREE.Vector3(8,0,-6.2),
-  new THREE.Vector3(-12.5,0,4.6), new THREE.Vector3(12.5,0,4.6),
-  new THREE.Vector3(0,0,9.4)
+  new THREE.Vector3(0,0,10.2), new THREE.Vector3(0,0,3.6),
+  new THREE.Vector3(0,0,-3.2), new THREE.Vector3(0,0,-5.6),
+  new THREE.Vector3(4.2,0,0.6), new THREE.Vector3(-4.2,0,0.6),
+  new THREE.Vector3(4.2,0,-6.4), new THREE.Vector3(-4.2,0,-6.4),
+  new THREE.Vector3(0,0,12.4), new THREE.Vector3(2.6,0,11.8)
 ];
-[[-16.5,-14],[16.5,-14],[-16.5,13],[16.5,13],[-9.5,12.4],[9.5,12.4]].forEach(([x,z])=>{
+[[-20,-16.5],[20,-16.5],[-20,15.5],[20,15.5],[-9,15.5],[9,15.5],[-4.5,0.4],[4.5,0.4]].forEach(([x,z])=>{
   const p = makePlant(1.4); p.position.set(x,0,z); scene.add(p);
 });
+
+/* ممرات خضراء */
+[[-2.6,0.6],[2.6,0.6],[-2.6,-4.6],[2.6,-4.6],[-2.6,8.2],[2.6,8.2],[0,15.4]].forEach(([x,z])=>{
+  const p = makePlant(.9); p.position.set(x,0,z); scene.add(p);
+});
+
+/* حائط أخضر على الجدار الخلفي */
+(() => {
+  const g = new THREE.Group(); g.position.set(0,0,-17.85); scene.add(g);
+  const leaf = new THREE.MeshStandardMaterial({color:0x3f7d54, roughness:.9});
+  for (let i=0;i<26;i++){
+    const b = new THREE.Mesh(new THREE.SphereGeometry(.16+Math.random()*.12,8,6), leaf);
+    b.position.set(-7.5 + (i%13)*1.25, 5.6 + Math.floor(i/13)*.45 + Math.random()*.2, 0);
+    g.add(b);
+  }
+})();
 
 /* نجم الشهر */
 const stars = {};
@@ -678,8 +744,8 @@ async function refresh(){
 
 /* ================= المهام ================= */
 let API=null, tasks=[], staffStats={}, selected=null, meeting={active:false,topic:''};
-const SEATS=[[-2.4,-11.8],[-1.2,-11.8],[0,-11.8],[1.2,-11.8],[2.4,-11.8],
-             [-2.4,-9.4],[-1.2,-9.4],[1.2,-9.4],[2.4,-9.4],[0,-12.6],[-3.6,-10.6],[3.6,-10.6]];
+const SEATS=[[-2.2,-10.2],[-1.1,-10.2],[0,-10.2],[1.1,-10.2],[2.2,-10.2],
+             [-2.2,-7.8],[-1.1,-7.8],[1.1,-7.8],[2.2,-7.8],[0,-11.4],[-3.4,-9],[3.4,-9]];
 
 async function pollMeeting(){
   if (!API) return;
