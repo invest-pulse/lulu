@@ -160,7 +160,7 @@ scene.background = new THREE.Color(0x07050b);
 scene.fog = new THREE.Fog(0x07050b, 22, 48);
 
 const camera = new THREE.PerspectiveCamera(46, innerWidth/innerHeight, 0.1, 200);
-camera.position.set(0, 13.5, 17);
+camera.position.set(0, 10.5, 14.5);
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth, innerHeight);
@@ -174,8 +174,8 @@ controls.enableDamping = true;
 controls.dampingFactor = .06;
 controls.minDistance = 9;
 controls.maxDistance = 34;
-controls.maxPolarAngle = Math.PI * 0.46;
-controls.target.set(0, 1.2, -1);
+controls.maxPolarAngle = Math.PI * 0.44;
+controls.target.set(0, 1.6, -1.5);
 
 /* إضاءة */
 scene.add(new THREE.AmbientLight(0x5a4a72, .55));
@@ -202,6 +202,21 @@ const ringMat = new THREE.MeshBasicMaterial({color:0xf0c257, transparent:true, o
 
 const grid = new THREE.GridHelper(32, 32, 0x2a1f38, 0x1a1424);
 grid.position.y = .005; scene.add(grid);
+
+/* جدران خلفية (زجاج داكن) */
+const glassMat = new THREE.MeshStandardMaterial({
+  color:0x1a2333, transparent:true, opacity:.22, roughness:.1, metalness:.9,
+  side:THREE.DoubleSide });
+function wall(w,h,x,z,ry){
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(w,h), glassMat);
+  m.position.set(x,h/2,z); m.rotation.y = ry; scene.add(m);
+  const frameMat = new THREE.LineBasicMaterial({color:0xf0c257, transparent:true, opacity:.22});
+  const e = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.PlaneGeometry(w,h)), frameMat);
+  e.position.copy(m.position); e.rotation.copy(m.rotation); scene.add(e);
+}
+wall(26, 7, 0, -13.2, 0);
+wall(20, 7, -12.8, 0, Math.PI/2);
+wall(20, 7, 12.8, 0, -Math.PI/2);
 
 /* سجادة مركزية */
 const carpet = new THREE.Mesh(new THREE.CircleGeometry(4.6, 64),
@@ -289,9 +304,14 @@ function buildDesk(bot, i){
   const top = new THREE.Mesh(new THREE.BoxGeometry(3.1,.16,1.5), woodMat);
   top.position.y = 1.02; top.castShadow = true; top.receiveShadow = true; g.add(top);
 
-  // حافة مضيئة
-  const edge = new THREE.Mesh(new THREE.BoxGeometry(3.14,.035,1.54), glowMat);
-  edge.position.y = 1.1; g.add(edge);
+  // حافة مضيئة رقيقة
+  const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(3.14,.14,1.54));
+  const edge = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({
+    color:bot.color, transparent:true, opacity:.85 }));
+  edge.position.y = 1.02; g.add(edge);
+  const glowPlate = new THREE.Mesh(new THREE.PlaneGeometry(3.05,1.45),
+    new THREE.MeshBasicMaterial({color:bot.color, transparent:true, opacity:.06}));
+  glowPlate.rotation.x = -Math.PI/2; glowPlate.position.y = 1.105; g.add(glowPlate);
 
   // أرجل
   [[-1.38,-.62],[1.38,-.62],[-1.38,.62],[1.38,.62]].forEach(([px,pz])=>{
@@ -303,10 +323,10 @@ function buildDesk(bot, i){
   [[-.72,0],[.72,0]].forEach(([px])=>{
     const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.05,.62),
       new THREE.MeshBasicMaterial({color:0x0d1620, transparent:true, opacity:.95}));
-    scr.position.set(px,1.55,.12); scr.rotation.y = Math.PI; g.add(scr);
+    scr.position.set(px,1.55,.12); scr.material.side = THREE.DoubleSide; g.add(scr);
     const bar = new THREE.Mesh(new THREE.PlaneGeometry(1.05,.05),
       new THREE.MeshBasicMaterial({color:bot.color, transparent:true, opacity:.55}));
-    bar.position.set(px,1.86,.12); bar.rotation.y = Math.PI; g.add(bar);
+    bar.position.set(px,1.86,.12); bar.material.side = THREE.DoubleSide; g.add(bar);
   });
 
   // كرسي
@@ -318,14 +338,14 @@ function buildDesk(bot, i){
   // لوحة الاسم
   const label = new THREE.Mesh(new THREE.PlaneGeometry(2.0,.75),
     new THREE.MeshBasicMaterial({map:makeLabel(bot.name, bot.role.split('·')[0].trim(),
-      bot.color), transparent:true}));
-  label.position.set(0,2.42,.9); label.rotation.y = Math.PI; g.add(label);
+      bot.color), transparent:true, side:THREE.DoubleSide}));
+  label.position.set(0,2.35,.55); g.add(label);
 
   // هولوغرام البيانات
   const holo = makeHolo();
   const hp = new THREE.Mesh(new THREE.PlaneGeometry(2.5,1.56),
-    new THREE.MeshBasicMaterial({map:holo.tex, transparent:true, opacity:.96}));
-  hp.position.set(0,3.62,.2); hp.rotation.y = Math.PI; g.add(hp);
+    new THREE.MeshBasicMaterial({map:holo.tex, transparent:true, opacity:.96, side:THREE.DoubleSide}));
+  hp.position.set(0,3.62,.2); g.add(hp);
 
   // هالة أرضية
   const halo = new THREE.Mesh(new THREE.RingGeometry(1.1,1.3,48),
@@ -503,7 +523,7 @@ function renderPanel(bot){
 document.getElementById('close').onclick = ()=>{
   document.getElementById('panel').classList.remove('open');
   selected = null;
-  controls.target.set(0,1.2,-1);
+  controls.target.set(0,1.6,-1.5);
 };
 
 document.getElementById('addBtn').onclick = ()=>{
