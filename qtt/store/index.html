@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>متجر TURNOVER — منتجات جاهزة للشركات الصغيرة</title>
+<meta name="description" content="حزم برومبتات وقوالب إدارية وقوائم تحقق جاهزة للشركات الصغيرة والمستقلين — تسليم فوري.">
+<style>
+  :root{--bg:#0d1017;--card:#151a24;--line:#232a37;--gold:#d9b45b;--txt:#e9e2d4;--dim:#8d8477}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(900px 500px at 50% -10%,#1a2130,#0d1017 60%);color:var(--txt);
+       font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:22px 14px 60px}
+  .wrap{max-width:1000px;margin:0 auto}
+  header{text-align:center;margin-bottom:22px}
+  h1{font-size:1.35rem;color:var(--gold)}
+  header p{color:var(--dim);font-size:.74rem;margin-top:7px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;
+        display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-3px);border-color:rgba(217,180,91,.45)}
+  .card img{width:100%;display:block;aspect-ratio:8/5;object-fit:cover}
+  .body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:.92rem;color:#fff;line-height:1.5}
+  .card p{font-size:.68rem;color:var(--dim);line-height:1.8;flex:1}
+  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+  .price{font-size:1.15rem;font-weight:800;color:var(--gold);direction:ltr}
+  button{background:linear-gradient(135deg,#d9b45b,#b98a2e);color:#14181f;border:0;border-radius:11px;
+         padding:9px 16px;font-weight:800;font-size:.72rem;cursor:pointer;font-family:inherit}
+  button:active{transform:scale(.97)}
+  .trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-top:22px}
+  .t{background:#11161f;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:.66rem;color:var(--dim);text-align:center}
+  .t b{display:block;color:#cfc6b4;font-size:.72rem;margin-bottom:4px}
+  footer{text-align:center;color:#5f5a52;font-size:.58rem;margin-top:26px}
+  /* modal */
+  #m{position:fixed;inset:0;background:rgba(5,7,10,.82);display:none;align-items:center;justify-content:center;padding:18px;z-index:9}
+  #m.on{display:flex}
+  .box{background:#141a24;border:1px solid var(--line);border-radius:18px;max-width:440px;width:100%;padding:20px}
+  .box h4{color:var(--gold);font-size:.95rem;margin-bottom:10px}
+  .box p{font-size:.7rem;color:var(--dim);line-height:2}
+  .box code{background:#0d1017;border:1px solid var(--line);padding:9px 11px;border-radius:9px;display:block;
+            direction:ltr;font-size:.68rem;margin:9px 0;color:#9fe6c9;word-break:break-all}
+  .box .row{display:flex;gap:8px;margin-top:12px}
+  .box a{flex:1;text-align:center;text-decoration:none;background:#1d2634;color:var(--txt);border:1px solid var(--line);
+         border-radius:10px;padding:9px;font-size:.7rem;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>TURNOVER · منتجات جاهزة</h1>
+    <p>حزم عملية للشركات الصغيرة والمستقلين — تُسلّم فوراً بعد الدفع</p>
+  </header>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="trust">
+    <div class="t"><b>تسليم فوري</b>ملف ZIP يوصلك مباشرة بعد تأكيد الدفع</div>
+    <div class="t"><b>تحديثات مجانية</b>كل نسخة جديدة من الحزمة تصلك بلا مقابل</div>
+    <div class="t"><b>دعم</b>أسئلة قبل الشراء عبر @Miro02_bot</div>
+  </div>
+
+  <footer>TURNOVER CAPITAL · جميع الأسعار باليورو · الدفع بعملة رقمية مستقرة</footer>
+</div>
+
+<div id="m"><div class="box">
+  <h4 id="mt">إتمام الطلب</h4>
+  <p id="mp"></p>
+  <code id="wallet">USDT (TRC20): — ضع عنوان الاستلام</code>
+  <p style="font-size:.64rem">بعد التحويل أرسل لقطة الشاشة إلى <b>@Miro02_bot</b> مع اسم الحزمة، وسيوصلك الملف خلال دقائق.</p>
+  <div class="row">
+    <a href="https://t.me/Miro02_bot" target="_blank">أرسل الإثبات</a>
+    <a href="#" id="close" style="flex:.5">إغلاق</a>
+  </div>
+</div></div>
+
+<script>
+const PRODUCTS = [
+  {id:'prompts', name:'حزمة 120 برومبت للشركات الصغيرة', price:12,
+   desc:'برومبتات جاهزة للتسويق والمحتوى والتحليل وخدمة العملاء — منسّقة للنسخ المباشر.'},
+  {id:'templates', name:'حزمة قوالب إدارية (عقود · عروض · فواتير)', price:15,
+   desc:'عقد خدمات، عرض سعر، فاتورة، خطاب رسمي، خطة عمل — قابلة للتعديل.'},
+  {id:'checklists', name:'70 قائمة تحقق للعمل اليومي', price:9,
+   desc:'قوائم للاجتماعات والعملاء والتسويق والمالية والتشغيل — اطبعها واستخدمها.'}
+];
+const F = 'files/';
+document.getElementById('grid').innerHTML = PRODUCTS.map(p=>`
+  <div class="card">
+    <img src="${F}${p.id}.png" alt="${p.name}" loading="lazy">
+    <div class="body">
+      <h3>${p.name}</h3>
+      <p>${p.desc}</p>
+      <div class="foot">
+        <span class="price">€${p.price}</span>
+        <button data-id="${p.id}">شراء</button>
+      </div>
+    </div>
+  </div>`).join('');
+
+document.querySelectorAll('button[data-id]').forEach(b=>{
+  b.onclick = () => {
+    const p = PRODUCTS.find(x=>x.id===b.dataset.id);
+    document.getElementById('mt').textContent = p.name;
+    document.getElementById('mp').textContent = `المبلغ المطلوب: €${p.price} — حوّل ثم أرسل الإثبات.`;
+    document.getElementById('m').classList.add('on');
+  };
+});
+document.getElementById('close').onclick = e => { e.preventDefault(); document.getElementById('m').classList.remove('on'); };
+</script>
+</body>
+</html>
