@@ -176,6 +176,7 @@ const ROOMS = [
   {id:'lounge',  name:'الاستراحة والألعاب',sub:'Lounge & Games',   color:0x2e8b6b, x:0,    z:13.4,w:16, d:4.6},
   {id:'fin',     name:'المالية والقانون',  sub:'Finance & Legal',   color:0x2e6f8f, x:-16,  z:11.6,w:8,  d:5},
   {id:'ops',     name:'العمليات والأمن',   sub:'Ops & Security',    color:0x8f2e2e, x:16,   z:11.6,w:9,  d:5.2},
+  {id:'vault',   name:'خزنة المعرفة',      sub:'Knowledge Vault',   color:0xd4af37, x:-17,  z:-15.2,w:9, d:3.8},
 ];
 
 /* توزيع الموظفين داخل غرفهم */
@@ -669,7 +670,67 @@ function buildRoom(r){
   scene.add(g);
   return g;
 }
-ROOMS.filter(r=>r.id!=='lounge').forEach(buildRoom);
+ROOMS.filter(r=>r.id!=='lounge' && r.id!=='vault').forEach(buildRoom);
+
+/* ===== خزنة المعرفة ===== */
+const VAULT_POOL = [
+  'تحليل SWOT','المفاوضة','كتابة العقود','إدارة الأزمات','تحليل المنافسين',
+  'نمذجة مالية','أتمتة التقارير','تحسين التحويل','تصميم تجربة المستخدم',
+  'الأمن السيبراني','قراءة الميزانيات','إدارة الفريق','التحليل التنبؤي',
+  'التسويق بالمحتوى','إدارة المخاطر','كتابة العروض','التحليل الإحصائي'
+];
+let vaultCards = [];
+let VAULT_GROUP = null;
+(function buildVault(){
+  const r = ROOMS.find(x=>x.id==='vault');
+  const g = new THREE.Group(); g.position.set(r.x,0,r.z); scene.add(g);
+  paintFloor(g, r, r.w-.2, r.d-.2);
+
+  // جدران زجاجية مع باب
+  const panel=(w,d,x,z)=>{ const m=new THREE.Mesh(new THREE.BoxGeometry(w,3.3,d),glassMat); m.position.set(x,1.65,z); g.add(m);
+    const rail=new THREE.Mesh(new THREE.BoxGeometry(w,.07,d),frameMat3); rail.position.set(x,3.3,z); g.add(rail); };
+  panel(r.w,.05,0,-r.d/2); panel(.05,r.d,-r.w/2,0); panel(.05,r.d,r.w/2,0);
+  const seg=(r.w-2.4)/2; panel(seg,.05,-(1.2+seg/2),r.d/2); panel(seg,.05,(1.2+seg/2),r.d/2);
+
+  // أرفف جانبية ببطاقات مضيئة
+  const shelfMat = new THREE.MeshStandardMaterial({color:0x1b2330, roughness:.55, metalness:.5});
+  for (const sx of [-r.w/2+0.7, r.w/2-0.7]){
+    for (let lvl=0; lvl<3; lvl++){
+      const sh = new THREE.Mesh(new THREE.BoxGeometry(.45,.06,2.6), shelfMat);
+      sh.position.set(sx,.9+lvl*1.0,0); g.add(sh);
+      for (let k=0;k<5;k++){
+        const card = new THREE.Mesh(new THREE.BoxGeometry(.42,.42,.02),
+          new THREE.MeshBasicMaterial({color:0xffd77a, transparent:true, opacity:.75}));
+        card.position.set(sx,1.02+lvl*1.0,-1.0+k*.5);
+        card.rotation.y = Math.PI/2;
+        g.add(card); vaultCards.push(card);
+      }
+    }
+  }
+
+  // الكبسولة الذهبية في المنتصف
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(.55,1),
+    new THREE.MeshStandardMaterial({color:0xffcc55, emissive:0xa87800, emissiveIntensity:1.1, metalness:.8, roughness:.25}));
+  core.position.set(0,1.35,0); g.add(core); g.userData.core = core;
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(.95,.03,8,48),
+    new THREE.MeshBasicMaterial({color:0xffd77a, transparent:true, opacity:.6}));
+  halo.rotation.x = Math.PI/2; halo.position.set(0,1.35,0); g.add(halo); g.userData.halo = halo;
+
+  // لافتة
+  const lbl = new THREE.Mesh(new THREE.PlaneGeometry(3.4,.85),
+    new THREE.MeshBasicMaterial({map:makeLabel(r.name,'VAULT OF KNOWLEDGE',0xd4af37,700,175), transparent:true, side:THREE.DoubleSide}));
+  lbl.position.set(0,3.85,r.d/2); g.add(lbl);
+
+  VAULT_GROUP = g;
+})();
+
+/* حركة بطاقات الخزنة */
+function animateVault(t){
+  if (!VAULT_GROUP) return;
+  vaultCards.forEach((c,i)=>{ c.material.opacity = .45 + .35*Math.sin(t*1.6 + i*.4); });
+  if (VAULT_GROUP.userData.core){ VAULT_GROUP.userData.core.rotation.y = t*.6; VAULT_GROUP.userData.core.rotation.x = t*.25; }
+  if (VAULT_GROUP.userData.halo){ VAULT_GROUP.userData.halo.rotation.z = t*.8; VAULT_GROUP.userData.halo.scale.setScalar(1+Math.sin(t*1.2)*.06); }
+}
 
 /* قاعة الاجتماعات: طاولة وكأنها محادثة */
 (() => {
@@ -764,6 +825,8 @@ ROOMS.filter(r=>r.id!=='lounge').forEach(buildRoom);
 })();
 
 /* نباتات ونقاط تجوّل */
+const VAULT_SPOT = new THREE.Vector3(-17, 0, -13.4);
+
 const WAYPOINTS = [
   new THREE.Vector3(0,0,16.2), new THREE.Vector3(-3.2,0,16.4), new THREE.Vector3(3.2,0,16.4),
   new THREE.Vector3(0,0,10.4), new THREE.Vector3(-2.4,0,10.4), new THREE.Vector3(2.4,0,10.4),
@@ -969,6 +1032,11 @@ function renderProfile(s){
         <span>${st.done||0} منجزة</span><span>${st.open||0} مفتوحة</span><span>${st.to_next||5} للمستوى القادم</span>
       </div>
       <div style="margin-top:7px">${badges}</div>
+      ${(()=>{
+        const ac = actors.find(x=>x.userData.staff && x.userData.staff.id===s.id);
+        const b = ac && ac.userData.borrowed;
+        return b ? `<div style="margin-top:6px;font-size:.56rem;color:#ffd77a">🔓 استعار من الخزنة: <b>${b}</b></div>` : '';
+      })()}
     </div>
     ${(()=>{
       const list=(skills.all||{})[s.id]||[];
@@ -1070,6 +1138,7 @@ function animate(){
   requestAnimationFrame(animate);
   const dt = Math.min(.05, clock.getDelta());
   const t = clock.elapsedTime, nowMs = performance.now();
+  animateVault(t);
 
   actors.forEach((a,i)=>{
     const s = a.userData.staff, h = s._human, ud = a.userData;
@@ -1093,8 +1162,22 @@ function animate(){
       ud.mode = 'rest'; ud.until = nowMs + 4500 + Math.random()*9000;
     } else if (ud.mode === 'back' && w.arrived){
       ud.mode = 'work'; ud.nextWander = nowMs + 18000 + Math.random()*40000;
+    } else if (ud.mode === 'vault' && w.arrived){
+      /* يستعير مهارة من الخزنة */
+      if (!ud.until) ud.until = nowMs + 7000;
+      if (nowMs > ud.until){
+        const owned = new Set(((skills.all||{})[s.id]||[]).map(x=>x.skill));
+        const pool = VAULT_POOL.filter(k=>!owned.has(k));
+        if (pool.length) ud.borrowed = pool[Math.floor(Math.random()*pool.length)];
+        ud.until = 0; ud.mode = 'back'; w.goTo(ud.base.x, ud.base.z);
+      }
     } else if (ud.mode === 'rest' && nowMs > ud.until){
       if (s.id === 'ea') visitColleague(a);
+      else if (Math.random() < .18){
+        /* يذهب لخزنة المعرفة لأنه يحتاج مهارة لا يملكها */
+        ud.mode = 'vault'; ud.until = 0;
+        w.goTo(VAULT_SPOT.x + (Math.random()-.5)*1.2, VAULT_SPOT.z + (Math.random()-.5)*.8);
+      }
       else if (Math.random() < .5) sendToWaypoint(a);
       else { ud.mode = 'back'; w.goTo(ud.base.x, ud.base.z); }
     } else if (ud.mode === 'work' && nowMs > ud.nextWander){
