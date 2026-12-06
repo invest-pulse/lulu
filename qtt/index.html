@@ -806,7 +806,7 @@ button:hover{transform:translateY(-1px)}
           <div class="hub-pnl" id="pmPnl"><span class="lbl">PnL</span>—</div>
         </div>
         <div class="hub hub-fut">
-          <div class="hub-title"><span class="hdot fut"></span>JUPITER ورقي <b class="mono" id="futCount">0</b></div>
+          <div class="hub-title"><span class="hdot fut"></span>HYPERLIQUID <b class="mono" id="futCount">0</b></div>
           <div class="torus" id="torusC">
             <div class="ring three" id="ring3C"></div>
             <div class="ring" id="ring1C"></div>
@@ -859,6 +859,23 @@ button:hover{transform:translateY(-1px)}
 
     <!-- ===== Kraken (live) on the main page ===== -->
         
+
+    <!-- ===== HYPERLIQUID (paper) ===== -->
+    <section class="panel" style="grid-column:1/-1" id="hlSec">
+      <h3>HYPERLIQUID — سجل الصفقات <small id="hl_meta">نسخ بوليماركت · عقود دائمة · 1x · بلا مفاتيح</small></h3>
+      <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
+        <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="hl_eq">$—</div></div>
+        <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="hl_pnl">—</div></div>
+        <div class="metric"><div class="k">نسبة النجاح</div><div class="v mono" id="hl_wr">—</div></div>
+        <div class="metric"><div class="k">صفقات مغلقة</div><div class="v mono" id="hl_n">0</div></div>
+      </div>
+      <div class="positions" style="margin-top:12px;max-height:320px;overflow:auto">
+        <table>
+          <thead><tr><th>الوقت</th><th>الأصل</th><th>الاتجاه</th><th>دخول</th><th>خروج</th><th>السبب</th><th>النتيجة</th><th>الرصيد بعد</th></tr></thead>
+          <tbody id="hl_trades"><tr><td colspan="8" style="color:#8b8ba7">لا صفقات بعد</td></tr></tbody>
+        </table>
+      </div>
+    </section>
 
     <!-- ===== LIMITLESS (paper) ===== -->
     <section class="panel" style="grid-column:1/-1" id="lmtsSec">
@@ -1980,6 +1997,45 @@ function renderLmtsLog(d){
   }).join('');
 }
 
+
+function renderHlLog(d){
+  var n = Number(d.closed||0), wr = Number(d.winrate||0), pnl = Number(d.realized||0);
+  var e1=document.getElementById('hl_eq'), e2=document.getElementById('hl_pnl'),
+      e3=document.getElementById('hl_wr'), e4=document.getElementById('hl_n');
+  if(e1) e1.textContent = '$' + Number(d.equity||0).toFixed(2);
+  if(e2){ e2.textContent = (pnl>=0?'+':'-') + '$' + Math.abs(pnl).toFixed(2);
+          e2.style.color = pnl>=0 ? '#39f5a1' : '#ff5d6c'; }
+  if(e3) e3.textContent = n ? wr.toFixed(0)+'%' : '—';
+  if(e4) e4.textContent = n;
+  var tb = document.getElementById('hl_trades');
+  if(!tb) return;
+  var rows = d.closed_trades || [];
+  if(!rows.length){ tb.innerHTML = '<tr><td colspan="8" style="color:#8b8ba7">لا صفقات بعد</td></tr>'; return; }
+  var winPnl = rows.reduce(function(a,t){ return a + Number(t.pnl||0); }, 0);
+  var start = Number(d.equity||0) - winPnl;
+  var chrono = rows.slice().reverse(), run = start, bags = {};
+  chrono.forEach(function(t,i){ run += Number(t.pnl||0); bags[i] = run; });
+  var idx = 0;
+  tb.innerHTML = rows.map(function(t){
+    idx++;
+    var p = Number(t.pnl||0);
+    var cls = p>0 ? '#39f5a1' : '#ff5d6c';
+    var after = bags[rows.length - idx];
+    var tm = '—';
+    try{ var dd=new Date(t.closed_at); tm=('0'+dd.getHours()).slice(-2)+':'+('0'+dd.getMinutes()).slice(-2); }catch(e){}
+    return '<tr>' +
+      '<td class="mono">' + tm + '</td>' +
+      '<td>' + t.asset + '</td>' +
+      '<td style="color:' + (t.side==='LONG'?'#39f5a1':'#ff5d6c') + '">' + (t.side==='LONG'?'▲ شراء':'▼ بيع') + '</td>' +
+      '<td class="mono" dir="ltr">' + Number(t.entry||0).toFixed(2) + '</td>' +
+      '<td class="mono" dir="ltr">' + Number(t.exit||0).toFixed(2) + '</td>' +
+      '<td>' + (t.reason||'—') + '</td>' +
+      '<td class="mono" style="color:' + cls + '" dir="ltr">' + (p>=0?'+':'') + '$' + p.toFixed(2) + '</td>' +
+      '<td class="mono" dir="ltr">' + (after!=null ? '$' + after.toFixed(2) : '—') + '</td>' +
+    '</tr>';
+  }).join('');
+}
+
 /* ===== الثقب الرابع: LIMITLESS ===== */
 window.__lmtItems = [];
 async function loadLmtHub(){
@@ -2013,34 +2069,31 @@ setInterval(loadLmtHub, 30000);
 /* ===== الثقب الثالث: Jupiter ===== */
 async function loadFutHub(){
   try{
-    var d = await (await fetch(DATA_BASE + 'data/fut_status.json?t='+Date.now(),{cache:'no-store'})).json();
+    var d = await (await fetch(DATA_BASE + 'data/hl_copy_status.json?t='+Date.now(),{cache:'no-store'})).json();
     var items = (d.positions || []).map(function(p){
-      var ct = p.expires_at || p.end_time || null;
-      var dl = ct ? Math.floor(Date.parse(ct) / 1000) : 0;
-      return {label: p.coin, coin: p.coin, side: p.side,
-              up: String(p.side).toUpperCase() === 'UP',
+      var dl = p.ends ? Math.floor(Date.parse(p.ends) / 1000) : 0;
+      return {label: p.asset, coin: p.asset, side: p.side,
+              up: String(p.side).toUpperCase() === 'LONG',
               price: Number(p.entry || 0),
-              state: (Number(p.pnl_usd||0) >= 0 ? 'up' : 'down'),
-              px: Number(p.entry||0), pnl: Number(p.pnl_usd||0),
+              px: Number(p.mark || p.entry || 0),
+              pnl: Number(p.upnl || 0),
               pos: dl ? {close_time: dl} : null};
     });
     renderSideThreads(items, false, 'C');
     var el = document.getElementById('futPnl');
     if(el){
       var pnl = Number(d.realized||0);
-      el.innerHTML = '<span class="lbl">PnL</span>' + (pnl>=0?'+':'') + '$' + Math.abs(pnl).toFixed(2);
+      el.innerHTML = '<span class="lbl">PnL</span>' + (pnl>=0?'+':'-') + '$' + Math.abs(pnl).toFixed(2);
       el.style.color = pnl >= 0 ? '#39f5a1' : '#ff5d6c';
     }
-    try{
-      var L = await (await fetch(LIVE_BASE + 'data/jup_live_status.json?t='+Date.now(),{cache:'no-store'})).json();
-      var lv = document.getElementById('futLive');
-      if(lv){
-        var rp = Number(L.realized_usd||0);
-        lv.innerHTML = 'حيّ $' + Number(L.equity_usd||0).toFixed(2) +
-          ' · ' + (L.open||0) + ' مركز · ' +
-          (rp>=0 ? '<b>+$'+Math.abs(rp).toFixed(2)+'</b>' : '<i>-$'+Math.abs(rp).toFixed(2)+'</i>');
-      }
-    }catch(e){}
+    var lv = document.getElementById('futLive');
+    if(lv){
+      lv.textContent = 'رصيد $' + Number(d.balance||0).toFixed(2) +
+        ' · حقوق $' + Number(d.equity||0).toFixed(2) +
+        ' · نجاح ' + Number(d.winrate||0).toFixed(0) + '%' +
+        ' (' + Number(d.closed||0) + ' صفقة)';
+    }
+    renderHlLog(d);
   }catch(e){}
 }
 loadFutHub(); setInterval(loadFutHub, 60000);
