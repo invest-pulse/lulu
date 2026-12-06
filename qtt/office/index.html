@@ -313,8 +313,12 @@ const HAIR=[0x241a12,0x3a281a,0x14100c,0x4a3320,0x12100e];
 function makeHuman(accent, seed, gender){
   const g = new THREE.Group();
   const woman = gender === 'f';
-  const cloth = new THREE.MeshStandardMaterial({color: woman ? accent : 0xf7f3ea, roughness:.85});
-  const trim  = new THREE.MeshStandardMaterial({color: accent, roughness:.6, metalness:.15});
+  /* بدلة رسمية: جاكيت بلون الفريق + قميص أبيض + كرافة بلون الفريق */
+  const suitCol = new THREE.Color(accent).lerp(new THREE.Color(0x222831), .38);
+  const cloth = new THREE.MeshStandardMaterial({color: suitCol, roughness:.62, metalness:.14});
+  const trim  = new THREE.MeshStandardMaterial({color: accent, roughness:.38, metalness:.35});
+  const shirt = new THREE.MeshStandardMaterial({color:0xf4f6f8, roughness:.78});
+  const pants = new THREE.MeshStandardMaterial({color:0x20242b, roughness:.8});
   const skin  = new THREE.MeshStandardMaterial({color: SKIN[seed%SKIN.length], roughness:.72});
   const hairM = new THREE.MeshStandardMaterial({color: HAIR[seed%HAIR.length], roughness:.9});
   const shoe  = new THREE.MeshStandardMaterial({color:0x2a2620, roughness:.7});
@@ -323,9 +327,31 @@ function makeHuman(accent, seed, gender){
   const torso = new THREE.Mesh(new THREE.CylinderGeometry(.26,.38,1.02,18,1,false), cloth);
   torso.position.y = 1.14; torso.castShadow = true; g.add(torso);
 
-  // حزام/وشاح بلون القسم
-  const sash = new THREE.Mesh(new THREE.BoxGeometry(.56,.1,.34), trim);
-  sash.position.set(0,1.34,.02); g.add(sash);
+  // قميص أبيض ظاهر من فتحة الجاكيت
+  const shirtPanel = new THREE.Mesh(new THREE.BoxGeometry(.17,.62,.03), shirt);
+  shirtPanel.position.set(0,1.36,.225); g.add(shirtPanel);
+
+  // ياقة القميص
+  [-1,1].forEach(sd=>{
+    const col = new THREE.Mesh(new THREE.BoxGeometry(.10,.12,.03), shirt);
+    col.position.set(sd*.075,1.62,.215); col.rotation.z = sd*.32; g.add(col);
+  });
+
+  // كرافة بلون الفريق
+  const tie = new THREE.Mesh(new THREE.BoxGeometry(.075,.40,.025), trim);
+  tie.position.set(0,1.34,.245); g.add(tie);
+  const tieKnot = new THREE.Mesh(new THREE.BoxGeometry(.09,.075,.04), trim);
+  tieKnot.position.set(0,1.585,.245); g.add(tieKnot);
+
+  // جاكيت: ياقتان جانبيتان
+  [-1,1].forEach(sd=>{
+    const lapel = new THREE.Mesh(new THREE.BoxGeometry(.12,.5,.03), cloth);
+    lapel.position.set(sd*.135,1.44,.22); lapel.rotation.z = -sd*.18; g.add(lapel);
+  });
+
+  // حزام
+  const belt = new THREE.Mesh(new THREE.BoxGeometry(.58,.09,.34), pants);
+  belt.position.set(0,.98,.02); g.add(belt);
 
   // كتفان
   const shoulders = new THREE.Mesh(new THREE.CapsuleGeometry(.14,.26,6,12), cloth);
@@ -376,9 +402,9 @@ function makeHuman(accent, seed, gender){
   // ساقان
   const mkLeg = (side)=>{
     const grp = new THREE.Group();
-    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(.075,.5,4,8), shoe);
+    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(.078,.5,4,8), pants);
     leg.position.y = -.3; grp.add(leg);
-    const foot = new THREE.Mesh(new THREE.BoxGeometry(.14,.06,.26), shoe);
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(.145,.07,.27), shoe);
     foot.position.set(0,-.6,.05); grp.add(foot);
     grp.position.set(side*.12,.7,0);
     g.add(grp); return grp;
@@ -467,6 +493,8 @@ const actors = [];
 function placeStaff(s){
   /* المجموعة الثابتة: المكتب واللوحات — لا تتحرك أبداً */
   const rot = s._rot || 0;
+  const _room = ROOMS.find(x=>x.id === (ROOM_BY_ID[s.id] || 'mgmt'));
+  const wear = _room ? _room.color : s.color;   // لون زي الفريق
   const g = new THREE.Group();
   g.position.set(s.pos[0], 0, s.pos[1]);
   g.rotation.y = rot;
@@ -483,7 +511,7 @@ function placeStaff(s){
   if (s.type === 'desk'){
     g.add(makeDesk(s.color, s.name.length + s.id.length));
 
-    const h = makeHuman(s.color, s.name.length, s.gender);
+    const h = makeHuman(wear, s.name.length, s.gender);
     h.rotation.y = Math.PI; pg.add(h);
     s._human = h;
 
@@ -509,7 +537,7 @@ function placeStaff(s){
       const l = new THREE.Mesh(new THREE.BoxGeometry(.06,1,.06), deskLegMat);
       l.position.set(x,.5,z); g.add(l);
     });
-    const h = makeHuman(s.color, 1, 'm'); h.rotation.y = Math.PI; pg.add(h);
+    const h = makeHuman(wear, 1, 'm'); h.rotation.y = Math.PI; pg.add(h);
     s._human = h;
     [-2.4,2.4].forEach(x=>{
       const ch = new THREE.Mesh(new THREE.BoxGeometry(.66,.85,.66),
@@ -523,7 +551,7 @@ function placeStaff(s){
     counter.position.set(0,.53,0); counter.castShadow=true; g.add(counter);
     const cTop = new THREE.Mesh(new THREE.BoxGeometry(3.7,.07,.9), woodMat);
     cTop.position.set(0,1.08,0); g.add(cTop);
-    const h = makeHuman(s.color, 3, 'f'); pg.add(h);
+    const h = makeHuman(wear, 3, 'f'); pg.add(h);
     s._human = h;
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.8,.66),
       new THREE.MeshBasicMaterial({map:makeLabel('SARA','السكرتيرة التنفيذية',s.color,460,170),
@@ -533,7 +561,7 @@ function placeStaff(s){
 
   if (s.type === 'hr'){
     g.add(makeDesk(s.color, 2));
-    const h = makeHuman(s.color, 4, 'f'); h.rotation.y = Math.PI; pg.add(h);
+    const h = makeHuman(wear, 4, 'f'); h.rotation.y = Math.PI; pg.add(h);
     s._human = h;
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.7,.6),
       new THREE.MeshBasicMaterial({map:makeLabel('NADIA','الموارد البشرية',s.color,440,165),
