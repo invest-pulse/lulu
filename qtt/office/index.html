@@ -88,9 +88,12 @@
   </header>
   <div class="body">
     <div class="grid2" id="pMetrics"></div>
-    <h3>المهام</h3>
+    <div id="profile"></div>
+    <h3>المهام الحالية</h3>
     <div id="taskList"></div>
     <div id="addTask"><input id="taskInput" placeholder="مهمة جديدة لهذا الموظف…"><button id="addBtn">إضافة</button></div>
+    <h3>سجل الإنجاز</h3>
+    <div id="history"></div>
     <button id="auto">↻ وزّع المهام غير المسندة على الفريق</button>
     <div class="hint" id="syncNote">—</div>
   </div>
@@ -477,6 +480,22 @@ function placeStaff(s){
 }
 STAFF.forEach(placeStaff);
 
+/* نجم موظف الشهر */
+const stars = {};
+actors.forEach(a=>{
+  const st = new THREE.Mesh(new THREE.OctahedronGeometry(.22,0),
+    new THREE.MeshStandardMaterial({color:0xffd166, emissive:0xffc94d, emissiveIntensity:1.4,
+      roughness:.3, metalness:.6}));
+  st.position.set(0, 3.35, 0);
+  st.visible = false;
+  a.add(st);
+  stars[a.userData.staff.id] = st;
+});
+function markMVP(){
+  const mvp = Object.entries(staffStats).find(([k,v]) => v.mvp);
+  Object.entries(stars).forEach(([id, m]) => { m.visible = !!(mvp && mvp[0] === id); });
+}
+
 /* غرفة المدير */
 (() => {
   const g = new THREE.Group(); g.position.set(0,0,7.6); scene.add(g);
@@ -669,12 +688,13 @@ async function refresh(){
   document.getElementById('tEq').textContent = '$' + total.toFixed(2);
   document.getElementById('tStaff').textContent = STAFF.length;
   document.getElementById('tTime').textContent = new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});
-  updateTaskCount();
-  if (selected) renderPanel(selected);
+  updateTaskCount(); markMVP();
+  if (selected) { renderPanel(selected); renderProfile(selected); renderHistory(selected); }
+  markMVP();
 }
 
 /* ================= المهام ================= */
-let API = null, tasks = [], selected = null;
+let API = null, tasks = [], staffStats = {}, selected = null;
 
 async function initAPI(){
   const note = document.getElementById('syncNote');
@@ -692,6 +712,7 @@ async function initAPI(){
     const r = await fetch(API + '/api/tasks?t=' + Date.now());
     const j = await r.json();
     tasks = j.tasks || [];
+    staffStats = j.staff || {};
     note.textContent = 'متصل بخادم الشركة — المهام مشتركة بين كل أجهزتك.';
   }catch(e){
     API = null;
@@ -718,6 +739,7 @@ async function apiTask(payload){
     body: JSON.stringify(body)});
   const j = await r.json();
   tasks = j.tasks || tasks;
+  if (j.staff) staffStats = j.staff;
   return tasks;
 }
 
@@ -750,7 +772,7 @@ renderer.domElement.addEventListener('pointerup', e=>{
 function openStaff(s){
   selected = s;
   document.getElementById('panel').classList.add('open');
-  renderPanel(s); renderTasks();
+  renderPanel(s); renderTasks(); renderProfile(s); renderHistory(s);
   controls.target.set(s.pos[0]*.45, 1.3, s.pos[1]*.45);
 }
 function renderPanel(s){
@@ -778,6 +800,41 @@ function renderPanel(s){
   document.getElementById('pMetrics').innerHTML = cells.map(([k,v])=>
     `<div class="cell"><div class="k">${k}</div><div class="v" dir="ltr" style="text-align:right">${v}</div></div>`).join('');
 }
+function renderProfile(s){
+  const box = document.getElementById('profile');
+  const st = staffStats[s.id] || {done:0, open:tasks.filter(t=>t.bot===s.id&&!t.done).length, level:1, xp:0, to_next:5, badges:[], recent:[]};
+  const pct = Math.min(100, ((5 - (st.to_next||5)) / 5) * 100);
+  const badges = (st.badges||[]).map(b=>`<span style="display:inline-block;font-size:.54rem;padding:2px 7px;border-radius:20px;
+     background:rgba(230,201,139,.16);border:1px solid rgba(230,201,139,.4);color:#f0dfb6;margin:2px 0 0 4px">${b}</span>`).join('')
+     || '<span style="font-size:.56rem;color:#8d8477">لا أوسمة بعد — أول مهمة تمنحك «أول إنجاز»</span>';
+  const mvp = st.mvp ? ' · <span style="color:#f0c257">★ موظف الشهر</span>' : '';
+  box.innerHTML = `
+    <div style="background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:10px 12px;margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:.72rem;font-weight:800;color:#f0dfb6">المستوى ${st.level||1}${mvp}</span>
+        <span style="font-size:.58rem;color:#8d8477" dir="ltr">XP ${st.xp||0}</span>
+      </div>
+      <div style="height:6px;border-radius:6px;background:rgba(255,255,255,.09);overflow:hidden">
+        <i style="display:block;height:100%;width:${pct}%;background:linear-gradient(90deg,#c8a45c,#e6c98b)"></i>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:.56rem;color:#8d8477">
+        <span>${st.done||0} مهمة منجزة</span><span>${st.open||0} مفتوحة</span><span>${st.to_next||5} للمستوى القادم</span>
+      </div>
+      <div style="margin-top:7px">${badges}</div>
+    </div>`;
+}
+
+function renderHistory(s){
+  const st = staffStats[s.id] || {};
+  const rec = st.recent || [];
+  const box = document.getElementById('history');
+  box.innerHTML = rec.length ? rec.map(r=>`
+    <div class="task done" style="opacity:.75;text-decoration:none">
+      <span>${r.title}</span>
+      <span style="font-size:.55rem;color:#8d8477" dir="ltr">${(r.at||'').slice(11,16)}</span>
+    </div>`).join('') : '<div class="hint">لا إنجازات مسجلة بعد.</div>';
+}
+
 function renderTasks(){
   if (!selected) return;
   const list = tasks.filter(t=>t.bot===selected.id);
@@ -788,7 +845,11 @@ function renderTasks(){
       <button data-t="${t.id}">${t.done?'↺':'✓'}</button>
     </div>`).join('') : '<div class="hint">لا مهام لهذا الموظف بعد.</div>';
   box.querySelectorAll('button[data-t]').forEach(b=>{
-    b.onclick = async ()=>{ await apiTask({action:'toggle', id:b.dataset.t}); renderTasks(); updateTaskCount(); };
+    b.onclick = async ()=>{
+      await apiTask({action:'toggle', id:b.dataset.t});
+      renderTasks(); renderProfile(selected); renderHistory(selected);
+      updateTaskCount(); markMVP();
+    };
   });
 }
 
@@ -800,7 +861,7 @@ document.getElementById('addBtn').onclick = async ()=>{
   const inp = document.getElementById('taskInput');
   const v = inp.value.trim(); if (!v || !selected) return;
   await apiTask({action:'add', title:v, bot:selected.id});
-  inp.value=''; renderTasks(); updateTaskCount();
+  inp.value=''; renderTasks(); renderProfile(selected); updateTaskCount();
 };
 document.getElementById('taskInput').addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('addBtn').click(); });
 document.getElementById('auto').onclick = async ()=>{
