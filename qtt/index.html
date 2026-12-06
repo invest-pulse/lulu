@@ -1543,8 +1543,8 @@ function showNodeInfo(p, el){
   d.innerHTML =
     '<div style="font-weight:800;color:#f0c257;font-size:.8rem;margin-bottom:6px">' +
       (p.coin || '—') + ' ' + (p.side === 'LONG' ? '▲ شراء' : '▼ بيع') + '</div>' +
-    _niRow('سعر الدخول', '$' + Number(p.price || 0).toFixed(4)) +
-    _niRow('السعر الحالي', p.mark ? '$' + Number(p.mark).toFixed(4) : '—') +
+    _niRow('سعر الدخول', '$' + Number(p.price || 0).toLocaleString(undefined,{maximumFractionDigits:2})) +
+    _niRow('السعر الحالي', (p.mark||p.px) ? '$' + Number(p.mark||p.px).toLocaleString(undefined,{maximumFractionDigits:2}) : '—') +
     _niRow('التكلفة', '$' + Number(p.cost || 0).toFixed(2)) +
     _niRow('القيمة الآن', p.value ? '$' + Number(p.value).toFixed(2) : '—') +
     _niRow('العقود', Number(p.contracts || 0).toFixed(2)) +
@@ -2072,11 +2072,14 @@ async function loadFutHub(){
     var d = await (await fetch(DATA_BASE + 'data/hl_copy_status.json?t='+Date.now(),{cache:'no-store'})).json();
     var items = (d.positions || []).map(function(p){
       var dl = p.ends ? Math.floor(Date.parse(p.ends) / 1000) : 0;
+      var ent = Number(p.entry || 0), mk = Number(p.mark || p.entry || 0);
+      var stake = Number(p.stake || 0), upnl = Number(p.upnl || 0);
       return {label: p.asset, coin: p.asset, side: p.side,
               up: String(p.side).toUpperCase() === 'LONG',
-              price: Number(p.entry || 0),
-              px: Number(p.mark || p.entry || 0),
-              pnl: Number(p.upnl || 0),
+              price: ent, px: mk, mark: mk,
+              cost: stake, value: stake + upnl,
+              contracts: ent ? stake / ent : 0,
+              pnl: upnl, marketId: 'HL-' + p.asset,
               pos: dl ? {close_time: dl} : null};
     });
     renderSideThreads(items, false, 'C');
