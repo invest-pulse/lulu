@@ -558,8 +558,12 @@ function placeStaff(s){
 STAFF.forEach(placeStaff);
 
 /* ================= الغرف ================= */
-const glassMat = new THREE.MeshStandardMaterial({color:0xdfe8ec, transparent:true, opacity:.18,
-  roughness:.04, metalness:.1, side:THREE.DoubleSide});
+/* جدران معتمة (زجاج مصنفر) — خصوصية للغرف */
+const glassMat = new THREE.MeshStandardMaterial({color:0x46525f, roughness:.55, metalness:.22,
+  transparent:false, opacity:1, side:THREE.DoubleSide});
+/* شريط علوي زجاجي شفاف بسيط للجمال */
+const glassTopMat = new THREE.MeshStandardMaterial({color:0x9fb6c4, transparent:true, opacity:.25,
+  roughness:.08, metalness:.3, side:THREE.DoubleSide});
 const frameMat3 = new THREE.MeshStandardMaterial({color:0x24242a, roughness:.4, metalness:.6});
 
 /* ===== أرضيات مميزة لكل غرفة ===== */
@@ -640,6 +644,8 @@ function buildRoom(r){
     p.position.set(x,1.65,z); g.add(p);
     const rail = new THREE.Mesh(new THREE.BoxGeometry(w,.07,d), frameMat3);
     rail.position.set(x,3.3,z); g.add(rail);
+    const top = new THREE.Mesh(new THREE.BoxGeometry(w,.5,d), glassTopMat);
+    top.position.set(x,3.6,z); g.add(top);
   };
 
   // خلفي كامل + جانبان كاملان
