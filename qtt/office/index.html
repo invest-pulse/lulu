@@ -99,6 +99,11 @@
   </div>
 </div>
 
+<div id="meetBanner" style="position:fixed;top:76px;left:50%;transform:translateX(-50%) scale(.9);
+  background:linear-gradient(180deg,#7a1f26,#4a1116);border:1px solid rgba(255,120,120,.5);
+  color:#ffe6e6;padding:9px 18px;border-radius:12px;font-size:.72rem;font-weight:800;letter-spacing:.03em;
+  box-shadow:0 12px 40px rgba(120,20,26,.5);opacity:0;transition:opacity .4s,transform .4s;z-index:25;
+  pointer-events:none;text-align:center"></div>
 <div id="tip">اسحب للتدوير · عجلة للتقريب · اضغط على موظف</div>
 
 <script type="importmap">
@@ -737,6 +742,26 @@ async function refresh(){
 
 /* ================= المهام ================= */
 let API = null, tasks = [], staffStats = {}, selected = null;
+let meeting = {active:false, topic:''};
+const SEATS = [[-2.6,-11.5],[-1.3,-11.5],[0,-11.5],[1.3,-11.5],[2.6,-11.5],
+               [-2.6,-9.3],[-1.3,-9.3],[1.3,-9.3],[2.6,-9.3],[0,-12.9],[-3.6,-10.4],[3.6,-10.4]];
+
+async function pollMeeting(){
+  if (!API) return;
+  try{
+    const j = await (await fetch(API + '/api/meeting?t=' + Date.now())).json();
+    meeting.active = !!j.active;
+    meeting.topic = j.topic || '';
+    const b = document.getElementById('meetBanner');
+    if (meeting.active){
+      b.textContent = '🔴 اجتماع طارئ — ' + (meeting.topic || 'قاعة الاجتماعات');
+      b.style.opacity = 1; b.style.transform = 'translateX(-50%) scale(1)';
+      b.style.pointerEvents = 'auto';
+    } else {
+      b.style.opacity = 0; b.style.transform = 'translateX(-50%) scale(.9)';
+    }
+  }catch(e){}
+}
 
 async function initAPI(){
   const note = document.getElementById('syncNote');
@@ -872,7 +897,10 @@ function renderHistory(s){
   const box = document.getElementById('history');
   box.innerHTML = rec.length ? rec.map(r=>`
     <div class="task done" style="opacity:.75;text-decoration:none">
-      <span>${r.title}</span>
+      <div>
+        <div>${r.title}</div>
+        ${r.result ? `<div style="font-size:.58rem;color:#b6ab98;margin-top:4px;line-height:1.6">${r.result}</div>` : ''}
+      </div>
       <span style="font-size:.55rem;color:#8d8477" dir="ltr">${(r.at||'').slice(11,16)}</span>
     </div>`).join('') : '<div class="hint">لا إنجازات مسجلة بعد.</div>';
 }
@@ -927,6 +955,19 @@ function animate(){
       an.head.rotation.y = Math.sin(t*.6 + an.phase)*.22;
     }
     if (s._plane) s._plane.position.y = 2.72 + Math.sin(t*.9 + i)*.05;
+
+    // ===== الاجتماع: كل الموظفين إلى القاعة =====
+    const seat = SEATS[i % SEATS.length];
+    const tx = meeting.active ? seat[0] : s.pos[0];
+    const tz = meeting.active ? seat[1] : s.pos[1];
+    a.position.x += (tx - a.position.x) * .045;
+    a.position.z += (tz - a.position.z) * .045;
+    if (meeting.active){
+      a.rotation.y = Math.sin(t*1.2 + i) * .35;   // يلتفتون للمتحدث
+    } else {
+      a.rotation.y += (0 - a.rotation.y) * .05;
+    }
+    h && (h.rotation.y = meeting.active ? 0 : h.rotation.y);
   });
   controls.update();
   renderer.render(scene, camera);
@@ -943,6 +984,7 @@ addEventListener('resize', ()=>{
   await refresh();
   updateTaskCount();
   setInterval(refresh, 30000);
+  pollMeeting(); setInterval(pollMeeting, 12000);
   setTimeout(()=>{ const l=document.getElementById('load'); l.style.opacity=0; setTimeout(()=>l.remove(),700); }, 400);
 })();
 </script>
