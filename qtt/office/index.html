@@ -667,7 +667,28 @@ function buildRoom(r){
   scene.add(g);
   return g;
 }
+ROOMS.forEach(r=>{
+  // باب الغرفة في منتصف الجدار الأمامي
+  r.doorIn  = new THREE.Vector3(r.x, 0, r.z + r.d/2 - 0.9);
+  r.doorOut = new THREE.Vector3(r.x, 0, r.z + r.d/2 + 0.9);
+});
 ROOMS.filter(r=>r.id!=='lounge').forEach(buildRoom);
+
+/* أي غرفة تحتوي نقطة؟ */
+function roomAt(x,z){
+  return ROOMS.find(r=> Math.abs(x-r.x) <= r.w/2-0.2 && Math.abs(z-r.z) <= r.d/2-0.2);
+}
+/* مسار يمرّ من الأبواب بدل اختراق الزجاج */
+function route(from, to){
+  const a = roomAt(from.x, from.z), b = roomAt(to.x, to.z);
+  const pts = [];
+  if (a && a.id !== 'lounge') pts.push(a.doorIn.clone(), a.doorOut.clone());
+  if (b && b.id !== 'lounge' && (!a || a.id !== b.id)){
+    pts.push(b.doorOut.clone(), b.doorIn.clone());
+  }
+  pts.push(to.clone());
+  return pts;
+}
 
 /* قاعة الاجتماعات: طاولة وكأنها محادثة */
 (() => {
@@ -792,6 +813,12 @@ const WAYPOINTS = [
     g.add(b);
   }
 })();
+
+function returnToBase(a){
+  a.userData.mode = 'back';
+  a.userData.target.copy(a.userData.base);
+  a.userData.path = route(a.position, a.userData.base);
+}
 
 /* نجم الشهر */
 const stars = {};
@@ -1020,9 +1047,19 @@ function animate(){
     const s = a.userData.staff, h = s._human;
     let tx, tz;
 
+    if (!meeting.active && a.userData.meetPath){ a.userData.meetPath = null; returnToBase(a); }
     if (meeting.active){
       const seat = SEATS[i % SEATS.length];
+      if (!a.userData.meetPath){
+        const mt = ROOMS.find(r=>r.id==='meeting');
+        a.userData.meetPath = route(a.position, new THREE.Vector3(seat[0],0,seat[1]));
+      }
       tx = seat[0]; tz = seat[1];
+      if (a.userData.meetPath && a.userData.meetPath.length){
+        const n2 = a.userData.meetPath[0];
+        if (Math.hypot(n2.x-a.position.x, n2.z-a.position.z) < .4) a.userData.meetPath.shift();
+        if (a.userData.meetPath.length){ tx = a.userData.meetPath[0].x; tz = a.userData.meetPath[0].z; }
+      }
     } else if (a.userData.mode === 'walk'){
       tx = a.userData.target.x; tz = a.userData.target.z;
       if (Math.hypot(tx-a.position.x, tz-a.position.z) < .3){
@@ -1035,11 +1072,13 @@ function animate(){
       if (nowMs > a.userData.until){
         if (Math.random() < .55){
           const wp = WAYPOINTS[Math.floor(Math.random()*WAYPOINTS.length)];
-          a.userData.target.set(wp.x + (Math.random()-.5)*1.6, 0, wp.z + (Math.random()-.5)*1.6);
+          a.userData.target.set(wp.x + (Math.random()-.5)*1.2, 0, wp.z + (Math.random()-.5)*1.2);
+          a.userData.path = route(a.position, a.userData.target);
           a.userData.mode = 'walk';
         } else {
           a.userData.mode = 'back';
           a.userData.target.copy(a.userData.base);
+          a.userData.path = route(a.position, a.userData.base);
         }
       }
     } else if (a.userData.mode === 'back'){
@@ -1054,7 +1093,8 @@ function animate(){
         // المساعد يدور حول الموظفين باستمرار
         const near = STAFF.filter(o=>o.id!=='ea' && o.id!=='lulu');
         const who = near[Math.floor(Math.random()*near.length)];
-        a.userData.target.set(who.pos[0] + (Math.random()-.5)*1.4, 0, who.pos[1] + 1.6);
+        a.userData.target.set(who.pos[0] + (Math.random()-.5)*1.2, 0, who.pos[1] + 1.8);
+        a.userData.path = route(a.position, a.userData.target);
         a.userData.mode = 'walk';
         a.userData.nextWander = nowMs + 6000;
         tx = a.userData.target.x; tz = a.userData.target.z;
@@ -1062,9 +1102,17 @@ function animate(){
         tx = a.position.x; tz = a.position.z;
       } else if (nowMs > a.userData.nextWander && Math.random() < .5){
         const wp = WAYPOINTS[Math.floor(Math.random()*WAYPOINTS.length)];
-        a.userData.target.set(wp.x + (Math.random()-.5)*1.6, 0, wp.z + (Math.random()-.5)*1.6);
+        a.userData.target.set(wp.x + (Math.random()-.5)*1.2, 0, wp.z + (Math.random()-.5)*1.2);
+        a.userData.path = route(a.position, a.userData.target);
         a.userData.mode = 'walk';
       }
+    }
+
+    // اتباع المسار عبر الأبواب
+    if (a.userData.path && a.userData.path.length){
+      const nxt = a.userData.path[0];
+      if (Math.hypot(nxt.x-a.position.x, nxt.z-a.position.z) < .35) a.userData.path.shift();
+      if (a.userData.path.length){ tx = a.userData.path[0].x; tz = a.userData.path[0].z; }
     }
 
     const dx = tx - a.position.x, dz = tz - a.position.z;
