@@ -148,7 +148,7 @@ const BOTS = [
               wr:0, closed:0, cur:'$' }),
     state:()=> 'يغذّي الفريق' },
   { id:'jup', name:'JUPITER LIVE', role:'قسم التنفيذ الحقيقي · محفظة سولانا',
-    color:0xa78bfa, url:'data/jup_live_status.json', desk:{x:0,z:3.4},
+    color:0xa78bfa, url:'data/jup_live_status.json', desk:{x:0,z:5.8},
     map:d=>({ eq:Number(d.equity_usd||0), pnl:Number(d.realized_usd||0), open:Number(d.open||0),
               wr:0, closed:0, cur:'$' }),
     state:d=> (Number(d.equity_usd||0) >= 5 ? 'مموّل' : 'عاطل') },
