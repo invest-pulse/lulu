@@ -787,40 +787,51 @@ function animateVault(t){
   });
 })();
 
-/* ================= الجدران الملوّنة ================= */
+/* ================= الجدران ================= */
 (() => {
-  const wallMat = new THREE.MeshStandardMaterial({color:0xf7f3ea, roughness:.92});
-  const back = new THREE.Mesh(new THREE.BoxGeometry(44,8,.12), wallMat);
-  back.position.set(0,4,-18); scene.add(back);
-  const left = new THREE.Mesh(new THREE.BoxGeometry(.12,8,36), wallMat);
-  left.position.set(-22,4,0); scene.add(left);
-  const right = new THREE.Mesh(new THREE.BoxGeometry(.12,8,30), wallMat);
-  right.position.set(22,4,0); scene.add(right);
+  /* لون جديد: فحمي أزرق داكن + حواف ذهبية */
+  const wallMat = new THREE.MeshStandardMaterial({color:0x242c3a, roughness:.88, metalness:.05});
+  const trimMat = new THREE.MeshStandardMaterial({color:0xc9a227, roughness:.35, metalness:.7});
 
-  // ألواح ملوّنة على الجدار الخلفي (كل قسم بلونه)
+  const back = new THREE.Mesh(new THREE.BoxGeometry(44,8,.14), wallMat);
+  back.position.set(0,4,-18.05); scene.add(back);
+  const left = new THREE.Mesh(new THREE.BoxGeometry(.14,8,36), wallMat);
+  left.position.set(-22.05,4,0); scene.add(left);
+  const right = new THREE.Mesh(new THREE.BoxGeometry(.14,8,36), wallMat);
+  right.position.set(22.05,4,0); scene.add(right);
+
+  /* شريط ذهبي أسفل الجدران */
+  const base1 = new THREE.Mesh(new THREE.BoxGeometry(44,.08,.18), trimMat);
+  base1.position.set(0,.12,-17.95); scene.add(base1);
+  const base2 = new THREE.Mesh(new THREE.BoxGeometry(.18,.08,36), trimMat);
+  base2.position.set(-21.95,.12,0); scene.add(base2);
+  const base3 = new THREE.Mesh(new THREE.BoxGeometry(.18,.08,36), trimMat);
+  base3.position.set(21.95,.12,0); scene.add(base3);
+
+  /* ألواح ملوّنة مرتفعة فوق الغرف — لا تتقاطع مع أي غرفة */
   const palette = [0x2f7fa8, 0x2e8b6b, 0xb98a2e, 0x6b4fa8, 0xc2553f, 0xc25f8a];
   for (let i=0;i<6;i++){
-    const panel = new THREE.Mesh(new THREE.BoxGeometry(4.6,2.6,.06),
-      new THREE.MeshStandardMaterial({color:palette[i], roughness:.85}));
-    panel.position.set(-13.4 + i*5.4, 5.2, -14.9); scene.add(panel);
-    const frame = new THREE.Mesh(new THREE.BoxGeometry(4.9,2.9,.04),
-      new THREE.MeshStandardMaterial({color:0xffffff, roughness:.9}));
-    frame.position.set(-13.4 + i*5.4, 5.2, -14.94); scene.add(frame);
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(4.9,2.4,.05),
+      new THREE.MeshStandardMaterial({color:0x161c26, roughness:.8}));
+    frame.position.set(-13.4 + i*5.4, 5.6, -17.94); scene.add(frame);
+    const panel = new THREE.Mesh(new THREE.BoxGeometry(4.6,2.15,.06),
+      new THREE.MeshStandardMaterial({color:palette[i], roughness:.7, emissive:palette[i], emissiveIntensity:.18}));
+    panel.position.set(-13.4 + i*5.4, 5.6, -17.90); scene.add(panel);
   }
 
-  // ألواح جانبية
-  [[-17.9,0,1,0x8a6b2e],[17.9,0,1,0x2e7d5b]].forEach(([x,z,s,col])=>{
-    const p = new THREE.Mesh(new THREE.BoxGeometry(.06,3,4),
-      new THREE.MeshStandardMaterial({color:col, roughness:.85}));
-    p.position.set(x,4,z); scene.add(p);
+  /* ألواح جانبية على الجدارين الخارجيين */
+  [[-21.94,0x8a6b2e],[21.94,0x2e7d5b]].forEach(([x,col])=>{
+    const p = new THREE.Mesh(new THREE.BoxGeometry(.06,2.2,4.4),
+      new THREE.MeshStandardMaterial({color:col, roughness:.8, emissive:col, emissiveIntensity:.15}));
+    p.position.set(x,5.6,-9); scene.add(p);
   });
 
-  // شرائح زجاجية علوية
+  /* شرائح زجاجية علوية */
   for (let i=-3;i<=3;i++){
-    const w = new THREE.Mesh(new THREE.BoxGeometry(3.4,2.6,.05),
-      new THREE.MeshStandardMaterial({color:0x9fb6c4, transparent:true, opacity:.2,
+    const w = new THREE.Mesh(new THREE.BoxGeometry(3.4,2.2,.05),
+      new THREE.MeshStandardMaterial({color:0x9fb6c4, transparent:true, opacity:.16,
         roughness:.05, metalness:.2}));
-    w.position.set(i*4.2,7.2,-14.9); scene.add(w);
+    w.position.set(i*5.6,7.0,-17.9); scene.add(w);
   }
 })();
 
