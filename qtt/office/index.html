@@ -111,6 +111,7 @@
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { createNav, createWalker } from './nav.js';
 
 const RAW = 'https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/';
 
@@ -199,9 +200,9 @@ STAFF.forEach(s=>{
   if (!r) return;
   s._assigned = true;
 });
-/* مساعد المدير: مكتب في قلب الصالة بين الفريقين */
+/* مساعد المدير: مكتبه بجوار المدير في الإدارة (كان في الصالة ويسدّ باب الاجتماعات) */
 const EA = STAFF.find(s=>s.id==='ea');
-if (EA){ EA.pos = [0, -5.2]; EA._rot = 0; }
+if (EA){ EA.pos = [-7.8, 3.4]; EA._rot = 0; }
 
 ROOMS.forEach(r=>{
   const team = STAFF.filter(s=>ROOM_BY_ID[s.id] === r.id && r.id !== 'lounge' && s.id !== 'ea');
@@ -667,28 +668,7 @@ function buildRoom(r){
   scene.add(g);
   return g;
 }
-ROOMS.forEach(r=>{
-  // باب الغرفة في منتصف الجدار الأمامي
-  r.doorIn  = new THREE.Vector3(r.x, 0, r.z + r.d/2 - 0.9);
-  r.doorOut = new THREE.Vector3(r.x, 0, r.z + r.d/2 + 0.9);
-});
 ROOMS.filter(r=>r.id!=='lounge').forEach(buildRoom);
-
-/* أي غرفة تحتوي نقطة؟ */
-function roomAt(x,z){
-  return ROOMS.find(r=> Math.abs(x-r.x) <= r.w/2-0.2 && Math.abs(z-r.z) <= r.d/2-0.2);
-}
-/* مسار يمرّ من الأبواب بدل اختراق الزجاج */
-function route(from, to){
-  const a = roomAt(from.x, from.z), b = roomAt(to.x, to.z);
-  const pts = [];
-  if (a && a.id !== 'lounge') pts.push(a.doorIn.clone(), a.doorOut.clone());
-  if (b && b.id !== 'lounge' && (!a || a.id !== b.id)){
-    pts.push(b.doorOut.clone(), b.doorIn.clone());
-  }
-  pts.push(to.clone());
-  return pts;
-}
 
 /* قاعة الاجتماعات: طاولة وكأنها محادثة */
 (() => {
@@ -788,7 +768,7 @@ const WAYPOINTS = [
   new THREE.Vector3(0,0,10.4), new THREE.Vector3(-2.4,0,10.4), new THREE.Vector3(2.4,0,10.4),
   new THREE.Vector3(0,0,3.4),  new THREE.Vector3(-2.4,0,3.4),  new THREE.Vector3(2.4,0,3.4),
   new THREE.Vector3(0,0,-0.6), new THREE.Vector3(0,0,-3.4),   new THREE.Vector3(0,0,-6.2),
-  new THREE.Vector3(4.4,0,0.2), new THREE.Vector3(-4.4,0,0.2),
+  new THREE.Vector3(4.75,0,0.2), new THREE.Vector3(-4.75,0,0.2),
   new THREE.Vector3(5.2,0,9.6), new THREE.Vector3(-5.2,0,9.6),
   new THREE.Vector3(18.2,0,-3.4), new THREE.Vector3(-18.2,0,-3.4),
   new THREE.Vector3(18.2,0,8.6), new THREE.Vector3(-18.2,0,8.6),
@@ -813,12 +793,6 @@ const WAYPOINTS = [
     g.add(b);
   }
 })();
-
-function returnToBase(a){
-  a.userData.mode = 'back';
-  a.userData.target.copy(a.userData.base);
-  a.userData.path = route(a.position, a.userData.base);
-}
 
 /* نجم الشهر */
 const stars = {};
@@ -1038,116 +1012,126 @@ document.getElementById('auto').onclick=async()=>{
 };
 
 /* ================= الحركة ================= */
+/* ملاحة على الممرات والأبواب (nav.js) + مشي طبيعي: تسارع، تباطؤ، انعطاف، خطوة مرتبطة بالسرعة */
+const NAV = createNav({
+  rooms: ROOMS.filter(r=>r.id!=='lounge').map(r=>({x:r.x,z:r.z,w:r.w,d:r.d,door:2.0})),
+  /* المكاتب عوائق ثابتة */
+  obstacles: STAFF.filter(s=>s.type==='desk'||s.type==='boss'||s.type==='reception').map(s=>({
+    x:s.pos[0], z:s.pos[1],
+    hw: s.type==='boss' ? 1.78 : (s.type==='reception' ? 1.85 : 1.40),
+    hd: s.type==='boss' ? 0.88 : (s.type==='reception' ? 0.42 : 0.74)
+  })),
+  bounds: {x0:-21.3, z0:-17.3, x1:21.3, z1:17.3}
+});
+
+const WALKERS = {};
+STAFF.forEach(s=>{
+  const a = actors.find(x=>x.userData.staff===s);
+  if (!a) return;
+  WALKERS[s.id] = createWalker(NAV, {
+    x:a.position.x, z:a.position.z,
+    speed: s.id==='lulu' ? .95 : (1.02 + Math.random()*.38),
+    phase: Math.random()*6.28
+  });
+});
+
+function sendToWaypoint(a){
+  const w = WALKERS[a.userData.staff.id]; if (!w) return;
+  let wp = null, tries = 0;
+  do { wp = WAYPOINTS[Math.floor(Math.random()*WAYPOINTS.length)]; tries++; }
+  while (tries < 8 && Math.hypot(wp.x-a.position.x, wp.z-a.position.z) < 4.5);
+  w.goTo(wp.x + (Math.random()-.5)*1.2, wp.z + (Math.random()-.5)*1.2);
+  a.userData.mode = 'walk';
+}
+
+/* المساعد الشخصي: يقصد زميلاً ويقف بجانبه (لا فوقه) */
+function visitColleague(a){
+  const w = WALKERS[a.userData.staff.id]; if (!w) return;
+  const near = STAFF.filter(o=>o.id!==a.userData.staff.id && WALKERS[o.id]);
+  const who = near[Math.floor(Math.random()*near.length)];
+  const oa = actors.find(x=>x.userData.staff===who);
+  if (!oa) return;
+  const ang = Math.random()*Math.PI*2;
+  w.goTo(oa.position.x + Math.cos(ang)*1.2, oa.position.z + Math.sin(ang)*1.2);
+  a.userData.mode = 'walk';
+}
+
 const clock = new THREE.Clock();
 function animate(){
   requestAnimationFrame(animate);
-  const t = clock.getElapsedTime(), nowMs = performance.now();
+  const dt = Math.min(.05, clock.getDelta());
+  const t = clock.elapsedTime, nowMs = performance.now();
 
   actors.forEach((a,i)=>{
-    const s = a.userData.staff, h = s._human;
-    let tx, tz;
+    const s = a.userData.staff, h = s._human, ud = a.userData;
+    const w = WALKERS[s.id];
+    if (!w) return;
+    let mul = 1;
 
-    if (!meeting.active && a.userData.meetPath){ a.userData.meetPath = null; returnToBase(a); }
     if (meeting.active){
       const seat = SEATS[i % SEATS.length];
-      if (!a.userData.meetPath){
-        const mt = ROOMS.find(r=>r.id==='meeting');
-        a.userData.meetPath = route(a.position, new THREE.Vector3(seat[0],0,seat[1]));
-      }
-      tx = seat[0]; tz = seat[1];
-      if (a.userData.meetPath && a.userData.meetPath.length){
-        const n2 = a.userData.meetPath[0];
-        if (Math.hypot(n2.x-a.position.x, n2.z-a.position.z) < .4) a.userData.meetPath.shift();
-        if (a.userData.meetPath.length){ tx = a.userData.meetPath[0].x; tz = a.userData.meetPath[0].z; }
-      }
-    } else if (a.userData.mode === 'walk'){
-      tx = a.userData.target.x; tz = a.userData.target.z;
-      if (Math.hypot(tx-a.position.x, tz-a.position.z) < .3){
-        // وصل: يستريح قليلاً ثم يقرر — يتمشى أكثر أو يرجع
-        a.userData.mode = 'rest';
-        a.userData.until = nowMs + 6000 + Math.random()*12000;
-      }
-    } else if (a.userData.mode === 'rest'){
-      tx = a.position.x; tz = a.position.z;
-      if (nowMs > a.userData.until){
-        if (Math.random() < .55){
-          const wp = WAYPOINTS[Math.floor(Math.random()*WAYPOINTS.length)];
-          a.userData.target.set(wp.x + (Math.random()-.5)*1.2, 0, wp.z + (Math.random()-.5)*1.2);
-          a.userData.path = route(a.position, a.userData.target);
-          a.userData.mode = 'walk';
-        } else {
-          a.userData.mode = 'back';
-          a.userData.target.copy(a.userData.base);
-          a.userData.path = route(a.position, a.userData.base);
-        }
-      }
-    } else if (a.userData.mode === 'back'){
-      tx = a.userData.base.x; tz = a.userData.base.z;
-      if (Math.hypot(tx-a.position.x, tz-a.position.z) < .3){
-        a.userData.mode = 'work';
-        a.userData.nextWander = nowMs + 20000 + Math.random()*40000;
-      }
-    } else {
-      tx = a.userData.base.x; tz = a.userData.base.z;
-      if (s.id === 'ea' && nowMs > a.userData.nextWander){
-        // المساعد يدور حول الموظفين باستمرار
-        const near = STAFF.filter(o=>o.id!=='ea' && o.id!=='lulu');
-        const who = near[Math.floor(Math.random()*near.length)];
-        a.userData.target.set(who.pos[0] + (Math.random()-.5)*1.2, 0, who.pos[1] + 1.8);
-        a.userData.path = route(a.position, a.userData.target);
-        a.userData.mode = 'walk';
-        a.userData.nextWander = nowMs + 6000;
-        tx = a.userData.target.x; tz = a.userData.target.z;
-      } else if (s.id === 'ea'){
-        tx = a.position.x; tz = a.position.z;
-      } else if (nowMs > a.userData.nextWander && Math.random() < .5){
-        const wp = WAYPOINTS[Math.floor(Math.random()*WAYPOINTS.length)];
-        a.userData.target.set(wp.x + (Math.random()-.5)*1.2, 0, wp.z + (Math.random()-.5)*1.2);
-        a.userData.path = route(a.position, a.userData.target);
-        a.userData.mode = 'walk';
-      }
+      if (ud.mode !== 'meeting'){ ud.mode = 'meeting'; w.goTo(seat[0], seat[1]); }
+      else w.goTo(seat[0], seat[1], true);
+      mul = 1.55;
+    } else if (ud.mode === 'meeting'){
+      ud.mode = 'back'; w.goTo(ud.base.x, ud.base.z);
     }
 
-    // اتباع المسار عبر الأبواب
-    if (a.userData.path && a.userData.path.length){
-      const nxt = a.userData.path[0];
-      if (Math.hypot(nxt.x-a.position.x, nxt.z-a.position.z) < .35) a.userData.path.shift();
-      if (a.userData.path.length){ tx = a.userData.path[0].x; tz = a.userData.path[0].z; }
+    w.step(dt, mul);
+
+    /* قرارات طبيعية بعد الوصول */
+    if (ud.mode === 'walk' && w.arrived){
+      ud.mode = 'rest'; ud.until = nowMs + 4500 + Math.random()*9000;
+    } else if (ud.mode === 'back' && w.arrived){
+      ud.mode = 'work'; ud.nextWander = nowMs + 18000 + Math.random()*40000;
+    } else if (ud.mode === 'rest' && nowMs > ud.until){
+      if (s.id === 'ea') visitColleague(a);
+      else if (Math.random() < .5) sendToWaypoint(a);
+      else { ud.mode = 'back'; w.goTo(ud.base.x, ud.base.z); }
+    } else if (ud.mode === 'work' && nowMs > ud.nextWander){
+      ud.nextWander = nowMs + 16000 + Math.random()*32000;
+      if (s.id === 'ea') visitColleague(a);
+      else if (Math.random() < .5) sendToWaypoint(a);
     }
 
-    const dx = tx - a.position.x, dz = tz - a.position.z;
-    const dist = Math.hypot(dx,dz);
-    const speed = meeting.active ? .085 : .042;
-    if (dist > .08){
-      a.position.x += dx * speed;
-      a.position.z += dz * speed;
-      const want = Math.atan2(dx,dz);
-      let cur = a.rotation.y, d = ((want - cur + Math.PI*3) % (Math.PI*2)) - Math.PI;
-      a.rotation.y = cur + d*.12;
-      h.userData.anim.walk = Math.min(1, h.userData.anim.walk + .06);
-    } else {
-      h.userData.anim.walk = Math.max(0, h.userData.anim.walk - .06);
-      if (a.userData.mode === 'work'){
-        let br = a.userData.baseRot || 0;
-        let d2 = ((br - a.rotation.y + Math.PI*3) % (Math.PI*2)) - Math.PI;
-        a.rotation.y += d2 * .1;
-      }
-    }
+    a.position.x = w.x; a.position.z = w.z;
+
+    /* اتجاه الجسم: أثناء المشي مع الاتجاه، وفي العمل نحو المكتب */
+    const yawTarget = (ud.mode === 'work' && w.arrived) ? (ud.baseRot || 0) : w.yaw + Math.PI;
+    const dyaw = ((yawTarget - a.rotation.y + Math.PI*3) % (Math.PI*2)) - Math.PI;
+    a.rotation.y += dyaw * (1 - Math.exp(-(w.arrived ? 3.2 : 9) * dt));
 
     if (h){
-      const an = h.userData.anim;
-      const w = an.walk;
-      const sw = Math.sin(t*7) * w;
-      an.legL.rotation.x = sw*.55;
-      an.legR.rotation.x = -sw*.55;
-      an.armL.rotation.x = -sw*.5 - .05;
-      an.armR.rotation.x = sw*.5 - .05;
-      h.position.y = Math.abs(Math.sin(t*7))*0.03*w + Math.sin(t*1.1+an.phase)*.008*(1-w);
-      an.head.rotation.y = w ? 0 : Math.sin(t*.6+an.phase)*.25;
-      an.head.rotation.x = Math.sin(t*.9+an.phase)*.04;
+      const an = h.userData.anim, g = w.gait, sw = Math.sin(w.phase);
+      an.legL.rotation.x = sw*.52*g;
+      an.legR.rotation.x = -sw*.52*g;
+      an.armL.rotation.x = -sw*.42*g - .05;
+      an.armR.rotation.x = sw*.42*g - .05;
+      h.position.y = Math.abs(Math.cos(w.phase))*0.03*g + Math.sin(t*1.0 + an.phase)*.006*(1-g);
+      h.rotation.z = sw*0.016*g;
+      h.rotation.x = 0.03*g;
+      an.head.rotation.y = (1-g)*Math.sin(t*.5 + an.phase)*.22;
+      an.head.rotation.x = Math.sin(t*.9 + an.phase)*.03;
     }
     if (s._plane) s._plane.position.y = 2.72 + Math.sin(t*.9+i)*.05;
   });
+
+  /* تباعد ناعم: لا يركب أحد فوق الآخر */
+  for (let i=0;i<actors.length;i++){
+    for (let j=i+1;j<actors.length;j++){
+      const A = actors[i], B = actors[j];
+      const dx = B.position.x - A.position.x, dz = B.position.z - A.position.z;
+      const d = Math.hypot(dx,dz);
+      if (d > .02 && d < .62){
+        const f = (.62 - d)*.5*Math.min(1, dt*9), ux = dx/d, uz = dz/d;
+        const ax = A.position.x - ux*f, az = A.position.z - uz*f;
+        const bx = B.position.x + ux*f, bz = B.position.z + uz*f;
+        const wa = WALKERS[A.userData.staff.id], wb = WALKERS[B.userData.staff.id];
+        if (NAV.freeAt(ax,az)){ A.position.x = ax; A.position.z = az; if (wa){ wa.x = ax; wa.z = az; } }
+        if (NAV.freeAt(bx,bz)){ B.position.x = bx; B.position.z = bz; if (wb){ wb.x = bx; wb.z = bz; } }
+      }
+    }
+  }
 
   controls.update();
   renderer.render(scene, camera);
