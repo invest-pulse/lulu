@@ -111,27 +111,32 @@ const RAW = 'https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/';
 
 /* ================= الفريق ================= */
 const STAFF = [
-  {id:'hyper', name:'HYPERLIQUID', role:'نائب الرئيس — العمليات', dept:'التداول', color:0x2f7fa8,
-   pos:[-9,-3.4], data:'data/hl_copy_status.json', type:'desk'},
-  {id:'limit', name:'LIMITLESS', role:'رئيس قسم الرهانات', dept:'التداول', color:0x2e8b6b,
-   pos:[-3,-3.4], data:'data/limitless_status.json', type:'desk'},
-  {id:'pm', name:'POLYMARKET', role:'مدير البيانات والإشارات', dept:'التداول', color:0xb98a2e,
-   pos:[3,-3.4], data:'data/pm_mirror.json', type:'desk'},
-  {id:'jup', name:'JUPITER', role:'مدير التنفيذ — سولانا', dept:'التداول', color:0x6b4fa8,
-   pos:[9,-3.4], data:'data/jup_live_status.json', type:'desk'},
-  {id:'yt', name:'YOUTUBE', role:'مدير المحتوى والنمو', dept:'الإعلام', color:0xc2553f,
-   pos:[-10.8,2.2], type:'desk'},
-  {id:'stocks', name:'STOCKS', role:'محلل أول — الأسهم', dept:'الأبحاث', color:0x3b6fa8,
-   pos:[-6.5,2.2], type:'desk'},
-  {id:'crypto', name:'CRYPTO', role:'محلل الكريبتو والشبكات', dept:'الأبحاث', color:0x5c4fa8,
-   pos:[6.5,2.2], type:'desk'},
-  {id:'dom', name:'DOMAINS', role:'مدير الاستثمار الرقمي', dept:'الاستثمار', color:0xa84f79,
-   pos:[10.8,2.2], type:'desk'},
-  {id:'lulu', name:'LULU', role:'المدير التنفيذي', dept:'الإدارة', color:0x8a6b2e, pos:[0,-8.6], type:'boss'},
-  {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xa84f6b, pos:[-6.2,7.8], type:'reception'},
-  {id:'hr', name:'NADIA', role:'مديرة الموارد البشرية', dept:'الموارد البشرية', color:0x2e7d5b, pos:[9.6,-8.6], type:'hr'},
-  {id:'x', name:'X / SOCIAL', role:'مدير التواصل الاجتماعي', dept:'الإعلام', color:0x2f6fa8,
-   pos:[11.6,4.6], type:'desk'},
+  /* ===== قسم البوتات (يمين) ===== */
+  {id:'hyper', name:'HYPERLIQUID', role:'نائب الرئيس — العمليات', dept:'البوتات', color:0x2f7fa8,
+   pos:[4.2,-3.2], data:'data/hl_copy_status.json', type:'desk'},
+  {id:'limit', name:'LIMITLESS', role:'رئيس قسم الرهانات', dept:'البوتات', color:0x2e8b6b,
+   pos:[10,-3.2], data:'data/limitless_status.json', type:'desk'},
+  {id:'pm', name:'POLYMARKET', role:'مدير البيانات والإشارات', dept:'البوتات', color:0xb98a2e,
+   pos:[4.2,2.4], data:'data/pm_mirror.json', type:'desk'},
+  {id:'jup', name:'JUPITER', role:'مدير التنفيذ — سولانا', dept:'البوتات', color:0x6b4fa8,
+   pos:[10,2.4], data:'data/jup_live_status.json', type:'desk'},
+
+  /* ===== قسم المساعدين (يسار) ===== */
+  {id:'yt', name:'YOUTUBE', role:'مدير المحتوى والنمو', dept:'المحتوى', color:0xc2553f,
+   pos:[-4.2,-3.2], type:'desk'},
+  {id:'stocks', name:'STOCKS', role:'محلل أول — الأسهم', dept:'الأسهم', color:0x3b6fa8,
+   pos:[-10,-3.2], type:'desk'},
+  {id:'crypto', name:'CRYPTO', role:'محلل الكريبتو والشبكات', dept:'الكريبتو', color:0x5c4fa8,
+   pos:[-4.2,2.4], type:'desk'},
+  {id:'dom', name:'DOMAINS', role:'مدير الاستثمار الرقمي', dept:'الدومينات', color:0xa84f79,
+   pos:[-10,2.4], type:'desk'},
+  {id:'x', name:'X / SOCIAL', role:'مدير التواصل الاجتماعي', dept:'التواصل', color:0x2f6fa8,
+   pos:[-13.2,-.4], type:'desk'},
+
+  /* ===== الإدارة ===== */
+  {id:'lulu', name:'LULU', role:'المدير التنفيذي', dept:'الإدارة', color:0x8a6b2e, pos:[0,7.6], type:'boss'},
+  {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xa84f6b, pos:[0,11.6], type:'reception'},
+  {id:'hr', name:'NADIA', role:'مديرة الموارد البشرية', dept:'الموارد البشرية', color:0x2e7d5b, pos:[13.2,-8.6], type:'hr'},
 ];
 
 /* ================= المشهد ================= */
@@ -139,7 +144,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xe8e2d7);
 
 const camera = new THREE.PerspectiveCamera(45, innerWidth/innerHeight, .1, 300);
-camera.position.set(0, 14.5, 19.5);
+camera.position.set(0, 15, 21);
 
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth, innerHeight);
@@ -154,7 +159,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.dampingFactor = .07;
 controls.minDistance = 8; controls.maxDistance = 48;
 controls.maxPolarAngle = Math.PI * .47;
-controls.target.set(0, 1.0, -0.5);
+controls.target.set(0, 1.0, 0);
 
 /* إضاءة نهارية */
 scene.add(new THREE.HemisphereLight(0xffffff, 0xd8cbb4, 1.75));
@@ -172,7 +177,7 @@ const floor = new THREE.Mesh(new THREE.BoxGeometry(34, .4, 28),
 floor.position.y = -.2; floor.receiveShadow = true; scene.add(floor);
 
 /* شرائح باركيه */
-for (let i=-19;i<=19;i+=1.1){
+for (let i=-16;i<=16;i+=1.1){
   const strip = new THREE.Mesh(new THREE.PlaneGeometry(.035, 27),
     new THREE.MeshBasicMaterial({color:0xc9b89c, transparent:true, opacity:.35}));
   strip.rotation.x = -Math.PI/2; strip.position.set(i, .005, 0); scene.add(strip);
@@ -474,7 +479,7 @@ STAFF.forEach(placeStaff);
 
 /* غرفة المدير */
 (() => {
-  const g = new THREE.Group(); g.position.set(0,0,-8.6); scene.add(g);
+  const g = new THREE.Group(); g.position.set(0,0,7.6); scene.add(g);
   const glass = new THREE.MeshStandardMaterial({color:0xdfe8ec, transparent:true, opacity:.16,
     roughness:.04, metalness:.1, side:THREE.DoubleSide});
   const frame = new THREE.MeshStandardMaterial({color:0x24242a, roughness:.4, metalness:.6});
@@ -501,7 +506,7 @@ STAFF.forEach(placeStaff);
 
 /* الاستراحة */
 (() => {
-  const g = new THREE.Group(); g.position.set(11.2,0,7.6); scene.add(g);
+  const g = new THREE.Group(); g.position.set(12.6,0,-11.2); scene.add(g);
   const rug = new THREE.Mesh(new THREE.BoxGeometry(6.4,.03,6),
     new THREE.MeshStandardMaterial({color:0xded4c4, roughness:.95}));
   rug.position.y=.02; g.add(rug);
@@ -524,7 +529,7 @@ STAFF.forEach(placeStaff);
 
 /* الألعاب */
 (() => {
-  const g = new THREE.Group(); g.position.set(-11.2,0,7.6); scene.add(g);
+  const g = new THREE.Group(); g.position.set(-12.6,0,-11.2); scene.add(g);
   const rug = new THREE.Mesh(new THREE.BoxGeometry(6.4,.03,6),
     new THREE.MeshStandardMaterial({color:0xded4c4, roughness:.95}));
   rug.position.y=.02; g.add(rug);
@@ -537,7 +542,7 @@ STAFF.forEach(placeStaff);
   lbl.position.set(0,2.85,-1.6); g.add(lbl);
 })();
 
-[[-15,0],[15,0],[-15,12],[15,12],[0,12.5]].forEach(([x,z])=>{
+[[-15,0],[15,0],[-15,12],[15,12]].forEach(([x,z])=>{
   const p = makePlant(); p.position.set(x,0,z); p.scale.setScalar(1.5); scene.add(p);
 });
 
@@ -558,8 +563,71 @@ STAFF.forEach(placeStaff);
   }
 })();
 
+/* ===== قاعة الاجتماعات ===== */
+(() => {
+  const g = new THREE.Group(); g.position.set(0,0,-10.4); scene.add(g);
+  const glass = new THREE.MeshStandardMaterial({color:0xdfe8ec, transparent:true, opacity:.2,
+    roughness:.04, metalness:.1, side:THREE.DoubleSide});
+  const frame = new THREE.MeshStandardMaterial({color:0x24242a, roughness:.4, metalness:.6});
+
+  // جدران: خلفي + جانبان (الأمامي مفتوح)
+  const back = new THREE.Mesh(new THREE.BoxGeometry(11,3.2,.06), glass);
+  back.position.set(0,1.6,-2.6); g.add(back);
+  [-5.5,5.5].forEach(x=>{
+    const side = new THREE.Mesh(new THREE.BoxGeometry(.06,3.2,5.2), glass);
+    side.position.set(x,1.6,0); g.add(side);
+  });
+  // إطار
+  [[0,-2.6,11,0],[-5.5,0,5.2,1],[5.5,0,5.2,1]].forEach(([x,z,len,rot])=>{
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(rot? .06: len, .07, rot? len : .06), frame);
+    rail.position.set(x,3.2,z); g.add(rail);
+  });
+
+  // طاولة اجتماعات
+  const table = new THREE.Mesh(new THREE.BoxGeometry(6.4,.1,2.2), woodMat);
+  table.position.set(0,.78,0); table.castShadow = true; g.add(table);
+  const tLeg = new THREE.Mesh(new THREE.BoxGeometry(1.2,.72,1.2), frame);
+  tLeg.position.set(0,.38,0); g.add(tLeg);
+
+  // كراسي
+  const chairMat = new THREE.MeshStandardMaterial({color:0x3a3f4a, roughness:.8});
+  for (let i=-2;i<=2;i++){
+    [-1.5,1.5].forEach(z=>{
+      const c = new THREE.Mesh(new THREE.BoxGeometry(.55,.08,.55), chairMat);
+      c.position.set(i*1.35,.46,z); g.add(c);
+      const b = new THREE.Mesh(new THREE.BoxGeometry(.55,.62,.07), chairMat);
+      b.position.set(i*1.35,.78,z + (z>0? .3 : -.3)); g.add(b);
+    });
+  }
+  const head = new THREE.Mesh(new THREE.BoxGeometry(.7,.08,.7), chairMat);
+  head.position.set(0,.46,-1.9); g.add(head);
+
+  // شاشة عرض
+  const screen = new THREE.Mesh(new THREE.BoxGeometry(3.2,1.8,.06),
+    new THREE.MeshStandardMaterial({color:0x14181f, roughness:.3, metalness:.5}));
+  screen.position.set(0,2.1,-2.5); g.add(screen);
+  const light = new THREE.PointLight(0xfff0d6, 12, 12);
+  light.position.set(0,2.9,0); g.add(light);
+
+  const lbl = new THREE.Mesh(new THREE.PlaneGeometry(2.4,.72),
+    new THREE.MeshBasicMaterial({map:makeLabel('قاعة الاجتماعات','Meeting Room',0x8a6b2e,520,160),
+      transparent:true, side:THREE.DoubleSide}));
+  lbl.position.set(0,3.9,0); g.add(lbl);
+})();
+
+/* لافتات المناطق */
+(() => {
+  const mk = (txt, sub, col, x, z)=>{
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(3.2,.9),
+      new THREE.MeshBasicMaterial({map:makeLabel(txt, sub, col, 520,150), transparent:true, side:THREE.DoubleSide}));
+    p.position.set(x, .06, z); p.rotation.x = -Math.PI/2; scene.add(p);
+  };
+  mk('قسم البوتات', 'Trading Floor', 0x2f7fa8, 7.2, -6.2);
+  mk('قسم المساعدين', 'Research Floor', 0x5c4fa8, -7.2, -6.2);
+})();
+
 /* سجادة الممر */
-const aisle = new THREE.Mesh(new THREE.BoxGeometry(5,.02,28),
+const aisle = new THREE.Mesh(new THREE.BoxGeometry(2.2,.02,26),
   new THREE.MeshStandardMaterial({color:0xcfc4b2, roughness:.95}));
 aisle.position.y=.015; scene.add(aisle);
 
