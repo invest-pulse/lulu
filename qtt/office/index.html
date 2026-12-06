@@ -460,6 +460,7 @@ function makePlant(scale=1){
   return g;
 }
 
+
 /* ================= الموظفون ================= */
 const actors = [];
 function placeStaff(s){
@@ -794,6 +795,18 @@ const WAYPOINTS = [
   }
 })();
 
+
+/* ===== ممرات بلون مختلف ===== */
+(() => {
+  const mat = new THREE.MeshStandardMaterial({color:0xc9a66b, roughness:.7});
+  const v = new THREE.Mesh(new THREE.BoxGeometry(4.4,.04,28), mat);
+  v.position.set(0,0.045,-2); v.receiveShadow=true; scene.add(v);
+  const h = new THREE.Mesh(new THREE.BoxGeometry(24,.04,3.4), mat);
+  h.position.set(0,0.046,-6.4); h.receiveShadow=true; scene.add(h);
+  const h2 = new THREE.Mesh(new THREE.BoxGeometry(24,.04,3.4), mat);
+  h2.position.set(0,0.046,10.6); h2.receiveShadow=true; scene.add(h2);
+})();
+
 /* نجم الشهر */
 const stars = {};
 actors.forEach(a=>{
@@ -1015,12 +1028,8 @@ document.getElementById('auto').onclick=async()=>{
 /* ملاحة على الممرات والأبواب (nav.js) + مشي طبيعي: تسارع، تباطؤ، انعطاف، خطوة مرتبطة بالسرعة */
 const NAV = createNav({
   rooms: ROOMS.filter(r=>r.id!=='lounge').map(r=>({x:r.x,z:r.z,w:r.w,d:r.d,door:2.0})),
-  /* المكاتب عوائق ثابتة */
-  obstacles: STAFF.filter(s=>s.type==='desk'||s.type==='boss'||s.type==='reception').map(s=>({
-    x:s.pos[0], z:s.pos[1],
-    hw: s.type==='boss' ? 1.78 : (s.type==='reception' ? 1.85 : 1.40),
-    hd: s.type==='boss' ? 0.88 : (s.type==='reception' ? 0.42 : 0.74)
-  })),
+  /* المكاتب منخفضة — نتجاهلها في الملاحة حتى لا يُحجب مقعد الموظف */
+  obstacles: [],
   bounds: {x0:-21.3, z0:-17.3, x1:21.3, z1:17.3}
 });
 
