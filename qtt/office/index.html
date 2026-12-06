@@ -138,8 +138,8 @@ const STAFF = [
 
   /* ===== الإدارة ===== */
   {id:'lulu', name:'LULU', role:'المدير التنفيذي', dept:'الإدارة', color:0x8a6b2e, pos:[0,7.6], type:'boss'},
-  {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xa84f6b, pos:[0,11.6], type:'reception'},
-  {id:'hr', name:'NADIA', role:'مديرة الموارد البشرية', dept:'الموارد البشرية', color:0x2e7d5b, pos:[13.2,-8.6], type:'hr'},
+  {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xa84f6b, gender:'f', pos:[0,11.6], type:'reception'},
+  {id:'hr', name:'NADIA', role:'مديرة الموارد البشرية', dept:'الموارد البشرية', color:0x2e7d5b, gender:'f', pos:[13.2,-8.6], type:'hr'},
 ];
 
 /* ================= المشهد ================= */
@@ -245,35 +245,77 @@ function drawCard(card, staff, m, status){
 /* ================= الإنسان ================= */
 const SKIN = [0xf0c9a8, 0xdcae86, 0xc08a5c, 0xe8c3a0];
 const HAIR = [0x2b2118, 0x3d2a1c, 0x1d1712, 0x4a3524];
-function makeHuman(accent, seed){
+function makeHuman(accent, seed, gender){
   const g = new THREE.Group();
-  const shirt = new THREE.MeshStandardMaterial({color:0xf7f4ee, roughness:.7});
-  const accentMat = new THREE.MeshStandardMaterial({color:accent, roughness:.5, metalness:.15});
+  const isWoman = gender === 'f';
+
+  const clothWhite = new THREE.MeshStandardMaterial({color:0xf8f5ec, roughness:.92});
+  const clothColor = new THREE.MeshStandardMaterial({color:accent, roughness:.8});
+  const gold = new THREE.MeshStandardMaterial({color:0xd9b45a, roughness:.35, metalness:.85});
   const skin = new THREE.MeshStandardMaterial({color: SKIN[seed % SKIN.length], roughness:.75});
   const hairMat = new THREE.MeshStandardMaterial({color: HAIR[seed % HAIR.length], roughness:.85});
-  const trouser = new THREE.MeshStandardMaterial({color:0x35323c, roughness:.8});
 
-  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(.26,.5,6,12), shirt);
-  torso.position.y = 1.02; torso.castShadow = true; g.add(torso);
+  // ===== الجلابية / الثوب =====
+  if (isWoman){
+    // ثوب سوداني: قماش ملوّن واسع + طرة على الكتف
+    const thobe = new THREE.Mesh(new THREE.CylinderGeometry(.3,.52,1.5,20,1,true), clothColor);
+    thobe.position.y = .78; thobe.castShadow = true; g.add(thobe);
+    const sash = new THREE.Mesh(new THREE.BoxGeometry(.62,.12,.32), gold);
+    sash.position.set(0,1.16,.16); g.add(sash);
+  } else {
+    // جلابية بيضاء واسعة
+    const jall = new THREE.Mesh(new THREE.CylinderGeometry(.29,.55,1.52,20,1,true), clothWhite);
+    jall.position.y = .78; jall.castShadow = true; g.add(jall);
+    // سديري بلون القسم
+    const vest = new THREE.Mesh(new THREE.BoxGeometry(.44,.42,.06), clothColor);
+    vest.position.set(0,1.28,.27); g.add(vest);
+  }
 
+  // الكتفان
+  const shoulders = new THREE.Mesh(new THREE.CapsuleGeometry(.27,.18,6,12),
+    isWoman ? clothColor : clothWhite);
+  shoulders.position.y = 1.42; g.add(shoulders);
+
+  // ===== الرأس =====
   const head = new THREE.Mesh(new THREE.SphereGeometry(.2,20,16), skin);
-  head.position.y = 1.56; head.castShadow = true; g.add(head);
+  head.position.y = 1.66; head.castShadow = true; g.add(head);
 
-  const hair = new THREE.Mesh(new THREE.SphereGeometry(.207,18,14,0,Math.PI*2,0,Math.PI*.5), hairMat);
-  hair.position.y = 1.585; g.add(hair);
+  if (isWoman){
+    // طرحة/حجاب يغطي الشعر والرقبة
+    const veil = new THREE.Mesh(new THREE.SphereGeometry(.222,20,16,0,Math.PI*2,0,Math.PI*.72), clothColor);
+    veil.position.y = 1.665; g.add(veil);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.22,14,1,true), clothColor);
+    neck.position.y = 1.47; g.add(neck);
+    // زينة ذهبية صغيرة
+    const ear = new THREE.Mesh(new THREE.SphereGeometry(.025,8,8), gold);
+    ear.position.set(.2,1.63,0); g.add(ear);
+  } else {
+    // طاقية أو عمامة
+    if (seed % 2 === 0){
+      const taqiya = new THREE.Mesh(new THREE.SphereGeometry(.205,18,12,0,Math.PI*2,0,Math.PI*.5), clothWhite);
+      taqiya.position.y = 1.685; g.add(taqiya);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(.168,.014,8,28), gold);
+      band.rotation.x = Math.PI/2; band.position.y = 1.72; g.add(band);
+    } else {
+      const turban = new THREE.Mesh(new THREE.TorusGeometry(.16,.062,10,26), clothWhite);
+      turban.rotation.x = Math.PI/2.1; turban.position.y = 1.78; g.add(turban);
+      const knot = new THREE.Mesh(new THREE.SphereGeometry(.07,10,8), clothWhite);
+      knot.position.set(.12,1.79,.06); g.add(knot);
+    }
+    const hair = new THREE.Mesh(new THREE.SphereGeometry(.201,18,14,0,Math.PI*2,0,Math.PI*.35), hairMat);
+    hair.position.y = 1.65; g.add(hair);
+  }
 
-  const armGeo = new THREE.CapsuleGeometry(.068,.42,4,8);
-  const armL = new THREE.Mesh(armGeo, shirt); armL.position.set(-.32,1.1,0); armL.rotation.z = .28; g.add(armL);
-  const armR = new THREE.Mesh(armGeo, shirt); armR.position.set(.32,1.1,0); armR.rotation.z = -.28; g.add(armR);
-
-  const legGeo = new THREE.CapsuleGeometry(.085,.52,4,8);
-  const legL = new THREE.Mesh(legGeo, trouser); legL.position.set(-.11,.42,0); g.add(legL);
-  const legR = new THREE.Mesh(legGeo, trouser); legR.position.set(.11,.42,0); g.add(legR);
-
-  const tie = new THREE.Mesh(new THREE.BoxGeometry(.07,.22,.02), accentMat);
-  tie.position.set(0,1.15,.24); g.add(tie);
-  const badge = new THREE.Mesh(new THREE.BoxGeometry(.09,.05,.01), accentMat);
-  badge.position.set(-.14,1.24,.24); g.add(badge);
+  // الأكمام الواسعة (الأذرع المتحركة)
+  const armMat = isWoman ? clothColor : clothWhite;
+  const armGeo = new THREE.CapsuleGeometry(.082,.44,4,8);
+  const armL = new THREE.Mesh(armGeo, armMat); armL.position.set(-.34,1.18,0); armL.rotation.z = .3; g.add(armL);
+  const armR = new THREE.Mesh(armGeo, armMat); armR.position.set(.34,1.18,0); armR.rotation.z = -.3; g.add(armR);
+  // أيدي
+  [-.34,.34].forEach(x=>{
+    const hand = new THREE.Mesh(new THREE.SphereGeometry(.062,10,8), skin);
+    hand.position.set(x*1.06,.9,.06); g.add(hand);
+  });
 
   g.userData.anim = {armL, armR, head, phase: Math.random()*6.28, speed:1};
   return g;
@@ -393,7 +435,7 @@ function placeStaff(s){
 
   if (s.type === 'desk'){
     g.add(makeDesk(s.color));
-    const human = makeHuman(s.color, s.name.length);
+    const human = makeHuman(s.color, s.name.length, s.gender);
     human.position.set(0,0,.92); human.rotation.y = Math.PI; human.scale.setScalar(1.12); g.add(human);
     s._human = human;
 
@@ -424,7 +466,7 @@ function placeStaff(s){
       const l = new THREE.Mesh(new THREE.BoxGeometry(.06,1.0,.06), deskLegMat);
       l.position.set(x,.5,z); g.add(l);
     });
-    const human = makeHuman(s.color, 1); human.scale.setScalar(1.12); human.position.set(0,0,1.3); human.rotation.y=Math.PI; g.add(human);
+    const human = makeHuman(s.color, 1, s.gender); human.scale.setScalar(1.12); human.position.set(0,0,1.3); human.rotation.y=Math.PI; g.add(human);
     s._human = human;
 
     const lamp = new THREE.Mesh(new THREE.ConeGeometry(.28,.26,20,1,true), deskLegMat);
@@ -443,7 +485,7 @@ function placeStaff(s){
     counter.position.set(0,.53,0); counter.castShadow = true; g.add(counter);
     const cTop = new THREE.Mesh(new THREE.BoxGeometry(3.7,.07,.9), woodMat);
     cTop.position.set(0,1.08,0); g.add(cTop);
-    const human = makeHuman(s.color, 3); human.scale.setScalar(1.12); human.position.set(0,0,-.55); g.add(human);
+    const human = makeHuman(s.color, 3, s.gender); human.scale.setScalar(1.12); human.position.set(0,0,-.55); g.add(human);
     s._human = human;
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.8,.66),
       new THREE.MeshBasicMaterial({map:makeLabel('SARA','السكرتيرة التنفيذية',s.color,460,170),
@@ -458,7 +500,7 @@ function placeStaff(s){
 
   if (s.type === 'hr'){
     g.add(makeDesk(s.color));
-    const human = makeHuman(s.color, 4); human.scale.setScalar(1.12); human.position.set(0,0,.92); human.rotation.y=Math.PI; g.add(human);
+    const human = makeHuman(s.color, 4, s.gender); human.scale.setScalar(1.12); human.position.set(0,0,.92); human.rotation.y=Math.PI; g.add(human);
     s._human = human;
     const plate = new THREE.Mesh(new THREE.PlaneGeometry(1.7,.6),
       new THREE.MeshBasicMaterial({map:makeLabel('NADIA','الموارد البشرية',s.color,440,165),
