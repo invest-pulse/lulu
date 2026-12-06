@@ -1547,7 +1547,7 @@ function showNodeInfo(p, el){
     _niRow('السعر الحالي', (p.mark||p.px) ? '$' + Number(p.mark||p.px).toLocaleString(undefined,{maximumFractionDigits:2}) : '—') +
     _niRow('التكلفة', '$' + Number(p.cost || 0).toFixed(2)) +
     _niRow('القيمة الآن', p.value ? '$' + Number(p.value).toFixed(2) : '—') +
-    _niRow('العقود', Number(p.contracts || 0).toFixed(2)) +
+    _niRow('الكمية', (function(v){ if(!v) return '—'; return v>=1 ? v.toFixed(3) : v.toFixed(6); })(Number(p.contracts||0))) +
     '<div style="display:flex;justify-content:space-between;margin:5px 0 0"><span style="opacity:.7">الربح/الخسارة</span>' +
       '<b class="mono" style="color:' + cls + '">' + (pnl >= 0 ? '+' : '') + pnl.toFixed(2) + '$</b></div>' +
     _niRow('السوق', String(p.marketId || '—').replace('POLY-', '#')) +
