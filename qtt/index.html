@@ -895,7 +895,7 @@ button:hover{transform:translateY(-1px)}
     </section>
 
     <section class="panel" style="grid-column:1/-1" id="futSec">
-      <h3>JUPITER UP/DOWN — ورقي <small id="fut_params">نسخة بوليماركت: فيد + Scoreₛ · TP 4% / SL 12% · أقصى 4 دقائق · سقف 15€</small></h3>
+      <h3>HYPERLIQUID — نسخ بوليماركت <small id="fut_params">عقود دائمة · رافعة 1x · نسخ لحظي · رسم 0.045% لكل جهة · بلا مفاتيح</small></h3>
       <div class="metrics" style="grid-template-columns:repeat(4,1fr);margin-top:0">
         <div class="metric"><div class="k">حقوق الملكية</div><div class="v mono" id="f_equity">$100.00</div></div>
         <div class="metric"><div class="k">PnL محقق</div><div class="v mono" id="f_pnl">$0.00</div></div>
@@ -908,7 +908,7 @@ button:hover{transform:translateY(-1px)}
         <div class="st"><div class="k">رسوم</div><div class="v mono" id="f_fee">$0.00</div></div>
       </div>
       <div class="canvas-box" style="height:170px;margin-top:12px;position:relative">
-        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#38e1ff;font-weight:800;z-index:2">EQUITY — JUPITER (ورقي)</div>
+        <div style="position:absolute;top:6px;left:10px;font-size:.72rem;color:#38e1ff;font-weight:800;z-index:2">EQUITY — HYPERLIQUID</div>
         <canvas id="futEq"></canvas>
       </div>
       <div style="display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px">
@@ -2098,52 +2098,54 @@ async function loadFutHub(){
 }
 loadFutHub(); setInterval(loadFutHub, 60000);
 
-/* ===== JUPITER MULTI ===== */
+/* ===== HYPERLIQUID ===== */
 async function loadFutures(){
   try{
-    var d = await (await fetch(DATA_BASE + 'data/fut_status.json?t='+Date.now(),{cache:'no-store'})).json();
+    var d = await (await fetch(DATA_BASE + 'data/hl_copy_status.json?t='+Date.now(),{cache:'no-store'})).json();
     var g = function(id,v){ var e=document.getElementById(id); if(e) e.textContent=v; };
     g('f_equity', '$' + Number(d.equity||0).toFixed(2));
     var pnl = Number(d.realized||0);
     var pe = document.getElementById('f_pnl');
     if(pe){ pe.textContent = (pnl>=0?'+':'-') + '$' + Math.abs(pnl).toFixed(2); pe.style.color = pnl>=0?'#39f5a1':'#ff5d6c'; }
-    var longs = (d.positions||[]).filter(function(p){return p.side==='UP';}).length;
+    var longs = (d.positions||[]).filter(function(p){return p.side==='LONG';}).length;
     var shorts = (d.positions||[]).length - longs;
-    g('f_open', longs + ' UP / ' + shorts + ' DN');
+    g('f_open', longs + ' LONG / ' + shorts + ' SHORT');
     g('f_wr', d.closed ? Number(d.winrate||0).toFixed(1) + '%' : '—');
     g('f_closed', d.closed || 0);
-    g('f_pf', d.closed ? Number(d.profit_factor||0).toFixed(2) : '—');
-    g('f_fee', '$' + Number(d.fees||0).toFixed(3));
-    var bh = d.by_h || {};
-    var byh = ['1m','5m','15m'].map(function(k){ var v=bh[k]||{}; return k.replace('m','د')+': '+(v.n||0)+(v.n?(' ('+Number(v.wr||0).toFixed(0)+'%)'):''); }).join(' · ');
-    g('f_byh', 'المراكز المفتوحة · ' + byh + (d.halted?' · ⛔️ موقوف اليوم':''));
-    var rows = d.positions || [];
+    // Profit Factor من الصفقات المتاحة
+    var rowsC = d.closed_trades || [];
+    var gp = rowsC.filter(function(t){return Number(t.pnl)>0;}).reduce(function(a,t){return a+Number(t.pnl);},0);
+    var gl = Math.abs(rowsC.filter(function(t){return Number(t.pnl)<=0;}).reduce(function(a,t){return a+Number(t.pnl);},0));
+    g('f_pf', rowsC.length ? (gl ? (gp/gl).toFixed(2) : gp.toFixed(2)) : '—');
+    g('f_fee', '0.045%');
+
+    var pos = d.positions || [];
     var tb = document.getElementById('f_positions');
-    if(tb) tb.innerHTML = rows.length ? rows.map(function(p){
-      var v = Number(p.pnl_usd||0), c = v>=0?'#39f5a1':'#ff5d6c';
-      return '<tr><td><b>'+p.coin+'</b></td><td class="'+(p.side==='UP'?'up':'down')+'">'+p.side+
-        '</td><td class="mono">'+Number(p.entry).toFixed(4)+'</td><td class="mono">$'+Number(p.stake||p.notional||0).toFixed(2)+
-        '</td><td class="mono" style="color:'+c+'">'+(v>=0?'+':'')+v.toFixed(3)+'</td></tr>';
-    }).join('') : '<tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr>';
+    if(tb){
+      tb.innerHTML = pos.length ? pos.map(function(p){
+        var u = Number(p.upnl||0);
+        return '<tr><td><b>'+p.asset+'</b></td><td style="color:'+(p.side==='LONG'?'#39f5a1':'#ff5d6c')+'">'+
+          (p.side==='LONG'?'▲ شراء':'▼ بيع')+'</td><td class="mono" dir="ltr">'+Number(p.entry).toFixed(2)+
+          '</td><td class="mono" dir="ltr">$'+Number(p.stake||0).toFixed(2)+
+          '</td><td class="mono" dir="ltr" style="color:'+(u>=0?'#39f5a1':'#ff5d6c')+'">'+(u>=0?'+':'')+u.toFixed(2)+'</td></tr>';
+      }).join('') : '<tr><td colspan="5" style="color:#8b8ba7">لا مراكز</td></tr>';
+    }
+    var lb = document.getElementById('f_lessons');
+    if(lb){
+      var best = rowsC.slice().sort(function(a,b){return Number(b.pnl)-Number(a.pnl);})[0];
+      var worst = rowsC.slice().sort(function(a,b){return Number(a.pnl)-Number(b.pnl);})[0];
+      lb.innerHTML = rowsC.length ? (
+        '<tr><td>أفضل صفقة</td><td class="mono">'+best.asset+'</td><td class="mono" style="color:#39f5a1" dir="ltr">+$'+Number(best.pnl).toFixed(2)+'</td></tr>' +
+        '<tr><td>أسوأ صفقة</td><td class="mono">'+worst.asset+'</td><td class="mono" style="color:#ff5d6c" dir="ltr">$'+Number(worst.pnl).toFixed(2)+'</td></tr>'
+      ) : '<tr><td colspan="4" style="color:#8b8ba7">لا دروس بعد</td></tr>';
+    }
   }catch(e){}
   try{
-    var l = await (await fetch(DATA_BASE + 'data/fut_learn.json?t='+Date.now(),{cache:'no-store'})).json();
-    var tb2 = document.getElementById('f_lessons');
-    var items = Object.entries(l.buckets || {}).map(function(kv){ return [kv[0], kv[1]]; })
-      .sort(function(a,b){ return b[1].n - a[1].n; }).slice(0,8);
-    if(tb2) tb2.innerHTML = items.length ? items.map(function(it){
-      var k = it[0].split('|'), r = it[1];
-      var col = r.pnl >= 0 ? '#39f5a1' : '#ff5d6c';
-      return '<tr><td style="font-size:.7rem">'+(k[0]==='LONG'?'▲':'▼')+' '+k[1]+'</td><td class="mono">'+r.n+
-        '</td><td class="mono">'+(r.wr||0).toFixed(0)+'%</td><td class="mono" style="color:'+col+'">'+(r.pnl>=0?'+':'')+Number(r.pnl).toFixed(2)+'</td></tr>';
-    }).join('') : '<tr><td colspan="4" style="color:#8b8ba7">لا دروس بعد</td></tr>';
-  }catch(e){}
-  try{
-    var eq = await (await fetch(DATA_BASE + 'data/fut_equity.json?t='+Date.now(),{cache:'no-store'})).json();
+    var eq = await (await fetch(DATA_BASE + 'data/hl_copy_equity.json?t='+Date.now(),{cache:'no-store'})).json();
     if(Array.isArray(eq) && eq.length > 1) drawCurve('futEq', eq, '56,225,255');
   }catch(e){}
 }
-loadFutures(); setInterval(loadFutures, 120000);
+loadFutures(); setInterval(loadFutures, 60000);
 
 /* ===== جدول المراقبة ===== */
 async function loadWatch(){
@@ -3340,7 +3342,7 @@ setTimeout(function(){ initChart(); drawPriceChart(); updateOrbits(); }, 600);
   var SRC = [
     ["الحي", "data/live_view.json"],
     ["جوبتر حيّ", "data/jup_live_status.json"],
-    ["الورقي", "data/fut_status.json"],
+    ["HYPERLIQUID", "data/hl_copy_status.json"],
     ["سجل الصفقات", "data/jup_live_trades.json"]
   ];
   function ageTxt(sec){
