@@ -188,8 +188,12 @@ STAFF.forEach(s=>{
   if (!r) return;
   s._assigned = true;
 });
+/* مساعد المدير: مكتب في قلب الصالة بين الفريقين */
+const EA = STAFF.find(s=>s.id==='ea');
+if (EA){ EA.pos = [0, -5.2]; EA._rot = 0; }
+
 ROOMS.forEach(r=>{
-  const team = STAFF.filter(s=>ROOM_BY_ID[s.id] === r.id && r.id !== 'lounge');
+  const team = STAFF.filter(s=>ROOM_BY_ID[s.id] === r.id && r.id !== 'lounge' && s.id !== 'ea');
   const lay = LAYOUTS[Math.min(5, Math.max(1, team.length))] || LAYOUTS[4];
   team.forEach((s,i)=>{
     const slot = lay[i % lay.length];
@@ -533,7 +537,7 @@ function placeStaff(s){
     base:new THREE.Vector3(s.pos[0] + off.x, 0, s.pos[1] + off.z),
     baseRot: rot,
     target:new THREE.Vector3(s.pos[0],0,s.pos[1]+seatOff),
-    nextWander: performance.now() + 6000 + Math.random()*16000,
+    nextWander: performance.now() + (s.id==='ea' ? 3000 : 6000 + Math.random()*16000),
     mode:'work'};
   actors.push(pg);
 }
@@ -1010,7 +1014,17 @@ function animate(){
       }
     } else {
       tx = a.userData.base.x; tz = a.userData.base.z;
-      if (nowMs > a.userData.nextWander && Math.random() < .5){
+      if (s.id === 'ea' && nowMs > a.userData.nextWander){
+        // المساعد يدور حول الموظفين باستمرار
+        const near = STAFF.filter(o=>o.id!=='ea' && o.id!=='lulu');
+        const who = near[Math.floor(Math.random()*near.length)];
+        a.userData.target.set(who.pos[0] + (Math.random()-.5)*1.4, 0, who.pos[1] + 1.6);
+        a.userData.mode = 'walk';
+        a.userData.nextWander = nowMs + 6000;
+        tx = a.userData.target.x; tz = a.userData.target.z;
+      } else if (s.id === 'ea'){
+        tx = a.position.x; tz = a.position.z;
+      } else if (nowMs > a.userData.nextWander && Math.random() < .5){
         const wp = WAYPOINTS[Math.floor(Math.random()*WAYPOINTS.length)];
         a.userData.target.set(wp.x + (Math.random()-.5)*1.6, 0, wp.z + (Math.random()-.5)*1.6);
         a.userData.mode = 'walk';
