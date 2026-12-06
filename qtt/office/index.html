@@ -137,8 +137,8 @@ const STAFF = [
    pos:[-13.2,-.4], type:'desk'},
 
   /* ===== الإدارة ===== */
-  {id:'lulu', name:'LULU', role:'المدير التنفيذي', dept:'الإدارة', color:0x8a6b2e, pos:[0,7.6], type:'boss'},
-  {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xa84f6b, gender:'f', pos:[0,11.6], type:'reception'},
+  {id:'lulu', name:'LULU', role:'المدير التنفيذي', dept:'الإدارة', color:0x8a6b2e, pos:[0,6.4], type:'boss'},
+  {id:'sara', name:'SARA', role:'السكرتيرة التنفيذية', dept:'الاستقبال', color:0xa84f6b, gender:'f', pos:[0,12.2], type:'reception'},
   {id:'hr', name:'NADIA', role:'مديرة الموارد البشرية', dept:'الموارد البشرية', color:0x2e7d5b, gender:'f', pos:[13.2,-8.6], type:'hr'},
 ];
 
@@ -272,49 +272,49 @@ function makeHuman(accent, seed, gender){
   }
 
   // الكتفان
-  const shoulders = new THREE.Mesh(new THREE.CapsuleGeometry(.27,.18,6,12),
+  const shoulders = new THREE.Mesh(new THREE.BoxGeometry(.52,.16,.28),
     isWoman ? clothColor : clothWhite);
-  shoulders.position.y = 1.42; g.add(shoulders);
+  shoulders.position.y = 1.36; shoulders.castShadow = true; g.add(shoulders);
 
   // ===== الرأس =====
-  const head = new THREE.Mesh(new THREE.SphereGeometry(.2,20,16), skin);
-  head.position.y = 1.66; head.castShadow = true; g.add(head);
+  const head = new THREE.Mesh(new THREE.SphereGeometry(.215,20,16), skin);
+  head.position.y = 1.74; head.castShadow = true; g.add(head);
 
   if (isWoman){
     // طرحة/حجاب يغطي الشعر والرقبة
     const veil = new THREE.Mesh(new THREE.SphereGeometry(.222,20,16,0,Math.PI*2,0,Math.PI*.72), clothColor);
-    veil.position.y = 1.665; g.add(veil);
+    veil.position.y = 1.745; g.add(veil);
     const neck = new THREE.Mesh(new THREE.CylinderGeometry(.16,.19,.22,14,1,true), clothColor);
-    neck.position.y = 1.47; g.add(neck);
+    neck.position.y = 1.55; g.add(neck);
     // زينة ذهبية صغيرة
     const ear = new THREE.Mesh(new THREE.SphereGeometry(.025,8,8), gold);
-    ear.position.set(.2,1.63,0); g.add(ear);
+    ear.position.set(.215,1.71,0); g.add(ear);
   } else {
     // طاقية أو عمامة
     if (seed % 2 === 0){
       const taqiya = new THREE.Mesh(new THREE.SphereGeometry(.205,18,12,0,Math.PI*2,0,Math.PI*.5), clothWhite);
-      taqiya.position.y = 1.685; g.add(taqiya);
+      taqiya.position.y = 1.765; g.add(taqiya);
       const band = new THREE.Mesh(new THREE.TorusGeometry(.168,.014,8,28), gold);
-      band.rotation.x = Math.PI/2; band.position.y = 1.72; g.add(band);
+      band.rotation.x = Math.PI/2; band.position.y = 1.80; g.add(band);
     } else {
       const turban = new THREE.Mesh(new THREE.TorusGeometry(.16,.062,10,26), clothWhite);
-      turban.rotation.x = Math.PI/2.1; turban.position.y = 1.78; g.add(turban);
+      turban.rotation.x = Math.PI/2.1; turban.position.y = 1.86; g.add(turban);
       const knot = new THREE.Mesh(new THREE.SphereGeometry(.07,10,8), clothWhite);
-      knot.position.set(.12,1.79,.06); g.add(knot);
+      knot.position.set(.12,1.87,.06); g.add(knot);
     }
     const hair = new THREE.Mesh(new THREE.SphereGeometry(.201,18,14,0,Math.PI*2,0,Math.PI*.35), hairMat);
-    hair.position.y = 1.65; g.add(hair);
+    hair.position.y = 1.73; g.add(hair);
   }
 
   // الأكمام الواسعة (الأذرع المتحركة)
   const armMat = isWoman ? clothColor : clothWhite;
   const armGeo = new THREE.CapsuleGeometry(.082,.44,4,8);
-  const armL = new THREE.Mesh(armGeo, armMat); armL.position.set(-.34,1.18,0); armL.rotation.z = .3; g.add(armL);
-  const armR = new THREE.Mesh(armGeo, armMat); armR.position.set(.34,1.18,0); armR.rotation.z = -.3; g.add(armR);
+  const armL = new THREE.Mesh(armGeo, armMat); armL.position.set(-.35,1.22,0); armL.rotation.z = .3; g.add(armL);
+  const armR = new THREE.Mesh(armGeo, armMat); armR.position.set(.35,1.22,0); armR.rotation.z = -.3; g.add(armR);
   // أيدي
   [-.34,.34].forEach(x=>{
     const hand = new THREE.Mesh(new THREE.SphereGeometry(.062,10,8), skin);
-    hand.position.set(x*1.06,.9,.06); g.add(hand);
+    hand.position.set(x*1.06,.94,.06); g.add(hand);
   });
 
   g.userData.anim = {armL, armR, head, phase: Math.random()*6.28, speed:1};
@@ -540,7 +540,7 @@ function markMVP(){
 
 /* غرفة المدير */
 (() => {
-  const g = new THREE.Group(); g.position.set(0,0,7.6); scene.add(g);
+  const g = new THREE.Group(); g.position.set(0,0,6.4); scene.add(g);
   const glass = new THREE.MeshStandardMaterial({color:0xdfe8ec, transparent:true, opacity:.16,
     roughness:.04, metalness:.1, side:THREE.DoubleSide});
   const frame = new THREE.MeshStandardMaterial({color:0x24242a, roughness:.4, metalness:.6});
