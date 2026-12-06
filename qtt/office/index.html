@@ -142,6 +142,8 @@ camera.position.set(0, 15, 21);
 const renderer = new THREE.WebGLRenderer({antialias:true});
 renderer.setSize(innerWidth, innerHeight);
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.45;
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 document.body.appendChild(renderer.domElement);
@@ -152,9 +154,9 @@ controls.minDistance = 8; controls.maxDistance = 46;
 controls.maxPolarAngle = Math.PI * .47;
 controls.target.set(0, 1.4, 0);
 
-scene.add(new THREE.AmbientLight(0x8a7aa8, 1.15));
-scene.add(new THREE.HemisphereLight(0xffe3a3, 0x241a33, .9));
-const key = new THREE.DirectionalLight(0xffe9c2, 1.55);
+scene.add(new THREE.AmbientLight(0x9c8cb8, 1.9));
+scene.add(new THREE.HemisphereLight(0xffe9c4, 0x2c2340, 1.3));
+const key = new THREE.DirectionalLight(0xfff0d0, 2.1);
 key.position.set(16, 28, 14); key.castShadow = true;
 key.shadow.mapSize.set(2048,2048);
 const sc = key.shadow.camera; sc.left=-24; sc.right=24; sc.top=24; sc.bottom=-24; sc.far=80;
@@ -164,13 +166,13 @@ const l2 = new THREE.PointLight(0xf0c257, 28, 38); l2.position.set(13,7,9); scen
 
 /* أضواء سقف */
 [[-9,-3],[9,-3],[-13,9],[13,9],[0,-9]].forEach(([x,z])=>{
-  const pl = new THREE.PointLight(0xfff0d0, 16, 16, 2);
+  const pl = new THREE.PointLight(0xfff4e0, 26, 18, 2);
   pl.position.set(x, 6.4, z); scene.add(pl);
 });
 
 /* أرضية */
 const floor = new THREE.Mesh(new THREE.BoxGeometry(38, .4, 32),
-  new THREE.MeshStandardMaterial({color:0x201a2e, roughness:.7, metalness:.35}));
+  new THREE.MeshStandardMaterial({color:0x2d2440, roughness:.68, metalness:.3}));
 floor.position.y = -.2; floor.receiveShadow = true; scene.add(floor);
 
 const grid = new THREE.GridHelper(38, 38, 0x4a3a66, 0x2a2038);
