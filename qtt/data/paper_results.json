@@ -1,12 +1,12 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 6091.75,
+  "current_balance": 6085.75,
   "realized_pnl": 9193.61,
   "withdrawn": 4101.86,
   "net_profit": 5091.75,
   "roi_pct": 919.36,
   "trades_settled": 25317,
-  "trades_open": 0,
+  "trades_open": 1,
   "wins": 16334,
   "losses": 8983,
   "take_profit_exits": 16332,
@@ -14,7 +14,27 @@
   "win_rate_pct": 64.52,
   "total_staked_usd": 151902.0,
   "avg_pnl_per_trade": 0.3631,
-  "open_positions": [],
+  "open_positions": [
+    {
+      "market_id": "7624493",
+      "asset": "hype",
+      "outcome": "DOWN",
+      "shares": 13.574661,
+      "entry_price": 0.44199999999999995,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-07T02:20:28.372900+00:00",
+      "entry_mid": 0.45499999999999996,
+      "end_time": "2026-12-07T02:25:00+00:00",
+      "settled": false,
+      "won": null,
+      "payout_usd": 0.0,
+      "pnl_usd": 0.0,
+      "resolved_outcome": null,
+      "exit_price": 0.0,
+      "close_reason": null,
+      "closed_at": null
+    }
+  ],
   "recent_settled": [
     {
       "market_id": "7624294",
@@ -397,5 +417,5 @@
       "closed_at": "2026-12-07T02:10:16.670831+00:00"
     }
   ],
-  "updated_at": "2026-12-07T02:10:24.125092+00:00"
+  "updated_at": "2026-12-07T02:20:28.867557+00:00"
 }
