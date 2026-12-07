@@ -104,8 +104,11 @@ document.getElementById('grid').innerHTML = PRODUCTS.map(p=>`
       <button data-id="${p.id}">Acheter</button></div>
     </div>
   </div>`).join('');
+const GUMROAD_LINKS = { prompts:'', templates:'', checklists:'', whatsapp:'' };
 document.querySelectorAll('button[data-id]').forEach(b=>{
   b.onclick=()=>{
+    const g=GUMROAD_LINKS[b.dataset.id];
+    if(g){ window.open(g,'_blank'); return; }
     const p=PRODUCTS.find(x=>x.id===b.dataset.id);
     document.getElementById('mt').textContent=p.name;
     document.getElementById('mp').textContent=`Montant : ${p.price} € — effectuez le transfert puis envoyez la preuve.`;
