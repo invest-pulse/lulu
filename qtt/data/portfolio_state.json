@@ -1,8 +1,8 @@
 {
   "starting_balance": 1000.0,
-  "balance": 6190.3022,
-  "withdrawn": 4196.59,
-  "profit_hwm": 9392.89215988,
+  "balance": 6195.06770765,
+  "withdrawn": 4196.64,
+  "profit_hwm": 9392.99609611,
   "positions": [
     {
       "market_id": "7487447",
@@ -490024,14 +490024,14 @@
       "opened_at": "2026-12-07T04:41:26.910509+00:00",
       "entry_mid": 0.43000000000000005,
       "end_time": "2026-12-07T04:45:00+00:00",
-      "settled": false,
-      "won": null,
-      "payout_usd": 0.0,
-      "pnl_usd": 0.0,
-      "resolved_outcome": null,
-      "exit_price": 0.0,
-      "close_reason": null,
-      "closed_at": null
+      "settled": true,
+      "won": true,
+      "payout_usd": 6.1039,
+      "pnl_usd": 0.1039,
+      "resolved_outcome": "EXIT_TP",
+      "exit_price": 0.47,
+      "close_reason": "TP",
+      "closed_at": "2026-12-07T04:42:41.670446+00:00"
     },
     {
       "market_id": "7625478",
@@ -490089,6 +490089,44 @@
       "exit_price": 0.58,
       "close_reason": "TP",
       "closed_at": "2026-12-07T04:42:08.545873+00:00"
+    },
+    {
+      "market_id": "7625472",
+      "asset": "sol",
+      "outcome": "UP",
+      "shares": 14.218009,
+      "entry_price": 0.422,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-07T04:42:42.213891+00:00",
+      "entry_mid": 0.43,
+      "end_time": "2026-12-07T04:45:00+00:00",
+      "settled": true,
+      "won": false,
+      "payout_usd": 3.6967,
+      "pnl_usd": -2.3033,
+      "resolved_outcome": "EXIT_SL",
+      "exit_price": 0.26,
+      "close_reason": "SL",
+      "closed_at": "2026-12-07T04:42:55.427016+00:00"
+    },
+    {
+      "market_id": "7625338",
+      "asset": "bnb",
+      "outcome": "UP",
+      "shares": 14.925373,
+      "entry_price": 0.402,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-07T04:44:05.532893+00:00",
+      "entry_mid": 0.42500000000000004,
+      "end_time": "2026-12-07T05:00:00+00:00",
+      "settled": true,
+      "won": true,
+      "payout_usd": 7.0149,
+      "pnl_usd": 1.0149,
+      "resolved_outcome": "EXIT_TP",
+      "exit_price": 0.47,
+      "close_reason": "TP",
+      "closed_at": "2026-12-07T04:44:12.676659+00:00"
     }
   ]
 }
