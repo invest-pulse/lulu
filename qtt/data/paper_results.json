@@ -1,60 +1,21 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 6466.61,
-  "realized_pnl": 9963.29,
+  "current_balance": 6475.55,
+  "realized_pnl": 9966.23,
   "withdrawn": 4490.68,
-  "net_profit": 5472.61,
-  "roi_pct": 996.33,
-  "trades_settled": 27543,
-  "trades_open": 1,
-  "wins": 17754,
+  "net_profit": 5475.55,
+  "roi_pct": 996.62,
+  "trades_settled": 27544,
+  "trades_open": 0,
+  "wins": 17755,
   "losses": 9789,
-  "take_profit_exits": 17752,
+  "take_profit_exits": 17753,
   "stop_loss_exits": 9787,
   "win_rate_pct": 64.46,
-  "total_staked_usd": 165258.0,
-  "avg_pnl_per_trade": 0.3617,
-  "open_positions": [
-    {
-      "market_id": "7631641",
-      "asset": "doge",
-      "outcome": "UP",
-      "shares": 19.86755,
-      "entry_price": 0.302,
-      "stake_usd": 6.0,
-      "opened_at": "2026-12-07T12:40:19.656081+00:00",
-      "entry_mid": 0.305,
-      "end_time": "2026-12-07T12:45:00+00:00",
-      "settled": false,
-      "won": null,
-      "payout_usd": 0.0,
-      "pnl_usd": 0.0,
-      "resolved_outcome": null,
-      "exit_price": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    }
-  ],
+  "total_staked_usd": 165264.0,
+  "avg_pnl_per_trade": 0.3618,
+  "open_positions": [],
   "recent_settled": [
-    {
-      "market_id": "7631733",
-      "asset": "doge",
-      "outcome": "DOWN",
-      "shares": 19.86755,
-      "entry_price": 0.30200000000000005,
-      "stake_usd": 6.0,
-      "opened_at": "2026-12-07T12:36:07.694500+00:00",
-      "entry_mid": 0.30500000000000005,
-      "end_time": "2026-12-07T12:40:00+00:00",
-      "settled": true,
-      "won": false,
-      "payout_usd": 4.5695,
-      "pnl_usd": -1.4305,
-      "resolved_outcome": "EXIT_SL",
-      "exit_price": 0.23,
-      "close_reason": "SL",
-      "closed_at": "2026-12-07T12:36:15.506595+00:00"
-    },
     {
       "market_id": "7631735",
       "asset": "sol",
@@ -398,6 +359,25 @@
       "closed_at": "2026-12-07T12:40:19.063761+00:00"
     },
     {
+      "market_id": "7631641",
+      "asset": "doge",
+      "outcome": "UP",
+      "shares": 19.86755,
+      "entry_price": 0.302,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-07T12:40:19.656081+00:00",
+      "entry_mid": 0.305,
+      "end_time": "2026-12-07T12:45:00+00:00",
+      "settled": true,
+      "won": true,
+      "payout_usd": 8.9404,
+      "pnl_usd": 2.9404,
+      "resolved_outcome": "EXIT_TP",
+      "exit_price": 0.45,
+      "close_reason": "TP",
+      "closed_at": "2026-12-07T12:40:42.156213+00:00"
+    },
+    {
       "market_id": "7631645",
       "asset": "eth",
       "outcome": "UP",
@@ -417,5 +397,5 @@
       "closed_at": "2026-12-07T12:40:28.235003+00:00"
     }
   ],
-  "updated_at": "2026-12-07T12:40:28.794991+00:00"
+  "updated_at": "2026-12-07T12:40:42.736338+00:00"
 }
