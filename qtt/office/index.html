@@ -420,16 +420,29 @@ function makeHuman(accent, seed, gender){
 const deskLegMat = new THREE.MeshStandardMaterial({color:0x2b2b31, roughness:.35, metalness:.75});
 const woodMat = new THREE.MeshStandardMaterial({color:0xc7a97e, roughness:.55});
 
-function tintOf(hex, mix=.82){   // لون المكتب: لمسة من لون الموظف
+function tintOf(hex, mix=.82){   // (محفوظ للاستخدامات القديمة)
   const c = new THREE.Color(hex).lerp(new THREE.Color(0xffffff), mix);
   return new THREE.MeshStandardMaterial({color:c, roughness:.45, metalness:.08});
 }
 
+/* ==== ألوان المكاتب (DECOR) ====
+   ثلاثة تشطيبات راقية بدل الأبيض الباهت: جوز داكن، غرافيت مطفي، بلوط ذهبي.
+   لون الموظف يظهر كلمسة 10% فقط + شريط الحافة، فلا تختلط الألوان. */
+const DESK_FINISHES = [
+  {id:'walnut',   base:0x4a3627, rough:.52, metal:.05},  // جوز داكن
+  {id:'graphite', base:0x303840, rough:.34, metal:.34},  // غرافيت مطفي
+  {id:'oak',      base:0xb08a56, rough:.58, metal:.04},  // بلوط ذهبي
+];
+function deskFinish(hex, style, accent=.10){
+  const f = DESK_FINISHES[(((style|0) % 3) + 3) % 3];
+  const c = new THREE.Color(f.base).lerp(new THREE.Color(hex), accent);
+  return new THREE.MeshStandardMaterial({color:c, roughness:f.rough, metalness:f.metal});
+}
+
 function makeDesk(color, style){
   const g = new THREE.Group();
-  // ثلاثة تصاميم اختارها مصمم الجرافيك
-  const tops = [tintOf(color,.88), woodMat, tintOf(color,.55)];
-  const topMat = tops[(style||0) % 3];
+  // ثلاثة تشطيبات يختارها المصمم حسب المكتب
+  const topMat = deskFinish(color, style);
   const top = new THREE.Mesh(new THREE.BoxGeometry(2.6,.09,1.3), topMat);
   top.position.y = .99; top.castShadow = true; top.receiveShadow = true; g.add(top);
   [[-1.18,-.55],[1.18,-.55],[-1.18,.55],[1.18,.55]].forEach(([x,z])=>{
@@ -437,7 +450,7 @@ function makeDesk(color, style){
     l.position.set(x,.48,z); l.castShadow = true; g.add(l);
   });
   const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.62,.09,1.32)),
-    new THREE.LineBasicMaterial({color, transparent:true, opacity:.9}));
+    new THREE.LineBasicMaterial({color, transparent:true, opacity:.75}));
   edge.position.y = .99; g.add(edge);
 
   const scr = new THREE.Mesh(new THREE.BoxGeometry(1.05,.6,.03),
@@ -532,7 +545,7 @@ function placeStaff(s){
   }
 
   if (s.type === 'boss'){
-    const top = new THREE.Mesh(new THREE.BoxGeometry(3.4,.09,1.6), tintOf(s.color,.7));
+    const top = new THREE.Mesh(new THREE.BoxGeometry(3.4,.09,1.6), deskFinish(s.color,0,.12));
     top.position.y=1.0; top.castShadow=true; g.add(top);
     [[-1.5,-.65],[1.5,-.65],[-1.5,.65],[1.5,.65]].forEach(([x,z])=>{
       const l = new THREE.Mesh(new THREE.BoxGeometry(.06,1,.06), deskLegMat);
@@ -548,9 +561,9 @@ function placeStaff(s){
   }
 
   if (s.type === 'reception'){
-    const counter = new THREE.Mesh(new THREE.BoxGeometry(3.6,1.05,.8), tintOf(s.color,.88));
+    const counter = new THREE.Mesh(new THREE.BoxGeometry(3.6,1.05,.8), deskFinish(s.color,1,.12));
     counter.position.set(0,.53,0); counter.castShadow=true; g.add(counter);
-    const cTop = new THREE.Mesh(new THREE.BoxGeometry(3.7,.07,.9), woodMat);
+    const cTop = new THREE.Mesh(new THREE.BoxGeometry(3.7,.07,.9), deskFinish(s.color,0,.06));
     cTop.position.set(0,1.08,0); g.add(cTop);
     const h = makeHuman(wear, 3, 'f'); pg.add(h);
     s._human = h;
