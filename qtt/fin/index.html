@@ -41,6 +41,21 @@
   .mini-head b{direction:ltr}
   footer{text-align:center;color:#5f5a52;font-size:.57rem;margin-top:18px;line-height:1.9}
   .empty{color:var(--dim);font-size:.66rem;text-align:center;padding:10px}
+
+  /* ===== الحلقة المتوهجة (الثقب) ===== */
+  .ring-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:190px;margin:2px 0 4px}
+  .ring{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center}
+  .ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .ring .spin{transform-origin:50% 50%;animation:spin 14s linear infinite}
+  .ring .spin2{transform-origin:50% 50%;animation:spin 22s linear infinite reverse}
+  .ring .pulse{animation:pulse 3.4s ease-in-out infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+  .ring .core{position:relative;text-align:center;z-index:2}
+  .ring .core .cv{font-size:1.32rem;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+  .ring .core .cl{font-size:.54rem;letter-spacing:1px;margin-top:2px}
+  .glow-live{filter:drop-shadow(0 0 12px rgba(74,222,128,.75))}
+  .glow-paper{filter:drop-shadow(0 0 12px rgba(217,180,91,.75))}
 </style>
 </head>
 <body>
@@ -54,6 +69,29 @@
   <div class="sec">
     <h2 class="sec-t"><span>① الحساب الحقيقي — Polymarket Perps</span><span class="tag on" id="lTag">—</span></h2>
     <div class="card live">
+      <div class="ring-wrap">
+        <div class="ring">
+          <svg viewBox="0 0 200 200" class="glow-live">
+            <defs>
+              <radialGradient id="gL" cx="50%" cy="50%" r="50%">
+                <stop offset="55%" stop-color="#0f3d26" stop-opacity="0"/>
+                <stop offset="78%" stop-color="#0f3d26" stop-opacity=".30"/>
+                <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="88" fill="url(#gL)" class="pulse"/>
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#4ade80" stroke-opacity=".28" stroke-width="14"/>
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-dasharray="3 5" class="spin"/>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="#0f3d26" stroke-opacity=".55" stroke-width="1.1" class="spin2"/>
+            <circle cx="100" cy="100" r="44" fill="none" stroke="#4ade80" stroke-opacity=".85" stroke-width="2" stroke-dasharray="120 60" class="spin"/>
+            <circle cx="100" cy="100" r="30" fill="#4ade80" fill-opacity=".06"/>
+          </svg>
+          <div class="core">
+            <div class="cv" id="lRingVal" style="color:#4ade80">—</div>
+            <div class="cl" style="color:#4ade80;opacity:.8">LIVE</div>
+          </div>
+        </div>
+      </div>
       <div class="head"><div class="name">الرصيد</div><div class="sub">pUSD · رافعة 5x</div></div>
       <div class="big" id="lEq">—</div>
       <div class="rows">
@@ -83,6 +121,29 @@
   <div class="sec">
     <h2 class="sec-t"><span>③ الحساب الورقي — محاكاة</span><span class="tag" id="pTag">محاكاة</span></h2>
     <div class="card">
+      <div class="ring-wrap">
+        <div class="ring">
+          <svg viewBox="0 0 200 200" class="glow-paper">
+            <defs>
+              <radialGradient id="gP" cx="50%" cy="50%" r="50%">
+                <stop offset="55%" stop-color="#3d2f0f" stop-opacity="0"/>
+                <stop offset="78%" stop-color="#3d2f0f" stop-opacity=".30"/>
+                <stop offset="100%" stop-color="#d9b45b" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="100" cy="100" r="88" fill="url(#gP)" class="pulse"/>
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#d9b45b" stroke-opacity=".28" stroke-width="14"/>
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#d9b45b" stroke-width="2.4" stroke-dasharray="3 5" class="spin"/>
+            <circle cx="100" cy="100" r="58" fill="none" stroke="#3d2f0f" stroke-opacity=".55" stroke-width="1.1" class="spin2"/>
+            <circle cx="100" cy="100" r="44" fill="none" stroke="#d9b45b" stroke-opacity=".85" stroke-width="2" stroke-dasharray="120 60" class="spin"/>
+            <circle cx="100" cy="100" r="30" fill="#d9b45b" fill-opacity=".06"/>
+          </svg>
+          <div class="core">
+            <div class="cv" id="pRingVal" style="color:#d9b45b">—</div>
+            <div class="cl" style="color:#d9b45b;opacity:.8">PAPER</div>
+          </div>
+        </div>
+      </div>
       <div class="head"><div class="name">الرصيد التجريبي</div><div class="sub">pUSD · 100 ابتدائي</div></div>
       <div class="big" id="pEq">—</div>
       <div class="rows">
@@ -162,6 +223,7 @@ async function loadAll(){
   // الحقيقي
   if (l && !l.error){
     document.getElementById("lEq").textContent = money(l.equity) + " p";
+    document.getElementById("lRingVal").textContent = money(l.equity) + "p";
     const pn = document.getElementById("lPnl");
     pn.textContent = signed(l.pnl); pn.className = Number(l.pnl) >= 0 ? "up" : "dn";
     document.getElementById("lWin").textContent = (l.win_rate ?? 0) + "%";
@@ -179,6 +241,7 @@ async function loadAll(){
 
   // الورقي
   document.getElementById("pEq").textContent = money(p.equity) + " p";
+  document.getElementById("pRingVal").textContent = money(p.equity) + "p";
   const pp = document.getElementById("pPnl");
   pp.textContent = signed(p.pnl); pp.className = Number(p.pnl) >= 0 ? "up" : "dn";
   document.getElementById("pWin").textContent = (p.win_rate ?? 0) + "%";
