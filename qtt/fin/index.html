@@ -265,7 +265,9 @@ function todayStats(rows){
   const today = new Date().toDateString();
   const t = (rows||[]).filter(x => { const d = new Date(String(x.t||"").replace(" ","T")); return !isNaN(d) && d.toDateString() === today; });
   const pnl = t.reduce((s,x) => s + (Number(x.pnl)||0), 0);
-  return {n: t.length, pnl};
+  let best = null;
+  t.forEach(x => { if (!best || Number(x.pnl) > Number(best.pnl)) best = x; });
+  return {n: t.length, pnl, best};
 }
 
 async function loadAll(){
@@ -284,7 +286,7 @@ async function loadAll(){
     const tsL = todayStats(l.trades);
     if (lt){
       const v = Number(lt.pnl);
-      lLastEl.innerHTML = `${lt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b><br>اليوم ${tsL.n} صفقات <b class="${tsL.pnl>=0?'up':'dn'}">${signed(tsL.pnl)}</b>`;
+      lLastEl.innerHTML = `${lt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b><br>اليوم ${tsL.n} صفقات <b class="${tsL.pnl>=0?'up':'dn'}">${signed(tsL.pnl)}</b>${tsL.best ? `<br>أفضل ${tsL.best.sym} <b class="up">${signed(tsL.best.pnl)}</b>` : ""}`;
     } else lLastEl.innerHTML = `اليوم ${tsL.n} صفقات`;
     const pn = document.getElementById("lPnl");
     pn.textContent = signed(l.pnl); pn.className = Number(l.pnl) >= 0 ? "up" : "dn";
@@ -311,7 +313,7 @@ async function loadAll(){
   const tsP = todayStats(p.trades);
   if (pt){
     const v = Number(pt.pnl);
-    pLastEl.innerHTML = `${pt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b><br>اليوم ${tsP.n} صفقات <b class="${tsP.pnl>=0?'up':'dn'}">${signed(tsP.pnl)}</b>`;
+    pLastEl.innerHTML = `${pt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b><br>اليوم ${tsP.n} صفقات <b class="${tsP.pnl>=0?'up':'dn'}">${signed(tsP.pnl)}</b>${tsP.best ? `<br>أفضل ${tsP.best.sym} <b class="up">${signed(tsP.best.pnl)}</b>` : ""}`;
   } else pLastEl.innerHTML = (p.open ? (p.open.sym + " مفتوح<br>اليوم 0 صفقات") : "لا صفقات اليوم");
   const pp = document.getElementById("pPnl");
   pp.textContent = signed(p.pnl); pp.className = Number(p.pnl) >= 0 ? "up" : "dn";
