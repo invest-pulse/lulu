@@ -105,6 +105,7 @@
         <div class="row"><span>قابل للسحب</span><b id="lW">—</b></div>
         <div class="row"><span>رسوم</span><b id="lFee">—</b></div>
         <div class="row"><span>تمويل</span><b id="lFund">—</b></div>
+        <div class="row"><span>سقف الصفقة</span><b id="lCap">—</b></div>
       </div>
       <div class="pos" id="lPos">لا مركز مفتوح</div>
       <canvas id="lChart" width="900" height="150"></canvas>
@@ -272,6 +273,7 @@ async function loadAll(){
     document.getElementById("lW").textContent = money(l.withdrawable) + " p";
     document.getElementById("lFee").textContent = (Number(l.fees)||0).toFixed(4);
     document.getElementById("lFund").textContent = (Number(l.fund)||0).toFixed(5);
+    const capEl = document.getElementById("lCap"); if (capEl) capEl.textContent = l.cap ? (Number(l.cap).toFixed(0) + " p") : "—";
     const ps = l.positions || [];
     document.getElementById("lPos").innerHTML = ps.length
       ? ps.map(x => `<b>${x.symbol}</b> · ${x.size} · دخول ${money(x.entry)} · ${x.lev}x · معلّق ${signed(x.upnl)}`).join("<br>")
