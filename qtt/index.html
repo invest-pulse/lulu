@@ -265,6 +265,14 @@ document.addEventListener("click", e => {
   rerender();
 });
 
+
+function todayStats(rows){
+  const today = new Date().toDateString();
+  const t = (rows||[]).filter(x => { const d = new Date(String(x.t||"").replace(" ","T")); return !isNaN(d) && d.toDateString() === today; });
+  const pnl = t.reduce((s,x) => s + (Number(x.pnl)||0), 0);
+  return {n: t.length, pnl};
+}
+
 async function loadAll(){
   const [d, fd] = await Promise.all([get(RAW + "pm_perps_stats.json"), get(RAW + "fin_dashboard.json")]);
   if (!d) return;
@@ -278,10 +286,11 @@ async function loadAll(){
     document.getElementById("lRingVal").textContent = money(l.equity) + "p";
     const lt = (l.trades || [])[0];
     const lLastEl = document.getElementById("lLast");
+    const tsL = todayStats(l.trades);
     if (lt){
       const v = Number(lt.pnl);
-      lLastEl.innerHTML = `${lt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b>`;
-    } else lLastEl.textContent = "لا صفقات";
+      lLastEl.innerHTML = `${lt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b><br>اليوم ${tsL.n} صفقات <b class="${tsL.pnl>=0?'up':'dn'}">${signed(tsL.pnl)}</b>`;
+    } else lLastEl.innerHTML = `اليوم ${tsL.n} صفقات`;
     const pn = document.getElementById("lPnl");
     pn.textContent = signed(l.pnl); pn.className = Number(l.pnl) >= 0 ? "up" : "dn";
     document.getElementById("lWin").textContent = (l.win_rate ?? 0) + "%";
@@ -304,10 +313,11 @@ async function loadAll(){
   document.getElementById("pRingVal").textContent = money(p.equity) + "p";
   const pt = (p.trades || [])[0];
   const pLastEl = document.getElementById("pLast");
+  const tsP = todayStats(p.trades);
   if (pt){
     const v = Number(pt.pnl);
-    pLastEl.innerHTML = `${pt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b>`;
-  } else pLastEl.textContent = (p.open ? (p.open.sym + " مفتوح") : "لا صفقات");
+    pLastEl.innerHTML = `${pt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b><br>اليوم ${tsP.n} صفقات <b class="${tsP.pnl>=0?'up':'dn'}">${signed(tsP.pnl)}</b>`;
+  } else pLastEl.innerHTML = (p.open ? (p.open.sym + " مفتوح<br>اليوم 0 صفقات") : "لا صفقات اليوم");
   const pp = document.getElementById("pPnl");
   pp.textContent = signed(p.pnl); pp.className = Number(p.pnl) >= 0 ? "up" : "dn";
   document.getElementById("pWin").textContent = (p.win_rate ?? 0) + "%";
