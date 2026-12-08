@@ -50,6 +50,16 @@
     <p>كريبتو فقط · BTC · ETH · SOL · XRP</p>
   </header>
 
+  <div class="panel" style="text-align:center">
+    <div style="font-size:.62rem;color:var(--dim);letter-spacing:1px">إجمالي المحفظة (كل الحسابات)</div>
+    <div class="big" id="phero" style="margin:6px 0">—</div>
+    <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px">
+      <span class="badge" id="pToday" style="padding:4px 10px">اليوم —</span>
+      <span class="badge" id="pSince" style="padding:4px 10px">منذ البداية —</span>
+    </div>
+    <canvas id="pchart" width="900" height="170" style="margin-top:12px;height:170px"></canvas>
+  </div>
+
     <div style="text-align:center;margin:0 0 14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
     <a href="fin/" style="font-size:.64rem;color:#8d8477;text-decoration:none;border:1px solid #232b3a;padding:6px 12px;border-radius:9px">التتبّع</a>
     <a href="store/" style="font-size:.64rem;color:#8d8477;text-decoration:none;border:1px solid #232b3a;padding:6px 12px;border-radius:9px">المتجر</a>
@@ -191,6 +201,46 @@ async function loadOthers(){
     <tbody>${rows}</tbody></table>`;
 }
 
+
+async function loadPortfolio(){
+  const d = await get(RAW + "fin_dashboard.json");
+  if (!d) return;
+  document.getElementById("phero").textContent = "$" + Number(d.total).toLocaleString("en-US", {maximumFractionDigits: 2});
+  const t = document.getElementById("pToday"), sc = document.getElementById("pSince");
+  t.textContent = "اليوم " + signed(d.pnl_today) + "$";
+  t.className = "badge " + (Number(d.pnl_today) >= 0 ? "w" : "l");
+  sc.textContent = "منذ البداية " + signed(d.change_since_start) + "$";
+  sc.className = "badge " + (Number(d.change_since_start) >= 0 ? "w" : "l");
+
+  const cv = document.getElementById("pchart"), cx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, h = d.history || [];
+  cx.clearRect(0, 0, W, H);
+  if (h.length < 2){
+    cx.fillStyle = "#8d8477"; cx.font = "12px system-ui";
+    cx.fillText("يحتاج يومين على الأقل", W/2 - 60, H/2); return;
+  }
+  const vals = h.map(x => Number(x.total));
+  const mn = Math.min(...vals), mx = Math.max(...vals), sp = (mx - mn) || 1;
+  const px = i => 52 + i * (W - 72) / (h.length - 1);
+  const py = v => H - 22 - ((v - mn) / sp) * (H - 44);
+  cx.strokeStyle = "#1b2230"; cx.lineWidth = 1; cx.font = "10px system-ui"; cx.fillStyle = "#5f5a52";
+  for (let i = 0; i <= 3; i++){
+    const y = 14 + i * (H - 40) / 3;
+    cx.beginPath(); cx.moveTo(50, y); cx.lineTo(W - 14, y); cx.stroke();
+    cx.fillText(Math.round(mx - i * sp / 3).toLocaleString("en-US"), 4, y + 3);
+  }
+  const g = cx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "rgba(217,180,91,.35)"); g.addColorStop(1, "rgba(217,180,91,0)");
+  cx.beginPath();
+  h.forEach((x, i) => i ? cx.lineTo(px(i), py(Number(x.total))) : cx.moveTo(px(i), py(Number(x.total))));
+  cx.lineTo(px(h.length - 1), H - 22); cx.lineTo(px(0), H - 22); cx.closePath();
+  cx.fillStyle = g; cx.fill();
+  cx.beginPath();
+  h.forEach((x, i) => i ? cx.lineTo(px(i), py(Number(x.total))) : cx.moveTo(px(i), py(Number(x.total))));
+  cx.strokeStyle = "#d9b45b"; cx.lineWidth = 2.2; cx.stroke();
+  h.forEach((x, i) => { cx.beginPath(); cx.arc(px(i), py(Number(x.total)), 3, 0, 7); cx.fillStyle = "#fff"; cx.fill(); });
+}
+
 async function load(){
   const d = await get(RAW + "pm_perps_stats.json");
   if (!d) return;
@@ -232,9 +282,10 @@ async function load(){
   document.getElementById("stamp").textContent = "آخر تحديث " + String(d.updated || "").replace("T", " ").slice(0, 16) + " UTC";
 }
 
-load(); loadOthers();
+load(); loadOthers(); loadPortfolio();
 setInterval(load, 60000);
 setInterval(loadOthers, 60000);
+setInterval(loadPortfolio, 60000);
 </script>
 </body>
 </html>
