@@ -1444,7 +1444,9 @@ function animateVault(t){
   };
 
   /* ---------- 1) سقف عاجي + كورنيش ذهبي + وردة سقف ---------- */
-  const ceil = box(r.w-.1,.06,r.d-.1, creamD, 0, H+.02, 0); ceil.receiveShadow=true;
+  /* سقف بوجه واحد نحو الأسفل: يظهر من داخل القاعة ولا يحجب منظر المقر من الأعلى */
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(r.w-.1, r.d-.1), creamD);
+  ceil.rotation.x = Math.PI/2; ceil.position.set(0, H+.01, 0); g.add(ceil);
   box(r.w-.35,.14,.16, gold, 0, H-.06, -halfD+.16);
   box(r.w-.35,.14,.16, gold, 0, H-.06,  halfD-.16);
   box(.16,.14,r.d-.35, gold, -halfW+.16, H-.06, 0);
