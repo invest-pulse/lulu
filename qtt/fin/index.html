@@ -71,10 +71,17 @@
         <div class="row"><span>إجمالي PnL</span><b id="lPnl">—</b></div>
         <div class="row"><span>رابحة / خاسرة</span><b id="lWL">—</b></div>
         <div class="row"><span>نسبة الفوز</span><b id="lWin">—</b></div>
+        <div class="row"><span>الرسوم</span><b id="lFee">—</b></div>
+        <div class="row"><span>التمويل</span><b id="lFund">—</b></div>
         <div class="row"><span>قابل للسحب</span><b id="lW">—</b></div>
       </div>
       <div class="pos" id="lPos">لا مركز مفتوح</div>
     </div>
+  </div>
+
+  <div class="panel">
+    <h2>مقارنة: ورقي مقابل حقيقي</h2>
+    <div id="cmp"><div class="empty">لا بيانات كافية بعد</div></div>
   </div>
 
   <div class="panel">
@@ -108,11 +115,14 @@ function tradesTable(rows){
       <td>${t.sym||""}</td>
       <td>${t.side === "long" ? "شراء" : "بيع"}</td>
       <td class="num">${money(t.exit)}</td>
+      <td>${t.dur || "—"}</td>
+      <td class="num">${(Number(t.fees)||0).toFixed(4)}</td>
+      <td class="num">${(Number(t.fund)||0).toFixed(5)}</td>
       <td class="num ${pnl>=0?"up":"dn"}">${signed(pnl)}</td>
       <td><span class="badge ${pnl>=0?"w":"l"}">${pnl>=0?"رابحة":"خاسرة"}</span></td>
     </tr>`;
   }).join("");
-  return `<table><thead><tr><th>الوقت</th><th>الأداة</th><th>الاتجاه</th><th>الخروج</th><th>PnL</th><th>النتيجة</th></tr></thead><tbody>${body}</tbody></table>`;
+  return `<table><thead><tr><th>الوقت</th><th>الأداة</th><th>الاتجاه</th><th>الخروج</th><th>المدة</th><th>رسوم</th><th>تمويل</th><th>PnL</th><th>النتيجة</th></tr></thead><tbody>${body}</tbody></table>`;
 }
 
 function drawChart(hist){
@@ -139,6 +149,22 @@ function drawChart(hist){
   line("l", "#4ade80");
 }
 
+
+function cmpPanel(c){
+  const el = document.getElementById("cmp");
+  if (!c){ el.innerHTML = '<div class="empty">لا بيانات كافية بعد</div>'; return; }
+  const cls = Number(c.diff_pct) >= 0 ? "up" : "dn";
+  el.innerHTML = `
+    <table>
+      <thead><tr><th>المقياس</th><th>الورقي</th><th>الحقيقي</th><th>الفرق</th></tr></thead>
+      <tbody>
+        <tr><td>العائد %</td><td class="num">${signed(c.paper_pnl_pct)}%</td><td class="num">${signed(c.live_pnl_pct)}%</td><td class="num ${cls}">${signed(c.diff_pct)}%</td></tr>
+        <tr><td>نسبة الفوز</td><td class="num">${c.paper_win}%</td><td class="num">${c.live_win}%</td><td class="num">—</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:8px;font-size:.64rem;color:var(--dim)">${c.note} — المقارنة بالنسبة المئوية لأن الحجمين مختلفان</div>`;
+}
+
 async function load(){
   const d = await get(RAW + "pm_perps_stats.json");
   if (!d) return;
@@ -161,6 +187,8 @@ async function load(){
     document.getElementById("lWL").textContent = `${l.wins ?? 0} / ${l.losses ?? 0}`;
     document.getElementById("lWin").textContent = (l.win_rate ?? 0) + "%";
     document.getElementById("lW").textContent = money(l.withdrawable) + " p";
+    document.getElementById("lFee").textContent = (Number(l.fees)||0).toFixed(4);
+    document.getElementById("lFund").textContent = (Number(l.fund)||0).toFixed(5);
     const tag = document.getElementById("lTag");
     tag.textContent = l.armed === false ? "قراءة فقط" : "تنفيذ مفعّل";
     tag.className = "tag on";
@@ -173,6 +201,7 @@ async function load(){
     document.getElementById("lTrades").innerHTML = '<div class="empty">تعذّر قراءة الحساب الحقيقي</div>';
   }
 
+  cmpPanel(d.compare);
   drawChart(d.history || []);
   document.getElementById("stamp").textContent = "آخر تحديث " + String(d.updated || "").replace("T", " ").slice(0, 16) + " UTC";
 }
