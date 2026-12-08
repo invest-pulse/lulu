@@ -56,6 +56,10 @@
   .ring .core .cl{font-size:.54rem;letter-spacing:1px;margin-top:2px}
   .glow-live{filter:drop-shadow(0 0 12px rgba(74,222,128,.75))}
   .glow-paper{filter:drop-shadow(0 0 12px rgba(217,180,91,.75))}
+
+  .fbar{display:flex;gap:6px;margin-top:10px}
+  .fbtn{background:#0e131b;border:1px solid var(--line);color:var(--dim);font-size:.6rem;padding:5px 11px;border-radius:9px;font-family:inherit;cursor:pointer}
+  .fbtn.on{color:#14181f;background:linear-gradient(135deg,#d9b45b,#b98a2e);border-color:transparent;font-weight:800}
 </style>
 </head>
 <body>
@@ -104,6 +108,11 @@
       </div>
       <div class="pos" id="lPos">لا مركز مفتوح</div>
       <canvas id="lChart" width="900" height="150"></canvas>
+      <div class="fbar">
+        <button class="fbtn on" data-p="today">اليوم</button>
+        <button class="fbtn" data-p="week">الأسبوع</button>
+        <button class="fbtn" data-p="all">الكل</button>
+      </div>
       <div id="lTrades"><div class="empty">لا صفقات مغلقة بعد</div></div>
     </div>
   </div>
@@ -154,6 +163,11 @@
       </div>
       <div class="pos" id="pPos">لا مركز مفتوح</div>
       <canvas id="pChart" width="900" height="150"></canvas>
+      <div class="fbar">
+        <button class="fbtn on" data-p="today">اليوم</button>
+        <button class="fbtn" data-p="week">الأسبوع</button>
+        <button class="fbtn" data-p="all">الكل</button>
+      </div>
       <div id="pTrades"><div class="empty">لا صفقات مغلقة بعد</div></div>
     </div>
   </div>
@@ -213,6 +227,33 @@ function table(rows){
   return `<table><thead><tr><th>الوقت</th><th>الأداة</th><th>الاتجاه</th><th>الخروج</th><th>المدة</th><th>رسوم</th><th>PnL</th><th>النتيجة</th></tr></thead><tbody>${body}</tbody></table>`;
 }
 
+
+let PERIOD = "today";
+const RAW_TRADES = { live: [], paper: [] };
+
+function inPeriod(t){
+  if (PERIOD === "all") return true;
+  let d = new Date(String(t || "").replace(" ", "T"));
+  if (isNaN(d)) d = new Date();
+  const now = new Date();
+  if (PERIOD === "today") return d.toDateString() === now.toDateString();
+  return (now - d) <= 7 * 86400000;
+}
+
+function rerender(){
+  const l = RAW_TRADES.live.filter(x => inPeriod(x.t));
+  const p = RAW_TRADES.paper.filter(x => inPeriod(x.t));
+  document.getElementById("lTrades").innerHTML = table(l);
+  document.getElementById("pTrades").innerHTML = table(p);
+}
+
+document.addEventListener("click", e => {
+  if (!e.target.classList.contains("fbtn")) return;
+  PERIOD = e.target.dataset.p;
+  document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("on", b.dataset.p === PERIOD));
+  rerender();
+});
+
 async function loadAll(){
   const [d, fd] = await Promise.all([get(RAW + "pm_perps_stats.json"), get(RAW + "fin_dashboard.json")]);
   if (!d) return;
@@ -235,7 +276,8 @@ async function loadAll(){
     document.getElementById("lPos").innerHTML = ps.length
       ? ps.map(x => `<b>${x.symbol}</b> · ${x.size} · دخول ${money(x.entry)} · ${x.lev}x · معلّق ${signed(x.upnl)}`).join("<br>")
       : "لا مركز مفتوح";
-    document.getElementById("lTrades").innerHTML = table(l.trades);
+    RAW_TRADES.live = l.trades || [];
+    document.getElementById("lTrades").innerHTML = table(RAW_TRADES.live.filter(x => inPeriod(x.t)));
     chart("lChart", lSeries, "#4ade80", "منحنى الحقيقي");
   }
 
@@ -250,7 +292,8 @@ async function loadAll(){
   document.getElementById("pPos").innerHTML = p.open
     ? `<b>${p.open.sym} ${p.open.side === "long" ? "شراء" : "بيع"}</b> · دخول ${money(p.open.entry)} · وقف ${money(p.open.stop)}`
     : "لا مركز مفتوح";
-  document.getElementById("pTrades").innerHTML = table(p.trades);
+  RAW_TRADES.paper = p.trades || [];
+  document.getElementById("pTrades").innerHTML = table(RAW_TRADES.paper.filter(x => inPeriod(x.t)));
   chart("pChart", pSeries, "#d9b45b", "منحنى الورقي");
 
   // المقارنة
