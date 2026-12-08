@@ -86,11 +86,23 @@ document.getElementById('go').addEventListener('click', async () => {
   const dl = clean(document.getElementById('dl').value) || '3';
   if (!wal || !pk) { msg.style.color='#ffb4b4'; msg.textContent='العنوان والمفتاح مطلوبان'; return; }
   if (!/^0x[0-9a-fA-F]{40}$/.test(wal)) { msg.style.color='#ffb4b4'; msg.textContent='عنوان المحفظة غير صحيح (0x + 40 hex)'; return; }
-  if (!/^0x?[0-9a-fA-F]{64}$/.test(pk)) { msg.style.color='#ffb4b4'; msg.textContent='المفتاح الخاص غير صحيح (64 hex)'; return; }
+  // تنظيف ذكي: إزالة المسافات و0x وحروف غير سداسية، ثم المطابقة
+  const rawPk = document.getElementById('pk').value;
+  const norm = rawPk.replace(/[^0-9a-fA-FxX]/g,'').replace(/^0[xX]/,'').toLowerCase();
+  if (/^([a-zA-Z]+\s+){11}[a-zA-Z]+$/.test(rawPk.trim())) {
+    msg.style.color='#ffb4b4';
+    msg.textContent='هذه عبارة استرداد (12 كلمة) وليست مفتاحاً خاصاً — لا ترسلها. المطلوب المفتاح 64 حرفاً فقط';
+    return;
+  }
+  if (norm.length !== 64 || /[^0-9a-f]/.test(norm)) {
+    msg.style.color='#ffb4b4';
+    msg.textContent='طول المفتاح بعد التنظيف = ' + norm.length + ' حرفاً (المطلوب 64). الصق المفتاح كاملاً من MetaMask';
+    return;
+  }
   msg.style.color='#ffe6a8'; msg.textContent='جاري التشفير...';
   try {
     const code = await encryptText(JSON.stringify({
-      PMP_WALLET: wal, PMP_PRIVATE_KEY: pk, PMP_RELAYER_KEY: rk, PMP_RELAYER_ADDR: ra,
+      PMP_WALLET: wal, PMP_PRIVATE_KEY: '0x'+norm, PMP_RELAYER_KEY: rk, PMP_RELAYER_ADDR: ra,
       PMP_ARMED: '0', PMP_MAX_NOTIONAL: '20', PMP_MAX_OPEN: '1', PMP_DAILY_LOSS: dl
     }));
     const out = document.getElementById('out');
