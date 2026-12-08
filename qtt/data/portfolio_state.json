@@ -1,6 +1,6 @@
 {
   "starting_balance": 1000.0,
-  "balance": 7027.305243059997,
+  "balance": 7033.150637389997,
   "withdrawn": 5035.84,
   "profit_hwm": 11071.51393728,
   "positions": [
@@ -578792,14 +578792,52 @@
       "opened_at": "2026-12-08T01:02:29.135106+00:00",
       "entry_mid": 0.305,
       "end_time": "2026-12-08T01:15:00+00:00",
-      "settled": false,
-      "won": null,
-      "payout_usd": 0.0,
-      "pnl_usd": 0.0,
-      "resolved_outcome": null,
-      "exit_price": 0.0,
-      "close_reason": null,
-      "closed_at": null
+      "settled": true,
+      "won": true,
+      "payout_usd": 6.7808,
+      "pnl_usd": 0.7808,
+      "resolved_outcome": "EXIT_TP",
+      "exit_price": 0.33,
+      "close_reason": "TP",
+      "closed_at": "2026-12-08T01:02:36.213862+00:00"
+    },
+    {
+      "market_id": "7648099",
+      "asset": "sol",
+      "outcome": "UP",
+      "shares": 15.706806,
+      "entry_price": 0.382,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-08T01:02:56.338719+00:00",
+      "entry_mid": 0.385,
+      "end_time": "2026-12-08T01:15:00+00:00",
+      "settled": true,
+      "won": false,
+      "payout_usd": 4.3979,
+      "pnl_usd": -1.6021,
+      "resolved_outcome": "EXIT_SL",
+      "exit_price": 0.28,
+      "close_reason": "SL",
+      "closed_at": "2026-12-08T01:03:16.857722+00:00"
+    },
+    {
+      "market_id": "7648111",
+      "asset": "hype",
+      "outcome": "UP",
+      "shares": 17.54386,
+      "entry_price": 0.342,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-08T01:03:17.512162+00:00",
+      "entry_mid": 0.355,
+      "end_time": "2026-12-08T01:15:00+00:00",
+      "settled": true,
+      "won": true,
+      "payout_usd": 6.6667,
+      "pnl_usd": 0.6667,
+      "resolved_outcome": "EXIT_TP",
+      "exit_price": 0.38,
+      "close_reason": "TP",
+      "closed_at": "2026-12-08T01:03:24.745035+00:00"
     }
   ]
 }
