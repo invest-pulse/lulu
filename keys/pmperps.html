@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OANDA — إرسال آمن</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:radial-gradient(900px 500px at 50% -10%,rgba(124,58,237,.28),transparent 60%),#0d0818;
+       font-family:Tahoma,"Segoe UI",sans-serif;color:#f3ece0;padding:18px 14px;min-height:100vh}
+  .card{max-width:470px;margin:0 auto;background:linear-gradient(160deg,#1b1230,#120d1e);
+        border:1px solid rgba(192,132,252,.32);border-radius:20px;padding:18px 16px}
+  h1{font-size:18px;margin-bottom:6px;background:linear-gradient(90deg,#f0c257,#c084fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{font-size:11.5px;color:#a99fbb;line-height:1.8;margin-bottom:14px}
+  label{display:block;font-size:11.5px;font-weight:800;color:#f0c257;margin:12px 0 5px}
+  input,select{width:100%;background:#0a0714;border:1px solid #33254a;border-radius:11px;padding:12px;
+        color:#f3ece0;font-size:12.5px;font-family:ui-monospace,monospace;direction:ltr;text-align:left}
+  input:focus,select:focus{outline:none;border-color:rgba(240,194,87,.6)}
+  .len{font-size:10.5px;color:#a99fbb;margin-top:4px}
+  button{width:100%;margin-top:16px;background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;border:none;
+         border-radius:12px;padding:14px;font-size:14.5px;font-weight:800;font-family:inherit}
+  #out{width:100%;min-height:120px;margin-top:12px;background:#08050f;border:1px solid rgba(57,245,161,.35);
+       border-radius:11px;padding:11px;color:#8dffc9;font-family:ui-monospace,monospace;font-size:10px;
+       direction:ltr;text-align:left;display:none;word-break:break-all}
+  .msg{margin-top:10px;font-size:12px;font-weight:800;display:none}
+  .note{font-size:10.5px;color:#8f86a3;line-height:1.8;margin-top:12px;border-top:1px solid #2a1f3d;padding-top:10px}
+</style></head><body>
+<div class="card">
+  <h1>Polymarket Perps — إرسال آمن</h1>
+  <div class="sub">التشفير ECDH P-256 + AES-256-GCM على جهازك. الكود وحده بلا قيمة بدون مفتاح السيرفر.
+  <br>استخدم محفظة burner فيها 20 pUSD فقط — لا محفظتك الرئيسية.</div>
+
+  <label>PMP_WALLET — عنوان المحفظة (burner)</label>
+  <input id="wal" placeholder="0x…" autocomplete="off" spellcheck="false">
+  <div class="len" id="walLen">0 حرف</div>
+
+  <label>PMP_PRIVATE_KEY — المفتاح الخاص (burner فقط!)</label>
+  <input id="pk" placeholder="0x… 64 حرف" autocomplete="off" spellcheck="false">
+  <div class="len" id="pkLen">0 حرف</div>
+
+  <label>PMP_RELAYER_KEY — Relayer API key</label>
+  <input id="rk" placeholder="من polymarket.com → Settings → API Keys" autocomplete="off" spellcheck="false">
+  <div class="len" id="rkLen">0 حرف</div>
+
+  <label>PMP_RELAYER_ADDR — Relayer key address</label>
+  <input id="ra" placeholder="0x…" autocomplete="off" spellcheck="false">
+  <div class="len" id="raLen">0 حرف</div>
+
+  <label>المخاطرة اليومية القصوى (pUSD)</label>
+  <input id="dl" value="3" style="direction:ltr">
+
+  <button id="go">تشفير وإظهار الكود</button>
+  <div class="msg" id="msg"></div>
+  <textarea id="out" readonly onclick="this.select()"></textarea>
+
+  <div class="note">بعد ظهور الكود: اضغط عليه مطوّلاً → تحديد الكل → نسخ → ابعته في تلغرام.<br>
+  لا ترسل التوكن نفسه في أي شات. التسليح (ARMED) يبقى 0 حتى تقول «شغّل».</div>
+</div>
+<script>
+const SRV = {"kty":"EC","crv":"P-256","x":"43PtAhzvHgIoiHx847lXEtcj4_5UC13ee5c3cCPYjYw","y":"SebxY1iWVamklLHN2icJnDNCH0qz_L9apf2mUkpX40A"};
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const clean = v => (v||'').replace(/[^\x21-\x7E]/g,'');
+
+function upd(){
+  [['wal','walLen',42],['pk','pkLen',64],['rk','rkLen',20],['ra','raLen',42]].forEach(([i,l,min])=>{
+    const v=clean(document.getElementById(i).value); const e=document.getElementById(l);
+    e.textContent = v.length + ' حرف' + (v.length>=min?' ✓':'');
+    e.style.color = v.length>=min ? '#8dffc9' : '#a99fbb';
+  });
+}
+['wal','pk','rk','ra'].forEach(id => document.getElementById(id).addEventListener('input', upd));
+
+async function encryptText(text){
+  const srv = await crypto.subtle.importKey('jwk', SRV, {name:'ECDH', namedCurve:'P-256'}, false, []);
+  const eph = await crypto.subtle.generateKey({name:'ECDH', namedCurve:'P-256'}, true, ['deriveBits']);
+  const bits = await crypto.subtle.deriveBits({name:'ECDH', public:srv}, eph.privateKey, 256);
+  const aes = await crypto.subtle.importKey('raw', bits, {name:'AES-GCM'}, false, ['encrypt']);
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name:'AES-GCM', iv}, aes, new TextEncoder().encode(text));
+  const epub = await crypto.subtle.exportKey('raw', eph.publicKey);
+  return b64u(new TextEncoder().encode(JSON.stringify({e: b64u(epub), i: b64u(iv), c: b64u(ct)})));
+}
+
+document.getElementById('go').addEventListener('click', async () => {
+  const msg = document.getElementById('msg'); msg.style.display='block';
+  const g = id => clean(document.getElementById(id).value);
+  const [wal,pk,rk,ra] = [g('wal'),g('pk'),g('rk'),g('ra')];
+  const dl = clean(document.getElementById('dl').value) || '3';
+  if (!wal || !pk) { msg.style.color='#ffb4b4'; msg.textContent='العنوان والمفتاح مطلوبان'; return; }
+  if (!/^0x[0-9a-fA-F]{40}$/.test(wal)) { msg.style.color='#ffb4b4'; msg.textContent='عنوان المحفظة غير صحيح (0x + 40 hex)'; return; }
+  if (!/^0x?[0-9a-fA-F]{64}$/.test(pk)) { msg.style.color='#ffb4b4'; msg.textContent='المفتاح الخاص غير صحيح (64 hex)'; return; }
+  msg.style.color='#ffe6a8'; msg.textContent='جاري التشفير...';
+  try {
+    const code = await encryptText(JSON.stringify({
+      PMP_WALLET: wal, PMP_PRIVATE_KEY: pk, PMP_RELAYER_KEY: rk, PMP_RELAYER_ADDR: ra,
+      PMP_ARMED: '0', PMP_MAX_NOTIONAL: '20', PMP_MAX_OPEN: '1', PMP_DAILY_LOSS: dl
+    }));
+    const out = document.getElementById('out');
+    out.value = code; out.style.display='block'; out.focus(); out.select();
+    msg.style.color='#8dffc9'; msg.textContent='✓ تم — انسخ الكود وابعته في تلغرام';
+  } catch(e) { msg.style.color='#ffb4b4'; msg.textContent='خطأ: '+(e&&e.message?e.message:e); }
+});
+upd();
+</script>
+</body></html>
