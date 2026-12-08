@@ -1,60 +1,21 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 7734.79,
-  "realized_pnl": 12503.75,
+  "current_balance": 7740.18,
+  "realized_pnl": 12503.14,
   "withdrawn": 5762.95,
-  "net_profit": 6740.8,
-  "roi_pct": 1250.37,
-  "trades_settled": 34498,
-  "trades_open": 1,
+  "net_profit": 6740.19,
+  "roi_pct": 1250.31,
+  "trades_settled": 34499,
+  "trades_open": 0,
   "wins": 22189,
-  "losses": 12309,
+  "losses": 12310,
   "take_profit_exits": 22186,
-  "stop_loss_exits": 12306,
+  "stop_loss_exits": 12307,
   "win_rate_pct": 64.32,
-  "total_staked_usd": 206988.0,
+  "total_staked_usd": 206994.0,
   "avg_pnl_per_trade": 0.3624,
-  "open_positions": [
-    {
-      "market_id": "7662766",
-      "asset": "hype",
-      "outcome": "UP",
-      "shares": 11.71875,
-      "entry_price": 0.512,
-      "stake_usd": 6.0,
-      "opened_at": "2026-12-08T19:46:21.834640+00:00",
-      "entry_mid": 0.53,
-      "end_time": "2026-12-08T20:00:00+00:00",
-      "settled": false,
-      "won": null,
-      "payout_usd": 0.0,
-      "pnl_usd": 0.0,
-      "resolved_outcome": null,
-      "exit_price": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    }
-  ],
+  "open_positions": [],
   "recent_settled": [
-    {
-      "market_id": "7662758",
-      "asset": "sol",
-      "outcome": "UP",
-      "shares": 18.63354,
-      "entry_price": 0.322,
-      "stake_usd": 6.0,
-      "opened_at": "2026-12-08T19:45:55.600784+00:00",
-      "entry_mid": 0.325,
-      "end_time": "2026-12-08T19:50:00+00:00",
-      "settled": true,
-      "won": true,
-      "payout_usd": 7.0807,
-      "pnl_usd": 1.0807,
-      "resolved_outcome": "EXIT_TP",
-      "exit_price": 0.38,
-      "close_reason": "TP",
-      "closed_at": "2026-12-08T19:46:07.798834+00:00"
-    },
     {
       "market_id": "7662763",
       "asset": "doge",
@@ -225,6 +186,25 @@
       "exit_price": 0.34,
       "close_reason": "SL",
       "closed_at": "2026-12-08T19:46:51.604494+00:00"
+    },
+    {
+      "market_id": "7662766",
+      "asset": "hype",
+      "outcome": "UP",
+      "shares": 11.71875,
+      "entry_price": 0.512,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-08T19:46:21.834640+00:00",
+      "entry_mid": 0.53,
+      "end_time": "2026-12-08T20:00:00+00:00",
+      "settled": true,
+      "won": false,
+      "payout_usd": 5.3906,
+      "pnl_usd": -0.6094,
+      "resolved_outcome": "EXIT_SL",
+      "exit_price": 0.46,
+      "close_reason": "SL",
+      "closed_at": "2026-12-08T19:48:32.505390+00:00"
     },
     {
       "market_id": "7662749",
@@ -417,5 +397,5 @@
       "closed_at": "2026-12-08T19:47:55.367699+00:00"
     }
   ],
-  "updated_at": "2026-12-08T19:47:56.088401+00:00"
+  "updated_at": "2026-12-08T19:48:33.362421+00:00"
 }
