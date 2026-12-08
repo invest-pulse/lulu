@@ -686,7 +686,7 @@ const FLOOR_STYLES = {
   research: {color:0x1c1633, pattern:'execmarble', accent:0x9a86e8},
   creative: {color:0x2e1424, pattern:'execmarble', accent:0xe887b3},
   mgmt:     {color:0x241a20, pattern:'execmarble', accent:0xc9a227},
-  meeting:  {color:0x6b4a2e, pattern:'versailles', accent:0xd4af37},
+  meeting:  {color:0x4a2f18, pattern:'versailles', accent:0xd4af37},
   reception:{color:0x2b1520, pattern:'execmarble', accent:0xd9708f},
   hr:       {color:0x0f2a20, pattern:'execmarble', accent:0x4bd39c},
   fin:      {color:0x10232b, pattern:'execmarble', accent:0x45b4d6},
@@ -1476,24 +1476,26 @@ function animateVault(t){
   const mirCanvas = document.createElement('canvas'); mirCanvas.width = 128; mirCanvas.height = 72;
   const mx = mirCanvas.getContext('2d');
   const mg = mx.createLinearGradient(0,0,60,72);
-  mg.addColorStop(0,'#e8eef2'); mg.addColorStop(.45,'#b9c8cf'); mg.addColorStop(.72,'#dde6ea'); mg.addColorStop(1,'#93a5ad');
+  mg.addColorStop(0,'#8fa2ad'); mg.addColorStop(.35,'#4d6270'); mg.addColorStop(.6,'#7e939e'); mg.addColorStop(1,'#33454f');
   mx.fillStyle = mg; mx.fillRect(0,0,128,72);
-  mx.strokeStyle = 'rgba(255,255,255,.55)'; mx.lineWidth = 3;
-  mx.beginPath(); mx.moveTo(18,72); mx.lineTo(62,0); mx.stroke();
+  mx.strokeStyle = 'rgba(235,245,250,.75)'; mx.lineWidth = 5;
+  mx.beginPath(); mx.moveTo(10,72); mx.lineTo(58,0); mx.stroke();
+  mx.strokeStyle = 'rgba(235,245,250,.35)'; mx.lineWidth = 2;
+  mx.beginPath(); mx.moveTo(34,72); mx.lineTo(82,0); mx.stroke();
   const mirTex = new THREE.CanvasTexture(mirCanvas); mirTex.anisotropy = 4;
-  const glass = new THREE.MeshStandardMaterial({map:mirTex, color:0xffffff, roughness:.16, metalness:.35,
-    emissive:0x9fb3bb, emissiveIntensity:.22});
+  const glass = new THREE.MeshStandardMaterial({map:mirTex, color:0xffffff, roughness:.12, metalness:.6,
+    emissive:0x2c3a42, emissiveIntensity:.35});
   const mir = new THREE.Mesh(new THREE.PlaneGeometry(2.48,1.36), glass);
   mir.position.set(0, 1.92, backZ + .16); g.add(mir);
   box(3.04, .10, .16, gold, 0, 2.84, backZ + .12);           /* تاج المرآة */
   box(.30, .26, .16, gold, -1.38, 2.72, backZ + .12);
   box(.30, .26, .16, gold,  1.38, 2.72, backZ + .12);
-  box(2.46, .64, .06, new THREE.MeshStandardMaterial({color:0x0f1d2e, roughness:.55, metalness:.2}),
-      0, 3.0, backZ + .07);
   const plaque = new THREE.Mesh(new THREE.PlaneGeometry(2.3,.52),
     new THREE.MeshBasicMaterial({map:makeLabel("PALAIS DE L'ÉLYSÉE",'SALON MURAT · MEETING ROOM',0xd4af37,700,175),
       transparent:true, side:THREE.DoubleSide}));
-  plaque.position.set(0, 3.0, backZ + .10); g.add(plaque);
+  box(2.52,.66,.06, new THREE.MeshStandardMaterial({color:0x0f1d2e, roughness:.5, metalness:.25}),
+      0, 2.98, halfD - .17);
+  plaque.position.set(0, 2.98, halfD - .13); plaque.rotation.y = Math.PI; g.add(plaque);
 
   /* ---------- 4) كونسول مذهّب بسطح رخامي تحت المرآة ---------- */
   box(3.0,.86,.52, walnut, 0,.45, backZ + .48);
@@ -1518,21 +1520,27 @@ function animateVault(t){
   /* ---------- 6) مكتبة الجدار الأيسر (bibliothèque) ---------- */
   const BOOKS = [0x7d1f24,0x1f3d5c,0xc9a227,0x24402f,0x4a2a5c,0x6b3a20,0x2e4a6b,0x8d6b12];
   [-1.55, 1.10].forEach((zc,ci)=>{
-    const bw = .46, bh = 2.42, bl = 1.95;
-    box(bw, bh, bl, walnut, -halfW + .30, bh/2, zc);
+    const bw = .46, bh = 2.42, bl = 1.95, bxc = -halfW + .30;
+    /* ظهر المكتبة + جانبَاها فقط (لا صندوق مصمت) حتى تظهر الكتب */
+    box(.06, bh, bl, walnut, bxc - bw/2 + .03, bh/2, zc);
+    box(bw, bh, .06, walnut, bxc, bh/2, zc - bl/2 + .03);
+    box(bw, bh, .06, walnut, bxc, bh/2, zc + bl/2 - .03);
+    box(bw + .04, .07, bl + .04, walnut, bxc, bh - .03, zc);
+    box(bw + .06, .06, bl + .06, goldD, bxc, bh + .02, zc);
     for (let l=0;l<4;l++){
       const y = .38 + l*.56;
-      box(bw-.06,.045,bl-.06, walnut, -halfW + .30, y, zc);
-      box(bw+.02,.02,bl-.02, gold, -halfW + .30, y+.032, zc);
+      box(bw-.06,.045,bl-.10, walnut, bxc, y, zc);
+      box(bw+.02,.02,bl-.06, gold, bxc, y+.032, zc);
+      box(.03,.30,bl-.10, goldD, bxc + bw/2 - .03, y + .17, zc);   /* مقدمة الرف */
       for (let b=0;b<7;b++){
         const h = .26 + ((b*5+l*3)%7)/7*.15;
         const bk = new THREE.Mesh(new THREE.BoxGeometry(.26,h,.09),
           new THREE.MeshStandardMaterial({color:BOOKS[(b+l*2+ci*3)%BOOKS.length], roughness:.75, metalness:.08}));
-        bk.position.set(-halfW+.30, y+.03+h/2, zc - bl/2 + .18 + b*(bl-.3)/7);
+        bk.position.set(bxc + .02, y+.03+h/2, zc - bl/2 + .22 + b*(bl-.44)/7);
         g.add(bk);
       }
     }
-    box(.03,.03,bl, gold, -halfW + .54, bh-.12, zc);
+    box(.03,.03,bl, gold, bxc + bw/2 - .01, bh-.10, zc);
   });
 
   /* ---------- 7) نافذتان فرنسيتان + ستائر حريرية على الجدار الأيمن ---------- */
@@ -1555,7 +1563,7 @@ function animateVault(t){
   });
 
   /* ---------- 8) سجادة سافونري حمراء بإطارين ذهبيين ووسام ---------- */
-  const rw = 7.4, rd = 5.2;
+  const rw = 6.5, rd = 4.5;
   box(rw, .04, rd, new THREE.MeshStandardMaterial({color:0x5e1620, roughness:.97}), 0,.075, r.d*.06);
   box(rw-.10,.022,rd-.10, goldD, 0,.092, r.d*.06);
   box(rw-.46,.02,rd-.46, silk, 0,.098, r.d*.06);
@@ -1567,7 +1575,10 @@ function animateVault(t){
   /* ---------- 9) طاولة المجلس: جوز + شريط ذهبي + قاعدتان ---------- */
   const TW = 5.4, TD = 1.9, TY = .76;
   box(TW, .10, TD, walnut, 0, TY, 0);
-  box(TW-.16, .02, TD-.16, creamD, 0, TY+.055, 0);            /* سطح جلدي عاجي */
+  box(TW-.16, .02, TD-.16, new THREE.MeshStandardMaterial({color:0x1d3a2c, roughness:.55, metalness:.12}), 0, TY+.055, 0); /* جلد أخضر داكن */
+  [[TW-.40,.02,0,-TD/2+.28],[TW-.40,.02,0,TD/2-.28],[.02,TD-.40,-TW/2+.28,0],[.02,TD-.40,TW/2-.28,0]].forEach(([bw,bd,bx,bz])=>{
+    box(bw,.012,bd, goldD, bx, TY+.062, bz);
+  });
   box(TW+.04, .055, .07, gold, 0, TY-.02, -TD/2+.02);
   box(TW+.04, .055, .07, gold, 0, TY-.02,  TD/2-.02);
   box(.07,.055,TD+.04, gold, -TW/2+.02, TY-.02, 0);
@@ -1646,7 +1657,7 @@ function animateVault(t){
     const bead = new THREE.Mesh(new THREE.SphereGeometry(.035,8,8), goldD);
     bead.position.set(Math.cos(a)*.40, .22, Math.sin(a)*.40); ch.add(bead);
   }
-  const chLight = new THREE.PointLight(0xffe3b2, 16, 13);
+  const chLight = new THREE.PointLight(0xffe3b2, 11, 12);
   chLight.position.set(0, 2.85, r.d*.06); g.add(chLight);
 
   /* ---------- 14) زهرية مذهّبة على قواعد في الزاويتين الأماميتين ---------- */
