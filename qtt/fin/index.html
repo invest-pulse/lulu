@@ -165,6 +165,27 @@ function cmpPanel(c){
     <div style="margin-top:8px;font-size:.64rem;color:var(--dim)">${c.note} — المقارنة بالنسبة المئوية لأن الحجمين مختلفان</div>`;
 }
 
+
+async function loadOthers(){
+  const d = await get(RAW + "fin_dashboard.json");
+  const el = document.getElementById("others");
+  if (!d || !d.venues){ el.innerHTML = '<div class="empty">لا بيانات</div>'; return; }
+  document.getElementById("tot").textContent = "الإجمالي " + money(d.total) + " $";
+  const rows = d.venues.map(v => {
+    const pnl = Number(v.pnl_today) || 0;
+    return `<tr>
+      <td>${v.name}</td>
+      <td class="num">${money(v.balance)}</td>
+      <td class="num ${pnl>=0?"up":"dn"}">${signed(pnl)}</td>
+      <td class="num">${v.open ?? 0}</td>
+      <td class="num">${(v.winrate ?? 0)}%</td>
+    </tr>`;
+  }).join("");
+  el.innerHTML = `<table>
+    <thead><tr><th>الحساب</th><th>الرصيد $</th><th>اليوم</th><th>مراكز</th><th>فوز%</th></tr></thead>
+    <tbody>${rows}</tbody></table>`;
+}
+
 async function load(){
   const d = await get(RAW + "pm_perps_stats.json");
   if (!d) return;
@@ -206,8 +227,9 @@ async function load(){
   document.getElementById("stamp").textContent = "آخر تحديث " + String(d.updated || "").replace("T", " ").slice(0, 16) + " UTC";
 }
 
-load();
+load(); loadOthers();
 setInterval(load, 60000);
+setInterval(loadOthers, 60000);
 </script>
 </body>
 </html>
