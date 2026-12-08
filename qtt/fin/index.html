@@ -1,143 +1,119 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TURNOVER · اللوحة المالية</title>
+<title>TURNOVER · تتبّع بوليماركت</title>
 <style>
-  :root{--bg:#0d1017;--card:#151a24;--line:#232a37;--gold:#d9b45b;--txt:#e9e2d4;--dim:#8d8477;--up:#2fbfa0;--dn:#d9534f}
+  :root{--bg:#0b0e14;--card:#141922;--line:#232b3a;--gold:#d9b45b;--txt:#e9e2d4;--dim:#8d8477;--ok:#4ade80;--bad:#f87171}
   *{box-sizing:border-box;margin:0;padding:0}
-  body{background:radial-gradient(900px 500px at 50% -10%,#1a2130,#0d1017 60%);color:var(--txt);
-       font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:18px 14px 40px;min-height:100vh}
-  .wrap{max-width:980px;margin:0 auto}
-  h1{font-size:1.05rem;font-weight:800;color:var(--gold);letter-spacing:.5px;text-align:center}
-  .sub{text-align:center;color:var(--dim);font-size:.7rem;margin:6px 0 18px}
-  .hero{background:linear-gradient(145deg,#1c2333,#131822);border:1px solid var(--line);
-        border-radius:18px;padding:18px;text-align:center;box-shadow:0 0 40px rgba(217,180,91,.08)}
-  .hero .lbl{font-size:.66rem;color:var(--dim);letter-spacing:1px}
-  .hero .big{font-size:2.1rem;font-weight:800;color:#fff;margin:6px 0;direction:ltr}
-  .hero .big small{font-size:.9rem;color:var(--gold)}
-  .row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:8px}
-  .pill{font-size:.64rem;padding:4px 11px;border-radius:20px;border:1px solid var(--line);background:#11161f;direction:ltr}
-  .pill.up{color:var(--up);border-color:rgba(47,191,160,.35)}
-  .pill.dn{color:var(--dn);border-color:rgba(217,83,79,.35)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden}
-  .card:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--c,var(--gold))}
-  .card h3{font-size:.78rem;color:#fff;font-weight:700;display:flex;justify-content:space-between;align-items:center}
-  .card .tag{font-size:.55rem;color:var(--dim);border:1px solid var(--line);padding:2px 7px;border-radius:10px}
-  .card .eq{font-size:1.45rem;font-weight:800;margin:8px 0 2px;direction:ltr;color:#fff}
-  .card .pnl{font-size:.72rem;direction:ltr;font-weight:700}
-  .kv{display:flex;justify-content:space-between;font-size:.63rem;color:var(--dim);margin-top:7px;border-top:1px dashed var(--line);padding-top:7px}
-  .kv b{color:#cfc6b4;direction:ltr}
-  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
-  .panel h2{font-size:.8rem;color:var(--gold);margin-bottom:10px}
-  canvas{width:100%;height:150px;display:block}
-  table{width:100%;border-collapse:collapse;font-size:.65rem}
-  th,td{padding:7px 6px;text-align:right;border-bottom:1px solid var(--line)}
-  th{color:var(--dim);font-weight:600}
-  td.ltr,direction{text-align:left}
-  .up{color:var(--up)}.dn{color:var(--dn)}
-  .foot{text-align:center;color:#5f5a52;font-size:.55rem;margin-top:18px;direction:ltr}
+  body{background:radial-gradient(800px 460px at 50% -8%,#18202e,#0b0e14 62%);color:var(--txt);
+       font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:20px 14px 46px;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto}
+  header{text-align:center;margin-bottom:20px}
+  h1{font-size:1.28rem;color:var(--gold);letter-spacing:.2px}
+  header p{color:var(--dim);font-size:.7rem;margin-top:6px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+  .card.live{border-color:rgba(217,180,91,.45)}
+  .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .name{font-size:.95rem;font-weight:800;color:#fff}
+  .tag{font-size:.6rem;padding:4px 9px;border-radius:8px;border:1px solid var(--line);color:var(--dim)}
+  .tag.on{color:var(--ok);border-color:rgba(74,222,128,.4)}
+  .tag.off{color:var(--bad);border-color:rgba(248,113,113,.4)}
+  .big{font-size:2rem;font-weight:800;color:var(--gold);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
+  .sub{font-size:.66rem;color:var(--dim);margin-top:3px}
+  .rows{margin-top:14px;border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px}
+  .row{display:flex;justify-content:space-between;font-size:.72rem}
+  .row span{color:var(--dim)}
+  .row b{color:var(--txt);font-weight:700;direction:ltr}
+  .pos{margin-top:12px;background:#0e131b;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:.68rem;color:var(--dim);line-height:1.8}
+  .pos b{color:#cfc6b4}
+  .up{color:var(--ok)} .dn{color:var(--bad)}
+  footer{text-align:center;color:#5f5a52;font-size:.6rem;margin-top:22px;line-height:1.9}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>TURNOVER CAPITAL — اللوحة المالية</h1>
-  <div class="sub" id="sub">جارٍ التحميل…</div>
+  <header>
+    <h1>TURNOVER · بوليماركت — ورقي وحقيقي</h1>
+    <p>كريبتو فقط · BTC · ETH · SOL · XRP · تحديث كل دقيقة</p>
+  </header>
 
-  <div class="hero">
-    <div class="lbl">إجمالي حقوق الملكية</div>
-    <div class="big" id="total">—</div>
-    <div class="row">
-      <div class="pill" id="pnl">اليوم —</div>
-      <div class="pill" id="chg">منذ البداية —</div>
-      <div class="pill" id="cnt">3 محافظ</div>
+  <div class="grid">
+    <div class="card">
+      <div class="head"><div class="name">الحساب الورقي</div><div class="tag" id="pTag">—</div></div>
+      <div class="big" id="pEq">—</div>
+      <div class="sub">رأس المال التجريبي · pUSD</div>
+      <div class="rows">
+        <div class="row"><span>الربح/الخسارة</span><b id="pPnl">—</b></div>
+        <div class="row"><span>الصفقات المغلقة</span><b id="pTrades">—</b></div>
+        <div class="row"><span>نسبة الفوز</span><b id="pWin">—</b></div>
+      </div>
+      <div class="pos" id="pPos">لا مركز مفتوح</div>
+    </div>
+
+    <div class="card live">
+      <div class="head"><div class="name">الحساب الحقيقي</div><div class="tag" id="lTag">—</div></div>
+      <div class="big" id="lEq">—</div>
+      <div class="sub">رصيد pUSD · Polymarket Perps</div>
+      <div class="rows">
+        <div class="row"><span>قابل للسحب</span><b id="lW">—</b></div>
+        <div class="row"><span>المراكز</span><b id="lN">—</b></div>
+        <div class="row"><span>مطابق للورقي</span><b id="lAlign">—</b></div>
+      </div>
+      <div class="pos" id="lPos">لا مركز مفتوح</div>
     </div>
   </div>
 
-  <div class="grid" id="cards"></div>
-
-  <div class="panel">
-    <h2>المنحنى — إجمالي الحقوق</h2>
-    <canvas id="chart" width="900" height="150"></canvas>
-  </div>
-
-  <div class="panel">
-    <h2>تفصيل المحافظ</h2>
-    <table>
-      <thead><tr><th>المحفظة</th><th>الرصيد</th><th>اليوم</th><th>المحقق</th><th>مراكز</th><th>صفقات</th><th>فوز%</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-  </div>
-
-  <div class="foot" id="stamp"></div>
+  <footer>
+    ورقي: محاكاة على أسعار حقيقية · حقيقي: تنفيذ فعلي · الحد الأدنى للمركز 10 pUSD<br>
+    <span id="stamp">—</span>
+  </footer>
 </div>
 
 <script>
-const RAW = 'https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/data/';
-const money = v => (v<0?'-':'') + '$' + Math.abs(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-const sign = v => (v>=0?'+':'') + v.toFixed(2);
+const RAW = "https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/data/";
+const q = t => fetch(t + "?x=" + Date.now(), {cache: "no-store"}).then(r => r.json()).catch(() => null);
 
-async function load(){
-  try{
-    const d = await (await fetch(RAW+'fin_dashboard.json?t='+Date.now(),{cache:'no-store'})).json();
-    document.getElementById('sub').textContent = 'آخر تحديث ' + new Date(d.updated_at).toLocaleString('ar-EG',{hour:'2-digit',minute:'2-digit'});
-    document.getElementById('total').innerHTML = money(d.total).replace('$','<small>$</small>');
-    const p = document.getElementById('pnl');
-    p.textContent = 'اليوم ' + sign(d.pnl_today) + '$';
-    p.className = 'pill ' + (d.pnl_today>=0?'up':'dn');
-    const c = document.getElementById('chg');
-    c.textContent = 'منذ البداية ' + sign(d.change_since_start) + '$';
-    c.className = 'pill ' + (d.change_since_start>=0?'up':'dn');
-    document.getElementById('cnt').textContent = d.venues.length + ' محافظ';
+function money(v){ const n = Number(v); return isFinite(n) ? n.toFixed(2) : "—"; }
+function sign(v){ const n = Number(v); return (n > 0 ? "+" : "") + (isFinite(n) ? n.toFixed(2) : "—"); }
 
-    document.getElementById('cards').innerHTML = d.venues.map(v=>`
-      <div class="card" style="--c:${v.color}">
-        <h3>${v.name}<span class="tag">ورقي</span></h3>
-        <div class="eq">${money(v.equity)}</div>
-        <div class="pnl ${v.pnl_today>=0?'up':'dn'}">اليوم ${sign(v.pnl_today)}$</div>
-        <div class="kv"><span>مراكز</span><b>${v.open}</b></div>
-        <div class="kv"><span>نسبة الفوز</span><b>${v.winrate}%</b></div>
-      </div>`).join('');
+async function draw(){
+  const [p, l] = await Promise.all([q(RAW + "pm_perps_status.json"), q(RAW + "pm_perps_live.json")]);
 
-    document.getElementById('rows').innerHTML = d.venues.map(v=>`
-      <tr>
-        <td>${v.name}</td>
-        <td style="direction:ltr">${money(v.balance)}</td>
-        <td class="${v.pnl_today>=0?'up':'dn'}" style="direction:ltr">${sign(v.pnl_today)}$</td>
-        <td class="${v.realized>=0?'up':'dn'}" style="direction:ltr">${sign(v.realized)}$</td>
-        <td>${v.open}</td>
-        <td>${v.closed}</td>
-        <td>${v.winrate}%</td>
-      </tr>`).join('');
+  if (p){
+    document.getElementById("pEq").textContent = money(p.equity) + " p";
+    const pnl = document.getElementById("pPnl");
+    pnl.textContent = sign(p.pnl); pnl.className = Number(p.pnl) >= 0 ? "up" : "dn";
+    document.getElementById("pTrades").textContent = p.trades ?? 0;
+    document.getElementById("pWin").textContent = (p.win_rate ?? 0) + "%";
+    const tag = document.getElementById("pTag");
+    tag.textContent = "محاكاة"; tag.className = "tag";
+    const pos = p.open;
+    document.getElementById("pPos").innerHTML = pos
+      ? `<b>${pos.sym} ${pos.side === "long" ? "شراء" : "بيع"}</b> · دخول ${money(pos.entry)}<br>وقف ${money(pos.stop)} · حجم ${money(pos.notional)} p`
+      : "لا مركز مفتوح";
+  }
 
-    drawChart(d.history||[]);
-    document.getElementById('stamp').textContent = 'updated ' + d.updated_at;
-  }catch(e){ document.getElementById('sub').textContent='تعذّر تحميل البيانات'; }
+  if (l){
+    document.getElementById("lEq").textContent = money(l.equity) + " p";
+    document.getElementById("lW").textContent = money(l.withdrawable) + " p";
+    document.getElementById("lN").textContent = (l.positions || []).length;
+    document.getElementById("lAlign").textContent = l.aligned ? "نعم" : "لا";
+    const tag = document.getElementById("lTag");
+    tag.textContent = l.armed ? "تنفيذ مفعّل" : "قراءة فقط";
+    tag.className = "tag " + (l.armed ? "on" : "off");
+    const ps = l.positions || [];
+    document.getElementById("lPos").innerHTML = ps.length
+      ? ps.map(x => `<b>${x.symbol}</b> · حجم ${x.size} · دخول ${money(x.entry)}<br>ربح معلّق ${sign(x.upnl)} p`).join("<br>")
+      : "لا مركز مفتوح";
+    document.getElementById("stamp").textContent = "آخر تحديث " + String(l.updated || "").replace("T", " ").slice(0, 16) + " UTC";
+  }
 }
 
-function drawChart(h){
-  const cv=document.getElementById('chart'), cx=cv.getContext('2d');
-  const W=cv.width, H=cv.height; cx.clearRect(0,0,W,H);
-  if(h.length<2){ cx.fillStyle='#8d8477'; cx.font='13px system-ui'; cx.fillText('يحتاج يومين على الأقل', W/2-60, H/2); return; }
-  const vals=h.map(x=>x.total), mn=Math.min(...vals), mx=Math.max(...vals), sp=(mx-mn)||1;
-  const px=i=> 20 + i*(W-40)/(h.length-1);
-  const py=v=> H-20 - ((v-mn)/sp)*(H-45);
-  cx.strokeStyle='#232a37'; cx.lineWidth=1;
-  for(let i=0;i<4;i++){const y=20+i*(H-45)/3; cx.beginPath();cx.moveTo(20,y);cx.lineTo(W-20,y);cx.stroke();}
-  const g=cx.createLinearGradient(0,0,0,H); g.addColorStop(0,'rgba(217,180,91,.35)'); g.addColorStop(1,'rgba(217,180,91,0)');
-  cx.beginPath(); cx.moveTo(px(0),py(vals[0]));
-  vals.forEach((v,i)=>cx.lineTo(px(i),py(v)));
-  cx.lineTo(px(vals.length-1),H-20); cx.lineTo(px(0),H-20); cx.closePath();
-  cx.fillStyle=g; cx.fill();
-  cx.beginPath(); cx.moveTo(px(0),py(vals[0]));
-  vals.forEach((v,i)=>cx.lineTo(px(i),py(v)));
-  cx.strokeStyle='#d9b45b'; cx.lineWidth=2.2; cx.stroke();
-  vals.forEach((v,i)=>{ cx.beginPath(); cx.arc(px(i),py(v),2.6,0,7); cx.fillStyle='#fff'; cx.fill(); });
-}
-
-load(); setInterval(load, 60000);
+draw();
+setInterval(draw, 60000);
 </script>
 </body>
 </html>
