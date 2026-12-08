@@ -1,6 +1,6 @@
 {
   "starting_balance": 1000.0,
-  "balance": 7516.92095048,
+  "balance": 7520.179914720001,
   "withdrawn": 5526.96,
   "profit_hwm": 12053.44024428,
   "positions": [
@@ -631745,14 +631745,52 @@
       "opened_at": "2026-12-08T13:56:27.940279+00:00",
       "entry_mid": 0.345,
       "end_time": "2026-12-08T14:00:00+00:00",
-      "settled": false,
-      "won": null,
-      "payout_usd": 0.0,
-      "pnl_usd": 0.0,
-      "resolved_outcome": null,
-      "exit_price": 0.0,
-      "close_reason": null,
-      "closed_at": null
+      "settled": true,
+      "won": false,
+      "payout_usd": 4.9123,
+      "pnl_usd": -1.0877,
+      "resolved_outcome": "EXIT_SL",
+      "exit_price": 0.28,
+      "close_reason": "SL",
+      "closed_at": "2026-12-08T13:56:35.458436+00:00"
+    },
+    {
+      "market_id": "7656097",
+      "asset": "doge",
+      "outcome": "UP",
+      "shares": 17.54386,
+      "entry_price": 0.342,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-08T13:56:49.981089+00:00",
+      "entry_mid": 0.345,
+      "end_time": "2026-12-08T14:00:00+00:00",
+      "settled": true,
+      "won": false,
+      "payout_usd": 5.0877,
+      "pnl_usd": -0.9123,
+      "resolved_outcome": "EXIT_SL",
+      "exit_price": 0.29,
+      "close_reason": "SL",
+      "closed_at": "2026-12-08T13:56:58.702683+00:00"
+    },
+    {
+      "market_id": "7656038",
+      "asset": "btc",
+      "outcome": "UP",
+      "shares": 11.952191,
+      "entry_price": 0.502,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-08T13:56:50.850487+00:00",
+      "entry_mid": 0.505,
+      "end_time": "2026-12-08T14:00:00+00:00",
+      "settled": true,
+      "won": false,
+      "payout_usd": 5.259,
+      "pnl_usd": -0.741,
+      "resolved_outcome": "EXIT_SL",
+      "exit_price": 0.44,
+      "close_reason": "SL",
+      "closed_at": "2026-12-08T13:56:59.399005+00:00"
     }
   ]
 }
