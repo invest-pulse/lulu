@@ -1,60 +1,21 @@
 {
   "starting_balance": 1000.0,
-  "current_balance": 8022.77,
-  "realized_pnl": 13076.78,
+  "current_balance": 8027.29,
+  "realized_pnl": 13075.3,
   "withdrawn": 6048.0,
-  "net_profit": 7028.78,
-  "roi_pct": 1307.68,
-  "trades_settled": 36100,
-  "trades_open": 1,
+  "net_profit": 7027.3,
+  "roi_pct": 1307.53,
+  "trades_settled": 36101,
+  "trades_open": 0,
   "wins": 23251,
-  "losses": 12849,
+  "losses": 12850,
   "take_profit_exits": 23247,
-  "stop_loss_exits": 12845,
+  "stop_loss_exits": 12846,
   "win_rate_pct": 64.41,
-  "total_staked_usd": 216600.0,
+  "total_staked_usd": 216606.0,
   "avg_pnl_per_trade": 0.3622,
-  "open_positions": [
-    {
-      "market_id": "7674404",
-      "asset": "bnb",
-      "outcome": "UP",
-      "shares": 20.547945,
-      "entry_price": 0.292,
-      "stake_usd": 6.0,
-      "opened_at": "2026-12-09T05:40:14.465350+00:00",
-      "entry_mid": 0.3,
-      "end_time": "2026-12-09T05:45:00+00:00",
-      "settled": false,
-      "won": null,
-      "payout_usd": 0.0,
-      "pnl_usd": 0.0,
-      "resolved_outcome": null,
-      "exit_price": 0.0,
-      "close_reason": null,
-      "closed_at": null
-    }
-  ],
+  "open_positions": [],
   "recent_settled": [
-    {
-      "market_id": "7674382",
-      "asset": "btc",
-      "outcome": "UP",
-      "shares": 12.987013,
-      "entry_price": 0.462,
-      "stake_usd": 6.0,
-      "opened_at": "2026-12-09T05:37:41.637914+00:00",
-      "entry_mid": 0.46499999999999997,
-      "end_time": "2026-12-09T05:45:00+00:00",
-      "settled": true,
-      "won": true,
-      "payout_usd": 6.4935,
-      "pnl_usd": 0.4935,
-      "resolved_outcome": "EXIT_TP",
-      "exit_price": 0.5,
-      "close_reason": "TP",
-      "closed_at": "2026-12-09T05:37:50.658813+00:00"
-    },
     {
       "market_id": "7674394",
       "asset": "doge",
@@ -322,6 +283,25 @@
       "closed_at": "2026-12-09T05:40:13.799984+00:00"
     },
     {
+      "market_id": "7674404",
+      "asset": "bnb",
+      "outcome": "UP",
+      "shares": 20.547945,
+      "entry_price": 0.292,
+      "stake_usd": 6.0,
+      "opened_at": "2026-12-09T05:40:14.465350+00:00",
+      "entry_mid": 0.3,
+      "end_time": "2026-12-09T05:45:00+00:00",
+      "settled": true,
+      "won": false,
+      "payout_usd": 4.5205,
+      "pnl_usd": -1.4795,
+      "resolved_outcome": "EXIT_SL",
+      "exit_price": 0.22,
+      "close_reason": "SL",
+      "closed_at": "2026-12-09T05:40:42.121368+00:00"
+    },
+    {
       "market_id": "7674406",
       "asset": "hype",
       "outcome": "UP",
@@ -417,5 +397,5 @@
       "closed_at": "2026-12-09T05:40:28.074010+00:00"
     }
   ],
-  "updated_at": "2026-12-09T05:40:28.734072+00:00"
+  "updated_at": "2026-12-09T05:40:42.792975+00:00"
 }
