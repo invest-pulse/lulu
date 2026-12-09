@@ -2074,6 +2074,227 @@ const REST_SPOTS = [[16.9,-14.35],[18.05,-14.3],[19.2,-14.35],[17.6,-13.85],[19.
   });
 })();
 
+/* ================= أكاديمية TURNOVER — قاعة التدريب والتأهيل (DECOR) ================= */
+/* المساحة خلف قاعة الاجتماعات كانت فارغة تماماً: شريط 26×4.7م بين جدار القاعة الخلفي
+   والجدار الخلفي للمبنى. أُقيمت فيه الأكاديمية — الشيء الناقص في الشركة: الفريق يتعلّم
+   10 مهارات يومياً ويستعير من الخزنة، لكن لم تكن هناك قاعة تدريب.
+   المدرّج مسجّل كعائق ملاحي، والممر الأمامي (z ≈ -13.8) يبقى حرّاً للموظفين. */
+const ACADEMY_OBSTACLES = [
+  {x:1.0,  z:-16.05, hw:7.6, hd:1.35},   /* المدرّج (ثلاث درجات) */
+  {x:-9.4, z:-16.75, hw:2.5, hd:1.05},   /* مكتبة التدريب وطاولة القراءة */
+  {x:12.4, z:-16.75, hw:1.7, hd:1.00}    /* خزانة الجوائز */
+];
+(() => {
+  const CX = 1.0, ZF = -13.02, ZB = -17.72;      /* حدود الشريط الخلفي */
+  const g = new THREE.Group(); scene.add(g);
+
+  const gold   = new THREE.MeshStandardMaterial({color:0xc9a227, roughness:.30, metalness:.78,
+                    emissive:0xc9a227, emissiveIntensity:.22});
+  const brass  = new THREE.MeshStandardMaterial({color:0xb98a2e, roughness:.36, metalness:.80,
+                    emissive:0x8a5f14, emissiveIntensity:.16});
+  const stoneD = new THREE.MeshStandardMaterial({color:0x161c26, roughness:.24, metalness:.20});
+  const cream  = new THREE.MeshStandardMaterial({color:0xd9cfbb, roughness:.85});
+  const velvet = new THREE.MeshStandardMaterial({color:0x5a1524, roughness:.95});
+  const walnut = new THREE.MeshStandardMaterial({color:0x3a2a1f, roughness:.62});
+  const stepMat= new THREE.MeshStandardMaterial({color:0x2a2118, roughness:.55});
+
+  /* ---------- 1) أرضية الأكاديمية: حجر داكن مصقول بإطار ذهبي ---------- */
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(26.2,.07,4.72), stoneD);
+  slab.position.set(CX,.035,(ZF+ZB)/2); slab.receiveShadow = true; g.add(slab);
+  const edge = (x,z,w,d) => {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(w,.03,d), gold);
+    m.position.set(x,.078,z); g.add(m);
+  };
+  edge(CX,ZF,26.2,.10); edge(CX,ZB,26.2,.10);
+  edge(-12.05,(ZF+ZB)/2,.10,4.72); edge(14.05,(ZF+ZB)/2,.10,4.72);
+  /* ممرّ الدخول: سجادة حمراء بحاشية ذهبية */
+  const runner = new THREE.Mesh(new THREE.BoxGeometry(25.6,.02,1.36), velvet);
+  runner.position.set(CX,.082,-13.85); g.add(runner);
+  const runnerIn = new THREE.Mesh(new THREE.BoxGeometry(25.6,.012,1.16),
+    new THREE.MeshStandardMaterial({color:0x7a1a26, roughness:.98}));
+  runnerIn.position.set(CX,.090,-13.85); g.add(runnerIn);
+  [1,-1].forEach(k=>{
+    const line = new THREE.Mesh(new THREE.BoxGeometry(25.6,.008,.05), gold);
+    line.position.set(CX,.095,-13.85 + k*.60); g.add(line);
+  });
+
+  /* ---------- 2) المدرّج: ثلاث درجات بمقاعد مخملية ---------- */
+  const TX0 = -6.6, TX1 = 8.6, TCX = (TX0+TX1)/2, TW = TX1-TX0;
+  [{z:-14.95,top:.14},{z:-15.90,top:.38},{z:-16.85,top:.62}].forEach(t=>{
+    const pl = new THREE.Mesh(new THREE.BoxGeometry(TW,t.top,.90), stepMat);
+    pl.position.set(TCX,t.top/2,t.z); pl.castShadow = true; pl.receiveShadow = true; g.add(pl);
+    const riser = new THREE.Mesh(new THREE.BoxGeometry(TW,t.top-.02,.035), cream);
+    riser.position.set(TCX,t.top/2,t.z+.442); g.add(riser);
+    const nos = new THREE.Mesh(new THREE.BoxGeometry(TW,.03,.10), gold);
+    nos.position.set(TCX,t.top+.012,t.z+.455); g.add(nos);
+    /* مقعدان متصلان يفصلهما ممرّ وسط */
+    [[TX0, TCX-.75],[TCX+.75, TX1]].forEach(([a,b])=>{
+      const w = b-a, cx = (a+b)/2;
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(w,.11,.52), velvet);
+      seat.position.set(cx,t.top+.40,t.z-.08); seat.castShadow = true; g.add(seat);
+      const back = new THREE.Mesh(new THREE.BoxGeometry(w,.42,.10), velvet);
+      back.position.set(cx,t.top+.65,t.z-.36); g.add(back);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(w,.035,.05), gold);
+      rail.position.set(cx,t.top+.89,t.z-.36); g.add(rail);
+      /* فواصل المقاعد: تجعل الصف صفاً من كراسٍ لا كتلة واحدة */
+      const n = Math.max(2, Math.round(w/.62));
+      for (let i=1;i<n;i++){
+        const seam = new THREE.Mesh(new THREE.BoxGeometry(.016,.13,.50),
+          new THREE.MeshStandardMaterial({color:0x2a0b12, roughness:.9}));
+        seam.position.set(a + (w/n)*i, t.top+.46, t.z-.08); g.add(seam);
+      }
+      [a+.06, b-.06].forEach(x=>{
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(.06,.26,.40), brass);
+        arm.position.set(x,t.top+.55,t.z-.02); g.add(arm);
+      });
+    });
+  });
+
+  /* ---------- 3) جدار الشاشة: مناهج التدريب الحقيقية ---------- */
+  (() => {
+    const c = document.createElement('canvas'); c.width = 1400; c.height = 340;
+    const x = c.getContext('2d');
+    const gr = x.createLinearGradient(0,0,0,340);
+    gr.addColorStop(0,'#12212f'); gr.addColorStop(1,'#080e15');
+    x.fillStyle = gr; x.fillRect(0,0,1400,340);
+    x.strokeStyle = '#c9a227'; x.lineWidth = 5; x.strokeRect(10,10,1380,320);
+    x.direction = 'rtl'; x.textAlign = 'center';
+    x.fillStyle = '#f4d98b'; x.font = '800 62px -apple-system,"SF Arabic",Tahoma,sans-serif';
+    x.fillText('أكاديمية TURNOVER', 700, 82);
+    x.fillStyle = '#9fb6c4'; x.font = '500 26px -apple-system,"SF Arabic",Tahoma,sans-serif';
+    x.fillText('تدريب الفريق · 10 مهارات يومياً لكل موظف · 24 موظفاً · 07:00 الخرطوم', 700, 124);
+    const chips = ['تقييم الأداء','التخطيط الاستراتيجي','تحليل البيانات','أساسيات Python',
+                   'إدارة المخاطر','قراءة التقارير المالية','الذكاء الاصطناعي التطبيقي','أتمتة المهام'];
+    x.font = '600 23px -apple-system,"SF Arabic",Tahoma,sans-serif';
+    chips.forEach((t,i)=>{
+      const row = Math.floor(i/4), col = i%4;
+      const w = 320, h = 62, px = 40 + col*334, py = 158 + row*92;
+      x.fillStyle = 'rgba(201,162,39,.10)'; x.strokeStyle = 'rgba(201,162,39,.45)'; x.lineWidth = 2;
+      x.beginPath();
+      if (x.roundRect) x.roundRect(px,py,w,h,14); else x.rect(px,py,w,h);
+      x.fill(); x.stroke();
+      x.fillStyle = '#e9e2d4'; x.fillText(t, px + w/2, py + 41);
+    });
+    const tex = new THREE.CanvasTexture(c); tex.anisotropy = 4;
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(11.1,2.95,.12),
+      new THREE.MeshStandardMaterial({color:0x10151c, roughness:.45, metalness:.4}));
+    frame.position.set(1,2.95,-17.88); g.add(frame);
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(10.6,2.55),
+      new THREE.MeshBasicMaterial({map:tex}));
+    scr.position.set(1,2.95,-17.80); g.add(scr);
+    const trimT = new THREE.Mesh(new THREE.BoxGeometry(11.2,.06,.16), gold);
+    trimT.position.set(1,4.44,-17.84); g.add(trimT);
+    const trimB = trimT.clone(); trimB.position.y = 1.46; g.add(trimB);
+  })();
+
+  /* ---------- 4) مكتبة التدريب (الطرف الأيسر) ---------- */
+  (() => {
+    const lib = new THREE.Group(); lib.position.set(-9.4,0,-17.62); g.add(lib);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(4.9,2.30,.06), walnut);
+    back.position.y = 1.15; lib.add(back);
+    [4.9/2, -4.9/2].forEach(x=>{
+      const side = new THREE.Mesh(new THREE.BoxGeometry(.08,2.30,.40), walnut);
+      side.position.set(x,1.15,.17); lib.add(side);
+    });
+    const top = new THREE.Mesh(new THREE.BoxGeometry(4.9,.08,.42), walnut);
+    top.position.set(0,2.30,.17); lib.add(top);
+    const books = [0x8f2e2e,0x2f7fa8,0xc9a227,0x2e7d5b,0x5c4fa8,0xc2553f];
+    for (let s=0;s<4;s++){
+      const y = .58 + s*.46;
+      const shelf = new THREE.Mesh(new THREE.BoxGeometry(4.7,.04,.36), cream);
+      shelf.position.set(0,y,.17); lib.add(shelf);
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(4.7,.025,.03), gold);
+      rail.position.set(0,y-.03,.36); lib.add(rail);
+      for (let b=0;b<11;b++){
+        const bk = new THREE.Mesh(new THREE.BoxGeometry(.11,.26,.22),
+          new THREE.MeshStandardMaterial({color:books[(b+s)%6], roughness:.75}));
+        bk.position.set(-2.05 + b*.38, y+.15, .17); lib.add(bk);
+      }
+    }
+    /* طاولة قراءة + كرسيّان */
+    const tbl = new THREE.Group(); tbl.position.set(-9.4,0,-16.15); g.add(tbl);
+    const ttop = new THREE.Mesh(new THREE.BoxGeometry(1.9,.08,.85), walnut);
+    ttop.position.y = .74; ttop.castShadow = true; tbl.add(ttop);
+    [[-.8,-.3],[.8,-.3],[-.8,.3],[.8,.3]].forEach(([x,z])=>{
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.72,10), brass);
+      leg.position.set(x,.37,z); tbl.add(leg);
+    });
+    const lampBase = new THREE.Mesh(new THREE.CylinderGeometry(.09,.12,.04,14), brass);
+    lampBase.position.set(0,.80,.15); tbl.add(lampBase);
+    const lampArm = new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.42,8), brass);
+    lampArm.position.set(0,1.00,.15); lampArm.rotation.x = .35; tbl.add(lampArm);
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(.13,.16,14,1,true),
+      new THREE.MeshStandardMaterial({color:0xf4e3c0, emissive:0xffd9a0, emissiveIntensity:.7,
+        side:THREE.DoubleSide, roughness:.7}));
+    shade.position.set(0,1.20,.06); tbl.add(shade);
+    [-1,1].forEach(k=>{
+      const ch = new THREE.Group();
+      const st = new THREE.Mesh(new THREE.BoxGeometry(.44,.06,.42), velvet);
+      st.position.y = .46; ch.add(st);
+      const bk = new THREE.Mesh(new THREE.BoxGeometry(.44,.46,.07), velvet);
+      bk.position.set(0,.70,-.18); ch.add(bk);
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(.04,.05,.44,8), brass);
+      leg.position.y = .22; ch.add(leg);
+      ch.position.set(k*.75,0,k>0?-.78:.78); ch.rotation.y = k>0?0:Math.PI;
+      g.add(ch);
+    });
+    /* اللافتة */
+    const lbl = new THREE.Mesh(new THREE.PlaneGeometry(3.5,.95),
+      new THREE.MeshBasicMaterial({map:makeLabel('أكاديمية TURNOVER','TRAINING ACADEMY',0xc9a227,900,190),
+        transparent:true, side:THREE.DoubleSide}));
+    lbl.position.set(-9.4,3.42,-17.55); g.add(lbl);
+  })();
+
+  /* ---------- 5) جدار التكريم + خزانة الجوائز (الطرف الأيمن) ---------- */
+  (() => {
+    for (let i=0;i<3;i++){
+      const px = 9.85 + i*1.6;
+      const fr = new THREE.Mesh(new THREE.BoxGeometry(1.32,1.02,.06), gold);
+      fr.position.set(px,2.15,-17.90); g.add(fr);
+      const dp = new THREE.Mesh(new THREE.PlaneGeometry(1.14,.84),
+        new THREE.MeshBasicMaterial({map:makeLabel(i===1?'موظف الشهر':'شهادة تميّز',
+          'TURNOVER ACADEMY · 2026',0xc9a227,520,190), transparent:true}));
+      dp.position.set(px,2.15,-17.86); g.add(dp);
+    }
+    const cab = new THREE.Group(); cab.position.set(12.4,0,-16.55); g.add(cab);
+    const body = new THREE.Mesh(new THREE.BoxGeometry(1.7,1.05,.62), walnut);
+    body.position.y = .52; body.castShadow = true; cab.add(body);
+    const cabTop = new THREE.Mesh(new THREE.BoxGeometry(1.8,.06,.68), cream);
+    cabTop.position.y = 1.06; cab.add(cabTop);
+    const cabTrim = new THREE.Mesh(new THREE.BoxGeometry(1.8,.04,.70), gold);
+    cabTrim.position.y = 1.11; cab.add(cabTrim);
+    [-0.5,0,0.5].forEach((x,i)=>{
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(.11,.07,.16,14), brass);
+      cup.position.set(x,1.18,.05); cab.add(cup);
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,.14,10), brass);
+      stem.position.set(x,1.29,.05); cab.add(stem);
+      const star = new THREE.Mesh(new THREE.IcosahedronGeometry(.075,0), gold);
+      star.position.set(x,1.40,.05); cab.add(star);
+    });
+  })();
+
+  /* ---------- 6) أعمدة ذهبية على واجهة القاعة ---------- */
+  [-10.5,-4.5,4.5,10.5].forEach(x=>{
+    const col = new THREE.Mesh(new THREE.BoxGeometry(.26,3.30,.26), walnut);
+    col.position.set(x,1.65,-13.06); col.castShadow = true; g.add(col);
+    [[.06,1.78],[3.24,1.90]].forEach(([y,h])=>{
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(.38,h,.38), gold);
+      cap.position.set(x,y,-13.06); g.add(cap);
+    });
+    for (let i=0;i<4;i++){
+      const fin = new THREE.Mesh(new THREE.BoxGeometry(.03,2.90,.03), gold);
+      fin.position.set(x + (.26/2+.007), 1.65, -13.06 + (-.10 + i*.067)); g.add(fin);
+    }
+  });
+
+  /* ---------- 7) نباتات + إضاءة القاعة ---------- */
+  [[-11.55,-13.75],[13.55,-13.75]].forEach(([x,z])=>{
+    const pl = makePlant(.75); pl.position.set(x,0,z); g.add(pl);
+  });
+  const hallLight = new THREE.PointLight(0xa9c8ff, 16, 18);
+  hallLight.position.set(1,3.5,-15.9); g.add(hallLight);
+})();
+
 /* ================= الجدران ================= */
 (() => {
   /* الواجهة الخارجية الجديدة (تحديث DECOR): حجر رملي دافئ أسفل + غرافيت داكن أعلى،
@@ -2600,7 +2821,7 @@ document.getElementById('auto').onclick=async()=>{
 const NAV = createNav({
   rooms: ROOMS.filter(r=>r.id!=='lounge' && r.id!=='rest').map(r=>({x:r.x,z:r.z,w:r.w,d:r.d,door:2.0})),
   /* المكاتب منخفضة — نتجاهلها في الملاحة حتى لا يُحجب مقعد الموظف */
-  obstacles: [],
+  obstacles: ACADEMY_OBSTACLES,
   bounds: {x0:-21.3, z0:-17.3, x1:21.3, z1:17.3}
 });
 
