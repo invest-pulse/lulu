@@ -62,6 +62,13 @@
     #panel.open{transform:translateY(0)}
     #tip{display:none}
   }
+  #mctl{position:fixed;left:14px;bottom:44px;z-index:30;display:flex;flex-direction:column;gap:7px}
+  #mctl button{font-family:inherit;font-size:.66rem;font-weight:800;padding:9px 14px;border-radius:11px;
+    border:1px solid rgba(217,180,91,.45);background:rgba(16,22,31,.92);color:#e9e2d4;cursor:pointer;
+    box-shadow:0 6px 18px rgba(0,0,0,.45);transition:.18s;backdrop-filter:blur(6px)}
+  #mctl button:hover{transform:translateY(-1px);border-color:rgba(217,180,91,.85)}
+  #mctl #btnCall{background:linear-gradient(135deg,#d9b45b,#b98a2e);color:#14181f;border-color:transparent}
+  #mctl #btnEnd{color:#f0a6a6;border-color:rgba(208,69,79,.55)}
 </style>
 </head>
 <body>
@@ -76,6 +83,11 @@
     <div><span class="k">في الاستراحة</span><span class="v" id="tRest" dir="ltr">—</span></div>
     <div><span class="k">الوقت</span><span class="v" id="tTime" dir="ltr">—</span></div>
   </div>
+</div>
+
+<div id="mctl">
+  <button id="btnCall" onclick="setMeeting(true)">🔔 طلب اجتماع</button>
+  <button id="btnEnd" onclick="setMeeting(false)">⏹ إنهاء الاجتماع</button>
 </div>
 
 <div id="meetBanner" style="position:fixed;top:76px;left:50%;transform:translateX(-50%) scale(.9);
@@ -2337,6 +2349,17 @@ async function loadSkills(){
     if (selected) renderProfile(selected);
   }catch(e){}
 }
+async function setMeeting(on){
+  if(!API){ toast('الخادم غير متاح'); return; }
+  const topic = on ? 'اجتماع طارئ — طُلب من لوحة التحكم' : '';
+  try{
+    await fetch(API+'/api/meeting',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({active:!!on, topic})});
+    toast(on ? '🔔 تم طلب الموظفين للاجتماع' : '⏹ انتهى الاجتماع — عودة للمكاتب');
+    setTimeout(()=>{ try{ pollMeeting(); }catch(e){} }, 700);
+  }catch(e){ toast('تعذّر الاتصال بالخادم'); }
+}
+
 async function pollMeeting(){
   if (!API) return;
   try{
