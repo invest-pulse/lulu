@@ -1,52 +1,79 @@
 {
- "updated": "2026-12-08T23:45:36+00:00",
+ "updated": "2026-12-09T00:00:36+00:00",
  "paper": {
-  "equity": 99.9988,
+  "equity": 99.3239,
   "start": 100.0,
-  "pnl": 0,
-  "n": 0,
+  "pnl": -0.67,
+  "n": 1,
   "wins": 0,
-  "losses": 0,
+  "losses": 1,
   "win_rate": 0.0,
-  "pnl_pct": 0.0,
+  "pnl_pct": -0.67,
   "open": {
-   "iid": 7,
-   "sym": "ETH",
-   "side": "long",
-   "entry": 1434.5,
-   "notional": 100.0,
-   "stop": 1430.5428571428572,
-   "stop_dist": 3.957142857142831,
-   "opened_ts": 1796768251.2290597,
-   "last_funding": 1796772633.547731,
+   "iid": 33,
+   "sym": "XRP",
+   "side": "short",
+   "entry": 0.78952,
+   "notional": 99.32,
+   "stop": 0.7928978571428572,
+   "stop_dist": 0.0033778571428571625,
+   "opened_ts": 1796774196.7749949,
+   "last_funding": 1796774196.7749949,
    "be": false,
-   "opened": "12-08 22:17"
+   "opened": "12-08 23:56"
   },
-  "trades": []
+  "trades": [
+   {
+    "t": "2026-12-08T23:56:36+00:00",
+    "opened": "12-08 22:17",
+    "sym": "ETH",
+    "side": "long",
+    "entry": 1434.5,
+    "exit": 1426.11,
+    "pnl": -0.67,
+    "fees": 0.09,
+    "fund": 0.0,
+    "dur": "",
+    "why": "وقف"
+   }
+  ]
  },
  "live": {
-  "equity": 19.8854,
-  "withdrawable": 16.882555,
+  "equity": 19.6358,
+  "withdrawable": 18.166763,
   "start": 19.94,
-  "n": 6,
+  "n": 7,
   "wins": 2,
-  "losses": 4,
-  "win_rate": 33.3,
-  "pnl": -0.1209,
-  "pnl_pct": -0.61,
-  "fees": 0.0774,
-  "fund": 7e-05,
+  "losses": 5,
+  "win_rate": 28.6,
+  "pnl": -0.2612,
+  "pnl_pct": -1.31,
+  "fees": 0.0983,
+  "fund": 0.00028,
   "positions": [
    {
-    "symbol": "ETH-USD",
-    "size": "0.0209",
-    "entry": "1432.9",
-    "upnl": "0.081301",
-    "lev": "10",
-    "fund": "0"
+    "symbol": "XRP-USD",
+    "size": "-38",
+    "entry": "0.78806",
+    "upnl": "-0.02869",
+    "lev": "20",
+    "fund": "0.000375"
    }
   ],
   "trades": [
+   {
+    "t": "2026-12-08T23:53:50+00:00",
+    "opened": "2026-12-08T23:20:35+00:00",
+    "dur": "33د",
+    "hours": 0.55,
+    "sym": "ETH",
+    "side": "long",
+    "entry": 1432.9,
+    "exit": 1427.2,
+    "pnl": -0.1403,
+    "fees": 0.0209,
+    "fund": 0.00021
+   },
    {
     "t": "2026-12-08T23:07:41+00:00",
     "opened": "2026-12-08T23:05:04+00:00",
@@ -128,11 +155,11 @@
   ]
  },
  "compare": {
-  "paper_pnl_pct": 0.0,
-  "live_pnl_pct": -0.61,
-  "diff_pct": -0.61,
+  "paper_pnl_pct": -0.67,
+  "live_pnl_pct": -1.31,
+  "diff_pct": -0.64,
   "paper_win": 0.0,
-  "live_win": 33.3,
+  "live_win": 28.6,
   "note": "الورقي أفضل"
  },
  "history": [
@@ -180,6 +207,11 @@
    "t": "2026-12-08 23:45",
    "p": 100.0,
    "l": 19.89
+  },
+  {
+   "t": "2026-12-09 00:00",
+   "p": 99.32,
+   "l": 19.64
   }
  ]
 }
