@@ -2506,6 +2506,79 @@ const WAYPOINTS = [
   h2.position.set(0,0.046,10.6); h2.receiveShadow=true; scene.add(h2);
 })();
 
+/* ===== سجاد الممرات — هوية TURNOVER: فحمي داكن + ذهبي =====
+   سجاد مداخل (runners) بعرض 1.0–1.35م على كامل شبكة الممرات،
+   يُترك 0.3–0.4م من الأرضية الرملية كإطار حجري حوله. */
+(() => {
+  const CW = 256, CH = 256;
+  const cv = document.createElement('canvas'); cv.width = CW; cv.height = CH;
+  const x = cv.getContext('2d');
+  // أرضية السجاد: كحلي فحمي بتدرّج خفيف
+  const bg = x.createLinearGradient(0,0,CW,0);
+  bg.addColorStop(0,'#111823'); bg.addColorStop(.5,'#1b2433'); bg.addColorStop(1,'#111823');
+  x.fillStyle = bg; x.fillRect(0,0,CW,CH);
+  // نسيج الصوف (حبيبات دقيقة)
+  for (let i=0;i<2600;i++){
+    x.fillStyle = i%3===0 ? 'rgba(46,58,78,.55)' : 'rgba(8,12,19,.5)';
+    x.fillRect(Math.random()*CW, Math.random()*CH, 1.2, 1.2);
+  }
+  // زخرفة: سلسلة معيّنات ذهبية في المنتصف
+  const dia = (cx,cy,r,fill,stroke,lw=2)=>{
+    x.beginPath(); x.moveTo(cx,cy-r); x.lineTo(cx+r,cy); x.lineTo(cx,cy+r); x.lineTo(cx-r,cy); x.closePath();
+    if (fill){ x.fillStyle = fill; x.fill(); }
+    if (stroke){ x.strokeStyle = stroke; x.lineWidth = lw; x.stroke(); }
+  };
+  dia(128,128,52,'#182131','#c9a227',3);
+  dia(128,128,33,null,'#8d6b12',2);
+  dia(128,128,13,'#c9a227');
+  dia(0,128,26,null,'#8d6b12',2); dia(256,128,26,null,'#8d6b12',2);
+  // أشرطة ذهبية على حافتي العرض (v)
+  x.fillStyle = '#c9a227'; x.fillRect(0,5,CW,5); x.fillRect(0,CH-10,CW,5);
+  x.fillStyle = '#8d6b12'; x.fillRect(0,18,CW,2); x.fillRect(0,CH-20,CW,2);
+  x.strokeStyle = '#3b3222'; x.lineWidth = 3; x.strokeRect(1.5,1.5,CW-3,CH-3);
+  // خطّاف زاوية ذهبي رفيع
+  x.globalAlpha = .35; x.fillStyle = '#c9a227';
+  x.fillRect(0,36,CW,1); x.fillRect(0,CH-37,CW,1); x.globalAlpha = 1;
+
+  function runner(cx, cz, len, wid, vertical){
+    const geo = len > wid ? new THREE.BoxGeometry(len,.075,wid) : new THREE.BoxGeometry(wid,.075,len);
+    const map = new THREE.CanvasTexture(cv);
+    map.wrapS = THREE.RepeatWrapping; map.wrapT = THREE.ClampToEdgeWrapping;
+    map.anisotropy = 8; map.colorSpace = THREE.SRGBColorSpace;
+    map.repeat.set(Math.max(1, Math.round(len/2.4)), 1);
+    const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({
+      map, roughness:.96, metalness:0, bumpMap:null }));
+    m.position.set(cx,.038,cz);
+    if (vertical){ m.rotation.y = Math.PI/2; }   // يلفّ المحور الطويل مع Z
+    m.receiveShadow = true; scene.add(m);
+  }
+
+  const R = [
+    /* المحور العرضي الشمالي (أمام قاعة الاجتماعات والبوتات والمساعدين) */
+    [0, -4.2, 38.4, 1.35, false],
+    /* المعرض الجنوبي (أمام الاستقبال والموارد البشرية) */
+    [-0.15, 10.15, 22.6, 1.35, false],
+    /* ساحتا الإدارة والإبداع */
+    [-12.0, -1.8, 14.4, 1.35, false],
+    [ 12.0, -1.8, 14.4, 1.35, false],
+    /* ممشى الصالات الغربي والشرقي */
+    [-11.9, 8.15, 14.6, 1.25, false],
+    [ 11.9, 8.15, 14.6, 1.25, false],
+    /* وصلات المحور المركزي */
+    [0, 3.1, 1.7, 1.35, true],
+    [0, 16.55, 1.7, 1.35, true],
+    /* الممرّان الجانبيان لقاعة الاجتماعات */
+    [-5.0, -9.0, 6.6, 0.72, true],
+    [ 5.0, -9.0, 6.6, 0.72, true],
+    /* ممرّات الاستقبال الجانبية */
+    [-4.75, 0.9, 2.4, 0.95, true],
+    [ 4.75, 0.9, 2.4, 0.95, true],
+    [-4.75, 5.6, 2.9, 0.95, true],
+    [ 4.75, 5.6, 2.9, 0.95, true]
+  ];
+  R.forEach(([cx,cz,len,wid,vert]) => runner(cx,cz,len,wid,vert));
+})();
+
 /* نجم الشهر */
 const stars = {};
 actors.forEach(a=>{
