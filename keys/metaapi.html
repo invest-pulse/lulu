@@ -56,6 +56,9 @@
   <div class="len" id="hint2" style="color:#ffe6a8"></div>
   <textarea id="out" readonly onclick="this.select()"></textarea>
   <textarea id="out2" readonly onclick="this.select()"></textarea>
+  <button id="cp1" style="display:none;background:linear-gradient(135deg,#0e7490,#155e75)">📋 نسخ الجزء 1</button>
+  <button id="cp2" style="display:none;background:linear-gradient(135deg,#0e7490,#155e75)">📋 نسخ الجزء 2</button>
+  <button id="dl" style="display:none;background:linear-gradient(135deg,#b45309,#92400e)">⬇️ تنزيل الكود كملف (الأسهل)</button>
 
   <div class="note">بعد ظهور الكود: اضغط عليه مطوّلاً → تحديد الكل → نسخ → ابعته في تلغرام.<br>
   لا ترسل التوكن أو كلمة المرور في أي شات مباشر. البوت يبقى غير مسلّح (ARMED=0) حتى تقول «شغّل».</div>
@@ -108,7 +111,13 @@ document.getElementById('go').addEventListener('click', async () => {
     out.focus(); out.select();
     msg.style.color='#8dffc9'; msg.textContent='✓ تم — الكود طويل فقُسم إلى جزأين';
     const h = document.getElementById('hint2');
-    h.style.display='block'; h.textContent='أرسل «الجزء 1» ثم «الجزء 2» في رسالتين منفصلتين';
+    h.style.display='block'; h.textContent='الأسهل: زر «تنزيل الكود كملف» ثم أرسل الملف هنا · أو زرّا «نسخ الجزء 1/2» وأرسل كل جزء في رسالة';
+    const c1=document.getElementById('cp1'), c2=document.getElementById('cp2'), dl=document.getElementById('dl');
+    c1.style.display='block'; c2.style.display='block'; dl.style.display='block';
+    c1.onclick=async()=>{ try{ await navigator.clipboard.writeText(out.value); msg.textContent='✓ نُسخ الجزء 1'; }catch(e){ out.select(); document.execCommand('copy'); } };
+    c2.onclick=async()=>{ try{ await navigator.clipboard.writeText(out2.value); msg.textContent='✓ نُسخ الجزء 2'; }catch(e){ out2.select(); document.execCommand('copy'); } };
+    dl.onclick=()=>{ const b=new Blob([code],{type:'text/plain'}); const a=document.createElement('a');
+      a.href=URL.createObjectURL(b); a.download='metaapi_code.txt'; document.body.appendChild(a); a.click(); a.remove(); };
     if (!document.getElementById('lab1')) {
       const l1=document.createElement('div'); l1.id='lab1'; l1.className='len'; l1.style.color='#f0c257'; l1.textContent='الجزء 1';
       out.parentNode.insertBefore(l1, out);
