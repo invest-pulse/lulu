@@ -53,7 +53,9 @@
 
   <button id="go">تشفير وإظهار الكود</button>
   <div class="msg" id="msg"></div>
+  <div class="len" id="hint2" style="color:#ffe6a8"></div>
   <textarea id="out" readonly onclick="this.select()"></textarea>
+  <textarea id="out2" readonly onclick="this.select()"></textarea>
 
   <div class="note">بعد ظهور الكود: اضغط عليه مطوّلاً → تحديد الكل → نسخ → ابعته في تلغرام.<br>
   لا ترسل التوكن أو كلمة المرور في أي شات مباشر. البوت يبقى غير مسلّح (ARMED=0) حتى تقول «شغّل».</div>
@@ -99,9 +101,20 @@ document.getElementById('go').addEventListener('click', async () => {
       MT5_RISK_PCT: g('risk') || '0.5', MT5_DAILY_LOSS: g('loss') || '2',
       MT5_MAX_TRADES: '3', MT5_ARMED: '0'
     }));
-    const out = document.getElementById('out');
-    out.value = code; out.style.display='block'; out.focus(); out.select();
-    msg.style.color='#8dffc9'; msg.textContent='✓ تم — انسخ الكود وابعته في تلغرام';
+    const cut = 2700;
+    const out = document.getElementById('out'), out2 = document.getElementById('out2');
+    out.value = code.slice(0, cut); out2.value = code.slice(cut);
+    out.style.display='block'; out2.style.display='block';
+    out.focus(); out.select();
+    msg.style.color='#8dffc9'; msg.textContent='✓ تم — الكود طويل فقُسم إلى جزأين';
+    const h = document.getElementById('hint2');
+    h.style.display='block'; h.textContent='أرسل «الجزء 1» ثم «الجزء 2» في رسالتين منفصلتين';
+    if (!document.getElementById('lab1')) {
+      const l1=document.createElement('div'); l1.id='lab1'; l1.className='len'; l1.style.color='#f0c257'; l1.textContent='الجزء 1';
+      out.parentNode.insertBefore(l1, out);
+      const l2=document.createElement('div'); l2.id='lab2'; l2.className='len'; l2.style.color='#f0c257'; l2.textContent='الجزء 2';
+      out2.parentNode.insertBefore(l2, out2);
+    }
   }catch(e){ msg.style.color='#ffb4b4'; msg.textContent='فشل التشفير: ' + e.message; }
 });
 </script>
