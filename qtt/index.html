@@ -3,376 +3,253 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TURNOVER · متتبّع المحافظ</title>
+<title>TURNOVER · متتبّع البوتات الحيّة</title>
 <style>
-  :root{--bg:#0b0e14;--card:#141922;--line:#232b3a;--gold:#d9b45b;--txt:#e9e2d4;--dim:#8d8477;--ok:#4ade80;--bad:#f87171;--blue:#5aa9e6}
+  :root{--bg:#0b0e14;--card:#141922;--line:#232b3a;--gold:#d9b45b;--txt:#e9e2d4;--dim:#8d8477;
+        --ok:#4ade80;--bad:#f87171;--cy:#22d3ee;--vio:#a78bfa}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:radial-gradient(820px 460px at 50% -8%,#18202e,#0b0e14 62%);color:var(--txt);
-       font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:18px 12px 50px}
-  .wrap{max-width:960px;margin:0 auto}
-  header{text-align:center;margin-bottom:14px}
-  h1{font-size:1.22rem;color:var(--gold)} header p{color:var(--dim);font-size:.66rem;margin-top:4px}
-  .sec{margin-top:14px}
-  .sec h2.sec-t{font-size:.86rem;color:var(--gold);margin:0 4px 8px;display:flex;justify-content:space-between;align-items:center}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px}
-  .card.live{border-color:rgba(217,180,91,.45)}
-  .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-  .name{font-size:.88rem;font-weight:800;color:#fff}
-  .tag{font-size:.56rem;padding:3px 8px;border-radius:7px;border:1px solid var(--line);color:var(--dim)}
-  .tag.on{color:var(--ok);border-color:rgba(74,222,128,.4)} .tag.off{color:var(--bad);border-color:rgba(248,113,113,.4)}
-  .big{font-size:1.85rem;font-weight:800;color:var(--gold);direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
-  .sub{font-size:.6rem;color:var(--dim);margin-top:2px}
-  .rows{margin-top:10px;border-top:1px solid var(--line);padding-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
-  .row{display:flex;justify-content:space-between;font-size:.68rem}
-  .row span{color:var(--dim)} .row b{color:var(--txt);direction:ltr;font-variant-numeric:tabular-nums}
-  .pos{margin-top:10px;background:#0e131b;border:1px solid var(--line);border-radius:11px;padding:9px;font-size:.65rem;color:var(--dim);line-height:1.8}
-  .pos b{color:#cfc6b4}
-  .up{color:var(--ok)} .dn{color:var(--bad)}
-  canvas{width:100%;height:150px;display:block;margin-top:10px}
-  canvas.mini{height:74px;margin-top:6px}
-  table{width:100%;border-collapse:collapse;font-size:.63rem;margin-top:10px}
-  th,td{padding:6px 4px;text-align:right;border-bottom:1px solid #1b2230;white-space:nowrap}
-  th{color:var(--dim);font-weight:600;font-size:.58rem}
-  td.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
-  .badge{font-size:.54rem;padding:2px 6px;border-radius:6px}
-  .w{background:rgba(74,222,128,.14);color:var(--ok)} .l{background:rgba(248,113,113,.14);color:var(--bad)}
-  .mini-card{background:#111722;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
-  .mini-head{display:flex;justify-content:space-between;font-size:.68rem;color:#cfc6b4}
-  .mini-head b{direction:ltr}
-  footer{text-align:center;color:#5f5a52;font-size:.57rem;margin-top:18px;line-height:1.9}
-  .empty{color:var(--dim);font-size:.66rem;text-align:center;padding:10px}
-
-  /* ===== الحلقة المتوهجة (الثقب) ===== */
-  .ring-wrap{position:relative;display:flex;align-items:center;justify-content:center;height:190px;margin:2px 0 4px}
-  .ring{position:relative;width:170px;height:170px;display:flex;align-items:center;justify-content:center}
+       font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding:16px 12px 48px}
+  .wrap{max-width:940px;margin:0 auto}
+  h1{font-size:1.12rem;color:var(--gold);text-align:center;letter-spacing:.4px}
+  header p{color:var(--dim);font-size:.62rem;text-align:center;margin:5px 0 16px}
+  .hero{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+  .hero .h{background:linear-gradient(160deg,#161c27,#10141c);border:1px solid var(--line);
+           border-radius:14px;padding:10px 8px;text-align:center}
+  .hero .h span{display:block;font-size:.54rem;color:var(--dim);margin-bottom:3px}
+  .hero .h b{font-size:.92rem;direction:ltr;display:block;font-variant-numeric:tabular-nums}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:13px}
+  .card.jup{border-color:rgba(167,139,250,.38)}
+  .card.real{border-color:rgba(74,222,128,.38)}
+  .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .ring{position:relative;width:132px;height:132px;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
   .ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-  .ring .spin{transform-origin:50% 50%;animation:spin 14s linear infinite}
-  .ring .spin2{transform-origin:50% 50%;animation:spin 22s linear infinite reverse}
-  .ring .pulse{animation:pulse 3.4s ease-in-out infinite}
+  .spin{transform-origin:50% 50%;animation:spin 15s linear infinite}
+  .spin2{transform-origin:50% 50%;animation:spin 26s linear infinite reverse}
+  .pulse{animation:pulse 3.6s ease-in-out infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   @keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
-  .ring .core{position:relative;text-align:center;z-index:2}
-  .ring .core .cv{font-size:1.32rem;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
-  .ring .core .cl{font-size:.54rem;letter-spacing:1px;margin-top:2px}
-  .glow-live{filter:drop-shadow(0 0 12px rgba(74,222,128,.75))}
-  .glow-paper{filter:drop-shadow(0 0 12px rgba(217,180,91,.75))}
-
-  .fbar{display:flex;gap:6px;margin-top:10px}
-  .fbtn{background:#0e131b;border:1px solid var(--line);color:var(--dim);font-size:.6rem;padding:5px 11px;border-radius:9px;font-family:inherit;cursor:pointer}
-  .fbtn.on{color:#14181f;background:linear-gradient(135deg,#d9b45b,#b98a2e);border-color:transparent;font-weight:800}
-
-  .core-last{font-size:.5rem;margin-top:4px;opacity:.9;line-height:1.5}
-  .core-last b{direction:ltr;font-variant-numeric:tabular-nums}
+  .core{position:relative;z-index:2;text-align:center}
+  .core .cv{font-size:1rem;font-weight:800;direction:ltr;font-variant-numeric:tabular-nums}
+  .core .cl{font-size:.47rem;letter-spacing:1px;margin-top:1px}
+  .core .cm{font-size:.47rem;color:var(--dim);margin-top:2px}
+  .info{flex:1;min-width:190px}
+  .name{font-size:.84rem;font-weight:800;color:#fff;display:flex;justify-content:space-between;align-items:center;gap:6px}
+  .tag{font-size:.5rem;padding:2px 7px;border-radius:7px;border:1px solid var(--line);color:var(--dim)}
+  .tag.on{color:var(--ok);border-color:rgba(74,222,128,.45)}
+  .tag.off{color:var(--bad);border-color:rgba(248,113,113,.45)}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;margin-top:8px}
+  .kv div{display:flex;justify-content:space-between;font-size:.62rem;color:var(--dim)}
+  .kv b{color:var(--txt);direction:ltr;font-variant-numeric:tabular-nums}
+  .pos{margin-top:8px;background:#0e131b;border:1px solid var(--line);border-radius:10px;
+       padding:8px;font-size:.6rem;color:var(--dim)}
+  .pos b{color:#cfc6b4}
+  canvas{width:100%;height:120px;display:block;margin-top:9px}
+  table{width:100%;border-collapse:collapse;font-size:.58rem;margin-top:8px}
+  th,td{padding:5px 4px;text-align:right;border-bottom:1px solid #1b2230;white-space:nowrap}
+  th{color:var(--dim);font-size:.52rem;font-weight:600}
+  td.num{direction:ltr;text-align:left;font-variant-numeric:tabular-nums}
+  .badge{font-size:.48rem;padding:2px 5px;border-radius:5px}
+  .w{background:rgba(74,222,128,.14);color:var(--ok)}
+  .l{background:rgba(248,113,113,.14);color:var(--bad)}
+  .up{color:var(--ok)} .dn{color:var(--bad)}
+  .empty{color:var(--dim);font-size:.6rem;text-align:center;padding:9px}
+  footer{text-align:center;color:#5f5a52;font-size:.54rem;margin-top:16px;line-height:1.9}
+  a{color:var(--gold)}
+  @media(max-width:520px){.hero{grid-template-columns:1fr 1fr}.ring{width:112px;height:112px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-    <div style="text-align:center;margin:0 0 12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
-    <a href="fin/" style="font-size:.62rem;color:#8d8477;text-decoration:none;border:1px solid #232b3a;padding:6px 12px;border-radius:9px">التتبّع</a>
-    <a href="store/" style="font-size:.62rem;color:#8d8477;text-decoration:none;border:1px solid #232b3a;padding:6px 12px;border-radius:9px">المتجر</a>
-    <a href="office/" style="font-size:.62rem;color:#8d8477;text-decoration:none;border:1px solid #232b3a;padding:6px 12px;border-radius:9px">المقر</a>
-  </div>
-<header>
-    <h1>TURNOVER · متتبّع المحافظ</h1>
-    <p>كل محفظة بمنحناها الخاص · كريبتو فقط في بوليماركت</p>
-  </header>
+  <h1>TURNOVER · متتبّع البوتات الحيّة</h1>
+  <header><p>بوتان فقط: جوبتر (بوليماركت) + الحساب الحقيقي (Perps) · تحديث تلقائي</p></header>
 
-  <!-- ① الحقيقي -->
-  <div class="sec">
-    <h2 class="sec-t"><span>① الحساب الحقيقي — Polymarket Perps</span><span class="tag on" id="lTag">—</span></h2>
-    <div class="card live">
-      <div class="ring-wrap">
-        <div class="ring">
-          <svg viewBox="0 0 200 200" class="glow-live">
-            <defs>
-              <radialGradient id="gL" cx="50%" cy="50%" r="50%">
-                <stop offset="55%" stop-color="#0f3d26" stop-opacity="0"/>
-                <stop offset="78%" stop-color="#0f3d26" stop-opacity=".30"/>
-                <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="100" cy="100" r="88" fill="url(#gL)" class="pulse"/>
-            <circle cx="100" cy="100" r="72" fill="none" stroke="#4ade80" stroke-opacity=".28" stroke-width="14"/>
-            <circle cx="100" cy="100" r="72" fill="none" stroke="#4ade80" stroke-width="2.4" stroke-dasharray="3 5" class="spin"/>
-            <circle cx="100" cy="100" r="58" fill="none" stroke="#0f3d26" stroke-opacity=".55" stroke-width="1.1" class="spin2"/>
-            <circle cx="100" cy="100" r="44" fill="none" stroke="#4ade80" stroke-opacity=".85" stroke-width="2" stroke-dasharray="120 60" class="spin"/>
-            <circle cx="100" cy="100" r="30" fill="#4ade80" fill-opacity=".06"/>
-          </svg>
-          <div class="core">
-            <div class="cv" id="lRingVal" style="color:#4ade80">—</div>
-            <div class="cl" style="color:#4ade80;opacity:.8">LIVE</div>
-            <div class="core-last" id="lLast" style="color:#8d8477">—</div>
-          </div>
+  <div class="hero">
+    <div class="h"><span>إجمالي الحسابين</span><b id="hTotal">—</b></div>
+    <div class="h"><span>جوبتر</span><b id="hJup" style="color:#a78bfa">—</b></div>
+    <div class="h"><span>Perps حقيقي</span><b id="hReal" style="color:#4ade80">—</b></div>
+  </div>
+
+  <!-- ① جوبتر -->
+  <div class="card jup">
+    <div class="top">
+      <div class="ring">
+        <svg viewBox="0 0 200 200" style="filter:drop-shadow(0 0 11px rgba(167,139,250,.7))">
+          <defs><radialGradient id="gJ" cx="50%" cy="50%" r="50%">
+            <stop offset="52%" stop-color="#2a1f4d" stop-opacity="0"/><stop offset="78%" stop-color="#a78bfa" stop-opacity=".32"/>
+            <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="100" cy="100" r="86" fill="url(#gJ)" class="pulse"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#a78bfa" stroke-opacity=".22" stroke-width="13"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#a78bfa" stroke-width="2.2" stroke-dasharray="3 5" class="spin"/>
+          <circle cx="100" cy="100" r="55" fill="none" stroke="#a78bfa" stroke-opacity=".5" stroke-width="1" class="spin2"/>
+          <circle cx="100" cy="100" r="42" fill="none" stroke="#a78bfa" stroke-opacity=".9" stroke-width="2" stroke-dasharray="110 60" class="spin"/>
+        </svg>
+        <div class="core"><div class="cv" id="jEq" style="color:#a78bfa">—</div><div class="cl" style="color:#a78bfa">JUPITER LIVE</div><div class="cm" id="jLast">—</div></div>
+      </div>
+      <div class="info">
+        <div class="name">بوت جوبتر — بوليماركت (أموال حقيقية) <span class="tag" id="jTag">—</span></div>
+        <div class="kv">
+          <div><span>نقد</span><b id="jCash">—</b></div><div><span>USDC</span><b id="jUsdc">—</b></div>
+          <div><span>JUPUSD</span><b id="jJupusd">—</b></div><div><span>SOL</span><b id="jSol">—</b></div>
+          <div><span>محقّق</span><b id="jReal">—</b></div><div><span>مراكز</span><b id="jOpen">—</b></div>
         </div>
+        <div class="pos" id="jPos">لا مركز مفتوح</div>
       </div>
-      <div class="head"><div class="name">الرصيد</div><div class="sub">pUSD · رافعة 5x</div></div>
-      <div class="big" id="lEq">—</div>
-      <div class="rows">
-        <div class="row"><span>PnL</span><b id="lPnl">—</b></div>
-        <div class="row"><span>فوز%</span><b id="lWin">—</b></div>
-        <div class="row"><span>رابحة/خاسرة</span><b id="lWL">—</b></div>
-        <div class="row"><span>قابل للسحب</span><b id="lW">—</b></div>
-        <div class="row"><span>رسوم</span><b id="lFee">—</b></div>
-        <div class="row"><span>تمويل</span><b id="lFund">—</b></div>
-        <div class="row"><span>سقف الصفقة</span><b id="lCap">—</b></div>
-      </div>
-      <div class="pos" id="lPos">لا مركز مفتوح</div>
-      <canvas id="lChart" width="900" height="150"></canvas>
-      <div class="fbar">
-        <button class="fbtn on" data-p="today">اليوم</button>
-        <button class="fbtn" data-p="week">الأسبوع</button>
-        <button class="fbtn" data-p="all">الكل</button>
-      </div>
-      <div id="lTrades"><div class="empty">لا صفقات مغلقة بعد</div></div>
     </div>
+    <canvas id="jChart" width="900" height="120"></canvas>
+    <div id="jTrades"><div class="empty">لا صفقات مغلقة</div></div>
   </div>
 
-  <!-- ② بقية الحسابات -->
-  <div class="sec">
-    <h2 class="sec-t"><span>② بقية الحسابات</span><span class="tag" id="tot">—</span></h2>
-    <div class="card">
-      <div id="others"><div class="empty">جارٍ التحميل…</div></div>
-      <div id="minis"></div>
-    </div>
-  </div>
-
-  <!-- ③ الورقي -->
-  <div class="sec">
-    <h2 class="sec-t"><span>③ الحساب الورقي — محاكاة</span><span class="tag" id="pTag">محاكاة</span></h2>
-    <div class="card">
-      <div class="ring-wrap">
-        <div class="ring">
-          <svg viewBox="0 0 200 200" class="glow-paper">
-            <defs>
-              <radialGradient id="gP" cx="50%" cy="50%" r="50%">
-                <stop offset="55%" stop-color="#3d2f0f" stop-opacity="0"/>
-                <stop offset="78%" stop-color="#3d2f0f" stop-opacity=".30"/>
-                <stop offset="100%" stop-color="#d9b45b" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <circle cx="100" cy="100" r="88" fill="url(#gP)" class="pulse"/>
-            <circle cx="100" cy="100" r="72" fill="none" stroke="#d9b45b" stroke-opacity=".28" stroke-width="14"/>
-            <circle cx="100" cy="100" r="72" fill="none" stroke="#d9b45b" stroke-width="2.4" stroke-dasharray="3 5" class="spin"/>
-            <circle cx="100" cy="100" r="58" fill="none" stroke="#3d2f0f" stroke-opacity=".55" stroke-width="1.1" class="spin2"/>
-            <circle cx="100" cy="100" r="44" fill="none" stroke="#d9b45b" stroke-opacity=".85" stroke-width="2" stroke-dasharray="120 60" class="spin"/>
-            <circle cx="100" cy="100" r="30" fill="#d9b45b" fill-opacity=".06"/>
-          </svg>
-          <div class="core">
-            <div class="cv" id="pRingVal" style="color:#d9b45b">—</div>
-            <div class="cl" style="color:#d9b45b;opacity:.8">PAPER</div>
-            <div class="core-last" id="pLast" style="color:#8d8477">—</div>
-          </div>
+  <!-- ② الحقيقي -->
+  <div class="card real">
+    <div class="top">
+      <div class="ring">
+        <svg viewBox="0 0 200 200" style="filter:drop-shadow(0 0 11px rgba(74,222,128,.7))">
+          <defs><radialGradient id="gR" cx="50%" cy="50%" r="50%">
+            <stop offset="52%" stop-color="#0f3d26" stop-opacity="0"/><stop offset="78%" stop-color="#4ade80" stop-opacity=".3"/>
+            <stop offset="100%" stop-color="#4ade80" stop-opacity="0"/></radialGradient></defs>
+          <circle cx="100" cy="100" r="86" fill="url(#gR)" class="pulse"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#4ade80" stroke-opacity=".22" stroke-width="13"/>
+          <circle cx="100" cy="100" r="70" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-dasharray="3 5" class="spin"/>
+          <circle cx="100" cy="100" r="55" fill="none" stroke="#4ade80" stroke-opacity=".5" stroke-width="1" class="spin2"/>
+          <circle cx="100" cy="100" r="42" fill="none" stroke="#4ade80" stroke-opacity=".9" stroke-width="2" stroke-dasharray="110 60" class="spin"/>
+        </svg>
+        <div class="core"><div class="cv" id="rEq" style="color:#4ade80">—</div><div class="cl" style="color:#4ade80">PERPS LIVE</div><div class="cm" id="rLast">—</div></div>
+      </div>
+      <div class="info">
+        <div class="name">Polymarket Perps — الحساب الحقيقي <span class="tag" id="rTag">—</span></div>
+        <div class="kv">
+          <div><span>PnL</span><b id="rPnl">—</b></div><div><span>فوز%</span><b id="rWin">—</b></div>
+          <div><span>رابحة/خاسرة</span><b id="rWL">—</b></div><div><span>صفقات</span><b id="rN">—</b></div>
+          <div><span>قابل للسحب</span><b id="rW">—</b></div><div><span>السقف</span><b id="rCap">—</b></div>
         </div>
+        <div class="pos" id="rPos">لا مركز مفتوح</div>
       </div>
-      <div class="head"><div class="name">الرصيد التجريبي</div><div class="sub">pUSD · 100 ابتدائي</div></div>
-      <div class="big" id="pEq">—</div>
-      <div class="rows">
-        <div class="row"><span>PnL</span><b id="pPnl">—</b></div>
-        <div class="row"><span>فوز%</span><b id="pWin">—</b></div>
-        <div class="row"><span>رابحة/خاسرة</span><b id="pWL">—</b></div>
-        <div class="row"><span>صفقات</span><b id="pN">—</b></div>
-      </div>
-      <div class="pos" id="pPos">لا مركز مفتوح</div>
-      <canvas id="pChart" width="900" height="150"></canvas>
-      <div class="fbar">
-        <button class="fbtn on" data-p="today">اليوم</button>
-        <button class="fbtn" data-p="week">الأسبوع</button>
-        <button class="fbtn" data-p="all">الكل</button>
-      </div>
-      <div id="pTrades"><div class="empty">لا صفقات مغلقة بعد</div></div>
     </div>
-  </div>
-
-  <div class="sec">
-    <h2 class="sec-t"><span>مقارنة ورقي / حقيقي</span></h2>
-    <div class="card" id="cmp"><div class="empty">لا بيانات كافية بعد</div></div>
+    <canvas id="rChart" width="900" height="120"></canvas>
+    <div id="rTrades"><div class="empty">لا صفقات مغلقة</div></div>
   </div>
 
   <footer>
-    وقف وهدف مرفقان بكل أمر على خادم المنصة · الحد الأدنى للمركز 10 pUSD<br>
+    روابط: <a href="./office/">المقر</a> · <a href="./store/">المتجر</a> · <a href="./fin/">اللوحة المالية</a><br>
     <span id="stamp">—</span>
   </footer>
 </div>
 
 <script>
-const RAW = "https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/data/";
-const get = u => fetch(u + "?x=" + Date.now(), {cache:"no-store"}).then(r => r.json()).catch(() => null);
-const money = v => { const n = Number(v); return isFinite(n) ? n.toFixed(2) : "—"; };
-const signed = v => { const n = Number(v); return (n > 0 ? "+" : "") + (isFinite(n) ? n.toFixed(2) : "—"); };
+const BASE = "https://raw.githubusercontent.com/invest-pulse/lulu/data/qtt/data/";
+const P = {
+  jStatus: "jup_live_status.json", jEq: "jup_live_equity.json", jTrades: "jup_live_trades.json",
+  stats: "pm_perps_stats.json", live: "pm_perps_live.json"
+};
+const j = u => fetch(BASE + u + "?x=" + Date.now(), {cache: "no-store"}).then(r => r.json()).catch(() => null);
+const n2 = v => { const x = Number(v); return isFinite(x) ? x.toFixed(2) : "—"; };
+const sgn = v => { const x = Number(v); return (x > 0 ? "+" : "") + (isFinite(x) ? x.toFixed(2) : "—"); };
 
-function chart(cvId, pts, color, label){
-  const cv = document.getElementById(cvId); if (!cv) return;
-  const cx = cv.getContext("2d"), W = cv.width, H = cv.height;
-  cx.clearRect(0,0,W,H);
-  if (!pts || pts.length < 2){
-    cx.fillStyle = "#5f5a52"; cx.font = "11px system-ui";
-    cx.fillText("تحتاج نقطتين على الأقل", 12, H/2); return;
-  }
-  const vals = pts.map(Number), mn = Math.min(...vals), mx = Math.max(...vals), sp = (mx - mn) || 1;
-  const px = i => 8 + i * (W - 20) / (pts.length - 1);
-  const py = v => H - 12 - ((v - mn) / sp) * (H - 26);
-  cx.beginPath();
-  pts.forEach((v,i) => i ? cx.lineTo(px(i), py(Number(v))) : cx.moveTo(px(i), py(Number(v))));
-  cx.strokeStyle = color; cx.lineWidth = 1.9; cx.stroke();
-  cx.lineTo(px(pts.length-1), H); cx.lineTo(px(0), H); cx.closePath();
-  const g = cx.createLinearGradient(0,0,0,H); g.addColorStop(0, color+"30"); g.addColorStop(1, color+"00");
-  cx.fillStyle = g; cx.fill();
-  if (label){ cx.fillStyle = "#5f5a52"; cx.font = "10px system-ui"; cx.fillText(label, 8, 12); }
-}
+async function load(){
+  const [js_, je, jt, st, lv] = await Promise.all([j(P.jStatus), j(P.jEq), j(P.jTrades), j(P.stats), j(P.live)]);
 
-function table(rows){
-  if (!rows || !rows.length) return '<div class="empty">لا صفقات مغلقة بعد</div>';
-  const body = rows.map(t => {
-    const pnl = Number(t.pnl);
-    return `<tr>
-      <td class="num">${String(t.t||"").replace("T"," ").slice(5,16)}</td>
-      <td>${t.sym||""}</td>
-      <td>${t.side === "long" ? "شراء" : "بيع"}</td>
-      <td class="num">${money(t.exit)}</td>
-      <td>${t.dur || "—"}</td>
-      <td class="num">${(Number(t.fees)||0).toFixed(4)}</td>
-      <td class="num ${pnl>=0?"up":"dn"}">${signed(pnl)}</td>
-      <td><span class="badge ${pnl>=0?"w":"l"}">${pnl>=0?"رابحة":"خاسرة"}</span></td>
-    </tr>`;
-  }).join("");
-  return `<table><thead><tr><th>الوقت</th><th>الأداة</th><th>الاتجاه</th><th>الخروج</th><th>المدة</th><th>رسوم</th><th>PnL</th><th>النتيجة</th></tr></thead><tbody>${body}</tbody></table>`;
-}
-
-
-let PERIOD = "today";
-const RAW_TRADES = { live: [], paper: [] };
-
-function inPeriod(t){
-  if (PERIOD === "all") return true;
-  let d = new Date(String(t || "").replace(" ", "T"));
-  if (isNaN(d)) d = new Date();
-  const now = new Date();
-  if (PERIOD === "today") return d.toDateString() === now.toDateString();
-  return (now - d) <= 7 * 86400000;
-}
-
-function rerender(){
-  const l = RAW_TRADES.live.filter(x => inPeriod(x.t));
-  const p = RAW_TRADES.paper.filter(x => inPeriod(x.t));
-  document.getElementById("lTrades").innerHTML = table(l);
-  document.getElementById("pTrades").innerHTML = table(p);
-}
-
-document.addEventListener("click", e => {
-  if (!e.target.classList.contains("fbtn")) return;
-  PERIOD = e.target.dataset.p;
-  document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("on", b.dataset.p === PERIOD));
-  rerender();
-});
-
-
-function todayStats(rows){
-  const today = new Date().toDateString();
-  const t = (rows||[]).filter(x => { const d = new Date(String(x.t||"").replace(" ","T")); return !isNaN(d) && d.toDateString() === today; });
-  const pnl = t.reduce((s,x) => s + (Number(x.pnl)||0), 0);
-  let best = null;
-  t.forEach(x => { if (!best || Number(x.pnl) > Number(best.pnl)) best = x; });
-  return {n: t.length, pnl, best};
-}
-
-async function loadAll(){
-  const [d, fd] = await Promise.all([get(RAW + "pm_perps_stats.json"), get(RAW + "fin_dashboard.json")]);
-  if (!d) return;
-
-  const p = d.paper || {}, l = d.live || {}, h = d.history || [];
-  const pSeries = h.map(x => Number(x.p)), lSeries = h.map(x => Number(x.l));
-
-  // الحقيقي
-  if (l && !l.error){
-    document.getElementById("lEq").textContent = money(l.equity) + " p";
-    document.getElementById("lRingVal").textContent = money(l.equity) + "p";
-    const lt = (l.trades || [])[0];
-    const lLastEl = document.getElementById("lLast");
-    const tsL = todayStats(l.trades);
-    if (lt){
-      const v = Number(lt.pnl);
-      lLastEl.innerHTML = `${lt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b><br>اليوم ${tsL.n} صفقات <b class="${tsL.pnl>=0?'up':'dn'}">${signed(tsL.pnl)}</b>${tsL.best ? `<br>أفضل ${tsL.best.sym} <b class="up">${signed(tsL.best.pnl)}</b>` : ""}`;
-    } else lLastEl.innerHTML = `اليوم ${tsL.n} صفقات`;
-    const pn = document.getElementById("lPnl");
-    pn.textContent = signed(l.pnl); pn.className = Number(l.pnl) >= 0 ? "up" : "dn";
-    document.getElementById("lWin").textContent = (l.win_rate ?? 0) + "%";
-    document.getElementById("lWL").textContent = `${l.wins ?? 0}/${l.losses ?? 0}`;
-    document.getElementById("lW").textContent = money(l.withdrawable) + " p";
-    document.getElementById("lFee").textContent = (Number(l.fees)||0).toFixed(4);
-    document.getElementById("lFund").textContent = (Number(l.fund)||0).toFixed(5);
-    const capEl = document.getElementById("lCap"); if (capEl) capEl.textContent = l.cap ? (Number(l.cap).toFixed(0) + " p") : "—";
-    const ps = l.positions || [];
-    document.getElementById("lPos").innerHTML = ps.length
-      ? ps.map(x => `<b>${x.symbol}</b> · ${x.size} · دخول ${money(x.entry)} · ${x.lev}x · معلّق ${signed(x.upnl)}`).join("<br>")
+  // ---- جوبتر ----
+  if (js_){
+    const eq = Number(js_.equity_usd || 0);
+    document.getElementById("jEq").textContent = "$" + n2(eq);
+    document.getElementById("jCash").textContent = "$" + n2(js_.cash_usd);
+    document.getElementById("jUsdc").textContent = "$" + n2(js_.usdc || 0);
+    document.getElementById("jJupusd").textContent = "$" + n2(js_.jupusd || 0);
+    document.getElementById("jSol").textContent = Number(js_.sol || 0).toFixed(4);
+    document.getElementById("jReal").textContent = "$" + n2(js_.realized_usd || 0);
+    document.getElementById("jOpen").textContent = js_.open ?? 0;
+    const tag = document.getElementById("jTag");
+    tag.textContent = js_.live ? "يعمل" : "متوقف";
+    tag.className = "tag " + (js_.live ? "on" : "off");
+    const pos = js_.positions || [];
+    document.getElementById("jPos").innerHTML = pos.length
+      ? pos.map(p => `<b>${p.pair || p.asset || ""}</b> · ${p.side || ""} · دخول ${p.entry ?? "—"} · ${p.pnl != null ? sgn(p.pnl) : ""}`).join("<br>")
       : "لا مركز مفتوح";
-    RAW_TRADES.live = l.trades || [];
-    document.getElementById("lTrades").innerHTML = table(RAW_TRADES.live.filter(x => inPeriod(x.t)));
-    chart("lChart", lSeries, "#4ade80", "منحنى الحقيقي");
+    const tr = (jt && jt.trades) || [];
+    const last = tr[tr.length - 1];
+    document.getElementById("jLast").textContent = last ? `${last.pair} ${sgn(last.pnl)}$` : "—";
   }
+  const jtrades = ((jt && jt.trades) || []).slice().reverse();
+  document.getElementById("jTrades").innerHTML = jtrades.length ? `<table>
+    <thead><tr><th>الوقت</th><th>الزوج</th><th>الاتجاه</th><th>دخول</th><th>خروج</th><th>PnL</th><th>النتيجة</th></tr></thead>
+    <tbody>${jtrades.slice(0, 25).map(t => {
+      const p = Number(t.pnl || 0);
+      return `<tr><td class="num">${String(t.closed_at || "").slice(0, 16).replace("T", " ")}</td><td>${t.pair || ""}</td>
+        <td>${t.side || ""}</td><td class="num">${t.entry ?? "—"}</td><td class="num">${t.exit ?? "—"}</td>
+        <td class="num ${p >= 0 ? "up" : "dn"}">${sgn(p)}$</td>
+        <td><span class="badge ${p >= 0 ? "w" : "l"}">${t.reason || (p >= 0 ? "ربح" : "خسارة")}</span></td></tr>`;
+    }).join("")}</tbody></table>` : '<div class="empty">لا صفقات مغلقة</div>';
 
-  // الورقي
-  document.getElementById("pEq").textContent = money(p.equity) + " p";
-  document.getElementById("pRingVal").textContent = money(p.equity) + "p";
-  const pt = (p.trades || [])[0];
-  const pLastEl = document.getElementById("pLast");
-  const tsP = todayStats(p.trades);
-  if (pt){
-    const v = Number(pt.pnl);
-    pLastEl.innerHTML = `${pt.sym} <b class="${v>=0?'up':'dn'}">${signed(v)}</b><br>اليوم ${tsP.n} صفقات <b class="${tsP.pnl>=0?'up':'dn'}">${signed(tsP.pnl)}</b>${tsP.best ? `<br>أفضل ${tsP.best.sym} <b class="up">${signed(tsP.best.pnl)}</b>` : ""}`;
-  } else pLastEl.innerHTML = (p.open ? (p.open.sym + " مفتوح<br>اليوم 0 صفقات") : "لا صفقات اليوم");
-  const pp = document.getElementById("pPnl");
-  pp.textContent = signed(p.pnl); pp.className = Number(p.pnl) >= 0 ? "up" : "dn";
-  document.getElementById("pWin").textContent = (p.win_rate ?? 0) + "%";
-  document.getElementById("pWL").textContent = `${p.wins ?? 0}/${p.losses ?? 0}`;
-  document.getElementById("pN").textContent = p.n ?? 0;
-  document.getElementById("pPos").innerHTML = p.open
-    ? `<b>${p.open.sym} ${p.open.side === "long" ? "شراء" : "بيع"}</b> · دخول ${money(p.open.entry)} · وقف ${money(p.open.stop)}`
+  // منحنى جوبتر
+  const pts = (je || []).map(x => Number(x.v)).filter(v => isFinite(v));
+  draw("jChart", pts, "#a78bfa");
+
+  // ---- الحقيقي ----
+  const live = (st && st.live) || lv || {};
+  const eqR = Number(live.equity || 0);
+  document.getElementById("rEq").textContent = n2(eqR) + "p";
+  document.getElementById("rPnl").textContent = sgn(live.pnl || 0);
+  document.getElementById("rPnl").className = Number(live.pnl || 0) >= 0 ? "up" : "dn";
+  document.getElementById("rWin").textContent = (live.win_rate ?? 0) + "%";
+  document.getElementById("rWL").textContent = `${live.wins ?? 0}/${live.losses ?? 0}`;
+  document.getElementById("rN").textContent = live.n ?? 0;
+  document.getElementById("rW").textContent = n2(live.withdrawable ?? lv?.withdrawable) + "p";
+  document.getElementById("rCap").textContent = n2(lv?.cap) + "p";
+  const rtag = document.getElementById("rTag");
+  const canTrade = eqR >= 10;
+  rtag.textContent = canTrade ? "يعمل" : "متوقف — رصيد < 10";
+  rtag.className = "tag " + (canTrade ? "on" : "off");
+  const rp = live.positions || [];
+  document.getElementById("rPos").innerHTML = rp.length
+    ? rp.map(x => `<b>${x.symbol}</b> · ${x.size} · دخول ${n2(x.entry)} · ${x.lev || "?"}x · ${sgn(x.upnl)}`).join("<br>")
     : "لا مركز مفتوح";
-  RAW_TRADES.paper = p.trades || [];
-  document.getElementById("pTrades").innerHTML = table(RAW_TRADES.paper.filter(x => inPeriod(x.t)));
-  chart("pChart", pSeries, "#d9b45b", "منحنى الورقي");
+  const rtr = live.trades || [];
+  document.getElementById("rLast").textContent = rtr[0] ? `${rtr[0].sym} ${sgn(rtr[0].pnl)}` : "—";
+  document.getElementById("rTrades").innerHTML = rtr.length ? `<table>
+    <thead><tr><th>الوقت</th><th>الأداة</th><th>الاتجاه</th><th>الخروج</th><th>المدة</th><th>الرسوم</th><th>PnL</th><th>النتيجة</th></tr></thead>
+    <tbody>${rtr.slice(0, 25).map(t => {
+      const p = Number(t.pnl || 0);
+      return `<tr><td class="num">${String(t.t || "").replace("T", " ").slice(5, 16)}</td><td>${t.sym || ""}</td>
+        <td>${(t.side === "long" || t.side === "up") ? "صعود" : "نزول"}</td><td class="num">${n2(t.exit)}</td>
+        <td>${t.dur || "—"}</td><td class="num">${n2(t.fees)}</td>
+        <td class="num ${p >= 0 ? "up" : "dn"}">${sgn(p)}</td>
+        <td><span class="badge ${p >= 0 ? "w" : "l"}">${p >= 0 ? "رابحة" : "خاسرة"}</span></td></tr>`;
+    }).join("")}</tbody></table>` : '<div class="empty">لا صفقات مغلقة</div>';
 
-  // المقارنة
-  const c = d.compare;
-  document.getElementById("cmp").innerHTML = c ? `
-    <table><thead><tr><th>المقياس</th><th>ورقي</th><th>حقيقي</th><th>الفرق</th></tr></thead><tbody>
-      <tr><td>العائد %</td><td class="num">${signed(c.paper_pnl_pct)}%</td><td class="num">${signed(c.live_pnl_pct)}%</td>
-          <td class="num ${Number(c.diff_pct)>=0?"up":"dn"}">${signed(c.diff_pct)}%</td></tr>
-      <tr><td>نسبة الفوز</td><td class="num">${c.paper_win}%</td><td class="num">${c.live_win}%</td><td class="num">—</td></tr>
-    </tbody></table>
-    <div style="margin-top:8px;font-size:.62rem;color:var(--dim)">${c.note}</div>` : '<div class="empty">لا بيانات</div>';
+  const rh = ((st && st.history) || []).map(x => Number(x.l)).filter(v => isFinite(v));
+  draw("rChart", rh, "#4ade80");
 
-  // بقية الحسابات + منحنى لكل واحدة
-  if (fd && fd.venues){
-    document.getElementById("tot").textContent = "الإجمالي $" + Number(fd.total).toLocaleString("en-US", {maximumFractionDigits: 0});
-    const rows = fd.venues.map(v => {
-      const pnl = Number(v.pnl_today) || 0;
-      return `<tr><td>${v.name}</td><td class="num">${money(v.balance)}</td>
-        <td class="num ${pnl>=0?"up":"dn"}">${signed(pnl)}</td>
-        <td class="num">${v.open ?? 0}</td><td class="num">${(v.winrate ?? 0)}%</td></tr>`;
-    }).join("");
-    document.getElementById("others").innerHTML = `<table>
-      <thead><tr><th>الحساب</th><th>الرصيد $</th><th>اليوم</th><th>مراكز</th><th>فوز%</th></tr></thead>
-      <tbody>${rows}</tbody></table>`;
-
-    const hist = fd.history || [];
-    const keys = [["pm","بوليماركت (مرجع)","#d9b45b"],["hl","Hyperliquid","#5aa9e6"],["lmt","Limitless","#a78bfa"]];
-    document.getElementById("minis").innerHTML = keys.map(([k,label]) => `
-      <div class="mini-card"><div class="mini-head"><span>${label}</span><b id="v_${k}">—</b></div>
-      <canvas class="mini" id="c_${k}" width="860" height="74"></canvas></div>`).join("");
-    keys.forEach(([k,label,color]) => {
-      const series = hist.map(x => Number(x[k]) || 0).filter(v => v > 0);
-      const last = series[series.length-1];
-      document.getElementById("v_"+k).textContent = last ? "$" + last.toLocaleString("en-US",{maximumFractionDigits:0}) : "—";
-      chart("c_"+k, series, color, "");
-    });
-  }
-
-  document.getElementById("stamp").textContent = "آخر تحديث " + String(d.updated||"").replace("T"," ").slice(0,16) + " UTC";
+  // hero
+  const total = eqR + (js_ ? Number(js_.equity_usd || 0) : 0);
+  document.getElementById("hTotal").textContent = "$" + n2(total);
+  document.getElementById("hJup").textContent = js_ ? "$" + n2(js_.equity_usd) : "—";
+  document.getElementById("hReal").textContent = n2(eqR) + "p";
+  document.getElementById("stamp").textContent = "آخر تحديث " + new Date().toLocaleTimeString("ar-EG", {hour: "2-digit", minute: "2-digit"});
 }
 
-loadAll();
-setInterval(loadAll, 60000);
+function draw(id, pts, color){
+  const cv = document.getElementById(id); if (!cv) return;
+  const cx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  cx.clearRect(0, 0, W, H);
+  if (!pts || pts.length < 2){
+    cx.fillStyle = "#5f5a52"; cx.font = "12px system-ui"; cx.fillText("تحتاج نقطتين", 12, H / 2); return;
+  }
+  const step = Math.max(1, Math.ceil(pts.length / 220));
+  const s = pts.filter((_, i) => i % step === 0 || i === pts.length - 1);
+  const mn = Math.min(...s), mx = Math.max(...s), sp = (mx - mn) || 1;
+  const X = i => 8 + i * (W - 18) / (s.length - 1);
+  const Y = v => H - 8 - ((v - mn) / sp) * (H - 18);
+  cx.beginPath(); s.forEach((v, i) => i ? cx.lineTo(X(i), Y(v)) : cx.moveTo(X(i), Y(v)));
+  cx.strokeStyle = color; cx.lineWidth = 1.8; cx.stroke();
+  cx.lineTo(X(s.length - 1), H); cx.lineTo(X(0), H); cx.closePath();
+  const g = cx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, color + "2e"); g.addColorStop(1, color + "00");
+  cx.fillStyle = g; cx.fill();
+}
+
+load();
+setInterval(load, 30000);
 </script>
 </body>
 </html>
