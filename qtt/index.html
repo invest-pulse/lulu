@@ -54,6 +54,21 @@
   .l{background:rgba(248,113,113,.14);color:var(--bad)}
   .up{color:var(--ok)} .dn{color:var(--bad)}
   .empty{color:var(--dim);font-size:.6rem;text-align:center;padding:9px}
+  .perf{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;margin-top:12px;
+        background:#0e131b;border:1px solid var(--line);border-radius:12px;padding:10px}
+  .gauge{width:104px;height:104px;position:relative;flex:0 0 auto}
+  .gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+  .gauge .gv{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .gauge .gv b{font-size:1.05rem;direction:ltr;font-variant-numeric:tabular-nums}
+  .gauge .gv span{font-size:.46rem;color:var(--dim)}
+  .wlbar{height:14px;border-radius:7px;overflow:hidden;display:flex;background:#1a2230;direction:ltr}
+  .wlbar i{display:block;height:100%}
+  .wlbar .gw{background:linear-gradient(90deg,#22c55e,#4ade80)}
+  .wlbar .gl{background:linear-gradient(90deg,#b91c1c,#f87171)}
+  .wlg{display:flex;justify-content:space-between;font-size:.55rem;color:var(--dim);margin-top:4px}
+  .wlg b{font-variant-numeric:tabular-nums}
+  .pnlchart{width:100%;height:74px;display:block;margin-top:8px}
+  .lbl{font-size:.55rem;color:var(--dim);margin-top:10px;display:flex;justify-content:space-between}
   footer{text-align:center;color:#5f5a52;font-size:.54rem;margin-top:16px;line-height:1.9}
   a{color:var(--gold)}
   @media(max-width:520px){.hero{grid-template-columns:1fr 1fr}.ring{width:112px;height:112px}}
@@ -97,6 +112,24 @@
       </div>
     </div>
     <canvas id="jChart" width="900" height="120"></canvas>
+    <div class="lbl"><span>مؤشر الأداء — الصفقات الرابحة والخاسرة</span><span id="jStreak"></span></div>
+    <div class="perf">
+      <div class="gauge">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1b2432" stroke-width="12"/>
+          <circle id="jGauge" cx="60" cy="60" r="50" fill="none" stroke="#a78bfa" stroke-width="12"
+                  stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="transition:.6s"/>
+        </svg>
+        <div class="gv"><b id="jWinPct" style="color:#a78bfa">—</b><span>نسبة الفوز</span></div>
+      </div>
+      <div>
+        <div class="wlbar"><i class="gw" id="jBarW" style="width:0%"></i><i class="gl" id="jBarL" style="width:0%"></i></div>
+        <div class="wlg"><span>رابحة <b id="jW" style="color:#4ade80">0</b></span>
+          <span>خاسرة <b id="jL" style="color:#f87171">0</b></span>
+          <span>الإجمالي <b id="jN">0</b></span></div>
+      </div>
+    </div>
+    <canvas id="jPnl" class="pnlchart" width="900" height="74"></canvas>
     <div id="jTrades"><div class="empty">لا صفقات مغلقة</div></div>
   </div>
 
@@ -127,6 +160,24 @@
       </div>
     </div>
     <canvas id="rChart" width="900" height="120"></canvas>
+    <div class="lbl"><span>مؤشر الأداء — الصفقات الرابحة والخاسرة</span><span id="rStreak"></span></div>
+    <div class="perf">
+      <div class="gauge">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1b2432" stroke-width="12"/>
+          <circle id="rGauge" cx="60" cy="60" r="50" fill="none" stroke="#4ade80" stroke-width="12"
+                  stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="transition:.6s"/>
+        </svg>
+        <div class="gv"><b id="rWinPct" style="color:#4ade80">—</b><span>نسبة الفوز</span></div>
+      </div>
+      <div>
+        <div class="wlbar"><i class="gw" id="rBarW" style="width:0%"></i><i class="gl" id="rBarL" style="width:0%"></i></div>
+        <div class="wlg"><span>رابحة <b id="rW2" style="color:#4ade80">0</b></span>
+          <span>خاسرة <b id="rL2" style="color:#f87171">0</b></span>
+          <span>الإجمالي <b id="rN2">0</b></span></div>
+      </div>
+    </div>
+    <canvas id="rPnl" class="pnlchart" width="900" height="74"></canvas>
     <div id="rTrades"><div class="empty">لا صفقات مغلقة</div></div>
   </div>
 
@@ -181,6 +232,8 @@ async function load(){
         <td><span class="badge ${p >= 0 ? "w" : "l"}">${t.reason || (p >= 0 ? "ربح" : "خسارة")}</span></td></tr>`;
     }).join("")}</tbody></table>` : '<div class="empty">لا صفقات مغلقة</div>';
 
+  perfBox("j", jtrades, "#a78bfa");
+
   // منحنى جوبتر
   const pts = (je || []).map(x => Number(x.v)).filter(v => isFinite(v));
   draw("jChart", pts, "#a78bfa");
@@ -217,6 +270,8 @@ async function load(){
         <td><span class="badge ${p >= 0 ? "w" : "l"}">${p >= 0 ? "رابحة" : "خاسرة"}</span></td></tr>`;
     }).join("")}</tbody></table>` : '<div class="empty">لا صفقات مغلقة</div>';
 
+  perfBox("r", rtr, "#4ade80");
+
   const rh = ((st && st.history) || []).map(x => Number(x.l)).filter(v => isFinite(v));
   draw("rChart", rh, "#4ade80");
 
@@ -226,6 +281,50 @@ async function load(){
   document.getElementById("hJup").textContent = js_ ? "$" + n2(js_.equity_usd) : "—";
   document.getElementById("hReal").textContent = n2(eqR) + "p";
   document.getElementById("stamp").textContent = "آخر تحديث " + new Date().toLocaleTimeString("ar-EG", {hour: "2-digit", minute: "2-digit"});
+}
+
+
+function perfBox(prefix, trades, color){
+  const rows = trades || [];
+  const wins = rows.filter(t => Number(t.pnl) > 0).length;
+  const losses = rows.length - wins;
+  const n = rows.length;
+  const rate = n ? Math.round(wins / n * 100) : 0;
+  const g = document.getElementById(prefix + "Gauge");
+  if (g) g.setAttribute("stroke-dashoffset", String(314 - 314 * rate / 100));
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set(prefix + "WinPct", n ? rate + "%" : "—");
+  set(prefix + "W", wins); set(prefix + "L", losses); set(prefix + "N", n);
+  const bw = document.getElementById(prefix + "BarW"), bl = document.getElementById(prefix + "BarL");
+  if (bw) bw.style.width = (n ? wins / n * 100 : 0) + "%";
+  if (bl) bl.style.width = (n ? losses / n * 100 : 0) + "%";
+  // سلسلة متتالية حالية (من الأحدث)
+  let streak = 0, sign = 0;
+  for (const t of rows){ const p = Number(t.pnl) > 0 ? 1 : -1; if (!sign) sign = p; if (p === sign) streak++; else break; }
+  const st = document.getElementById(prefix + "Streak");
+  if (st) st.innerHTML = streak ? `<span style="color:${sign > 0 ? "#4ade80" : "#f87171"}">${sign > 0 ? "▲" : "▼"} ${streak} ${sign > 0 ? "رابحة متتالية" : "خاسرة متتالية"}</span>` : "";
+  pnlBars(prefix + "Pnl", rows, color);
+}
+
+function pnlBars(id, rows, color){
+  const cv = document.getElementById(id); if (!cv) return;
+  const cx = cv.getContext("2d"), W = cv.width, H = cv.height;
+  cx.clearRect(0, 0, W, H);
+  if (!rows.length){ cx.fillStyle = "#5f5a52"; cx.font = "12px system-ui"; cx.fillText("لا صفقات", 12, H / 2); return; }
+  const data = rows.slice(0, 60).reverse().map(t => Number(t.pnl) || 0);
+  const mx = Math.max(...data.map(Math.abs)) || 1;
+  const mid = H / 2;
+  cx.strokeStyle = "#1f2836"; cx.beginPath(); cx.moveTo(0, mid); cx.lineTo(W, mid); cx.stroke();
+  const bw = Math.max(2, (W - 12) / data.length - 2.5);
+  data.forEach((v, i) => {
+    const h = Math.abs(v) / mx * (mid - 4);
+    const x = 6 + i * ((W - 12) / data.length);
+    cx.fillStyle = v >= 0 ? "#4ade80" : "#f87171";
+    cx.globalAlpha = .85;
+    if (v >= 0) cx.fillRect(x, mid - h, bw, Math.max(1, h));
+    else cx.fillRect(x, mid, bw, Math.max(1, h));
+  });
+  cx.globalAlpha = 1;
 }
 
 function draw(id, pts, color){
