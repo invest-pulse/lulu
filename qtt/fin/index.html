@@ -69,6 +69,18 @@
   .wlg b{font-variant-numeric:tabular-nums}
   .pnlchart{width:100%;height:74px;display:block;margin-top:8px}
   .lbl{font-size:.55rem;color:var(--dim);margin-top:10px;display:flex;justify-content:space-between}
+  .chartwrap{position:relative}
+  .chartwrap canvas{cursor:grab;touch-action:none}
+  .chartwrap canvas:active{cursor:grabbing}
+  .ctip{position:absolute;pointer-events:none;background:rgba(10,14,20,.94);border:1px solid #2a3444;
+        border-radius:8px;padding:5px 8px;font-size:.56rem;color:#e9e2d4;display:none;white-space:nowrap;
+        box-shadow:0 8px 22px rgba(0,0,0,.5);z-index:5;direction:ltr}
+  .cctl{display:flex;gap:5px;margin-top:6px;flex-wrap:wrap}
+  .cbtn{background:#0e131b;border:1px solid var(--line);color:var(--dim);font-family:inherit;
+        font-size:.54rem;padding:4px 10px;border-radius:8px;cursor:pointer;transition:.15s}
+  .cbtn:hover{color:var(--txt);border-color:#3a4759}
+  .cbtn.on{background:linear-gradient(135deg,#d9b45b,#b98a2e);color:#14181f;border-color:transparent;font-weight:800}
+  .chint{font-size:.5rem;color:#5f5a52;margin-top:4px}
   footer{text-align:center;color:#5f5a52;font-size:.54rem;margin-top:16px;line-height:1.9}
   a{color:var(--gold)}
   @media(max-width:520px){.hero{grid-template-columns:1fr 1fr}.ring{width:112px;height:112px}}
@@ -111,7 +123,9 @@
         <div class="pos" id="jPos">لا مركز مفتوح</div>
       </div>
     </div>
-    <canvas id="jChart" width="900" height="120"></canvas>
+    <div class="chartwrap"><canvas id="jChart" width="900" height="150"></canvas><div class="ctip" id="jTip"></div></div>
+    <div class="cctl" id="jCtl"></div>
+    <div class="chint">اسحب للتنقّل · قرّص بإصبعين أو عجلة الفأرة للتقريب · نقرة مزدوجة = الكل</div>
     <div class="lbl"><span>مؤشر الأداء — الصفقات الرابحة والخاسرة</span><span id="jStreak"></span></div>
     <div class="perf">
       <div class="gauge">
@@ -159,7 +173,9 @@
         <div class="pos" id="rPos">لا مركز مفتوح</div>
       </div>
     </div>
-    <canvas id="rChart" width="900" height="120"></canvas>
+    <div class="chartwrap"><canvas id="rChart" width="900" height="150"></canvas><div class="ctip" id="rTip"></div></div>
+    <div class="cctl" id="rCtl"></div>
+    <div class="chint">اسحب للتنقّل · قرّص بإصبعين أو عجلة الفأرة للتقريب · نقرة مزدوجة = الكل</div>
     <div class="lbl"><span>مؤشر الأداء — الصفقات الرابحة والخاسرة</span><span id="rStreak"></span></div>
     <div class="perf">
       <div class="gauge">
@@ -196,6 +212,9 @@ const P = {
 const j = u => fetch(BASE + u + "?x=" + Date.now(), {cache: "no-store"}).then(r => r.json()).catch(() => null);
 const n2 = v => { const x = Number(v); return isFinite(x) ? x.toFixed(2) : "—"; };
 const sgn = v => { const x = Number(v); return (x > 0 ? "+" : "") + (isFinite(x) ? x.toFixed(2) : "—"); };
+
+const chJ = new IChart("jChart","jTip","jCtl","#a78bfa","$");
+const chR = new IChart("rChart","rTip","rCtl","#4ade80","p");
 
 async function load(){
   const [js_, je, jt, st, lv] = await Promise.all([j(P.jStatus), j(P.jEq), j(P.jTrades), j(P.stats), j(P.live)]);
@@ -236,7 +255,7 @@ async function load(){
 
   // منحنى جوبتر
   const pts = (je || []).map(x => Number(x.v)).filter(v => isFinite(v));
-  draw("jChart", pts, "#a78bfa");
+  chJ.setData((je||[]).map(x=>({t:x.t, v:Number(x.v)})).filter(x=>isFinite(x.v)));
 
   // ---- الحقيقي ----
   const live = (st && st.live) || lv || {};
@@ -273,7 +292,7 @@ async function load(){
   perfBox("r", rtr, "#4ade80");
 
   const rh = ((st && st.history) || []).map(x => Number(x.l)).filter(v => isFinite(v));
-  draw("rChart", rh, "#4ade80");
+  chR.setData(((st&&st.history)||[]).map(x=>({t:x.t, v:Number(x.l)})).filter(x=>isFinite(x.v)));
 
   // hero
   const total = eqR + (js_ ? Number(js_.equity_usd || 0) : 0);
@@ -325,6 +344,186 @@ function pnlBars(id, rows, color){
     else cx.fillRect(x, mid, bw, Math.max(1, h));
   });
   cx.globalAlpha = 1;
+}
+
+
+/* ===== مخطط تفاعلي: سحب · تقريب · نطاقات · تلميح ===== */
+class IChart{
+  constructor(canvasId, tipId, ctlId, color, unit){
+    this.cv=document.getElementById(canvasId); if(!this.cv) return;
+    this.ctx=this.cv.getContext("2d");
+    this.tip=document.getElementById(tipId); this.ctl=document.getElementById(ctlId);
+    this.color=color; this.unit=unit||"";
+    this.data=[]; this.a=0; this.b=1; this.hover=null; this.drag=null; this.pinch=null;
+    this.ptr=new Map();
+    this.cv.style.touchAction="none";
+    this.buildCtl(); this.bind(); this.draw();
+    window.addEventListener("resize", () => this.draw());
+  }
+  buildCtl(){
+    if(!this.ctl) return;
+    [["1س",1],["6س",6],["24س",24],["الكل",0]].forEach(([lbl,h])=>{
+      const b=document.createElement("button"); b.className="cbtn"; b.textContent=lbl; b.dataset.h=String(h);
+      b.onclick=()=>{ this.setRange(h); [...this.ctl.children].forEach(x=>x.classList.remove("on")); b.classList.add("on"); };
+      this.ctl.appendChild(b);
+    });
+    this.ctl.children[3].classList.add("on");
+  }
+  tms(t){ const d=new Date(String(t||"").replace(" ","T")); const v=d.getTime(); return isFinite(v)?v:NaN; }
+  setRange(h){
+    const n=this.data.length;
+    if(!n){ this.a=0; this.b=1; this.draw(); return; }
+    if(!h || n<3){ this.a=0; this.b=Math.max(1,n-1); this.draw(); return; }
+    const last=this.tms(this.data[n-1].t) || Date.now();
+    const from=last-h*3600e3;
+    let i=this.data.findIndex(p=>{ const m=this.tms(p.t); return isFinite(m) && m>=from; });
+    if(i<0) i=0;
+    if(i>=n-2) i=Math.max(0,n-2);
+    this.a=i; this.b=n-1; this.draw();
+  }
+  setData(pts){
+    this.data=pts||[];
+    const n=this.data.length;
+    if(n<2){ this.a=0; this.b=1; this.draw(); return; }
+    // إن كانت النافذة "الكل" أو خارج المدى: أبقِها كاملة
+    if(this.b>=n-1 || this.b<=this.a){ this.a=0; this.b=n-1; }
+    this.draw();
+  }
+  geom(){
+    const W=this.cv.clientWidth||900, H=this.cv.clientHeight||150;
+    return {W,H,pad:10};
+  }
+  vis(){
+    const n=this.data.length, a=this.a, b=this.b;
+    const i0=Math.max(0,Math.floor(a)), i1=Math.min(n-1,Math.ceil(b));
+    return {i0,i1};
+  }
+  xOf(i,g){ return g.pad + (i-this.a)/((this.b-this.a)||1)*(g.W-2*g.pad); }
+  iOf(x,g){ return this.a + (x-g.pad)/(g.W-2*g.pad)*((this.b-this.a)||1); }
+  draw(){
+    if(!this.ctx) return;
+    const dpr=window.devicePixelRatio||1;
+    const g=this.geom(), W=g.W, H=g.H;
+    this.cv.width=Math.round(W*dpr); this.cv.height=Math.round(H*dpr);
+    const cx=this.ctx; cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+    const n=this.data.length;
+    if(n<2){ cx.fillStyle="#5f5a52"; cx.font="12px system-ui";
+      cx.fillText("المنحنى يبدأ من هنا — يظهر بعد أول تحديثين", 12, H/2); this.cv._g=g; return; }
+    const {i0,i1}=this.vis();
+    let mn=Infinity, mx=-Infinity;
+    for(let i=i0;i<=Math.min(i1+1,n-1);i++){ const v=Number(this.data[i].v); if(isFinite(v)){ if(v<mn)mn=v; if(v>mx)mx=v; } }
+    if(!isFinite(mn)){ mn=0; mx=1; }
+    if(mx-mn<1e-9){ mx+=1; mn-=1; }
+    const padV=(mx-mn)*0.08; mn-=padV; mx+=padV;
+    const yOf=v=>H-g.pad-((v-mn)/(mx-mn))*(H-2*g.pad);
+    // شبكة
+    cx.strokeStyle="rgba(255,255,255,.045)"; cx.lineWidth=1;
+    for(let k=0;k<3;k++){ const y=g.pad+(H-2*g.pad)*k/2; cx.beginPath(); cx.moveTo(g.pad,y); cx.lineTo(W-g.pad,y); cx.stroke(); }
+    cx.fillStyle="rgba(160,150,135,.55)"; cx.font="9px system-ui"; cx.textAlign="left";
+    cx.fillText(mx.toFixed(2), 3, g.pad+8); cx.fillText(mn.toFixed(2), 3, H-g.pad-2);
+    cx.textAlign="right";
+    const firstT=String(this.data[i0].t||"").slice(5,16).replace("T"," ");
+    const lastT=String(this.data[Math.min(i1,n-1)].t||"").slice(5,16).replace("T"," ");
+    cx.fillText(lastT, W-4, H-2); cx.textAlign="left"; cx.fillText(firstT, 4, H-2);
+    // خط + تعبئة
+    cx.beginPath();
+    let started=false;
+    for(let i=i0;i<=Math.min(i1+1,n-1);i++){
+      const v=Number(this.data[i].v); if(!isFinite(v)) continue;
+      const x=this.xOf(i,g), y=yOf(v);
+      if(!started){ cx.moveTo(x,y); started=true; } else cx.lineTo(x,y);
+    }
+    cx.strokeStyle=this.color; cx.lineWidth=2; cx.lineJoin="round"; cx.stroke();
+    cx.lineTo(this.xOf(Math.min(i1+1,n-1),g), H); cx.lineTo(this.xOf(i0,g), H); cx.closePath();
+    const gr=cx.createLinearGradient(0,0,0,H);
+    gr.addColorStop(0, this.color+"33"); gr.addColorStop(1, this.color+"00");
+    cx.fillStyle=gr; cx.fill();
+    // آخر نقطة
+    const lastI=Math.min(i1,n-1), lv=Number(this.data[lastI].v);
+    cx.beginPath(); cx.arc(this.xOf(lastI,g), yOf(lv), 3.2, 0, 7); cx.fillStyle=this.color; cx.fill();
+    cx.shadowColor=this.color; cx.shadowBlur=10; cx.fill(); cx.shadowBlur=0;
+    // تلميح عند التمرير
+    if(this.hover!=null){
+      const hi=Math.max(i0,Math.min(i1,Math.round(this.hover)));
+      const pt=this.data[hi];
+      if(pt){
+        const x=this.xOf(hi,g), y=yOf(Number(pt.v));
+        cx.strokeStyle="rgba(255,255,255,.22)"; cx.setLineDash([3,4]);
+        cx.beginPath(); cx.moveTo(x,g.pad); cx.lineTo(x,H-g.pad); cx.stroke(); cx.setLineDash([]);
+        cx.beginPath(); cx.arc(x,y,4,0,7); cx.fillStyle="#fff"; cx.fill();
+        if(this.tip){
+          const val=Number(pt.v).toFixed(2);
+          this.tip.innerHTML=`<b>${val}${this.unit}</b> · ${String(pt.t||"").replace("T"," ").slice(0,16)}`;
+          this.tip.style.display="block";
+          const tw=this.tip.offsetWidth||90;
+          let tx=Math.min(Math.max(4, x-tw/2), W-tw-4);
+          this.tip.style.left=tx+"px"; this.tip.style.top=Math.max(2, y-30)+"px";
+        }
+      }
+    } else if(this.tip){ this.tip.style.display="none"; }
+    this.cv._g=g;
+  }
+  bind(){
+    const cv=this.cv;
+    const pos=e=>{ const r=cv.getBoundingClientRect(); return {x:e.clientX-r.left, y:e.clientY-r.top}; };
+    cv.addEventListener("pointerdown", e=>{
+      cv.setPointerCapture && cv.setPointerCapture(e.pointerId);
+      const p=pos(e); this.ptr.set(e.pointerId,p);
+      if(this.ptr.size===2){
+        const [a,b]=[...this.ptr.values()];
+        this.pinch={d:Math.abs(a.x-b.x), span:this.b-this.a, cx:(a.x+b.x)/2};
+        this.drag=null;
+      } else {
+        this.drag={x:p.x, a:this.a, b:this.b};
+      }
+    });
+    cv.addEventListener("pointermove", e=>{
+      const p=pos(e); if(this.ptr.has(e.pointerId)) this.ptr.set(e.pointerId,p);
+      const g=this.cv._g || this.geom();
+      if(this.pinch && this.ptr.size===2){
+        const [a,b]=[...this.ptr.values()];
+        const d=Math.max(20,Math.abs(a.x-b.x));
+        const n=this.data.length; if(n<3) return;
+        const ratio=this.pinch.d/d;
+        let span=Math.max(2, Math.min(n-1, this.pinch.span*ratio));
+        const center=this.pinch.cx;
+        const ci=this.a + (center-g.pad)/(g.W-2*g.pad)*((this.b-this.a)||1);
+        this.a=Math.max(0, Math.min(n-1-span, ci - (center-g.pad)/(g.W-2*g.pad)*span));
+        this.b=this.a+span;
+        this.draw(); return;
+      }
+      if(this.drag){
+        const dx=p.x-this.drag.x;
+        const span=this.drag.b-this.drag.a;
+        const n=this.data.length;
+        const shift=-(dx/(g.W-2*g.pad))*span;
+        let a=this.drag.a+shift, b=this.drag.b+shift;
+        if(a<0){ a=0; b=span; }
+        if(b>n-1){ b=n-1; a=Math.max(0,b-span); }
+        this.a=a; this.b=b; this.hover=Math.round(this.iOf(p.x,g));
+        this.draw(); return;
+      }
+      this.hover=this.iOf(p.x,g);
+      this.draw();
+    });
+    const end=e=>{ this.ptr.delete(e.pointerId); if(this.ptr.size<2) this.pinch=null; if(!this.ptr.size) this.drag=null; };
+    cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+    cv.addEventListener("pointerleave", ()=>{ this.hover=null; this.draw(); });
+    cv.addEventListener("wheel", e=>{
+      if(!this.data.length) return;
+      e.preventDefault();
+      const g=this.cv._g || this.geom(); const r=cv.getBoundingClientRect();
+      const p=pos(e), n=this.data.length, span0=this.b-this.a;
+      const f=e.deltaY>0?1.18:0.85;
+      let span=Math.max(2, Math.min(n-1, span0*f));
+      const ci=this.iOf(p.x,g);
+      let a=ci-(p.x-g.pad)/(g.W-2*g.pad)*span;
+      a=Math.max(0, Math.min(n-1-span, a));
+      this.a=a; this.b=a+span;
+      this.draw();
+    }, {passive:false});
+    cv.addEventListener("dblclick", ()=>{ this.setRange(0); });
+  }
 }
 
 function draw(id, pts, color){
