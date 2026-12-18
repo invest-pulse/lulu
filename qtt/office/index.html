@@ -2574,9 +2574,97 @@ const WAYPOINTS = [
     [-4.75, 0.9, 2.4, 0.95, true],
     [ 4.75, 0.9, 2.4, 0.95, true],
     [-4.75, 5.6, 2.9, 0.95, true],
-    [ 4.75, 5.6, 2.9, 0.95, true]
+    /* ===== الممرّات الجانبية الفارغة (قرار الفريق — استطلاع 18 موظفاً، 18 ديسمبر 2026: A بـ17 صوتاً) =====
+       الممرّان الخارجيان شرق/غرب (4.5م عرضاً)، وممرّا الاستراحة عند x≈±10، والممر الجنوبي — بعرض 1.35م بالضبط */
+    [-19.75, -2.05, 21.7, 1.35, true],
+    [ 19.75, -2.05, 21.7, 1.35, true],
+    [-10.00, 12.30, 5.8, 1.35, true],
+    [  9.75, 11.60, 4.4, 1.35, true],
+    [-13.75, 16.90, 14.5, 1.35, false],
+    [ 13.75, 16.90, 14.5, 1.35, false]
   ];
   R.forEach(([cx,cz,len,wid,vert]) => runner(cx,cz,len,wid,vert));
+})();
+
+/* ===== تجميل الممرّات الجانبية — الصندوق الحجري + لوحات ومصابيح ونباتات ملاصقة للجدران فقط =====
+   المطلوب في الاستطلاع: العرض ≤1.35م، ≥0.9م مشي حرّ على كل جانب، تنويع اللوحات، الذهب على مستوى واحد،
+   وعدم تركيب أي مجسّم في منتصف الممر (خصوصاً حول الاستراحة x≈±10). */
+(() => {
+  const g = new THREE.Group(); scene.add(g);
+  const goldM  = new THREE.MeshStandardMaterial({color:0xc9a227, roughness:.32, metalness:.72,
+                    emissive:0xc9a227, emissiveIntensity:.2});
+  const brassM = new THREE.MeshStandardMaterial({color:0xb08a3e, roughness:.4, metalness:.65,
+                    emissive:0x8a6b22, emissiveIntensity:.12});
+  const navyV  = new THREE.MeshStandardMaterial({color:0x16202e, roughness:.95});
+  const glowM  = new THREE.MeshBasicMaterial({color:0xffe0a3});
+  const lampM  = new THREE.MeshStandardMaterial({color:0xfff1d6, emissive:0xffd9a0, emissiveIntensity:.9, roughness:.5});
+  const stoneM = new THREE.MeshStandardMaterial({color:0x2b313a, roughness:.82});
+
+  const add = (geo, mat, x, y, z) => {
+    const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z);
+    m.castShadow = true; m.receiveShadow = true; g.add(m); return m;
+  };
+
+  /* صندوق حجري داكن تحت كل سجاد جديد — يمنع إحساس «الجزر» وسط الأرض الرملية */
+  const U = [
+    [-19.75, -2.05, 23.0, 2.15, true], [ 19.75, -2.05, 23.0, 2.15, true],
+    [-10.00, 12.30, 7.2, 1.95, true], [  9.75, 11.60, 5.8, 1.95, true],
+    [-13.75, 16.90, 15.4, 1.95, false], [ 13.75, 16.90, 15.4, 1.95, false]
+  ];
+  U.forEach(([cx, cz, len, wid, vert]) => {
+    const geo = vert ? new THREE.BoxGeometry(wid, .03, len) : new THREE.BoxGeometry(len, .03, wid);
+    const m = new THREE.Mesh(geo, stoneM); m.position.set(cx, .022, cz); m.receiveShadow = true; g.add(m);
+  });
+
+  /* لوحة فنية بإطار ذهبي على جدار خارجي — face=+1 تواجه +X */
+  function wallArt(x, z, face, color, seed, w=1.6, h=1.1){
+    const grp = new THREE.Group(); grp.position.set(x, 2.45, z);
+    grp.rotation.y = face > 0 ? Math.PI/2 : -Math.PI/2; g.add(grp);
+    const fr = new THREE.Mesh(new THREE.BoxGeometry(w + .16, h + .16, .07), goldM);
+    fr.castShadow = true; grp.add(fr);
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({map: makeArt(color, seed)}));
+    art.position.z = .04; grp.add(art);
+  }
+  /* مصباح جداري نحاسي — وهج ذاتي بلا PointLight إضافي */
+  function sconce(x, z, face){
+    add(new THREE.BoxGeometry(.05, .3, .18), brassM, x, 2.5, z);
+    add(new THREE.SphereGeometry(.1, 12, 10), lampM, x + face * .14, 2.55, z);
+    add(new THREE.BoxGeometry(.03, .05, .22), goldM, x + face * .1, 2.72, z);
+  }
+  /* مقعد مخملي كحلي بأرجل نحاسية، ظهره للجدار */
+  function bench(x, z){
+    add(new THREE.BoxGeometry(.55, .14, 2.0), navyV, x, .45, z);
+    [[-.2, -.85], [.2, -.85], [-.2, .85], [.2, .85]].forEach(([dx, dz]) =>
+      add(new THREE.CylinderGeometry(.035, .03, .38, 8), brassM, x + dx, .19, z + dz));
+  }
+  /* نبات في أصيص أبيض ملاصق للجدار */
+  function plant(x, z, s){
+    const p = makePlant(s); p.position.set(x, 0, z); g.add(p);
+  }
+
+  /* ---- الممر الغربي الخارجي (x≈-19.75) : جداره الغربي يواجه +X ---- */
+  wallArt(-21.9, -9.5, +1, 0x5c4fa8, 5);   /* بنفسجي قسم المساعدين */
+  wallArt(-21.9,  2.5, +1, 0x8a6b2e, 11);  /* نحاسي الإدارة */
+  [-12.2, -3.4, 6.1].forEach(z => sconce(-21.93, z, +1));
+  [-11.2, -5.6, 4.1, 7.6].forEach(z => plant(-21.6, z, 1.5));
+  bench(-21.62, -1.0);
+  add(new THREE.BoxGeometry(.03, .06, 21.0), glowM, -21.93, .30, -2.05);
+
+  /* ---- الممر الشرقي الخارجي (x≈19.75) : جداره الشرقي يواجه -X ---- */
+  wallArt(21.9, -9.5, -1, 0x2f7fa8, 7);    /* أزرق قسم البوتات */
+  wallArt(21.9,  2.5, -1, 0xc25f8a, 13);   /* وردي الاستوديو */
+  [-12.2, -3.4, 6.1].forEach(z => sconce(21.93, z, -1));
+  [-11.2, -5.6, 4.1, 7.6].forEach(z => plant(21.6, z, 1.5));
+  bench(21.62, -1.0);
+  add(new THREE.BoxGeometry(.03, .06, 21.0), glowM, 21.93, .30, -2.05);
+
+  /* ---- ممرّا الاستراحة x≈±10 : جداريات فقط (لا مجسّمات أرضية) ---- */
+  [10.6, 13.6].forEach(z => sconce(-11.93, z, +1));           /* على جدار المالية */
+  sconce(11.43, 10.3, -1); sconce(11.43, 13.2, -1);            /* على جدار العمليات */
+
+  /* ---- الممر الجنوبي حول المدخل (z≈16.9) : نباتات عند الأطراف فقط ---- */
+  [-16.5, -8.0, 8.0, 16.5].forEach(x => plant(x, 17.72, 1.1));
 })();
 
 /* نجم الشهر */
