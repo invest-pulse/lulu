@@ -451,6 +451,14 @@
   @keyframes dotPulse{ 0%,100%{ box-shadow:0 0 10px var(--ac), 0 0 0 4px color-mix(in srgb,var(--ac) 14%,transparent); }
     50%{ box-shadow:0 0 22px var(--ac), 0 0 0 7px color-mix(in srgb,var(--ac) 22%,transparent); } }
 
+  /* ===== تحليل الأداء المدمج (QuantStats) ===== */
+  .pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px}
+  .pgrid .pk{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:12px;padding:9px 10px;position:relative;overflow:hidden}
+  .pgrid .pk::after{content:"";position:absolute;inset:auto 0 0 0;height:26px;background:radial-gradient(80px 36px at 80% 100%,var(--ac,#a78bfa),transparent 70%);opacity:.12}
+  .pgrid .pk span{display:block;font-size:10px;color:var(--dim);margin-bottom:3px}
+  .pgrid .pk b{font-family:var(--mono);font-size:15px;color:#fff}
+  .pgrid .pk b.up{color:var(--grn)} .pgrid .pk b.dn{color:var(--red)}
+
 </style>
 </head>
 <body>
@@ -614,6 +622,11 @@
           <small>بعد التصفير · سجل فارغ</small>
         </div>
       </div>
+    </section>
+
+    <section class="panel" id="jPerfPanel">
+      <h3 class="ph"><span>تحليل الأداء <em>QUANTSTATS</em></span><a class="chip" href="perf/" style="text-decoration:none">التقرير الكامل ←</a></h3>
+      <div class="pgrid" id="jPerfGrid"></div>
     </section>
 
     <section class="panel">
@@ -787,7 +800,8 @@
     jEq:     "jup_live_equity.json",
     jTrades: "jup_live_trades.json",
     stats:   "pm_perps_stats.json",
-    live:    "pm_perps_live.json"
+    live:    "pm_perps_live.json",
+    jPerf:   "jup_perf_stats.json"
   };
   var REFRESH_MS = 30000;
 
@@ -1405,7 +1419,7 @@
   async function load(){
     var res = await Promise.all([
       fetchJSON(P.jStatus), fetchJSON(P.jEq), fetchJSON(P.jTrades),
-      fetchJSON(P.stats), fetchJSON(P.live)
+      fetchJSON(P.stats), fetchJSON(P.live), fetchJSON(P.jPerf)
     ]);
     var js_ = res[0], je = res[1], jt = res[2], st = res[3], lv = res[4];
 
@@ -1462,6 +1476,28 @@
       state.jupCloseTs = null;
     }
 
+
+    /* ---------- تحليل الأداء (QuantStats) ---------- */
+    var pf = res[5];
+    var pg = $("jPerfGrid");
+    if (pg){
+      if (pf){
+        function pk(lbl, val, cls){
+          return '<div class="pk"><span>' + lbl + '</span><b dir="ltr" class="' + (cls || "") + '">' + val + '</b></div>';
+        }
+        pg.innerHTML =
+          pk("الصافي", (pf.net >= 0 ? "+" : "−") + "$" + fmt(Math.abs(pf.net || 0)), pf.net >= 0 ? "up" : "dn") +
+          pk("نسبة الفوز", (pf.win_rate || 0).toFixed(1) + "%") +
+          pk("عامل الربح", (pf.profit_factor || 0).toFixed(2)) +
+          pk("شارب", (pf.sharpe || 0).toFixed(2)) +
+          pk("سورتينو", (pf.sortino || 0).toFixed(2)) +
+          pk("أقصى تراجع", (pf.max_dd_pct || 0).toFixed(1) + "%", "dn") +
+          pk("متوسط الربح", "$" + fmt(pf.avg_win || 0), "up") +
+          pk("متوسط الخسارة", "$" + fmt(Math.abs(pf.avg_loss || 0)), "dn");
+      } else {
+        pg.innerHTML = '<p class="mut" style="color:#8b93a7;font-size:12px">لا بيانات تحليل بعد</p>';
+      }
+    }
     /* jupiter trades */
     var jtr = ((jt && jt.trades) || []).slice().reverse();
     jupTable($("jTrades"), jtr);
