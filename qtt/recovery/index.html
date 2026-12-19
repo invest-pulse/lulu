@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>حاسبة التعافي من الخسارة — كم تحتاج لترجع لرأس مالك؟ · TURNOVER CAPITAL</title>
+<meta name="description" content="حاسبة تعافٍ مجانية بالعربية: أدخل رأس المال الأصلي والرصيد الحالي واعرف نسبة الخسارة والربح المطلوب للعودة لنقطة التعادل — وجدول يوضّح لماذا الخسارة الكبيرة أغلى من ما تتوقع. بلا تسجيل.">
+<meta name="theme-color" content="#0F1D2E">
+<meta property="og:title" content="خسرت 30%؟ تحتاج +42.9% للتعافي — حاسبة مجانية">
+<meta property="og:description" content="أدخل رصيدك الأصلي والحالي واعرف بالضبط كم تحتاج لترجع لنقطة التعادل.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://invest-pulse.github.io/lulu/qtt/recovery/">
+<link rel="canonical" href="https://invest-pulse.github.io/lulu/qtt/recovery/">
+<style>
+:root{
+  --navy:#0F1D2E; --navy2:#152539; --plat:#E8EDF3; --copper:#C97B45;
+  --copper2:#E39A63; --muted:#8FA3B8; --line:rgba(232,237,243,.12);
+  --good:#5FBF8F; --bad:#E06C6C; --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,rgba(201,123,69,.22),transparent 60%),
+             radial-gradient(900px 500px at 0% 100%,rgba(201,123,69,.10),transparent 60%),
+             var(--navy);
+  color:var(--plat);
+  font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Geeza Pro","Segoe UI",Tahoma,Arial,sans-serif;
+  font-size:16px;line-height:1.65;min-height:100vh;
+}
+.wrap{max-width:720px;margin:0 auto;padding:28px 18px 56px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--copper);box-shadow:0 0 14px var(--copper)}
+.brand span{font-size:12px;letter-spacing:.22em;color:var(--muted);font-weight:600}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.25;margin:0 0 10px;font-weight:800}
+h1 em{font-style:normal;color:var(--copper2)}
+.lead{color:var(--muted);margin:0 0 26px;font-size:16px}
+.card{
+  background:linear-gradient(180deg,rgba(232,237,243,.055),rgba(232,237,243,.02));
+  border:1px solid var(--line);border-radius:var(--radius);padding:22px;
+  box-shadow:0 18px 50px rgba(0,0,0,.28);backdrop-filter:blur(6px);
+}
+.card + .card{margin-top:16px}
+label{display:block;font-size:13px;color:var(--muted);margin:0 0 6px;font-weight:600}
+.field{margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+input[type=number]{
+  width:100%;background:rgba(15,29,46,.85);border:1px solid var(--line);border-radius:12px;
+  color:var(--plat);font:inherit;font-size:18px;font-weight:700;padding:12px 14px;outline:none;
+  direction:ltr;text-align:right;font-variant-numeric:tabular-nums;
+}
+input[type=number]:focus{border-color:var(--copper);box-shadow:0 0 0 3px rgba(201,123,69,.22)}
+.seg{display:flex;background:rgba(15,29,46,.85);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{
+  flex:1;background:transparent;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:14px;
+  padding:9px 6px;border-radius:9px;cursor:pointer;transition:.18s;
+}
+.seg button.on{background:var(--copper);color:#10171f}
+.out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}
+.metric{background:rgba(15,29,46,.7);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px}
+.metric .k{font-size:12px;color:var(--muted);font-weight:600}
+.metric .v{font-size:22px;font-weight:800;font-variant-numeric:tabular-nums;direction:ltr;text-align:right;margin-top:2px}
+.metric.wide{grid-column:1/-1}
+.v.copper{color:var(--copper2)} .v.bad{color:var(--bad)} .v.good{color:var(--good)}
+.hint{font-size:12px;color:var(--muted);margin-top:10px}
+.warn{display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(224,108,108,.12);border:1px solid rgba(224,108,108,.35);color:#F3C7C7;font-size:13px}
+.warn.show{display:block}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.cta a,.cta button{
+  flex:1;min-width:150px;text-align:center;text-decoration:none;font:inherit;font-weight:800;font-size:15px;
+  padding:13px 14px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:.18s;
+}
+.btn-main{background:var(--copper);color:#10171f}
+.btn-main:active{transform:scale(.98)}
+.btn-ghost{background:transparent;border-color:var(--line);color:var(--plat)}
+.copybox{
+  margin-top:14px;white-space:pre-wrap;background:rgba(15,29,46,.85);border:1px dashed var(--line);
+  border-radius:12px;padding:14px;font-size:13px;color:var(--plat);line-height:1.8;display:none;
+  font-variant-numeric:tabular-nums;
+}
+.copybox.show{display:block}
+.toast{position:fixed;bottom:22px;right:50%;transform:translateX(50%) translateY(20px);background:var(--copper);color:#10171f;font-weight:800;font-size:14px;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:9}
+.toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+footer{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.9}
+footer a{color:var(--copper2);text-decoration:none}
+@media (max-width:420px){.row{grid-template-columns:1fr}.out{grid-template-columns:1fr}.metric.wide{grid-column:auto}}
+@media print{
+  body{background:#fff;color:#111}
+  .card{box-shadow:none;border-color:#ccc;background:#fff}
+  .cta,.seg,.toast,footer .np{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand"><div class="dot"></div><span>TURNOVER CAPITAL</span></div>
+
+  <h1>خسرت من رأس مالك؟<br>اعرف <em>كم تحتاج</em> عشان ترجع.</h1>
+  <p class="lead">حاسبة تعافٍ مجانية: تدخل رأس المال الأصلي والرصيد الحالي، وتطلع نسبة الخسارة والربح المطلوب للعودة لنقطة التعادل — وجدول يوريك ليش الخسارة الكبيرة أغلى من ما تتوقع. بلا تسجيل وبلا حفظ بيانات.</p>
+
+  <div class="card">
+    <div class="row">
+      <div class="field">
+        <label for="orig">رأس المال الأصلي (USD)</label>
+        <input id="orig" type="number" inputmode="decimal" min="0" step="any" value="1000" oninput="calc()">
+      </div>
+      <div class="field">
+        <label for="cur">الرصيد الحالي (USD)</label>
+        <input id="cur" type="number" inputmode="decimal" min="0" step="any" value="700" oninput="calc()">
+      </div>
+    </div>
+
+    <div class="warn" id="warn"></div>
+
+    <div class="out">
+      <div class="metric">
+        <div class="k">الخسارة</div>
+        <div class="v bad" id="loss">—</div>
+      </div>
+      <div class="metric">
+        <div class="k">نسبة الخسارة</div>
+        <div class="v bad" id="losspct">—</div>
+      </div>
+      <div class="metric wide">
+        <div class="k">الربح المطلوب للعودة لنقطة التعادل</div>
+        <div class="v copper" id="need">—</div>
+      </div>
+      <div class="metric">
+        <div class="k">رصيد التعادل</div>
+        <div class="v" id="target">—</div>
+      </div>
+      <div class="metric">
+        <div class="k">المبلغ المطلوب ربحه</div>
+        <div class="v good" id="needamt">—</div>
+      </div>
+    </div>
+    <div class="hint">المعادلة: الربح المطلوب = (الأصلي − الحالي) ÷ الحالي. الخسارة تُحسب من الأصل والربح يُحسب من المتبقي — عشان كذا −50% تحتاج +100% مش +50%.</div>
+
+    <div class="cta">
+      <button class="btn-main" type="button" onclick="copyPlan()">انسخ بطاقة التعافي</button>
+      <button class="btn-ghost" type="button" onclick="window.print()">اطبع</button>
+    </div>
+    <div class="copybox" id="planBox"></div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:800;font-size:17px;margin-bottom:10px">جدول الحقيقة — الخسارة والربح المطلوب للتعافي</div>
+    <div class="tablewrap">
+      <table style="width:100%;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums">
+        <thead><tr style="color:var(--muted);font-size:12.5px;text-align:right">
+          <th style="padding:8px 6px;border-bottom:1px solid var(--line)">لو خسرت</th>
+          <th style="padding:8px 6px;border-bottom:1px solid var(--line)">تحتاج للتعافي</th>
+          <th style="padding:8px 6px;border-bottom:1px solid var(--line)">رصيد 1000$ يصبح</th>
+        </tr></thead>
+        <tbody id="tbl"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:800;font-size:17px;margin-bottom:6px">ثلاث خطوات بعد أي خسارة</div>
+    <div style="color:var(--muted);font-size:14.5px">
+      1) اخفض حجم المخاطرة بالدولار فوراً: 1% من الرصيد الجديد = مبلغ أصغر تلقائياً.<br>
+      2) لا تضاعف الصفقة «عشان تعوّض» — هذا أسرع طريق إلى −50%.<br>
+      3) اكتب نسبة التعافي المطلوبة قبل أول صفقة، وحدّد متى توقف وتعيد التقييم.
+    </div>
+  </div>
+
+  <div class="card">
+    <div style="font-weight:800;font-size:17px;margin-bottom:8px">أدوات مجانية أخرى</div>
+    <div style="color:var(--muted);font-size:14.5px;margin-bottom:14px">
+      قبل ما تدخل الصفقة التالية: احسب حجمها وأقصى خسارة منها ببطاقة صفقة جاهزة.
+    </div>
+    <div class="cta" style="margin-top:0">
+      <a class="btn-ghost" style="border-color:var(--line)" href="../risk/">حاسبة المخاطر</a>
+      <a class="btn-ghost" style="border-color:var(--line)" href="../store/">المتجر</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="np">هذه الأداة تعليمية وحسابية فقط وليست نصيحة استثمارية. التداول يحمل مخاطر خسارة رأس المال.</div>
+    <div style="margin-top:8px">TURNOVER CAPITAL · <a href="../store/">المتجر</a> · <a href="https://t.me/Miro02_bot">تلغرام</a> · <a href="../">الموقع</a></div>
+  </footer>
+</div>
+<div class="toast" id="toast">تم النسخ ✓</div>
+
+<script>
+function fmt(n,d){
+  if(!isFinite(n)) return '—';
+  return Number(n).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+}
+function val(id){ var v=parseFloat(document.getElementById(id).value); return isFinite(v)?v:NaN; }
+var lastPlan='';
+function calc(){
+  var o=val('orig'), c=val('cur');
+  var warn=document.getElementById('warn');
+  var ids=['loss','losspct','need','target','needamt'];
+  function blank(){ ids.forEach(function(i){document.getElementById(i).textContent='—';}); lastPlan=''; }
+  if(!isFinite(o)||!isFinite(c)||o<=0||c<0){ blank(); warn.textContent='أدخل أرقاماً صحيحة: الأصل أكبر من صفر، والحالي صفر أو أكثر.'; warn.className='warn show'; return; }
+  if(c===0){ blank(); warn.textContent='الرصيد الحالي صفر — لا يمكن حساب نسبة التعافي. أعد التمويل أو راجع خطة المخاطرة.'; warn.className='warn show'; return; }
+  if(c===o){ blank(); warn.textContent='الرصيد الحالي يساوي الأصلي — لا توجد خسارة.'; warn.className='warn show'; return; }
+  if(c>o){ blank(); warn.textContent='الرصيد الحالي أعلى من الأصلي — لا توجد خسارة (أنت في ربح).'; warn.className='warn show'; return; }
+  warn.className='warn'; warn.textContent='';
+  var lossAmt=o-c;
+  var lossPct=lossAmt/o*100;
+  var needPct=(o-c)/c*100;
+  document.getElementById('loss').textContent='-$'+fmt(lossAmt,2);
+  document.getElementById('losspct').textContent='-'+fmt(lossPct,2)+'%';
+  document.getElementById('need').textContent='+'+fmt(needPct,2)+'%';
+  document.getElementById('target').textContent='$'+fmt(o,2);
+  document.getElementById('needamt').textContent='+$'+fmt(lossAmt,2);
+
+  lastPlan =
+    'بطاقة التعافي — TURNOVER CAPITAL\n' +
+    'رأس المال الأصلي: $'+fmt(o,2)+' | الحالي: $'+fmt(c,2)+'\n' +
+    'الخسارة: -$'+fmt(lossAmt,2)+' (-'+fmt(lossPct,2)+'%)\n' +
+    'المطلوب للتعادل: +'+fmt(needPct,2)+'% (+$'+fmt(lossAmt,2)+')\n' +
+    'القاعدة: 1% من الرصيد الجديد = مخاطرة أصغر تلقائياً — ولا مضاعفة للتعويض.';
+}
+function copyPlan(){
+  if(!lastPlan) return;
+  var box=document.getElementById('planBox');
+  box.textContent=lastPlan; box.className='copybox show';
+  function done(){ var t=document.getElementById('toast'); t.className='toast show'; setTimeout(function(){ t.className='toast'; },1800); }
+  if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(lastPlan).then(done, fallback); } else { fallback(); }
+  function fallback(){
+    var ta=document.createElement('textarea'); ta.value=lastPlan; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(e){}
+    document.body.removeChild(ta);
+  }
+}
+(function(){
+  var rows=[];
+  for(var d=10; d<=90; d+=10){
+    var need=d/(100-d)*100;
+    rows.push('<tr><td style="padding:8px 6px;border-bottom:1px solid var(--line)">-'+d+'%</td>'+
+      '<td style="padding:8px 6px;border-bottom:1px solid var(--line);color:var(--copper2);font-weight:800">+'+need.toFixed(1)+'%</td>'+
+      '<td style="padding:8px 6px;border-bottom:1px solid var(--line)">$'+fmt(1000*(100-d)/100,0)+'</td></tr>');
+  }
+  document.getElementById('tbl').innerHTML=rows.join('');
+})();
+calc();
+</script>
+<script async src="https://cdn.counter.dev/script.js" data-id="128f4200-6a32-4c73-8e25-c98c4da8c174" data-utcoffset="2"></script>
+</body>
+</html>
