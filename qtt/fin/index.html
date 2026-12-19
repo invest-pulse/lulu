@@ -635,6 +635,39 @@
     </section>
   </article>
 
+
+  <!-- ============ bot: jupiter paper ============ -->
+  <article class="card" id="cardJupPaper" style="--ac:#38bdf8">
+    <div class="chead">
+      <div class="tt">
+        <span class="dot"></span>
+        <div>
+          <h2>Jupiter Paper <em>PAPER · SAME BRAIN</em></h2>
+          <p class="sub2">نسخة ورقية مستقلة · نفس عقل البوت الحقيقي · بلا أموال</p>
+        </div>
+      </div>
+      <span class="tag" id="pTag">—</span>
+    </div>
+
+    <div class="hero-row" style="grid-template-columns:1fr">
+      <div class="metrics">
+        <div class="m"><span>الحقوق</span><b id="pEq">—</b></div>
+        <div class="m"><span>النقد</span><b id="pCash">—</b></div>
+        <div class="m"><span>محقّق</span><b id="pReal" class="ac">—</b></div>
+        <div class="m"><span>صفقات مغلقة</span><b id="pN">—</b></div>
+        <div class="m"><span>نسبة الفوز</span><b id="pWr">—</b></div>
+        <div class="m"><span>عتبة المحلّل</span><b id="pScore">—</b></div>
+        <div class="m"><span>مركز مفتوح</span><b id="pOpen">—</b></div>
+        <div class="m"><span>صفقات اليوم</span><b id="pDay">—</b></div>
+      </div>
+    </div>
+
+    <section class="panel">
+      <h3 class="ph"><span>آخر صفقاته الورقية</span><span class="chip" id="pCount">0</span></h3>
+      <div class="tablewrap" id="pTrades"></div>
+    </section>
+  </article>
+
   <!-- ============ bot: real perps ============ -->
   <article class="card" id="cardReal" style="--ac:#4ade80">
     <div class="chead">
@@ -793,7 +826,9 @@
     jTrades: "jup_live_trades.json",
     stats:   "pm_perps_stats.json",
     live:    "pm_perps_live.json",
-    jPerf:   "jup_perf_stats.json"
+    jPerf:   "jup_perf_stats.json",
+    jPaper:  "jup_paper_status.json",
+    jPaperTrades: "jup_paper_trades.json"
   };
   var REFRESH_MS = 30000;
 
@@ -1411,7 +1446,8 @@
   async function load(){
     var res = await Promise.all([
       fetchJSON(P.jStatus), fetchJSON(P.jEq), fetchJSON(P.jTrades),
-      fetchJSON(P.stats), fetchJSON(P.live), fetchJSON(P.jPerf)
+      fetchJSON(P.stats), fetchJSON(P.live), fetchJSON(P.jPerf),
+      fetchJSON(P.jPaper), fetchJSON(P.jPaperTrades)
     ]);
     var js_ = res[0], je = res[1], jt = res[2], st = res[3], lv = res[4];
 
@@ -1490,6 +1526,26 @@
         pg.innerHTML = '<p class="mut" style="color:#8b93a7;font-size:12px">لا بيانات تحليل بعد</p>';
       }
     }
+
+    /* ---------- jupiter paper ---------- */
+    var pst = res[6], pptr = res[7];
+    var pRows = ((pptr && pptr.trades) || []).slice().reverse();
+    if (pst){
+      setText("pEq", money(pst.equity_usd));
+      setText("pCash", money(pst.cash_usd));
+      var prz = num(pst.realized_usd) || 0;
+      setText("pReal", moneySigned(prz), "num ac " + (prz > 0 ? "up" : prz < 0 ? "dn" : ""));
+      setText("pN", String(pRows.length));
+      var pw = pRows.filter(function(t){ return Number(t.pnl) > 0; }).length;
+      setText("pWr", pRows.length ? fmt(pw / pRows.length * 100, 1) + "%" : "—");
+      setText("pScore", pst.learn_min_score != null ? fmt(Number(pst.learn_min_score), 2) : "—");
+      setText("pOpen", String(pst.open == null ? 0 : pst.open));
+      setText("pDay", String(pst.day_trades == null ? 0 : pst.day_trades));
+      setText("pTag", "ورقي · يعمل", "tag on");
+    }
+    jupTable($("pTrades"), pRows);
+    setText("pCount", pRows.length ? pRows.length + (pRows.length > 60 ? " (أحدث 60)" : "") : "0");
+
     /* jupiter trades */
     var jtr = ((jt && jt.trades) || []).slice().reverse();
     jupTable($("jTrades"), jtr);
