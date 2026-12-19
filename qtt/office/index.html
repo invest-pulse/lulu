@@ -2697,6 +2697,167 @@ const CAFE_OBSTACLES = [
   strip.position.set(0,.055,15.2); strip.receiveShadow=true; g.add(strip);
 })();
 
+/* ================= حديقة المواطنين — رفاهية خارجية (DECOR · 2026-12-19) =================
+   مساحة رفاهية عامة أمام المدخل: نافورة ماء، أربعة مقاعد مظللة (8 مقاعد)، ست شجرات،
+   نافورة شرب، نقطتا فرز، ثمانية أعمدة إنارة ذاتية الوهج، ووصول بلا عتبات (مستوى الأرضية). */
+(() => {
+  const g = new THREE.Group(); scene.add(g);
+  const gold = new THREE.MeshStandardMaterial({color:0xd4af37, roughness:.32, metalness:.6,
+    emissive:0x8a6a12, emissiveIntensity:.22});
+  const stoneL = new THREE.MeshStandardMaterial({color:0xe9e0cf, roughness:.85});
+  const stoneDk = new THREE.MeshStandardMaterial({color:0x2b313a, roughness:.7, metalness:.08});
+  const woodM = new THREE.MeshStandardMaterial({color:0x6b4a2b, roughness:.72});
+  const leafA = new THREE.MeshStandardMaterial({color:0x3f7d54, roughness:.88});
+  const leafB = new THREE.MeshStandardMaterial({color:0x4f9163, roughness:.88});
+  const waterM = new THREE.MeshStandardMaterial({color:0x6fc2d0, roughness:.12, metalness:.3,
+    emissive:0x1d5661, emissiveIntensity:.3, transparent:true, opacity:.86});
+  const warm = new THREE.MeshBasicMaterial({color:0xffe0a3});
+  const CZ = 21.5, CW = 24, CD = 6.4;
+
+  /* 1) بلاطة الحديقة بمستوى أرضية المبنى تماماً — وصول بلا عتبات */
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(CW,.12,CD),
+    new THREE.MeshStandardMaterial({color:0xd8cdb8, roughness:.8}));
+  slab.position.set(0,-.06,CZ); slab.receiveShadow = true; g.add(slab);
+  const under = new THREE.Mesh(new THREE.BoxGeometry(CW+.5,.06,CD+.5), stoneDk);
+  under.position.set(0,-.13,CZ); g.add(under);
+  /* إطار ذهبي محفور على المحيط */
+  [[0,-CD/2+.34],[0,CD/2-.34]].forEach(([x,z])=>{
+    const e = new THREE.Mesh(new THREE.BoxGeometry(CW-.9,.02,.07), gold);
+    e.position.set(x,.008,CZ+z); g.add(e);
+  });
+  [[-CW/2+.34,0],[CW/2-.34,0]].forEach(([x,z])=>{
+    const e = new THREE.Mesh(new THREE.BoxGeometry(.07,.02,CD-.9), gold);
+    e.position.set(x,.008,CZ+z); g.add(e);
+  });
+
+  /* 2) محور الدخول: ممرّ حجري داكن 2.4 م + شريط لمسي نحاسي */
+  const axis = new THREE.Mesh(new THREE.BoxGeometry(2.4,.02,2.9), stoneDk);
+  axis.position.set(0,.005,19.75); axis.receiveShadow = true; g.add(axis);
+  const tactile = new THREE.Mesh(new THREE.BoxGeometry(1.6,.015,.28), gold);
+  tactile.position.set(0,.02,18.45); g.add(tactile);
+  for (let i=-3;i<=3;i++){
+    const stud = new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,.02,8), gold);
+    stud.position.set(i*.22,.032,18.45); g.add(stud);
+  }
+
+  /* 3) نافورة المواطنين — نقطة الماء ومركز الحديقة */
+  const FX = 0, FZ = 21.95;
+  const basin = new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.38,.3,28), stoneL);
+  basin.position.set(FX,.15,FZ); basin.receiveShadow = true; g.add(basin);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(1.28,.05,8,34), gold);
+  rim.rotation.x = Math.PI/2; rim.position.set(FX,.31,FZ); g.add(rim);
+  const pool = new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.12,.05,28), waterM);
+  pool.position.set(FX,.3,FZ); g.add(pool);
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(.13,.16,.75,14), gold);
+  ped.position.set(FX,.62,FZ); g.add(ped);
+  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(.42,.3,.14,20), stoneL);
+  bowl.position.set(FX,1.0,FZ); g.add(bowl);
+  const bowlW = new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.04,20), waterM);
+  bowlW.position.set(FX,1.08,FZ); g.add(bowlW);
+  const jet = new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.5,10), waterM);
+  jet.position.set(FX,1.33,FZ); g.add(jet);
+  const jetTop = new THREE.Mesh(new THREE.SphereGeometry(.1,10,8), waterM);
+  jetTop.position.set(FX,1.62,FZ); g.add(jetTop);
+  const fLight = new THREE.PointLight(0xffe2b0, 8, 14);
+  fLight.position.set(FX,2.2,FZ); g.add(fLight);
+
+  /* 4) أربع مقاعد ظليلة (4 × مقعدان = 8 مقاعد) تحت برجولتين ذهبيتين */
+  [-7.4, 7.4].forEach(cx=>{
+    for (let i=0;i<6;i++){
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(.22,.06,3.2), woodM);
+      slat.position.set(cx - .75 + i*.3, 2.55, CZ); g.add(slat);
+    }
+    [-1.55,1.55].forEach(dz=>{
+      [-.95,.95].forEach(dx=>{
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,2.5,10), gold);
+        post.position.set(cx+dx,1.25,CZ+dz); g.add(post);
+      });
+    });
+    [-1.05,1.05].forEach(dz=>{
+      const back = dz > 0 ? 1 : -1;
+      const seat = new THREE.Mesh(new THREE.BoxGeometry(1.9,.09,.55), woodM);
+      seat.position.set(cx,.45,CZ+dz); seat.castShadow = true; g.add(seat);
+      const backr = new THREE.Mesh(new THREE.BoxGeometry(1.9,.5,.08), woodM);
+      backr.position.set(cx,.72,CZ+dz+back*.275); g.add(backr);
+      [-.8,.8].forEach(dx=>{
+        const leg = new THREE.Mesh(new THREE.BoxGeometry(.07,.45,.5), gold);
+        leg.position.set(cx+dx,.22,CZ+dz); g.add(leg);
+      });
+    });
+    const pl = makePlant(1.15); pl.position.set(cx,0,24.0); g.add(pl);
+  });
+
+  /* 5) ست شجرات + أحواض زهور خلفية */
+  const tree = (x,z,s)=>{
+    const t = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(.11*s,.16*s,2.0*s,10), woodM);
+    trunk.position.y = 1.0*s; trunk.castShadow = true; t.add(trunk);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(.42*s,.46*s,.28,16), stoneL);
+    base.position.y = .14*s; t.add(base);
+    [[0,2.55*s,.95*s,leafA],[.42*s,2.25*s,.66*s,leafB],[-.38*s,2.3*s,.62*s,leafA],[0,3.15*s,.6*s,leafB]]
+      .forEach(([dx,dy,r,mt])=>{
+        const f = new THREE.Mesh(new THREE.SphereGeometry(r,12,10), mt);
+        f.position.set(dx,dy,0); f.castShadow = true; t.add(f);
+      });
+    t.position.set(x,0,z); g.add(t);
+  };
+  [[-10.4,19.6,1.0],[10.4,19.6,1.0],[-10.4,23.5,.92],[10.4,23.5,.92],[-3.9,23.7,.86],[3.9,23.7,.86]]
+    .forEach(([x,z,s])=>tree(x,z,s));
+  [[-8.4],[8.4]].forEach(([cx])=>{
+    const hedge = new THREE.Mesh(new THREE.BoxGeometry(3.6,.5,.5), leafA);
+    hedge.position.set(cx,.25,24.35); g.add(hedge);
+    for (let i=0;i<9;i++){
+      const fl = new THREE.Mesh(new THREE.SphereGeometry(.09,8,6),
+        new THREE.MeshStandardMaterial({color: i%2 ? 0xe8b84a : 0xd46a8a, roughness:.7}));
+      fl.position.set(cx-1.5 + i*.37, .56, 24.35); g.add(fl);
+    }
+  });
+
+  /* 6) نافورة شرب + نقطتا فرز نفايات */
+  const dw = new THREE.Group();
+  const dCol = new THREE.Mesh(new THREE.CylinderGeometry(.26,.32,.85,16), stoneL); dCol.position.y=.43; dw.add(dCol);
+  const dBowl = new THREE.Mesh(new THREE.CylinderGeometry(.34,.26,.12,16), gold); dBowl.position.y=.9; dw.add(dBowl);
+  const dWater = new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.03,16), waterM); dWater.position.y=.97; dw.add(dWater);
+  const dArc = new THREE.Mesh(new THREE.TorusGeometry(.2,.03,8,16,Math.PI), gold); dArc.position.y=1.16; dw.add(dArc);
+  dw.position.set(3.4,0,18.9); g.add(dw);
+  [[-4.2,0x2e6f8f],[-5.15,0xb5722f]].forEach(([x,col])=>{
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(.24,.2,.72,16),
+      new THREE.MeshStandardMaterial({color:col, roughness:.6}));
+    b.position.set(x,.36,18.9); g.add(b);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(.26,.26,.06,16), gold);
+    lid.position.set(x,.75,18.9); g.add(lid);
+  });
+
+  /* 7) 8 أعمدة إنارة ذاتية الوهج على المحيط (بدون أضواء نقطية إضافية) */
+  [[-11.3,19.2],[11.3,19.2],[-11.3,23.8],[11.3,23.8],[-5.6,24.1],[5.6,24.1],[-6.6,19.1],[6.6,19.1]]
+    .forEach(([x,z])=>{
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(.06,.09,.78,10), stoneDk);
+      post.position.set(x,.39,z); g.add(post);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.26,12), warm);
+      cap.position.set(x,.86,z); g.add(cap);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(.09,.02,6,14), gold);
+      ring.rotation.x = Math.PI/2; ring.position.set(x,.72,z); g.add(ring);
+    });
+
+  /* 8) جدار اللافتة عند حدّ الشارع + لوحة ترحيب */
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(8.2,.9,.3), stoneL);
+  wall.position.set(0,.45,24.85); wall.castShadow = true; g.add(wall);
+  const wallTrim = new THREE.Mesh(new THREE.BoxGeometry(8.3,.07,.34), gold);
+  wallTrim.position.set(0,.94,24.85); g.add(wallTrim);
+  [-2.45,2.45].forEach(x=>{
+    const sp = new THREE.Mesh(new THREE.BoxGeometry(.1,1.6,.1), gold);
+    sp.position.set(x,.8,24.85); g.add(sp);
+  });
+  const navy = new THREE.MeshStandardMaterial({color:0x14202c, roughness:.5, metalness:.2});
+  const sbGold = new THREE.Mesh(new THREE.BoxGeometry(5.1,1.3,.05), gold);
+  sbGold.position.set(0,1.6,24.84); g.add(sbGold);
+  const sb = new THREE.Mesh(new THREE.BoxGeometry(4.9,1.1,.05), navy);
+  sb.position.set(0,1.6,24.87); g.add(sb);
+  const sign = new THREE.Mesh(new THREE.PlaneGeometry(4.7,1.02),
+    new THREE.MeshBasicMaterial({map:makeLabel('حديقة المواطنين','CITIZEN GARDEN · TURNOVER CAPITAL',0xc9a227,900,190), transparent:true}));
+  sign.position.set(0,1.6,24.9); g.add(sign);
+})();
+
 /* نباتات ونقاط تجوّل */
 const VAULT_SPOT = new THREE.Vector3(-17, 0, -13.4);
 
